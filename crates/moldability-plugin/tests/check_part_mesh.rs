@@ -315,6 +315,45 @@ fn a_coarse_mesh_may_cover_less_of_a_small_rounding() {
     assert!(read(1.0, 0.6, 0.4).is_err(), "a large face");
 }
 
+/// CamCraftLabs#1382: what `component.list` says of a body's place, for the `check` entry: the
+/// design itself, a component that is not moved or turned, one that is moved, one inside a moved
+/// one, the first placement of a component placed twice, and a copy, which is no component's own
+/// body name.
+#[test]
+fn the_place_of_a_body_comes_from_the_component_list() {
+    let there = json!([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [100, 0, 0, 1]]);
+    let half = json!([[-1, 0, 0, 0], [0, -1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]);
+    let at = |id: u64, parent: u64, transform: Value| json!({"id": id, "parent": parent, "transform": transform});
+    // The design (0) holds its own body; component 2 is moved; component 3 is inside it;
+    // component 4 is placed twice, the second placement turned over.
+    let list = json!({"components": [
+        {"id": 0, "parent": null, "bodies": ["Design"], "occurrences": []},
+        {"id": 2, "parent": 0, "bodies": ["Outer"], "occurrences": [at(21, 0, there)]},
+        {"id": 3, "parent": 2, "bodies": ["Inner"], "occurrences": [at(31, 2, Value::Null)]},
+        {"id": 4, "parent": 0, "bodies": ["Pipe"],
+            "occurrences": [at(41, 0, Value::Null), at(42, 0, half)]}
+    ], "pending_moves": []});
+    use moldability_plugin::in_place::{Place, owning, place};
+    assert_eq!(place(&list, "Design"), Place::InPlace, "the design itself");
+    assert_eq!(place(&list, "Outer"), Place::Moved, "a moved component");
+    assert_eq!(place(&list, "Inner"), Place::Moved, "inside a moved one");
+    // The first placement counts for a body under its own name; the turned second is a copy.
+    assert_eq!(
+        place(&list, "Pipe"),
+        Place::InPlace,
+        "at the first placement"
+    );
+    assert_eq!(place(&list, "Pipe (Part:2)"), Place::Copy, "a copy");
+    assert_eq!(place(&list, "Nobody"), Place::Copy, "not in the list");
+    assert_eq!(owning(&list, "Inner"), Some(3));
+    assert_eq!(owning(&list, "Design"), Some(0));
+    assert_eq!(owning(&list, "Pipe (Part:2)"), None);
+    // A move that is not captured yet is a move.
+    let pending = json!({"components": list["components"].as_array().expect("components").clone(),
+        "pending_moves": [41]});
+    assert_eq!(place(&pending, "Pipe"), Place::Moved, "a pending move");
+}
+
 /// `v` with its points `size` times as far from the origin.
 fn scaled(v: &Value, size: f64) -> Value {
     match v {

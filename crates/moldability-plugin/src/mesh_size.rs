@@ -48,7 +48,7 @@ fn is_mesh(faces: &[Value]) -> bool {
 /// The chord to ask the mesh of a body with, in mm, from its `model.faces` reply; or why the body
 /// is not checked.
 pub fn chord(reply: &Value) -> Result<f64, String> {
-    let faces = reply["faces"].as_array().ok_or(t("error.direct.mesh"))?;
+    let faces = reply["faces"].as_array().ok_or(t("error.direct.unfit"))?;
     if is_mesh(faces) {
         return Err(t("error.direct.is_mesh").into());
     }

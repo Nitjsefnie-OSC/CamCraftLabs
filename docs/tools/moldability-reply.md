@@ -23,6 +23,12 @@ of safe tooling or a manufactured part. A normal panel refusal instead returns
 `schema: 1`, `checked: false`, `error` and `what_to_do` strings, with no rating.
 Host failures return a command error, not a schema reply.
 
+`check` refuses a design whose part is in a component that is moved or turned, and a
+design that holds a copy of a component (CamCraftLabs#1382). The STEP export holds a
+part in its component's own coordinates, so the findings would name places the part is
+not in, and a copy has no place of its own there. In the panel the refusal is the
+normal one above; called as a command, it is a command error.
+
 Each finding has:
 
 | Field | Type and meaning |
@@ -55,21 +61,24 @@ shows no panel and changes nothing. All parameters are optional:
 | `bodies` | array of body names; left out: all bodies, checked together |
 
 The reply is the one above, worst findings first, with at most 100 findings and
-50 face names each, `row` null and `hints` empty. It has three more fields:
+50 face names each, `row` null and `hints` empty. It has four more fields:
 
 | Field | Type and meaning |
 | --- | --- |
 | `checked` | boolean; false for a refusal, which has `error` and `what_to_do` |
 | `findings_left_out` | integer: findings over those limits, less serious than the ones given |
 | `draft_used` | `outside_deg` and `inside_deg`, the draft asked for with this material; null for a process other than injection |
+| `bodies_left_out` | array of body names left out of the check: the copies of a component; empty when none was left out |
 
 Refused this way: bad parameters, a body that is not there, a mesh body, a part
 whose mesh does not fit its faces, a part in a moved or turned component, and a part
 that is estimated to be too fine for SolidCraft's mesh limit. Of a component placed
 more than once, the first placement counts for a body under its own name (`Block`).
-Do not ask for a copy (`Block (Part:2)`): SolidCraft 0.60.2 has no mesh under that
-name, and the call ends the caller's run. Without `bodies` the copies are asked for
-too, so name the body in such a design. Up to 0.3.9
+A copy (`Block (Part:2)`) is never asked for: SolidCraft has no mesh of a copy, and
+the failed call ends the caller's run (CamCraftLabs#1382). With `bodies` naming a copy,
+the reply is a normal refusal that says to ask for the part under its own name; without
+`bodies`, the copies are left out, the rest is checked, and the reply names the copies
+under `bodies_left_out`. Up to 0.3.9
 a part in a moved or turned component could come back as `checked: true` with the
 part in the wrong place (CamCraftLabs#1321): with those versions, call `check-part`
 only for a part whose component is not moved or turned.

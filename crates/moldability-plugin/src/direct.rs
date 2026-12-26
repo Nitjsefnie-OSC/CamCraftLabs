@@ -373,7 +373,7 @@ pub fn brep(bodies: &[(Listed, f64)]) -> Result<Brep, String> {
         edges: Vec::new(),
     };
     for (body, chord) in bodies {
-        add_body(&mut b, body, *chord).ok_or(t("error.direct.mesh"))?;
+        add_body(&mut b, body, *chord).ok_or(t("error.direct.unfit"))?;
     }
     let six: f64 = b
         .faces
@@ -383,7 +383,7 @@ pub fn brep(bodies: &[(Listed, f64)]) -> Result<Brep, String> {
         .sum();
     // An open or inside-out mesh has no inside to check.
     if six <= 0.0 {
-        return Err(t("error.direct.mesh").into());
+        return Err(t("error.direct.unfit").into());
     }
     b.volume = six / 6.0;
     Ok(b)

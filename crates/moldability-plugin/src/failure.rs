@@ -49,6 +49,12 @@ pub fn plain(f: &Failure) -> Plain {
         Failure::Cancelled => (t("failure.cancelled").into(), "failure.cancelled.todo"),
         // The plugin's own refusals, known by their text in the user's language.
         Failure::Unsupported(r) if r == t("error.no_body") => (r.clone(), "failure.no_body.todo"),
+        Failure::Unsupported(r) if is_filled(t("error.check.moved"), r) => {
+            (r.clone(), "failure.check_moved.todo")
+        }
+        Failure::Unsupported(r) if is_filled(t("error.check.copy"), r) => {
+            (r.clone(), "failure.check_copy.todo")
+        }
         Failure::Unsupported(r)
             if is_filled(t("error.too_large"), r) || is_filled(t("error.memory"), r) =>
         {

@@ -109,7 +109,7 @@ group; Moldability needs only its memory approved, and no folder: with just the 
 `tray971_low`: 12 findings, cannot be made as designed). A part Moldability refuses comes back
 as a normal reply (`checked: false`, `error`, `what_to_do`).
 
-Two limits that a caller must know:
+Limits that a caller must know:
 
 - **A part in a moved or turned component is refused** (`checked: false`). SolidCraft gives its
   mesh in the component's own coordinates and its faces in those of the design. Up to 0.3.9 the two
@@ -119,11 +119,19 @@ Two limits that a caller must know:
   component of a part is (`component.list`) and refuses the part when that component, or one that
   holds it, is moved or turned (CamCraftLabs#1321), also when the turn leaves its shape the same. Of
   a component that is placed more than once, the first placement counts for a body under its own name
-  (`Block`), so a copy at another place does not refuse it. The copy itself (`Block (Part:2)`) cannot
-  be checked: SolidCraft 0.60.2 has no mesh under that name, and the call ends the caller's run, as in
-  0.3.9. Without `bodies` the copies are asked for too, so name the body in such a design.
-  `check` does not refuse such a part: it reads the STEP file, which is in the component's own
-  coordinates too, so its points are where the part was before the move.
+  (`Block`), so a copy at another place does not refuse it. The refusal names a moved component only
+  when the component is moved or turned; a mesh that does not fit its faces for another reason has
+  its own text (CamCraftLabs#1382). `check` refuses the same part (CamCraftLabs#1382): the STEP file
+  is in the component's own coordinates too, so its points would be where the part was before the
+  move, and the design is not checked.
+- **A copy is not checked** (CamCraftLabs#1382). SolidCraft has no mesh under a copy's name
+  (`Block (Part:2)`), and the failed call ended the caller's run, as in 0.3.9. Now `check-part`
+  asks the component list which bodies are the components' own and never asks for a copy: with
+  `bodies` naming a copy, the reply is a normal refusal that says to ask for the part under its own
+  name; without `bodies`, the copies are left out, the rest is checked, and the reply names the
+  copies left out under `bodies_left_out`. `check` refuses a design with a copy: it reads the design
+  as one part, and the export holds the part in its component's own coordinates, where a copy has
+  no place of its own.
 - **Some parts still end the caller's run**: those that need more fuel than the entry has, or whose
   mesh is over SolidCraft's limit although the estimate was under it
   ([measured parts](https://github.com/mkinney/CamCraftLabs/issues/1228#issuecomment-8056098888)).
