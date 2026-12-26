@@ -91,7 +91,7 @@
   "cast_part.cite.raw": {"from": "33a9656d", "text": "{cite}, {page}"},
   "cast_part.deg": {"from": "664ecc52", "text": "{value} deg"},
   "cast_part.draft.cost": {"from": "ea4d8fc1", "text": "De vlakken hellen onder de lossingshoek; een vlak dat haaks moet blijven, wordt na het gieten bewerkt."},
-  "cast_part.draft.grip": {"from": "8206ad54", "text": "Het gietstuk krimpt bij het afkoelen op een binnenvlak en klemt daar op de matrijs, dus geef het waar mogelijk meer lossingshoek dan een buitenvlak (algemeen bereik: 2 tot 5° binnen, 1 tot 3° buiten; eFunda, Permanent Mold Casting)."},
+  "cast_part.draft.grip": {"from": "8206ad54", "text": "Het gietstuk krimpt bij het afkoelen op een binnenvlak en klemt daar op de matrijs, dus geef het waar mogelijk meer lossingshoek dan een buitenvlak (algemeen bereik: 2 tot 5 deg binnen, 1 tot 3 deg buiten; eFunda, Permanent Mold Casting)."},
   "cast_part.draft.limit": {"from": "88b3b784", "text": "ten minste {need} deg bij een lossingsdiepte van {draw} mm"},
   "cast_part.draft.sand": {"from": "ca913024", "text": "1/8 in per foot lossingsdiepte."},
   "cast_part.draft.what": {"from": "413afa49", "text": "{side}: vlakken {faces} hebben {least} deg lossingshoek langs {pull}"},

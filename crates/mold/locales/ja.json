@@ -91,7 +91,7 @@
   "cast_part.cite.raw": {"from": "33a9656d", "text": "{cite}, {page}"},
   "cast_part.deg": {"from": "664ecc52", "text": "{value} deg"},
   "cast_part.draft.cost": {"from": "ea4d8fc1", "text": "面は抜き勾配の角度だけ傾きます。直角を保つ必要がある面は、鋳造後に機械加工します。"},
-  "cast_part.draft.grip": {"from": "8206ad54", "text": "鋳物は冷えるときに内側の面へ収縮して型に抱き付くため、できれば外側の面より大きい抜き勾配を付けてください（一般的な範囲: 内側 2～5°、外側 1～3°。eFunda, Permanent Mold Casting）。"},
+  "cast_part.draft.grip": {"from": "8206ad54", "text": "鋳物は冷えるときに内側の面へ収縮して型に抱き付くため、できれば外側の面より大きい抜き勾配を付けてください（一般的な範囲: 内側 2～5 deg、外側 1～3 deg。eFunda, Permanent Mold Casting）。"},
   "cast_part.draft.limit": {"from": "88b3b784", "text": "抜き長さ {draw} mm に対して {need} deg 以上"},
   "cast_part.draft.sand": {"from": "ca913024", "text": "抜き長さフィートあたり 1/8 in。"},
   "cast_part.draft.what": {"from": "413afa49", "text": "{side}の面 {faces} の抜き勾配は、{pull} に沿って {least} deg です"},

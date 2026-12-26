@@ -91,7 +91,7 @@
   "cast_part.cite.raw": {"from": "33a9656d", "text": "{cite}, {page}"},
   "cast_part.deg": {"from": "664ecc52", "text": "{value} deg"},
   "cast_part.draft.cost": {"from": "ea4d8fc1", "text": "Les faces s'inclinent de l'angle de dépouille ; une face qui doit rester d'équerre est usinée après la coulée."},
-  "cast_part.draft.grip": {"from": "8206ad54", "text": "En refroidissant, la pièce coulée se contracte sur une face intérieure et y serre le moule ; donnez-lui donc si possible plus de dépouille qu'à une face extérieure (plage générale : 2 à 5° à l'intérieur, 1 à 3° à l'extérieur ; eFunda, Permanent Mold Casting)."},
+  "cast_part.draft.grip": {"from": "8206ad54", "text": "En refroidissant, la pièce coulée se contracte sur une face intérieure et y serre le moule ; donnez-lui donc si possible plus de dépouille qu'à une face extérieure (plage générale : 2 à 5 deg à l'intérieur, 1 à 3 deg à l'extérieur ; eFunda, Permanent Mold Casting)."},
   "cast_part.draft.limit": {"from": "88b3b784", "text": "au moins {need} deg pour une hauteur de démoulage de {draw} mm"},
   "cast_part.draft.sand": {"from": "ca913024", "text": "1/8 in par pied de hauteur de démoulage."},
   "cast_part.draft.what": {"from": "413afa49", "text": "les faces {side} {faces} ont {least} deg de dépouille selon {pull}"},

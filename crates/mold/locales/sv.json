@@ -91,7 +91,7 @@
   "cast_part.cite.raw": {"from": "33a9656d", "text": "{cite}, {page}"},
   "cast_part.deg": {"from": "664ecc52", "text": "{value} deg"},
   "cast_part.draft.cost": {"from": "ea4d8fc1", "text": "Ytorna lutar med släppningsvinkeln; en yta som måste förbli vinkelrät bearbetas efter gjutningen."},
-  "cast_part.draft.grip": {"from": "8206ad54", "text": "Gjutgodset krymper mot en invändig yta när det svalnar och griper om formen där, så ge den om möjligt mer släppning än en utvändig yta (allmänt intervall: 2 till 5° invändigt, 1 till 3° utvändigt; eFunda, Permanent Mold Casting)."},
+  "cast_part.draft.grip": {"from": "8206ad54", "text": "Gjutgodset krymper mot en invändig yta när det svalnar och griper om formen där, så ge den om möjligt mer släppning än en utvändig yta (allmänt intervall: 2 till 5 deg invändigt, 1 till 3 deg utvändigt; eFunda, Permanent Mold Casting)."},
   "cast_part.draft.limit": {"from": "88b3b784", "text": "minst {need} deg för ett dragdjup på {draw} mm"},
   "cast_part.draft.sand": {"from": "ca913024", "text": "1/8 in per fot dragdjup."},
   "cast_part.draft.what": {"from": "413afa49", "text": "{side} ytor {faces} har {least} deg släppning längs {pull}"},

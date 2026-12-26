@@ -91,7 +91,7 @@
   "cast_part.cite.raw": {"from": "33a9656d", "text": "{cite}, {page}"},
   "cast_part.deg": {"from": "664ecc52", "text": "{value} deg"},
   "cast_part.draft.cost": {"from": "ea4d8fc1", "text": "Die Flächen neigen sich um den Formschrägenwinkel; eine Fläche, die senkrecht bleiben muss, wird nach dem Gießen bearbeitet."},
-  "cast_part.draft.grip": {"from": "8206ad54", "text": "Das Gussteil schrumpft beim Abkühlen auf eine Innenfläche auf und klemmt dort an der Form; geben Sie ihr daher nach Möglichkeit mehr Entformungsschräge als einer Außenfläche (allgemeiner Bereich: 2 bis 5 Grad innen, 1 bis 3 Grad außen; eFunda, Permanent Mold Casting)."},
+  "cast_part.draft.grip": {"from": "8206ad54", "text": "Das Gussteil schrumpft beim Abkühlen auf eine Innenfläche auf und klemmt dort an der Form; geben Sie ihr daher nach Möglichkeit mehr Entformungsschräge als einer Außenfläche (allgemeiner Bereich: 2 bis 5 deg innen, 1 bis 3 deg außen; eFunda, Permanent Mold Casting)."},
   "cast_part.draft.limit": {"from": "88b3b784", "text": "mindestens {need} deg bei einer Entformungslänge von {draw} mm"},
   "cast_part.draft.sand": {"from": "ca913024", "text": "1/8 in je Fuß Ziehtiefe."},
   "cast_part.draft.what": {"from": "413afa49", "text": "die Flächen {faces} {side} haben {least} deg Formschräge entlang {pull}"},

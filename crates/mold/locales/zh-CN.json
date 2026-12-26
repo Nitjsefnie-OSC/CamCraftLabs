@@ -91,7 +91,7 @@
   "cast_part.cite.raw": {"from": "33a9656d", "text": "{cite}, {page}"},
   "cast_part.deg": {"from": "664ecc52", "text": "{value} deg"},
   "cast_part.draft.cost": {"from": "ea4d8fc1", "text": "各面会按脱模斜度角倾斜；必须保持直角的面需在铸造后机加工。"},
-  "cast_part.draft.grip": {"from": "8206ad54", "text": "铸件冷却时会收缩并抱紧内侧面处的模具，因此请尽可能给内侧面比外侧面更大的脱模斜度（一般范围：内侧 2～5°，外侧 1～3°；eFunda, Permanent Mold Casting）。"},
+  "cast_part.draft.grip": {"from": "8206ad54", "text": "铸件冷却时会收缩并抱紧内侧面处的模具，因此请尽可能给内侧面比外侧面更大的脱模斜度（一般范围：内侧 2～5 deg，外侧 1～3 deg；eFunda, Permanent Mold Casting）。"},
   "cast_part.draft.limit": {"from": "88b3b784", "text": "起模深度为 {draw} mm 时至少 {need} deg"},
   "cast_part.draft.sand": {"from": "ca913024", "text": "每英尺起模深度 1/8 in。"},
   "cast_part.draft.what": {"from": "413afa49", "text": "{side}面 {faces} 沿 {pull} 的脱模斜度为 {least} deg"},

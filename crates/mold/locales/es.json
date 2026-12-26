@@ -91,7 +91,7 @@
   "cast_part.cite.raw": {"from": "33a9656d", "text": "{cite}, {page}"},
   "cast_part.deg": {"from": "664ecc52", "text": "{value} deg"},
   "cast_part.draft.cost": {"from": "ea4d8fc1", "text": "Las caras se inclinan según el ángulo de desmoldeo; una cara que deba quedar a escuadra se mecaniza después de la colada."},
-  "cast_part.draft.grip": {"from": "8206ad54", "text": "Al enfriarse, la pieza fundida se contrae sobre una cara interior y se agarra ahí al molde; por eso, dele más ángulo de desmoldeo que a una cara exterior siempre que pueda (intervalo general: 2 a 5° en el interior, 1 a 3° en el exterior; eFunda, Permanent Mold Casting)."},
+  "cast_part.draft.grip": {"from": "8206ad54", "text": "Al enfriarse, la pieza fundida se contrae sobre una cara interior y se agarra ahí al molde; por eso, dele más ángulo de desmoldeo que a una cara exterior siempre que pueda (intervalo general: 2 a 5 deg en el interior, 1 a 3 deg en el exterior; eFunda, Permanent Mold Casting)."},
   "cast_part.draft.limit": {"from": "88b3b784", "text": "al menos {need} deg para una profundidad de desmoldeo de {draw} mm"},
   "cast_part.draft.sand": {"from": "ca913024", "text": "1/8 in por pie de profundidad de desmoldeo."},
   "cast_part.draft.what": {"from": "413afa49", "text": "en el lado {side}, las caras {faces} tienen {least} deg de ángulo de desmoldeo según {pull}"},

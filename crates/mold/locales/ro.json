@@ -91,7 +91,7 @@
   "cast_part.cite.raw": {"from": "33a9656d", "text": "{cite}, {page}"},
   "cast_part.deg": {"from": "664ecc52", "text": "{value} deg"},
   "cast_part.draft.cost": {"from": "ea4d8fc1", "text": "Fețele se înclină cu unghiul de înclinare; o față care trebuie să rămână perpendiculară se prelucrează după turnare."},
-  "cast_part.draft.grip": {"from": "8206ad54", "text": "La răcire, piesa turnată se contractă pe o față interioară și strânge acolo matrița, așa că dați-i, unde se poate, un unghi de înclinare mai mare decât unei fețe exterioare (interval general: 2 până la 5° la interior, 1 până la 3° la exterior; eFunda, Permanent Mold Casting)."},
+  "cast_part.draft.grip": {"from": "8206ad54", "text": "La răcire, piesa turnată se contractă pe o față interioară și strânge acolo matrița, așa că dați-i, unde se poate, un unghi de înclinare mai mare decât unei fețe exterioare (interval general: 2 până la 5 deg la interior, 1 până la 3 deg la exterior; eFunda, Permanent Mold Casting)."},
   "cast_part.draft.limit": {"from": "88b3b784", "text": "cel puțin {need} deg pentru o adâncime de extragere de {draw} mm"},
   "cast_part.draft.sand": {"from": "ca913024", "text": "1/8 in pe fiecare picior de adâncime de extragere."},
   "cast_part.draft.what": {"from": "413afa49", "text": "fețele {faces} din {side} au un unghi de înclinare de {least} deg pe direcția {pull}"},
