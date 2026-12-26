@@ -14,6 +14,8 @@ blocking script, so the saved light or dark choice is set before the first paint
 Content-Security-Policy, 'self' for scripts and styles (the two shared files). A page with no
 theme of its own (all but the machinability page, which has its own Light/Dark/Auto group, #270)
 gets `data-labs-page` on <html>: the shared style then gives it the shared light and dark palette.
+A page taken from another repository (tool_pages.py, CamCraftLabs#1425) gets `data-labs-tool` and `labs-tool.css`
+instead: its own look stays, in the colours of the choice, and its open menu lies over the page.
 """
 
 import re
@@ -29,6 +31,7 @@ import tool_registry  # noqa: E402
 REPO_URL = "https://github.com/mkinney/CamCraftLabs"
 CSS_NAME = "labs-bar.css"
 JS_NAME = "labs-bar.js"
+TOOL_CSS = "labs-tool.css"
 BAR_ID = 'id="labs-bar"'
 GLOSSARY = "docs/glossary"  # a page below docs/ with a link of its own (CamCraftLabs#1225)
 # A page with its own theme control (machinability web, CamCraftLabs#270) keeps its own colours.
@@ -142,13 +145,16 @@ def inject(html: str, rel: Path, tools: list[Entry], template: Template | None =
     up = "../" * page_place(rel)[0]
     html = CSP.sub(lambda m: m.group(1) + widen_csp(m.group(2)) + m.group(3), html, count=1)
     head = f'<link rel="stylesheet" href="{up}{CSS_NAME}">\n<script src="{up}{JS_NAME}"></script>\n'
+    taken = rel.parts[0] in tool_registry.taken()
+    if taken:
+        head += f'<link rel="stylesheet" href="{up}{TOOL_CSS}">\n'
     i = html.lower().index("</head>")
     html = html[:i] + head + html[i:]
     if OWN_THEME not in html:
         m = HTML_TAG.search(html)
         if m is None:
             raise TopbarError(f"{rel}: no <html> tag")
-        html = html[: m.end() - 1] + " data-labs-page" + html[m.end() - 1 :]
+        html = html[: m.end() - 1] + (" data-labs-tool" if taken else " data-labs-page") + html[m.end() - 1 :]
     m = BODY.search(html)
     return html[: m.end()] + "\n" + render(rel, tools, template) + html[m.end() :]
 
@@ -163,6 +169,7 @@ def inject_site(out: Path, tools: list[Entry] | None = None) -> int:
         page.write_text(inject(page.read_text(encoding="utf-8"), rel, tools, template), encoding="utf-8")
     (out / CSS_NAME).write_text((HERE / "topbar.css").read_text(encoding="utf-8"), encoding="utf-8")
     (out / JS_NAME).write_text((HERE / "topbar.js").read_text(encoding="utf-8"), encoding="utf-8")
+    (out / TOOL_CSS).write_text((HERE / "tool_pages.css").read_text(encoding="utf-8"), encoding="utf-8")
     return len(pages)
 
 

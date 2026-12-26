@@ -34,30 +34,32 @@ class ExternalTools(unittest.TestCase):
             bar = topbar.render(Path(path), tools)
             up = '../' * (len(Path(path).parts) - 1)
             self.assertIn(f'href="{up}docs/" aria-current="{mark}"', bar)
-            self.assertIn('href="https://mkinney.github.io/nc2sc/"', bar)
-            self.assertIn('href="https://mkinney.github.io/pdf2sc/"', bar)
+            self.assertIn(f'href="{up}nc2sc/"', bar)
+            self.assertIn(f'href="{up}pdf2sc/"', bar)
 
-    def test_index_lists_external_tool_without_local_page(self):
+    def test_the_status_page_lists_a_tool_of_another_repository(self):
         entries = bs.compute_entries('', registry.load(), {'issues': [], 'prs': []})
         for name in ('nc2sc', 'pdf2sc'):
             with self.subTest(name=name):
                 entry = next(e for e in entries if e['id'] == name)
                 html = bs.status_html([entry], 'mkinney/CamCraftLabs', 'abc1234')
-                self.assertIn(f'href="https://mkinney.github.io/{name}/"', html)
+                self.assertIn(f'href="../{name}/"', html)
                 self.assertIn('independent of tangency labs', html.lower())
-                self.assertNotIn(f'href="{name}/"', html)
 
     def test_checker_limits_the_external_exception_to_registered_anchors(self):
         import tempfile
         import test_topbar
         import check_site
-        with tempfile.TemporaryDirectory() as folder:
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(check_site, 'EXTERNAL_TOOLS', {'https://example.org/tool/'}):
             out = Path(folder)
             test_topbar.build(out)
             self.assertEqual(check_site.check(out), [])
             page = out / 'index.html'
             original = page.read_text()
-            for bad in ['<a href="https://mkinney.github.io/elsewhere/">other</a>',
-                        '<script src="https://mkinney.github.io/nc2sc/"></script>']:
+            page.write_text(original.replace('</body>', '<a href="https://example.org/tool/">tool</a></body>'))
+            self.assertEqual(check_site.check(out), [])
+            for bad in ['<a href="https://example.org/elsewhere/">other</a>',
+                        '<script src="https://example.org/tool/"></script>']:
                 page.write_text(original.replace('</body>', bad + '</body>'))
                 self.assertTrue(check_site.check(out))
