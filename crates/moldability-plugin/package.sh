@@ -46,7 +46,11 @@ while IFS='=' read -r name wat; do
   wasm-tools parse "$wat" -o "$work/$name.wasm"
   set -- "$@" --adapt "$name=$work/$name.wasm"
 done < "$work/adapters.txt"
-wasm-tools component new "$core" "$@" -o "$out/moldability.wasm"
+wasm-tools component new "$core" "$@" -o "$work/moldability.wasm"
+# SolidCraft takes a component of at most 16 MiB. The function names are about 1.5 MB of it and serve
+# only the trace of a crash (CamCraftLabs#1406).
+wasm-tools strip --all "$work/moldability.wasm" -o "$out/moldability.wasm"
+ls -l "$out/moldability.wasm"
 wasm-tools validate "$out/moldability.wasm"
 
 cargo run -q -p moldability-plugin --bin moldability-plugin-manifest --locked > "$out/plugin.json"
