@@ -58,8 +58,12 @@ fn a_step_at_two_places_keeps_its_row_beside_a_larger_one() {
         assert!(what.contains("from 2.75 to 2.30 mm"), "{slope}: {rows:#?}");
         assert!(what.contains("of 0.40 to 0.45 mm is found at 2 places"));
         assert_eq!(on, &BTreeSet::from([0, 1]), "{slope}: {what}");
+        // The two upper steps are a row each, or one row with places: that hangs on the last bits of
+        // a distance, and both are right.
+        let both = "of 0.40 to 0.50 mm is found at 2 places";
         for (walls, k) in [("from 3.25 to 2.75 mm", 1), ("from 3.00 to 2.60 mm", 2)] {
-            let there = rows.iter().any(|r| r.0.contains(walls) && r.1.contains(&k));
+            let of = |r: &&Row| r.0.contains(walls) || r.0.contains(both);
+            let there = rows.iter().filter(of).any(|r| r.1.contains(&k));
             assert!(there, "{slope}, {walls}: {rows:#?}");
         }
     }
