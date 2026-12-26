@@ -6,15 +6,29 @@ The destination must be HTTPS, with a host and no credentials or whitespace.
 The index and shared top bar use this address instead of a local page.
 
 New tools use an independent fragment. Include `id`, `row`, `group`, `web`,
-`url`, `description` and `issues`, as in tools.d/nc2sc.toml. `label` controls
+`url`, `description` and `issues`. `label` controls
 the top bar text. The description is used when no README utility row exists.
 The checker permits only the registered destination as an anchor, never an
 external script or arbitrary links on the same host.
 
-`short = true` also gives the tool the address `<site>/<id>/`: a small static
-page that sends the browser on to `url` without a script and has a link there
-(scripts/site/short_address.py). The checker allows the refresh tag on that page
-only, and only to the registered address.
+## A tool whose page is served here
+
+`repo = "owner/name"` in place of `url`, as in tools.d/nc2sc.toml, puts the page
+itself at `<site>/<id>/` (CamCraftLabs#1425,
+[decision](../decisions/1425-tool-pages.md)). The tool's repository builds and
+tests the page and puts it on its release `page`; scripts/site/tool_pages.py
+takes the newest good one in at each build of the site. How a new page gets
+live: [site-deploy.md](../site-deploy.md), "Pages of other repositories".
+
+The page gets the shared top bar and `labs-tool.css`
+(scripts/site/tool_pages.css), which gives the bar its colours there. On a phone,
+and while a drawing is open, the menu opens over the page and does not move it.
+Nothing else of the page is changed.
+
+To look at one on your own machine, with a page file that you downloaded:
+`python3 -I scripts/site/tool_pages.py take OUT --local nc2sc=nc2sc-page-<commit>.tar.gz`.
+
+## The top bar
 
 The top bar puts external tools and translations before support. The docs
 index marks translations as the current page; nested docs mark the section.
