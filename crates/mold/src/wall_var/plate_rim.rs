@@ -6,10 +6,9 @@
 //! Provenance: our own geometry; the shares are our own choices.
 
 use super::rises::{Side, past_a_plate, way_across};
-use super::solid::through;
 use super::taper::Pairs;
 use super::{Part, SAME_LENGTH};
-use machinability::geom::{V, add, cross, dot, scale, sub, unit};
+use machinability::geom::{V, add, cross, dot, len, scale, sub, unit};
 
 /// The ways of the fan that looks for the top of the band, every 22.5 degrees of a full turn (our
 /// own choice). The way up to the top of the rim is not the way down to the bottom of the plate: a
@@ -28,16 +27,17 @@ const SQUARE: f64 = 0.75;
 /// is much less -- half the measure under the thick base of a channel (CamCraftLabs#1365).
 const BAND: f64 = 2.0 / 3.0;
 
-/// A low rim narrows from its foot to its top by more than this share of its height (our own
-/// choice). Mold draft is no such slope: 5 degrees on each of two sides narrow a band by 0.175 of
-/// its height, the steepest rim of CamCraftLabs#1322 narrows by 0.267 of it. A band with steeper
-/// sides is the thick end of a plate or a straight rib, and keeps its measures (CamCraftLabs#1063,
-/// review of CamCraftLabs#1405).
-const DRAFT: f64 = 0.22;
+/// A side of a low rim leans in by more than this share of the height it covers, below the middle
+/// of the rim and above it too (our own choice). The rims of CamCraftLabs#1322 lean in by 0.67 or
+/// more there. What a molded thick end has does not: 5 degrees of draft are 0.09, and a fillet at the
+/// foot of its step or a round at its top, as large as the step is high, leans in by no more than
+/// 0.47 on one side of the middle. A band without such a side is the thick end of a plate or a
+/// rib, and keeps its measures (CamCraftLabs#1063, reviews of CamCraftLabs#1405).
+const LEAN: f64 = 0.6;
 
-/// The foot of a rim is measured at this many times the nominal wall over the bottom of the plate:
-/// just over the face that the rim stands on (our own choice).
-const FOOT: f64 = 1.05;
+/// The heights of a rim, as shares of it, between which the lean of its sides is measured (our own
+/// choice): away from its foot and its top, where a fillet or a round is.
+const LEVELS: [f64; 3] = [0.35, 0.5, 0.65];
 
 /// The skin on top of the rim when the wall measure at sample `i` (thickness `t`) is the width of a
 /// low rim on one face of a plate (CamCraftLabs#1322): the measure is thicker than the nominal wall
@@ -128,7 +128,7 @@ fn goes_on(p: &Part, x: Side, y: Side, pairs: &Pairs) -> bool {
 /// to the measure finds the part ending near by (the band is narrow), the face met there is the top
 /// of the band, nearly as wide as the measure across it and not wider, the way down from the
 /// middle to the end of the part is at least the nominal wall (the measure is up on the plate, not
-/// in it), the rim is lower than it is wide, and it narrows by more than draft does.
+/// in it), the rim is lower than it is wide, and a side of it leans in (`leans_in`).
 fn across_rim(p: &Part, t: f64, x: Side, y: Side, pairs: &Pairs) -> Option<usize> {
     let m = middle_of(x.1, y.1);
     let d = unit(sub(y.1, x.1));
@@ -137,8 +137,8 @@ fn across_rim(p: &Part, t: f64, x: Side, y: Side, pairs: &Pairs) -> Option<usize
 
 /// The skin met on the way `way` from the middle `m` of the measure when it is the top of a low band
 /// on the plate: the part ends near by square to the measure, the face met there is the narrow top
-/// of the band, the way down is at least the nominal wall, the band is lower than it is wide, and it
-/// narrows to its top by more than draft does.
+/// of the band, the way down is at least the nominal wall, the band is lower than it is wide, and a
+/// side of it leans in.
 fn band_top(p: &Part, t: f64, m: V, d: V, way: V, pairs: &Pairs) -> Option<usize> {
     // The part ends near by square to the measure: a band, not a body.
     let (e_up, tri) = p.mesh.hit(add(m, scale(way, 1e-6)), way)?;
@@ -190,14 +190,34 @@ fn band_top(p: &Part, t: f64, m: V, d: V, way: V, pairs: &Pairs) -> Option<usize
     if e_up + e_down >= p.nominal + t - SAME_LENGTH {
         return None;
     }
-    // The rim narrows from its foot, just over the plate, to its top by more than draft does: a
-    // band with steeper sides is a thick end or a straight rib (`DRAFT`). Both heights are square to
-    // the bottom of the plate: along a slant way the foot would be in the plate.
-    let square = dot(tri_down.n, scale(way, -1.0));
-    let at_foot = add(m, scale(way, FOOT * p.nominal / square - e_down));
+    // Heights are square to the bottom of the plate, also along a slant way. The middle of the top
+    // of the band has the band under it.
+    let up = scale(tri_down.n, -1.0);
+    let square = dot(up, way);
+    let on_plate = add(
+        add(m, scale(d, (lo + hi) / 2.0)),
+        scale(up, p.nominal - e_down * square),
+    );
     let height = (e_up + e_down) * square - p.nominal;
-    let foot = through(p, at_foot, d)?;
-    (foot - (hi - lo) > DRAFT * height).then_some(face)
+    leans_in(p, on_plate, scale(up, height), d).then_some(face)
+}
+
+/// True when a side of the band over `foot`, `up` high, leans in on the way `d` or the other way: by
+/// more than [`LEAN`] both below and above the middle of the height. The width of the band at its
+/// foot and at its top does not say this: a fillet widens the one and a round narrows the other.
+fn leans_in(p: &Part, foot: V, up: V, d: V) -> bool {
+    let high = len(up);
+    [d, scale(d, -1.0)].into_iter().any(|way| {
+        let [low, middle, top] = LEVELS.map(|share| {
+            let at = add(foot, scale(up, share));
+            p.mesh.hit(at, way).map(|(side, _)| side)
+        });
+        let leans = |from: Option<f64>, to: Option<f64>, share: f64| {
+            from.zip(to)
+                .is_some_and(|(a, b)| a - b > LEAN * share * high)
+        };
+        leans(low, middle, LEVELS[1] - LEVELS[0]) && leans(middle, top, LEVELS[2] - LEVELS[1])
+    })
 }
 
 /// The ways square to `d`, every 22.5 degrees of a full turn.
