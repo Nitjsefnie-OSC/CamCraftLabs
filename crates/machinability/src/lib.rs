@@ -107,6 +107,7 @@ mod slanted_end;
 pub mod slotfix;
 pub mod small;
 mod small_setup;
+mod soft_contact;
 pub mod specs;
 pub mod squarefit;
 pub mod stock;

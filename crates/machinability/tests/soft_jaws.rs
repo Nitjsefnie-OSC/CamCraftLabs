@@ -13,6 +13,9 @@
 //! - A tapered plate with a wall along one side: the grip is what both jaws touch, the edge of the
 //!   plate, and not the height of the wall.
 //! - `sheet_holes_bad`: its two sides share no length along the jaws: the refusal `NoOutline`.
+//! - A plate with a lug at the start of one side and a lug at the end of the other (the review of
+//!   #1366): the jaws share only the plate, the refusal `LowGrip`; with both lugs at the same
+//!   place they share the full height of the lug, and the part is held.
 
 #[path = "common/shapes.rs"]
 mod shapes;
@@ -232,6 +235,86 @@ fn the_grip_is_what_both_jaws_touch() {
             Err(e) => panic!("a plate {h} thick: {e:?}"),
         }
     }
+}
+
+/// A plate 120 by 80 and 2 thick, with a lug 20 square and 15 high at the start of the side
+/// y = 0, and a second lug at the end of the side y = 80 when `far`, or at the same place along
+/// the jaws when not: the part of the review of #1366, each side tall at a different place.
+fn lugged_plate(far: bool) -> Brep {
+    let o = [[0.0, 0.0], [120.0, 0.0], [120.0, 80.0], [0.0, 80.0]];
+    let corner = if far { [100.0, 60.0] } else { [0.0, 60.0] };
+    let lug = |q: P| {
+        vec![
+            q,
+            [q[0] + 20.0, q[1]],
+            [q[0] + 20.0, q[1] + 20.0],
+            [q[0], q[1] + 20.0],
+        ]
+    };
+    let (a, b) = (lug([0.0, 0.0]), lug(corner));
+    let mut s = Shape::default();
+    s.plane([0.0, 0.0, -1.0], vec![down(&o, 0.0)]);
+    // The top of the plate: what is left round the two lugs.
+    let strip =
+        |x0: f64, x1: f64, y0: f64, y1: f64| up(&[[x0, y0], [x1, y0], [x1, y1], [x0, y1]], 2.0);
+    let top = vec![
+        strip(20.0, 120.0, 0.0, 20.0),
+        strip(0.0, 120.0, 20.0, 60.0),
+        strip(
+            if far { 0.0 } else { 20.0 },
+            if far { 100.0 } else { 120.0 },
+            60.0,
+            80.0,
+        ),
+    ];
+    s.plane([0.0, 0.0, 1.0], top);
+    walls(&mut s, &o, &o, 0.0, 2.0);
+    for lug in [a, b] {
+        walls(&mut s, &lug, &lug, 2.0, 17.0);
+        s.plane([0.0, 0.0, 1.0], vec![up(&lug, 17.0)]);
+    }
+    s.done()
+}
+
+#[test]
+fn the_grip_does_not_count_a_side_tall_at_a_different_place() {
+    let s = Settings::default();
+    // The review of #1366: one lug at the start of one side, the other at the end of the other.
+    // The two jaws share only the 2 mm of the plate at every place, so the placement refuses
+    // with LowGrip instead of drawing a grip of 17 that the jaws do not share.
+    let b = lugged_plate(true);
+    match jaws::place(
+        &b,
+        (&setup([0.0, 0.0, 1.0]), &[]),
+        JawType::Soft,
+        &s,
+        &sizes(),
+    ) {
+        Ok(j) => panic!("a grip of {} mm where the jaws share 2", j.grip_height),
+        Err(Refusal::LowGrip { grip, min }) => {
+            assert!((grip - 2.0).abs() < 1e-6, "{grip}");
+            assert!((min - s.min_grip).abs() < 1e-9, "{min}");
+        }
+        Err(e) => panic!("the lugs at different places: {e:?}"),
+    }
+}
+
+#[test]
+fn the_grip_counts_a_side_tall_at_the_same_place() {
+    let s = Settings::default();
+    // Both lugs at the start of their sides: the two jaws share the full 17 mm of the lug there,
+    // and the part is held; the shared stretch is what both jaws touch, not less.
+    let b = lugged_plate(false);
+    let j = jaws::place(
+        &b,
+        (&setup([0.0, 0.0, 1.0]), &[]),
+        JawType::Soft,
+        &s,
+        &sizes(),
+    )
+    .expect("the soft jaws fit");
+    assert!((j.grip_height - 17.0).abs() < 1e-6, "{}", j.grip_height);
+    assert!(jaws::overlap(&b, &j).is_none(), "the jaws clear the part");
 }
 
 #[test]

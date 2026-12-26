@@ -15,6 +15,7 @@ use crate::pair;
 use crate::plan::Setup;
 use crate::settings::Settings;
 use crate::sizes::{face_reach, reach, square_to};
+use crate::soft_contact;
 
 /// The plain and step jaws, which close on the vise pair of the setup.
 pub(crate) fn pair_jaws(
@@ -114,8 +115,11 @@ pub(crate) fn soft_jaws(
     let minus = reach(brep, scale(y, -1.0)).unwrap_or_default();
     let gap = plus + minus;
     // Each jaw presses on the faces of its side that reach its plane, not on those that lie behind
-    // it. The grip is what the two sides share, as in the plain pair: a side that leans or is round
-    // counts with its whole face, because the shop mills the block to it.
+    // it. The grip is the stretch the two sides reach over the faces that lie opposite each other:
+    // the review of #1366 found that the full stretches of the two sides together over-report the
+    // grip when each side is tall at a different place, and a face with no face opposite it — a lug
+    // tall at another place along the jaws — does not count. A side that leans or is round counts
+    // with its whole face, because the shop mills the block to it.
     let touched = |a: V, far: f64| -> Vec<&Face> {
         let listed = brep.faces.iter();
         listed
@@ -124,16 +128,14 @@ pub(crate) fn soft_jaws(
             .collect()
     };
     let (one, other) = (touched(y, plus), touched(scale(y, -1.0), minus));
-    let shared = |a: V| {
-        let ([a0, a1], [b0, b1]) = (stretch(&one, a), stretch(&other, a));
-        [a0.max(b0), a1.min(b1)]
-    };
-    let across = shared(x);
+    let ([a0, a1], [b0, b1]) = (stretch(&one, x), stretch(&other, x));
+    let across = [a0.max(b0), a1.min(b1)];
     if across[1] - across[0] < s.min_grip - TOUCH {
         // The two sides do not lie opposite each other: the jaws would turn the part.
         return Err(Refusal::NoOutline);
     }
-    let (bottom, grip) = level(brep, z, shared(z), sizes);
+    let held = soft_contact::shared_up(&one, &other, x, z);
+    let (bottom, grip) = level(brep, z, held, sizes);
     enough(grip, s)?;
     let mut faces: Vec<usize> = one.iter().chain(&other).map(|f| f.id).collect();
     faces.sort_unstable();
