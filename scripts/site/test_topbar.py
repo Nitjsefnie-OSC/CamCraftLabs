@@ -20,6 +20,8 @@ sys.path.insert(0, str(HERE))
 import build_site as bs  # noqa: E402
 import check_site as cs  # noqa: E402
 import sitelib as sl  # noqa: E402
+import tool_pages  # noqa: E402
+import tool_registry  # noqa: E402
 import topbar as tb  # noqa: E402
 import versions  # noqa: E402
 
@@ -49,7 +51,13 @@ def live_copy(src: Path, dest: Path) -> None:
             (dest / link).write_text("// stub\n", encoding="utf-8")
 
 
-def build(out: Path, tools=None) -> None:
+def stand_ins(out: Path) -> None:
+    """A page for each tool of another repository (CamCraftLabs#1425)."""
+    for tool in tool_registry.taken():
+        tool_pages.stand_in(out, tool, "a synthetic site", COMMIT)
+
+
+def build(out: Path, tools=None, take=stand_ins) -> None:
     """The site as build.sh makes it: every page, then the bar, then the content hashes."""
     (out / "site.css").write_text(sl.SITE_CSS)
     shutil.copyfile(HERE / "htaccess", out / ".htaccess")
@@ -72,6 +80,7 @@ def build(out: Path, tools=None) -> None:
     (out / "docs/glossary/index.html").write_text(sl.page("glossary", "<p>words</p>", COMMIT, depth=2))
     (out / "plugins").mkdir()
     (out / "plugins/index.html").write_text(sl.page("plugins", "<p>plugins</p>", COMMIT))
+    take(out)
     tb.inject_site(out, tools)
     versions.Versions(out).apply()
 
@@ -92,7 +101,7 @@ class TopBarSiteTests(unittest.TestCase):
     def test_every_page_has_the_bar_exactly_once_with_every_tool(self):
         tools = tb.web_tools()
         self.assertEqual([t.id for t in tools],
-                         ["nclint-web", "postcheck-web", "https://mkinney.github.io/nc2sc/", "machinability", "moldability", "https://mkinney.github.io/pdf2sc/", "plugins", "docs", "docs/glossary", "formulas-web", "support"])
+                         ["nclint-web", "postcheck-web", "nc2sc", "machinability", "moldability", "pdf2sc", "plugins", "docs", "docs/glossary", "formulas-web", "support"])
         for page in self.pages:
             rel = page.relative_to(self.out)
             html = page.read_text(encoding="utf-8")
@@ -157,7 +166,9 @@ class TopBarSiteTests(unittest.TestCase):
             html = page.read_text(encoding="utf-8")
             own = 'id="theme"' in html
             with self.subTest(page=page.relative_to(self.out).as_posix()):
-                self.assertEqual("data-labs-page" in html[: html.index("<head")], not own)
+                taken = page.relative_to(self.out).parts[0] in tool_registry.taken()
+                self.assertEqual("data-labs-page" in html[: html.index("<head")], not own and not taken)
+                self.assertEqual("data-labs-tool" in html[: html.index("<head")], taken)
         for own in ("machinability", "moldability"):
             self.assertIn('id="theme"', (self.out / own / "index.html").read_text())
 
@@ -207,8 +218,8 @@ class TopBarUnitTests(unittest.TestCase):
             ("Check a program", ["nc-lint", "post checker", "nc2sc"]), ("Check a part", ["machinability", "moldability"]),
             ("Shop drawings", ["pdf2sc"]), ("SolidCraft", ["plugins"]), ("Language", ["translations", "glossary"]), ("Help", ["formulas", "support"])])
         self.assertTrue(all(own == by for own, _, by, _ in groups))
-        self.assertIn('<a href="https://mkinney.github.io/nc2sc/" title="G-code to SolidCraft">nc2sc</a>', bar)
-        self.assertIn('<a href="https://mkinney.github.io/pdf2sc/" title="Mark the dimensions of a shop drawing">pdf2sc</a>', bar)
+        self.assertIn('<a href="nc2sc/" title="G-code to SolidCraft">nc2sc</a>', bar)
+        self.assertIn('<a href="pdf2sc/" title="Mark the dimensions of a shop drawing">pdf2sc</a>', bar)
         with self.assertRaises(tb.TopbarError):
             tb.web_tools({"tool": [{"id": "a", "row": "a", "web": True, "menu": "x"}]})
 

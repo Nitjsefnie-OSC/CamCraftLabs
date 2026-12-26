@@ -188,6 +188,8 @@ pub fn check_json(name: &str, file: &[u8], options: &str) -> String {
             "ok": true,
             "check": check,
             "cards": cards,
+            // For casting in sand or a metal mold, else null (CamCraftLabs#1406).
+            "pour": mold::pour::advice(&s.process)?,
             "faces": faces(&brep),
             "reader": reader(&brep, unit),
         }))

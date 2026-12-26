@@ -58,7 +58,7 @@ class PluginsPageTests(unittest.TestCase):
                              f'href="{repo}/issues/new/choose"', ">Source</a>"):
                     self.assertIn(want, part)
         self.assertIn('href="../machinability/">Try it in your browser', section(html, "machinability"))
-        self.assertIn('href="https://mkinney.github.io/nc2sc/">Try it in your browser', section(html, "nc2sc"))
+        self.assertIn('href="../nc2sc/">Try it in your browser', section(html, "nc2sc"))
         self.assertNotIn("Try it in your browser", section(html, "make-parametric"))
 
     def test_the_top_says_once_what_holds_for_all_and_nothing_says_translated(self):

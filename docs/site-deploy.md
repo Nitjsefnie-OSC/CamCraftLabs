@@ -24,6 +24,18 @@ Caching on Pages: `_headers` sends `Cache-Control: no-cache` for every answer, t
 
 Secrets: `CLOUDFLARE_API_TOKEN` (an account API token, Pages: Edit only; renewal in CamCraftLabs#339) and `CLOUDFLARE_ACCOUNT_ID` are secrets of the environment `labs-pages`, which only `main` may use (CamCraftLabs#759). They must not exist as repository secrets too: any branch of this repository could read those. `scripts/workflows/pr_secrets.py` fails CI when a job that a pull request can start names one of them. Only the two wrangler steps get them, through `env`, and those steps run Wrangler and no script of the checkout: `scripts/site/pages.py` reads Wrangler's project list and output file in the steps after them, which have no token (a test checks this). The two steps run in the runner's temp folder, not in the checkout, so npm and Wrangler read no `.npmrc`, `node_modules` or `wrangler.toml` of the branch (`test_pages_token.py`). If Wrangler's project list is not a JSON list, or an entry has no `"Project Name"`, the first step stops with that message and the start of Wrangler's output, instead of trying `project create`. No step prints the secrets, and the run steps never write `${{ }}` (a test checks this). The job has `contents: read` only, and every action in it is pinned by commit SHA.
 
+### Pages of other repositories (CamCraftLabs#1425)
+
+`nc2sc/` and `pdf2sc/` are built in mkinney/nc2sc and mkinney/pdf2sc and served here ([decision](decisions/1425-tool-pages.md)). There is nothing to set up, and no secret.
+
+1. A push to `main` there puts the tested page on that repository's release `page`, signed by GitHub.
+2. `.github/workflows/tool-pages.yml` looks at minute 7, 22, 37 and 52. If a page is newer than the live one, it starts `labs-site.yml` on `main`. To look at once: `gh workflow run tool-pages.yml -R mkinney/CamCraftLabs`.
+3. Every build of the site takes the newest good page of each tool in (`scripts/site/tool_pages.py`). `https://labs.craftydevs.org/nc2sc/labs-source.json` names the commit that is live.
+
+- **The log says "is not taken, the one before it is tried".** The newest page file is bad; the line says why. The site shows the page before it. Mend it in the tool's repository; the next push there makes a new file.
+- **The build stops with "has no page that can be taken" or "has not published a page yet".** No file is good, or there is none. The site stays as it is. Run `pages.yml` of the tool's repository again for its newest `main` commit.
+- **To go back to an older page**, revert in the tool's repository.
+
 ### Setup by the repository owner
 
 The project is not made by hand: the first run of the `pages` job makes it, and the run of the pull request that added the job was that first run. Then:
@@ -168,6 +180,8 @@ python3 -I -m unittest discover -s scripts/site -p 'test_smoke_settle.py'  # smo
 python3 -I -m unittest discover -s scripts/site -p 'test_redirect.py'      # the redirect rule, its check, the LABS_PAGES_REDIRECT switch
 python3 -I -m unittest discover -s scripts/site -p 'test_readme_live.py'   # README live links; no file in git links the old address
 python3 -I scripts/site/redirect_apache.py                                 # the redirect in a real Apache (needs docker)
+python3 -I -m unittest discover -s scripts/site -p 'test_tool_pages.py'    # pages of other repositories: proof, checks, the older page, when a deploy is due
+node scripts/site/tool-pages-test.mjs target/pages target/pictures         # nc2sc and pdf2sc of a staged site, used in headless Chrome
 node scripts/site/cache-test.mjs                                           # cache rules in headless Chrome
 node --test crates/machinability-web/web/live-test.test.mjs                # verdict of the live page check (theme, check and fix)
 ```

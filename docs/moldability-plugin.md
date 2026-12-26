@@ -36,7 +36,7 @@ parts, with the results: [moldability-moldcraft.md](moldability-moldcraft.md).
   (`src/steps/open.rs`: no wall was measured, no wall limit for the material, no strain limit for
   snap-fit arms, or snap-fit arms, show faces or a texture that the process has no check for), the
   answer is "Not ready: not everything is checked". Without a check of the
-  design as it is now it is "Not checked yet". Three tabs follow:
+  design as it is now it is "Not checked yet". Four tabs follow:
   - **Fix**: one step at a time, a step for each rule that stops the part or makes it costly: what,
     why, where in plain words (`src/steps/places.rs`), the measured value and the limit, and what
     the button does, taken from the fix's own plan. **Fix this** runs it; **Back** and **Next**
@@ -60,6 +60,7 @@ parts, with the results: [moldability-moldcraft.md](moldability-moldcraft.md).
     (a Chinese, Japanese or Korean character counts as two), and a longer text goes on in the next
     row; in a narrower panel SolidCraft cuts the cells, and the details still have everything whole.
   - **Make mold**: the button, what it does, and what is missing for it.
+  - **Pour** (CamCraftLabs#1406): the advice for a first pour, described below.
 
   The panel of the last check is kept in the approved folder (`moldability-panel.json`,
   `src/kept.rs`), so the step buttons draw it again without a new check.
@@ -94,6 +95,13 @@ parts, with the results: [moldability-moldcraft.md](moldability-moldcraft.md).
   count the hints, and the `check` reply has them under `hints` (with `source`). The panel takes
   the suggested gate, or the gate points of the dialog (`gate_at`); show and load faces are options
   of the command-line tool and MCP.
+- The last tab, **Pour**, has the table **Before you pour** (bind `/pour`, CamCraftLabs#1406): the advice for
+  a first pour in a sand mold or a metal mold (see [mold.md](mold.md)), the safety lines first. It has a tab of
+  its own because a long table under the list of the tab **All** would leave that list three rows. A
+  click on a line (`show` with a row id `pour|<step>|<row>`) opens its reason and sources, a second
+  click closes it; one step is open at a time and no face is selected. The `check` reply has the
+  steps under `pour`, with the whole address of each source. Any other process has one line that
+  says so, and no `pour` in the reply.
 - **Make mold** (entry `make-mold`, a job; CamCraftLabs#576) runs the plan of
   [`mold make`](mold.md) (`mold::make::make`, the same function the CLI calls) on a design of one
   body with the saved settings and the injection machine chosen in the dialog (`machine`, section
