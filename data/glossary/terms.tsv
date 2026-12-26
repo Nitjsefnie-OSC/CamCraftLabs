@@ -40,12 +40,12 @@ rank	term	risk	domain	meaning	projects	camcraft_strings	solidcraft_strings	total
 38	turning	high	turning	lathe work, where the part spins and a fixed tool cuts it	camcraft+solidcraft	39	11	50	35.56	· POSE NOT REACHABLE by turning the work
 39	bore	high	machining	to enlarge a hole precisely with a single-point tool, or such a hole	camcraft+solidcraft	42	6	48	35.21	How far the teeth run along the shaft or the bore.
 40	tabs	high	cam	CAM: small bridges left to hold cut-out parts in place (also UI: page tabs)	camcraft+solidcraft	16	30	46	34.84	More tabs: the tabs that do not fit this window
-41	index	high	machining	to rotate the work to a fixed angle	camcraft+solidcraft	36	8	44	34.46	(state an indexed A axis with --indexed-a +X or -X)
+41	index	high	machining	to rotate the work to a fixed angle and lock it (indexing); some rows name the device that does it (an indexing head) instead of the operation	camcraft+solidcraft	36	8	44	34.46	(state an indexed A axis with --indexed-a +X or -X)
 42	rest	high	cam	material left by an earlier tool (as in rest machining)	camcraft+solidcraft	27	15	42	34.06	Rest your hand on the cap without pushing it.
 43	travel	high	machining	how far an axis can move	camcraft+solidcraft	40	2	42	34.06	No machine: the travel limits are not known.
 44	pocket	high	cam	closed recess cut down into a face; also the operation that clears it	camcraft+solidcraft	36	5	41	33.85	No pockets or slots on this model.
 45	roll	high	cam	rolling the tool around a corner; also roll rotation of the view or a ball	camcraft+solidcraft	4	36	40	33.64	Roll the ball left a few times, then let it stop.
-46	spline	high	cad	smooth curve through control points; also a toothed shaft	solidcraft	0	39	39	33.42	Choose Variable radius or Spline in Type.
+46	spline	high	cad	smooth curve through control points (CAD); in machining, a toothed shaft that carries gears or clutches: the two senses have different words in most languages	solidcraft	0	39	39	33.42	Choose Variable radius or Spline in Type.
 47	taper	high	machining	conical shape or spindle/holder cone; in wire EDM, the tilt of the wire	camcraft+solidcraft	28	7	35	32.5	The mounted machine states no spindle taper.
 48	rapid	high	gcode	fastest non-cutting move (G0)	camcraft	34	0	34	32.25	rapid up to the retract plane between loops
 49	flute	high	tooling	helical groove on a cutter that forms a cutting edge and carries chips out	camcraft	33	0	33	32.0	state the tool material and the flute count first
@@ -170,7 +170,7 @@ rank	term	risk	domain	meaning	projects	camcraft_strings	solidcraft_strings	total
 168	bend	medium	cad	curved fold in sheet metal	camcraft+solidcraft	3	44	47	15.57	Another bend on the far edge of the last flange
 169	toolpath	medium	cam	the computed path the tool centre or tip follows	camcraft+solidcraft	46	1	47	15.57	Toolpaths Show or hide all cached toolpaths.
 170	job	medium	cam	a set of setups and operations for one part	camcraft+solidcraft	28	18	46	15.48	render image dimensions do not match its job
-171	rotary	medium	machining	rotary axis or table that turns the work	camcraft	46	0	46	15.48	X, Y, Z, U, V or W for a linear; A, B or C for a rotary
+171	rotary	medium	machining	an axis (A, B or C) that turns the work or the tool about a circle; the table that carries the work is rotary table (511), and the rows that name a table say so	camcraft	46	0	46	15.48	X, Y, Z, U, V or W for a linear; A, B or C for a rotary
 172	assembly	medium	cad	design made of several placed parts	camcraft+solidcraft	7	37	44	15.31	remove this piece from the assembly (undoable)
 173	op	medium	cam	short for operation	camcraft	41	0	41	15.04	no conditions stated - a sinker op refuses by name until one is
 174	exit	medium	cam	how the tool leaves the material	camcraft+solidcraft	34	6	40	14.95	import: worker thread exited without a result

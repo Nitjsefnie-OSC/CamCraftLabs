@@ -170,3 +170,4 @@ rank	term	risk	domain	meaning	projects	confused_with
 566	threading point	high	edm	place where the wire is threaded to start a cut	nc2sc	thread cutting start point
 567	ruled surface	medium	edm	surface made of straight lines joining two curves	nc2sc	
 568	floating plate	medium	molding	middle plate of a three-plate mold: the fixed side of the cavity, which parts from the sprue plate to free the runner	moldability	
+569	circular milling	medium	cam	removing material by moving a rotating cutter in a circular path, for example to mill a hole wider than the cutter	machinability	

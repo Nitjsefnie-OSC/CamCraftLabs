@@ -16,7 +16,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 33	nose	tip of a turning insert or of a ball/bull cutter	nl	neusradius	NL-KENTEQ-VERSPANEN-1 PDF p. 12	low	near sense: The radius of the tip, on a thread cutting tool, not the tip.
 33	nose	tip of a turning insert or of a ball/bull cutter	nl	neus	NL-SANDVIK-SILENT section Punthoek wisselplaat	low	maker's text in the language, a translation; sense: Only in the compound neusradius; neus alone is not shown.
 35	draft	small taper given to walls so a moulded or cast part releases from the mould	nl	lossend	NL-TUD-SPUITGIETEN p. 44	low	near sense: Adjective: the part can release from the mould. The taper or its angle is not named.
-41	index	to rotate the work to a fixed angle	nl	indexeren	NL-MIKRONIEK-1992-1 PDF p. 34	low	maker's text in the language, perhaps a translation
+41	index	to rotate the work to a fixed angle and lock it (indexing); some rows name the device that does it (an indexing head) instead of the operation	nl	indexeren	NL-MIKRONIEK-1992-1 PDF p. 34	low	maker's text in the language, perhaps a translation
 42	rest	material left by an earlier tool (as in rest machining)	nl	resterende toegift	NL-SANDVIK-PROFIEL section Profielfreesproces	low	maker's text in the language, a translation
 42	rest	material left by an earlier tool (as in rest machining)	nl	restmateriaal	NL-HEIDENHAIN-TNC7 p. 377	low	maker's text in the language, a translation
 45	roll	rolling the tool around a corner; also roll rotation of the view or a ball	nl	in de snede draaien	NL-SANDVIK-VLAK section Toepassings-checklist en tips	low	maker's text in the language, a translation; near sense: An arc move into the cut, an entry move; not rolling around a corner.

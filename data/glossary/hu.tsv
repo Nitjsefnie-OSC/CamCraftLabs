@@ -40,12 +40,12 @@ rank	term	meaning	language	native_term	source	confidence	note
 38	turning	lathe work, where the part spins and a fixed tool cuts it	hu			needs book source	accepted entry has no term in this language
 39	bore	to enlarge a hole precisely with a single-point tool, or such a hole	hu			needs book source	accepted entry has no term in this language
 40	tabs	CAM: small bridges left to hold cut-out parts in place (also UI: page tabs)	hu			needs book source	no termbase entry in the shop sense
-41	index	to rotate the work to a fixed angle	hu			needs book source	no termbase entry in the shop sense
+41	index	to rotate the work to a fixed angle and lock it (indexing); some rows name the device that does it (an indexing head) instead of the operation	hu			needs book source	no termbase entry in the shop sense
 42	rest	material left by an earlier tool (as in rest machining)	hu			needs book source	no termbase entry in the shop sense
 43	travel	how far an axis can move	hu			needs book source	no termbase entry in the shop sense
 44	pocket	closed recess cut down into a face; also the operation that clears it	hu			needs book source	no termbase entry in the shop sense
 45	roll	rolling the tool around a corner; also roll rotation of the view or a ball	hu			needs book source	no termbase entry in the shop sense
-46	spline	smooth curve through control points; also a toothed shaft	hu	spline	IATE 1911592	medium	
+46	spline	smooth curve through control points (CAD); in machining, a toothed shaft that carries gears or clutches: the two senses have different words in most languages	hu	spline	IATE 1911592	medium	
 47	taper	conical shape or spindle/holder cone; in wire EDM, the tilt of the wire	hu			needs book source	accepted entry has no term in this language
 48	rapid	fastest non-cutting move (G0)	hu			needs book source	no termbase entry in the shop sense
 49	flute	helical groove on a cutter that forms a cutting edge and carries chips out	hu			needs book source	accepted entry has no term in this language
@@ -170,7 +170,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 168	bend	curved fold in sheet metal	hu			needs book source	no termbase entry in the shop sense
 169	toolpath	the computed path the tool centre or tip follows	hu			needs book source	accepted entry has no term in this language
 170	job	a set of setups and operations for one part	hu			needs book source	no termbase entry in the shop sense
-171	rotary	rotary axis or table that turns the work	hu			needs book source	no termbase entry in the shop sense
+171	rotary	an axis (A, B or C) that turns the work or the tool about a circle; the table that carries the work is rotary table (511), and the rows that name a table say so	hu			needs book source	no termbase entry in the shop sense
 172	assembly	design made of several placed parts	hu			needs book source	no termbase entry in the shop sense
 173	op	short for operation	hu			needs book source	no termbase entry in the shop sense
 174	exit	how the tool leaves the material	hu			needs book source	no termbase entry in the shop sense

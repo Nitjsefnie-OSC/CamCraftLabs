@@ -40,12 +40,12 @@ rank	term	meaning	language	native_term	source	confidence	note
 38	turning	lathe work, where the part spins and a fixed tool cuts it	fi	ulkosorvaaminen	IATE 1627083	low	external turning only; x-check 2026-12-19: external turning only; suggested: sorvaus (needs a source and a native check)
 39	bore	to enlarge a hole precisely with a single-point tool, or such a hole	fi			needs book source	accepted entry has no term in this language
 40	tabs	CAM: small bridges left to hold cut-out parts in place (also UI: page tabs)	fi			needs book source	no termbase entry in the shop sense
-41	index	to rotate the work to a fixed angle	fi			needs book source	no termbase entry in the shop sense
+41	index	to rotate the work to a fixed angle and lock it (indexing); some rows name the device that does it (an indexing head) instead of the operation	fi			needs book source	no termbase entry in the shop sense
 42	rest	material left by an earlier tool (as in rest machining)	fi			needs book source	no termbase entry in the shop sense
 43	travel	how far an axis can move	fi			needs book source	no termbase entry in the shop sense
 44	pocket	closed recess cut down into a face; also the operation that clears it	fi			needs book source	no termbase entry in the shop sense
 45	roll	rolling the tool around a corner; also roll rotation of the view or a ball	fi			needs book source	no termbase entry in the shop sense
-46	spline	smooth curve through control points; also a toothed shaft	fi			needs book source	accepted entry has no term in this language
+46	spline	smooth curve through control points (CAD); in machining, a toothed shaft that carries gears or clutches: the two senses have different words in most languages	fi			needs book source	accepted entry has no term in this language
 47	taper	conical shape or spindle/holder cone; in wire EDM, the tilt of the wire	fi	kartiokkuus	IATE 1629251	medium	also: kartioreikä (IATE 1629257, medium)
 48	rapid	fastest non-cutting move (G0)	fi			needs book source	no termbase entry in the shop sense
 49	flute	helical groove on a cutter that forms a cutting edge and carries chips out	fi	lastu-ura	IATE 1627235	high	
@@ -170,7 +170,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 168	bend	curved fold in sheet metal	fi			needs book source	no termbase entry in the shop sense
 169	toolpath	the computed path the tool centre or tip follows	fi			needs book source	accepted entry has no term in this language
 170	job	a set of setups and operations for one part	fi			needs book source	no termbase entry in the shop sense
-171	rotary	rotary axis or table that turns the work	fi			needs book source	no termbase entry in the shop sense
+171	rotary	an axis (A, B or C) that turns the work or the tool about a circle; the table that carries the work is rotary table (511), and the rows that name a table say so	fi			needs book source	no termbase entry in the shop sense
 172	assembly	design made of several placed parts	fi			needs book source	no termbase entry in the shop sense
 173	op	short for operation	fi			needs book source	no termbase entry in the shop sense
 174	exit	how the tool leaves the material	fi			needs book source	no termbase entry in the shop sense

@@ -29,7 +29,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 154	entry	how the tool enters the material	tr	giriş	HEIDENHAIN-TNC640-CYC-TR p. 113	medium	Q427; pass 4 2026-12-19; tool entering the material (entry/exit of hole)
 156	pattern	copies of a feature placed in a row or circle	tr	örnek	HEIDENHAIN-TNC640-CYC-TR p. 257	low	§ 8; pass 4 2026-12-19; pattern definitions; in: örnek tanımlamalar; differs from Dizi/DESEN (solidcraft); pass-4 review: near sense
 166	radial	across the cutter axis (radial depth, stepover)	tr	radyal	HEIDENHAIN-TNC640-CYC-TR p. 611	medium	§ 14.18; pass 4 2026-12-19; radial direction (turning recess); heading in capitals
-171	rotary	rotary axis or table that turns the work	tr	döner	HEIDENHAIN-TNC640-ISO-TR p. 435	medium	§ 11.4; pass 4 2026-12-19; rotary axis sense; in: döner eksen
+171	rotary	an axis (A, B or C) that turns the work or the tool about a circle; the table that carries the work is rotary table (511), and the rows that name a table say so	tr	döner	HEIDENHAIN-TNC640-ISO-TR p. 435	medium	§ 11.4; pass 4 2026-12-19; rotary axis sense; in: döner eksen
 174	exit	how the tool leaves the material	tr	çıkış	HEIDENHAIN-TNC640-CYC-TR p. 113	medium	Q427; pass 4 2026-12-19; tool leaving the material (entry/exit of hole)
 195	probe	touch sensor that measures the work or tool	tr	tarama sistemi	HEIDENHAIN-TNC640-CYC-TR p. 44	medium	contents entry 26; pass 4 2026-12-19; touch probe; fixed compound
 203	retract	moving the tool away (usually up) after a cut	tr	geri çekme	HEIDENHAIN-TNC640-CYC-TR p. 58	medium	Q256; pass 4 2026-12-19; retract sense

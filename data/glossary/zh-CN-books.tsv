@@ -84,16 +84,16 @@ rank	term	meaning	language	native_term	source	confidence	note
 39	bore	to enlarge a hole precisely with a single-point tool, or such a hole	zh-CN	镗孔	ZH-HUO-2018 p. 86	high	confirms catalog (CamCraft); differs from catalog: 内孔 (SolidCraft)
 39	bore	to enlarge a hole precisely with a single-point tool, or such a hole	zh-CN	镗孔	FANUC-B-64304CM-2-ZH PDF p. 47	high	boring cycles; confirms catalog (CamCraft)
 39	bore	to enlarge a hole precisely with a single-point tool, or such a hole	zh-CN	镗孔	LOC-ATD-1969 p. 510	low	pinyin tangkong (bore); source prints pinyin only, characters are ours
-41	index	to rotate the work to a fixed angle	zh-CN	分度	ZH-CMES-2013-V2 p. 508	medium	sense: dividing head (分度头); confirms catalog
+41	index	to rotate the work to a fixed angle and lock it (indexing); some rows name the device that does it (an indexing head) instead of the operation	zh-CN	分度	ZH-CMES-2013-V2 p. 508	medium	sense: dividing head (分度头); confirms catalog
 43	travel	how far an axis can move	zh-CN	行程	GSK-218M-ZH PDF p. 19	high	sense: axis travel; confirms catalog
 43	travel	how far an axis can move	zh-CN	行程	ZH-LI-2011 p. 145	high	machine travel (机床行程); confirms catalog
 44	pocket	closed recess cut down into a face; also the operation that clears it	zh-CN	凹槽	ZH-HOU-2014 PDF p. 78	high	sense: pocket feature; confirms catalog (SolidCraft); differs from catalog: 型腔 (CamCraft)
 44	pocket	closed recess cut down into a face; also the operation that clears it	zh-CN	凹槽	ZH-WANGB-2012 p. 162	high	confirms catalog (SolidCraft)
 44	pocket	closed recess cut down into a face; also the operation that clears it	zh-CN	挖槽	ZH-WANGSX-2012 p. 112	medium	sense: cutting a pocket
-46	spline	smooth curve through control points; also a toothed shaft	zh-CN	样条	ZH-HOU-2014 PDF p. 32	high	sense: curve; confirms catalog (SolidCraft)
-46	spline	smooth curve through control points; also a toothed shaft	zh-CN	样条	ZH-ZHAN-2017 p. 117	high	sense: curve
-46	spline	smooth curve through control points; also a toothed shaft	zh-CN	花键	ZH-HOU-2014 PDF p. 41	high	sense: toothed shaft
-46	spline	smooth curve through control points; also a toothed shaft	zh-CN	花键	ZH-WANG-2015 p. 33	high	sense: toothed shaft
+46	spline	smooth curve through control points (CAD); in machining, a toothed shaft that carries gears or clutches: the two senses have different words in most languages	zh-CN	样条	ZH-HOU-2014 PDF p. 32	high	sense: curve; confirms catalog (SolidCraft)
+46	spline	smooth curve through control points (CAD); in machining, a toothed shaft that carries gears or clutches: the two senses have different words in most languages	zh-CN	样条	ZH-ZHAN-2017 p. 117	high	sense: curve
+46	spline	smooth curve through control points (CAD); in machining, a toothed shaft that carries gears or clutches: the two senses have different words in most languages	zh-CN	花键	ZH-HOU-2014 PDF p. 41	high	sense: toothed shaft
+46	spline	smooth curve through control points (CAD); in machining, a toothed shaft that carries gears or clutches: the two senses have different words in most languages	zh-CN	花键	ZH-WANG-2015 p. 33	high	sense: toothed shaft
 47	taper	conical shape or spindle/holder cone; in wire EDM, the tilt of the wire	zh-CN	锥度	ZH-WANG-2015 p. 229	high	confirms catalog
 47	taper	conical shape or spindle/holder cone; in wire EDM, the tilt of the wire	zh-CN	锥度	ZH-WANGB-2012 p. 10	high	confirms catalog
 48	rapid	fastest non-cutting move (G0)	zh-CN	快速移动	FANUC-B-64304CM-2-ZH PDF p. 47	high	differs from catalog: 快移 (short form)

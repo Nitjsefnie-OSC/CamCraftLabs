@@ -170,3 +170,4 @@ rank	term	meaning	language	native_term	source	confidence	note
 566	threading point	place where the wire is threaded to start a cut	de	Einfädelpunkt	agent claude-opus-5-5 2026-12-19	agent	
 567	ruled surface	surface made of straight lines joining two curves	de	Regelfläche	agent claude-opus-5-5 2026-12-19	agent	
 568	floating plate	middle plate of a three-plate mold: the fixed side of the cavity, which parts from the sprue plate to free the runner	de	schwimmende Platte	agent claude-opus-5-5 2026-12-19	agent-doubt	describes the plate; also: Zwischenplatte
+569	circular milling	removing material by moving a rotating cutter in a circular path, for example to mill a hole wider than the cutter	de	Zirkularfräsen	agent qwen4 2026-12-26	agent	the verb is zirkularfräsen; the Machinability rules use both

@@ -50,7 +50,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 163	WCS	work coordinate system: the part zero used by the program	ru	система координат детали	SIEMENS-840D-PGF-RU-2018 p. 34	medium	§ 2.4.5; pass 4 2026-12-19
 164	zero	reference point the program measures from	ru	нулевая точка	SIEMENS-840D-PGF-RU-2018 p. 26	medium	§ 2.3; pass 4 2026-12-19
 166	radial	across the cutter axis (radial depth, stepover)	ru	радиальный	HEIDENHAIN-TNC640-CYC-RU p. 241	medium	§ 14.28; pass 4 2026-12-19; heading abbreviated RAD; body радиального врезания p. 241
-171	rotary	rotary axis or table that turns the work	ru	ось вращения	HEIDENHAIN-TNC640-ISO-RU p. 470	medium	§ 11.4; pass 4 2026-12-19; Siemens uses круговая ось (sfun 9.3.4)
+171	rotary	an axis (A, B or C) that turns the work or the tool about a circle; the table that carries the work is rotary table (511), and the rows that name a table say so	ru	ось вращения	HEIDENHAIN-TNC640-ISO-RU p. 470	medium	§ 11.4; pass 4 2026-12-19; Siemens uses круговая ось (sfun 9.3.4)
 174	exit	how the tool leaves the material	ru	выход	HEIDENHAIN-TNC640-CYC-RU p. 82	medium	Q427; pass 4 2026-12-19; label abbreviated вых.; body при входе и выходе p. 82
 195	probe	touch sensor that measures the work or tool	ru	измерительный щуп	HEIDENHAIN-TNC640-CYC-RU p. 46	medium	contents entry 26; pass 4 2026-12-19; touch probe
 203	retract	moving the tool away (usually up) after a cut	ru	отвод	HEIDENHAIN-TNC640-CYC-RU p. 60	medium	Q256; pass 4 2026-12-19; body отводит p. 60; Q256 label uses выход

@@ -12,7 +12,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 36	lead	lead-in or lead-out move; in threading, axial advance per revolution	ko	리드	SIEMENS-840D-PGF-KO-2018 p. 252	medium	§ 10.10.1; pass 4 2026-12-19; thread lead (G33 constant lead); hyp lead = cable
 38	turning	lathe work, where the part spins and a fixed tool cuts it	ko	선삭	HEIDENHAIN-TNC640-CYC-KO-P4 p. 485	high	§ 14; pass 4 2026-12-19; in: 사이클: 선삭
 38	turning	lathe work, where the part spins and a fixed tool cuts it	ko	선삭	SIEMENS-840D-PGF-KO-2018 p. 81	high	§ 6.5.5; pass 4 2026-12-19; in: 선삭 공구 (turning tools)
-46	spline	smooth curve through control points; also a toothed shaft	ko	스플라인	SIEMENS-840D-MILL-KO-2018 p. 966	high	§ 17.4.5; pass 4 2026-12-19; same as SolidCraft ko.json; agrees with SolidCraft assets/locales/ko.json@080669c39 ui.spline (medium)
+46	spline	smooth curve through control points (CAD); in machining, a toothed shaft that carries gears or clutches: the two senses have different words in most languages	ko	스플라인	SIEMENS-840D-MILL-KO-2018 p. 966	high	§ 17.4.5; pass 4 2026-12-19; same as SolidCraft ko.json; agrees with SolidCraft assets/locales/ko.json@080669c39 ui.spline (medium)
 47	taper	conical shape or spindle/holder cone; in wire EDM, the tilt of the wire	ko	테이퍼	HEIDENHAIN-TNC640-CYC-KO-P4 p. 637	high	Q469; pass 4 2026-12-19; same as SolidCraft ko.json; turned taper angle; agrees with SolidCraft assets/locales/ko.json@080669c39 ui.taper_angle (medium)
 48	rapid	fastest non-cutting move (G0)	ko	급속 이송	HEIDENHAIN-TNC640-ISO-KO p. 162	medium	contents entry 143; pass 4 2026-12-19; same as HEIDENHAIN-TNC620-CYC-KO; Siemens writes 급 이송 / 급이송 (sfun 10.4)
 60	chip	piece of material removed by the cutting edge	ko	칩	HEIDENHAIN-TNC640-CYC-KO-P4 p. 55	medium	Q256; pass 4 2026-12-19; in: 칩 제거 (chip breaking/removal)
@@ -52,8 +52,8 @@ rank	term	meaning	language	native_term	source	confidence	note
 160	drill	tool, or operation, that makes a round hole by plunging along its axis	ko	드릴	SIEMENS-840D-PGF-KO-2018 p. 78	high	§ 6.5.3; pass 4 2026-12-19; same as SolidCraft ko.json; drill tool; agrees with SolidCraft assets/locales/ko.json@080669c39 ui.drill_point (medium)
 163	WCS	work coordinate system: the part zero used by the program	ko	공작물 좌표계	SIEMENS-840D-PGF-KO-2018 p. 36	medium	§ 2.4.5; pass 4 2026-12-19; WCS kept as abbreviation alongside
 164	zero	reference point the program measures from	ko	영점	SIEMENS-840D-MILL-KO-2018 p. 89	medium	§ 3.5.5; pass 4 2026-12-19; zero point widget; differs from 원점 (SolidCraft); zero offset = 워크 옵셋 (4.8); conflict: 원점 (SolidCraft assets/locales/ko.json@080669c39 dxf.zero)
-171	rotary	rotary axis or table that turns the work	ko	로터리	HEIDENHAIN-TNC640-ISO-KO p. 306	high	contents entry 328; pass 4 2026-12-19; in: 로터리 축; iso #439 uses 회전축
-171	rotary	rotary axis or table that turns the work	ko	로터리	SIEMENS-840D-PGF-KO-2018 p. 178	high	§ 9.3.4; pass 4 2026-12-19; in: 로터리 축
+171	rotary	an axis (A, B or C) that turns the work or the tool about a circle; the table that carries the work is rotary table (511), and the rows that name a table say so	ko	로터리	HEIDENHAIN-TNC640-ISO-KO p. 306	high	contents entry 328; pass 4 2026-12-19; in: 로터리 축; iso #439 uses 회전축
+171	rotary	an axis (A, B or C) that turns the work or the tool about a circle; the table that carries the work is rotary table (511), and the rows that name a table say so	ko	로터리	SIEMENS-840D-PGF-KO-2018 p. 178	high	§ 9.3.4; pass 4 2026-12-19; in: 로터리 축
 195	probe	touch sensor that measures the work or tool	ko	프로브	HEIDENHAIN-TNC640-CYC-KO-P4 p. 42	high	contents entry 26; pass 4 2026-12-19; in: 터치 프로브
 195	probe	touch sensor that measures the work or tool	ko	프로브	SIEMENS-840D-MILL-KO-2018 p. 117	high	§ 4.5.7; pass 4 2026-12-19; in: 전기 공구 프로브
 203	retract	moving the tool away (usually up) after a cut	ko	후퇴	HEIDENHAIN-TNC640-ISO-KO p. 225	high	contents entry 228; pass 4 2026-12-19; retraction in tool-axis direction; cyc Q256 uses 후진

@@ -40,12 +40,12 @@ rank	term	meaning	language	native_term	source	confidence	note
 38	turning	lathe work, where the part spins and a fixed tool cuts it	tr			needs book source	not covered by IATE or TERMIUM
 39	bore	to enlarge a hole precisely with a single-point tool, or such a hole	tr			needs book source	not covered by IATE or TERMIUM
 40	tabs	CAM: small bridges left to hold cut-out parts in place (also UI: page tabs)	tr			needs book source	not covered by IATE or TERMIUM
-41	index	to rotate the work to a fixed angle	tr			needs book source	not covered by IATE or TERMIUM
+41	index	to rotate the work to a fixed angle and lock it (indexing); some rows name the device that does it (an indexing head) instead of the operation	tr			needs book source	not covered by IATE or TERMIUM
 42	rest	material left by an earlier tool (as in rest machining)	tr			needs book source	not covered by IATE or TERMIUM
 43	travel	how far an axis can move	tr			needs book source	not covered by IATE or TERMIUM
 44	pocket	closed recess cut down into a face; also the operation that clears it	tr			needs book source	not covered by IATE or TERMIUM
 45	roll	rolling the tool around a corner; also roll rotation of the view or a ball	tr			needs book source	not covered by IATE or TERMIUM
-46	spline	smooth curve through control points; also a toothed shaft	tr			needs book source	not covered by IATE or TERMIUM
+46	spline	smooth curve through control points (CAD); in machining, a toothed shaft that carries gears or clutches: the two senses have different words in most languages	tr			needs book source	not covered by IATE or TERMIUM
 47	taper	conical shape or spindle/holder cone; in wire EDM, the tilt of the wire	tr			needs book source	not covered by IATE or TERMIUM
 48	rapid	fastest non-cutting move (G0)	tr			needs book source	not covered by IATE or TERMIUM
 49	flute	helical groove on a cutter that forms a cutting edge and carries chips out	tr			needs book source	not covered by IATE or TERMIUM
@@ -170,7 +170,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 168	bend	curved fold in sheet metal	tr			needs book source	not covered by IATE or TERMIUM
 169	toolpath	the computed path the tool centre or tip follows	tr			needs book source	not covered by IATE or TERMIUM
 170	job	a set of setups and operations for one part	tr			needs book source	not covered by IATE or TERMIUM
-171	rotary	rotary axis or table that turns the work	tr			needs book source	not covered by IATE or TERMIUM
+171	rotary	an axis (A, B or C) that turns the work or the tool about a circle; the table that carries the work is rotary table (511), and the rows that name a table say so	tr			needs book source	not covered by IATE or TERMIUM
 172	assembly	design made of several placed parts	tr			needs book source	not covered by IATE or TERMIUM
 173	op	short for operation	tr			needs book source	not covered by IATE or TERMIUM
 174	exit	how the tool leaves the material	tr			needs book source	not covered by IATE or TERMIUM

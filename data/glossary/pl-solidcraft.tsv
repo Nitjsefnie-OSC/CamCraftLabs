@@ -11,7 +11,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 27	bar	turning: long round or hex stock fed through a lathe (also UI: toolbar)	pl	pręt	SolidCraft assets/locales/pl.json@cd69142937 Bar	app UI string	CAD sense; not shop-reviewed
 30	construction	helper geometry not used to build the part (construction line, plane, axis)	pl	konstrukcyjne	SolidCraft assets/locales/pl.json@cd69142937 ui.browser_search_construction	app UI string	CAD sense; not shop-reviewed
 39	bore	to enlarge a hole precisely with a single-point tool, or such a hole	pl	otwór	SolidCraft assets/locales/pl.json@cd69142937 parts.dimension.bore	app UI string	CAD sense; not shop-reviewed
-46	spline	smooth curve through control points; also a toothed shaft	pl	splajn	SolidCraft assets/locales/pl.json@cd69142937 ui.spline	app UI string	CAD sense; not shop-reviewed
+46	spline	smooth curve through control points (CAD); in machining, a toothed shaft that carries gears or clutches: the two senses have different words in most languages	pl	splajn	SolidCraft assets/locales/pl.json@cd69142937 ui.spline	app UI string	CAD sense; not shop-reviewed
 50	square	at 90 degrees; to make square	pl	kwadrat	SolidCraft assets/locales/pl.json@cd69142937 Square	app UI string	CAD sense; not shop-reviewed; also: Kwadratowy; Prosty
 51	boss	raised cylindrical or block feature standing off a face, often for a screw or pin	pl	występ	SolidCraft assets/locales/pl.json@cd69142937 BOSS	app UI string	CAD sense; not shop-reviewed; also: Występ
 53	mate	constraint between two parts in an assembly	pl	przyleganie	SolidCraft assets/locales/pl.json@cd69142937 constrain.rule_mate	app UI string	CAD sense; not shop-reviewed

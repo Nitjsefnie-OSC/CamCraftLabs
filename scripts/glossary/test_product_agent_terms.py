@@ -9,7 +9,8 @@ import camcraft_terms  # noqa: E402
 import termbase as tb  # noqa: E402
 
 AGENT_FILE = re.compile(r'^([a-z]{2}(?:-CN)?)-products-agent\.tsv$')
-SOURCE = re.compile(r'^agent claude-[a-z]+-\d+(-\d+)* \d{4}-\d{2}-\d{2}$')
+# the tag names the model that gave the word (CamCraftLabs#1430: not only claude models write rows)
+SOURCE = re.compile(r'^agent [a-z0-9][a-z0-9-]* \d{4}-\d{2}-\d{2}$')
 
 
 def files():

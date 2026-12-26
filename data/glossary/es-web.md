@@ -6,13 +6,19 @@ place and checked the sense. Rules: [web-sources.md](web-sources.md) and
 [the decision](../../docs/decisions/1244-web-check.md). Questions for a native reader: [questions/es.md](questions/es.md)
 (25 cards).
 
-| Terms looked up | 96 |
+| Terms looked up | 97 |
 |---|---|
 | have a word from two publishers (`high`) | 12 |
 | from one publisher (`medium`) | 25 |
-| only a translated page, a near sense or a weak page (`low`) | 52 |
+| only a translated page, a near sense or a weak page (`low`) | 53 |
 | nothing found | 7 |
 | pages and documents cited | 108 |
+
+## Added after the check
+
+| Rank | Term | Word | Source | Confidence | Why |
+|---|---|---|---|---|---|
+| 155 | mill | fresa | ES-INDUSTRIASRIOS-3 section Tipos de fresas usadas en el fresado | low | CamCraftLabs#1430: *fresa* alone is the shop word for the milling cutter, but it stood only inside longer names. One reader (qwen4, 2026-12-26) read the page; the second reader and a native reader are still to come. |
 
 ## What changed in the older rows
 

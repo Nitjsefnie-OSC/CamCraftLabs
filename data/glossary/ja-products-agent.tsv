@@ -170,3 +170,4 @@ rank	term	meaning	language	native_term	source	confidence	note
 566	threading point	place where the wire is threaded to start a cut	ja	結線位置	agent claude-opus-5-5 2026-12-19	agent	also: 結線点
 567	ruled surface	surface made of straight lines joining two curves	ja	ルールド面	agent claude-opus-5-5 2026-12-19	agent	also: 線織面
 568	floating plate	middle plate of a three-plate mold: the fixed side of the cavity, which parts from the sprue plate to free the runner	ja	フローティングプレート	agent claude-opus-5-5 2026-12-19	agent-doubt	
+569	circular milling	removing material by moving a rotating cutter in a circular path, for example to mill a hole wider than the cutter	ja	円弧 milling	agent qwen4 2026-12-26	agent-doubt	the model is not sure the shop says it

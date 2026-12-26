@@ -35,7 +35,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 38	turning	lathe work, where the part spins and a fixed tool cuts it	zh-CN	车削	CamCraft assets/i18n/zh-CN.toml@c57bc6746 line 47	high	
 39	bore	to enlarge a hole precisely with a single-point tool, or such a hole	zh-CN	镗孔	CamCraft assets/i18n/zh-CN.toml@c57bc6746 line 64	medium	catalog varies; also: 孔 (20); differs from SolidCraft: 内孔
 40	tabs	CAM: small bridges left to hold cut-out parts in place (also UI: page tabs)	zh-CN	连接筋	CamCraft assets/i18n/zh-CN.toml@c57bc6746 line 376	medium	one message; catalog varies; also: 连接片 (4) / 连接桥 (1)
-41	index	to rotate the work to a fixed angle	zh-CN	分度	CamCraft assets/i18n/zh-CN.toml@c57bc6746 line 1631	high	
+41	index	to rotate the work to a fixed angle and lock it (indexing); some rows name the device that does it (an indexing head) instead of the operation	zh-CN	分度	CamCraft assets/i18n/zh-CN.toml@c57bc6746 line 1631	high	
 42	rest	material left by an earlier tool (as in rest machining)	zh-CN	残料	CamCraft assets/i18n/zh-CN.toml@c57bc6746 line 225	medium	catalog varies; also: 余量 (2) / 余料 (1) / 剩余 (1)
 43	travel	how far an axis can move	zh-CN	行程	CamCraft assets/i18n/zh-CN.toml@c57bc6746 line 1716	high	
 44	pocket	closed recess cut down into a face; also the operation that clears it	zh-CN	型腔	CamCraft assets/i18n/zh-CN.toml@c57bc6746 line 55	high	differs from SolidCraft: 凹槽
@@ -136,7 +136,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 167	limits	maximum travel of the machine axes	zh-CN	限制	CamCraft assets/i18n/zh-CN.toml@c57bc6746 line 1397	high	
 169	toolpath	the computed path the tool centre or tip follows	zh-CN	刀路	CamCraft assets/i18n/zh-CN.toml@c57bc6746 term list (lines 8-9)	high	differs from SolidCraft: 刀具路径
 170	job	a set of setups and operations for one part	zh-CN	任务	CamCraft assets/i18n/zh-CN.toml@c57bc6746 line 1040	medium	catalog varies; also: 作业 (1)
-171	rotary	rotary axis or table that turns the work	zh-CN	回转	CamCraft assets/i18n/zh-CN.toml@c57bc6746 line 1038	medium	catalog varies; also: 旋转 (15)
+171	rotary	an axis (A, B or C) that turns the work or the tool about a circle; the table that carries the work is rotary table (511), and the rows that name a table say so	zh-CN	回转	CamCraft assets/i18n/zh-CN.toml@c57bc6746 line 1038	medium	catalog varies; also: 旋转 (15)
 172	assembly	design made of several placed parts	zh-CN	装配体	CamCraft assets/i18n/zh-CN.toml@c57bc6746 line 894	medium	catalog varies; also: 组件 (1); differs from SolidCraft: 装配
 173	op	short for operation	zh-CN	工序	CamCraft assets/i18n/zh-CN.toml@c57bc6746 line 2497	high	
 174	exit	how the tool leaves the material	zh-CN	退出	CamCraft assets/i18n/zh-CN.toml@c57bc6746 line 986	high	

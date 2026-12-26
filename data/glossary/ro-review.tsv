@@ -39,12 +39,12 @@ rank	term	meaning	language	shown_term	verdict	reviewer_term	status	note
 37	work offset	stored zero point of the work on the machine (G54 and others)	ro		Not sure	punct zero de lucru	keep-english	My translation is work zero point. I would still call out G54 and others by their common CNC term.
 38	turning	lathe work, where the part spins and a fixed tool cuts it	ro	strunjire	Not sure	strunjirea	unsure	Claud term is more about wood turning specifically. Mine would be more generic, translating to "turning"
 39	bore	to enlarge a hole precisely with a single-point tool, or such a hole	ro	alezare (operation); alezaj (the hole)	Wrong - see my term	darea unei găuri	reviewer-term	The original term translates to bore, like that person is boring. My translation is making a hole. Alezaj is closer to the term used for reaming and may be appropirate in some cases.
-41	index	to rotate the work to a fixed angle	ro	divizare	Wrong - see my term	rotește obiectul	reviewer-term	Original term literally means to divide. My term is loosly to rotate the object.
+41	index	to rotate the work to a fixed angle and lock it (indexing); some rows name the device that does it (an indexing head) instead of the operation	ro	divizare	Wrong - see my term	rotește obiectul	reviewer-term	Original term literally means to divide. My term is loosly to rotate the object.
 42	rest	material left by an earlier tool (as in rest machining)	ro	adaos de prelucrare	Not sure		unsure	This term is effectivly machining allowance.
 43	travel	how far an axis can move	ro	cursă	Wrong - see my term	călătorie pe axe	reviewer-term	You need to be specific. Cursa can translate in a lot of differenet ways. Mine is specific to the travel of a given axis.
 44	pocket	closed recess cut down into a face; also the operation that clears it	ro	locaș	Not sure	gaură	keep-english	Original translation is place. Mine is hole, which would be closer to a pocket. The term pocket in romainan refers to the one in a pair of pants.
 45	roll	rolling the tool around a corner; also roll rotation of the view or a ball	ro		Wrong - see my term	rostogoli	reviewer-term	Literall translation of roll over or roll.
-46	spline	smooth curve through control points; also a toothed shaft	ro	arbore canelat (toothed shaft only)	Correct		confirmed	
+46	spline	smooth curve through control points (CAD); in machining, a toothed shaft that carries gears or clutches: the two senses have different words in most languages	ro	arbore canelat (toothed shaft only)	Correct		confirmed	
 47	taper	conical shape or spindle/holder cone; in wire EDM, the tilt of the wire	ro	conicitate	Correct		confirmed	
 48	rapid	fastest non-cutting move (G0)	ro	deplasare rapidă	Correct		confirmed	
 49	flute	helical groove on a cutter that forms a cutting edge and carries chips out	ro	canal elicoidal	Correct		confirmed	

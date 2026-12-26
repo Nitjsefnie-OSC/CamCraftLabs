@@ -36,7 +36,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 155	mill	milling machine, or to cut with a rotating cutter	da	fræsemaskine	HEIDENHAIN-TNC640-ISO-DA p. 89	medium	contents entry 54; pass 4 2026-12-19; milling machine sense; anchor from the machine block; block anchor gives skaftfræser (end mill)
 156	pattern	copies of a feature placed in a row or circle	da	mønster	HEIDENHAIN-TNC640-CYC-DA p. 262	medium	Q458; pass 4 2026-12-19; in: mønsterstørrelse; headings in capitals MOENSTER; same as Mønster (SolidCraft)
 166	radial	across the cutter axis (radial depth, stepover)	da	radial	HEIDENHAIN-TNC640-CYC-DA p. 593	medium	§ 14.18; pass 4 2026-12-19; radial direction; heading in capitals RADIAL RET
-171	rotary	rotary axis or table that turns the work	da	drejeakse	HEIDENHAIN-TNC640-ISO-DA p. 429	medium	§ 11.4; pass 4 2026-12-19; rotary axis
+171	rotary	an axis (A, B or C) that turns the work or the tool about a circle; the table that carries the work is rotary table (511), and the rows that name a table say so	da	drejeakse	HEIDENHAIN-TNC640-ISO-DA p. 429	medium	§ 11.4; pass 4 2026-12-19; rotary axis
 174	exit	how the tool leaves the material	da	udkørsel	HEIDENHAIN-TNC640-CYC-DA p. 112	medium	Q426; pass 4 2026-12-19; exit from the hole; in: ind-/udkørsel
 192	tolerance	allowed deviation of the computed path or of a dimension	da	tolerance	HEIDENHAIN-TNC640-CYC-DA p. 397	high	Q21; pass 4 2026-12-19; path tolerance; differs from måltolerance (IATE 1628602); agrees with IATE 1624583
 195	probe	touch sensor that measures the work or tool	da	tastesystem	HEIDENHAIN-TNC640-ISO-DA p. 238	medium	contents entry 229; pass 4 2026-12-19; touch probe; in: Tastesystem-overvågning; differs from sonde (IATE 1085395); conflict: sonde (IATE 1085395)

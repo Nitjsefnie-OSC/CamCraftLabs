@@ -28,7 +28,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 37	work offset	stored zero point of the work on the machine (G54 and others)	nl	werkstuknulpunt	SIEMENS-840D-TURN-NL-2018 p. 116	high	first pass 2026-12-19; word read in 18 documents
 38	turning	lathe work, where the part spins and a fixed tool cuts it	nl	draaien	MARKOV-1984 p. 122	medium	confirms termbase; from vlakdraaien / plandraaien entries; lathe = draaibank (p. 182)
 39	bore	to enlarge a hole precisely with a single-point tool, or such a hole	nl	boring	MARKOV-1984 p. 44	high	entry B234 (bore = hole); also: uitboring = boring (p. 44)
-41	index	to rotate the work to a fixed angle	nl	indextafel	MARKOV-1984 p. 162	medium	indexing table (entry I127)
+41	index	to rotate the work to a fixed angle and lock it (indexing); some rows name the device that does it (an indexing head) instead of the operation	nl	indextafel	MARKOV-1984 p. 162	medium	indexing table (entry I127)
 44	pocket	closed recess cut down into a face; also the operation that clears it	nl	pocket	SIEMENS-840D-PGA-NL-2012 p. 761	high	first pass 2026-12-19; word read in 13 documents
 44	pocket	closed recess cut down into a face; also the operation that clears it	nl	kamer	HEIDENHAIN-TNC7-SETUP-NL p. 680	high	first pass 2026-12-19; word read in 11 documents
 47	taper	conical shape or spindle/holder cone; in wire EDM, the tilt of the wire	nl	kegel	MARKOV-1984 p. 69	medium	entry C515 cone; also: conus; differs from termbase: coniciteit
@@ -89,7 +89,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 164	zero	reference point the program measures from	nl	nulpunt	MARKOV-1984 p. 351	high	entry Z5; also: nul
 165	tilt	tilting a rotary axis or the tool	nl	helling	MARKOV-1984 p. 325	medium	entry T227 (inclination)
 170	job	a set of setups and operations for one part	nl	opgave	MARKOV-1984 p. 178	low	entry J20, computing job
-171	rotary	rotary axis or table that turns the work	nl	draaitafel	MARKOV-1984 p. 281	high	rotary table (entry R484)
+171	rotary	table that turns the work about an axis	nl	draaitafel	MARKOV-1984 p. 281	high	rotary table (entry R484)
 172	assembly	design made of several placed parts	nl	samenstelling	MARKOV-1984 p. 30	medium	entry A442; also: samenvoeging, montage; sense: assembling
 174	exit	how the tool leaves the material	nl	uitgang	MARKOV-1984 p. 119	low	entry E407, program exit
 175	scale	ratio of drawing size to real size	nl	schaal	MARKOV-1984 p. 284	medium	from schaalfactor (entry S40)

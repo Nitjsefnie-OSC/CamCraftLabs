@@ -114,7 +114,7 @@ Which word does a shop say? The format of the cards is in [README.md](README.md)
 ## ro-41
 
 - **Term:** index
-- **Meaning:** to rotate the work to a fixed angle
+- **Meaning:** to rotate the work to a fixed angle and lock it (indexing); some rows name the device that does it (an indexing head) instead of the operation
 - **Our word:** rotește obiectul
 - **Other word:** divizare / indexare
 - **Sentence:** După fiecare canal urmează ___ cu 60°.

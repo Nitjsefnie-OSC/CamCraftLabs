@@ -24,9 +24,9 @@ rank	term	meaning	language	native_term	source	confidence	note
 27	bar	turning: long round or hex stock fed through a lathe (also UI: toolbar)	ja	棒材	JA-MIRAIAL-TOHOKU section バーフィーダー(自動棒材供給機)	high	agrees with JA-CITIZEN section 給材機（材料供給装置）
 27	bar	turning: long round or hex stock fed through a lathe (also UI: toolbar)	ja	棒	JA-CITIZEN section 給材機（材料供給装置）	medium	the lathe page writes 長い棒（例えば3ｍ）の材料 and 棒をつかみ替え for bar work (ja-web.md, bar); as the name of the stock, 棒材 has two publishers
 40	tabs	CAM: small bridges left to hold cut-out parts in place (also UI: page tabs)	ja	タブ	JA-LEFIXEA section 固定方法3：捨て代と固定用タブで重要面への接触を避ける	medium	
-41	index	to rotate the work to a fixed angle	ja	割り出し	JA-CUTTING-NAVI section 3次元曲面の加工には非対応	low	near sense: indexed (positional) 5-axis machining: rotate and tilt to a position, then cut in 3 axes
-41	index	to rotate the work to a fixed angle	ja	割り出し加工	JA-NAKAMURA-TOME section 同時加工と割り出し加工	low	near sense: indexed machining: cutting after the rotary axes are positioned
-41	index	to rotate the work to a fixed angle	ja	割出し装置	JA-HEIDENHAIN-TNC7-SETUP-AND-PROGRAM-RUN PDF p. 552	low	publisher's text in the language, a translation; near sense: indexing head (the device)
+41	index	to rotate the work to a fixed angle and lock it (indexing); some rows name the device that does it (an indexing head) instead of the operation	ja	割り出し	JA-CUTTING-NAVI section 3次元曲面の加工には非対応	low	near sense: indexed (positional) 5-axis machining: rotate and tilt to a position, then cut in 3 axes
+41	index	to rotate the work to a fixed angle and lock it (indexing); some rows name the device that does it (an indexing head) instead of the operation	ja	割り出し加工	JA-NAKAMURA-TOME section 同時加工と割り出し加工	low	near sense: indexed machining: cutting after the rotary axes are positioned
+41	index	to rotate the work to a fixed angle and lock it (indexing); some rows name the device that does it (an indexing head) instead of the operation	ja	割出し装置	JA-HEIDENHAIN-TNC7-SETUP-AND-PROGRAM-RUN PDF p. 552	low	publisher's text in the language, a translation; near sense: indexing head (the device)
 42	rest	material left by an earlier tool (as in rest machining)	ja	削り残り部	JA-KAKOU-CONSUL section 金型加工用のCAMに求める機能	medium	
 42	rest	material left by an earlier tool (as in rest machining)	ja	取り残し部分	JA-CAMCRAFT section 取り残し加工	medium	
 42	rest	material left by an earlier tool (as in rest machining)	ja	残材	JA-HEIDENHAIN-TNC7-MACHINING-CYCLES PDF p. 367	low	publisher's text in the language, a translation
