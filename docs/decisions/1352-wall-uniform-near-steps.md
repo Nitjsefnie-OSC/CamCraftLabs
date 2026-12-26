@@ -25,7 +25,10 @@ summary: "MOLD-WALL-UNIFORM steps near each other or on unequal arms: each sampl
 **Why.** The four parts of the issue each gave extra rows, or walls that no arm has. Measured on 1280
 generated parts (`sweep` in `crates/mold/tests/wall_step_near.rs`, an ignored test): the rows that name
 walls which none of their arms has go from 477 to 0, and the rows from 5615 to 2931. The numbers of each
-group are in the pull request. The fluted cup keeps its 11 rows.
+group are in the pull request. The fluted cup keeps its 11 rows. Of the 221 stored `.brep.json` parts, each
+at the pulls +Z, +X and +Y, four change: two have a face at an angle to the flat side and now read the
+wall squarely (15.27 mm on a 45 degree face is 10.80 mm), one gives a row for each pair of like steps, and
+one moves by 0.01 mm.
 
 **Dropped.** Joining every partial row that is near a whole pattern at like walls: on the fluted cup the
 row of 7 flutes then went into a row of 16 that shows other walls, and a finding was lost. Closer wall

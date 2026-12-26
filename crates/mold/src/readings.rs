@@ -73,9 +73,12 @@ pub(crate) fn change_of(field: &Field, step: &Step) -> f64 {
     thick - thin
 }
 
-/// How far apart the two samples of a step are: along the flat side when one is on a ramp over it.
+/// How far apart the two samples of a step are: along the flat side when one is on a ramp over it and
+/// both are measured from that one face, as their walls are then their heights over it.
 pub(crate) fn apart(field: &Field, step: &Step) -> f64 {
-    if square(field, step.0).min(square(field, step.1)) < 1.0 {
+    let on = |i: usize| field.ray[i].map(|(_, face)| face);
+    let one_side = on(step.0) == on(step.1);
+    if one_side && square(field, step.0).min(square(field, step.1)) < 1.0 {
         let along = step.3.powi(2) - change_of(field, step).powi(2);
         along.max(0.0).sqrt()
     } else {

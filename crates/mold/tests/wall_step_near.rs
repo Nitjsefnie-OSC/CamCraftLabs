@@ -93,6 +93,23 @@ fn an_arm_at_the_limit_gives_no_second_row() {
     }
 }
 
+/// Two samples that are measured from two faces have their own distance: the drafted sides of the mold
+/// half read squarely, and the distance along one flat side was then 0.00 mm.
+#[test]
+fn samples_over_two_faces_keep_their_distance() {
+    let path = format!(
+        "{}/../../data/mold/make/draft-tormach.halves.brep.json",
+        env!("CARGO_MANIFEST_DIR")
+    );
+    let c = mold::check_file(&path, &mold::Settings::default()).expect("the halves check");
+    let all = c.report.findings.iter().map(|f| &f.what);
+    let rows: Vec<&String> = all.filter(|w| w.contains("the wall goes from")).collect();
+    let row = rows.iter().find(|w| w.contains("from 40.43 to 1.02 mm"));
+    let row = row.unwrap_or_else(|| panic!("{rows:#?}"));
+    assert!(row.contains("within 29.70 mm"), "{row}");
+    assert!(!rows.iter().any(|w| w.contains("within 0.00 mm")));
+}
+
 /// A small generator with no dependency (a linear congruential one): a number from `lo` to `hi`.
 struct Random(u64);
 
