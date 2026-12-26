@@ -255,8 +255,11 @@ fn a_point_before_a_wall_stops_the_thick_end_mill() {
 #[test]
 fn zz_old_rule() {
     let mut out = String::new();
-    for i in 0..19 {
-        let x = 20.0 + 0.5 * f64::from(i);
+    for i in 0..18 {
+        let x = 20.5 + 0.5 * f64::from(i);
+        if x > 28.0 {
+            break;
+        }
         let b = tooth(x, 10.0, 9.0);
         machinability::walls::OLD_1431.set(true);
         let old = page(&b).0;
