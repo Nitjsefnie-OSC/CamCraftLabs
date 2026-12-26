@@ -475,7 +475,7 @@
   "hinge.web.what": {"from": "e4369641", "text": "살이 {web} mm로, 경하중 범위 {min}에서 {max} mm 밖"},
   "hinge.weld.cost": {"from": "f933f2a8", "text": "웰드 라인이 형상의 다른 부분으로 이동함."},
   "hinge.weld.fix": {"from": "9ab1f5d5", "text": "멜트가 먼저 큰 캐비티를 채우고 힌지선을 한 번 직각으로 지나가도록 게이트를 옮기세요."},
-  "hinge.weld.limit": {"from": "8d1657df", "text": "힌지에 웰드 라인이 없음"},
+  "hinge.weld.limit": {"from": "8d1657df", "text": "힌지에 웰드 라인이 없어야 함"},
   "hinge.weld.measure": {"from": "1ba9c51b", "text": "힌지에 웰드 라인"},
   "hinge.weld.what": {"from": "afe3d640", "text": "웰드 라인이 힌지를 지남: {weld}"},
   "hinge.why": {"from": "3901869e", "text": "이 힌지: 살 {web} mm (경하중 {web_min}에서 {web_max} mm), 랜드 {land} mm ({times} x 살, {ratio} x 이상), 어깨 반경 {radius} ({radius_min} mm 이상), 게이트 거리 {gate} ({gate_min} mm 이상, {gate_ratio} x 랜드)."},
