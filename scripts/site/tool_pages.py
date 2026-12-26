@@ -15,13 +15,16 @@ Provenance: our own design; GitHub's public documentation of releases and artifa
 A tool's repository builds and tests its page on `main` and puts it as <id>-page-<commit>.tar.gz on its release
 `page` (its pages.yml). Here the files are tried from the newest commit back, and the first good one is taken. Good:
 the commit is on the tool's `main`, the bytes are those that GitHub lists, GitHub's attestation says that the
-tool's pages.yml made them from that commit on `main`, and the folder passes problems_of(). When none is good, or
-GitHub does not answer, the build stops: nothing is deployed, and the site stays as it is.
+tool's pages.yml made them from that commit on `main`, the folder passes problems_of(), and a small site with it
+passes the steps and checks of the finished site (rehearse()). So a page that would stop the build is found here,
+while the one before it can still be taken. When none is good, or GitHub does not answer, the build stops: nothing
+is deployed, and the site stays as it is.
 """
 
 import hashlib
 import json
 import re
+import shutil
 import subprocess
 import sys
 import tarfile
@@ -29,6 +32,7 @@ import tempfile
 import time
 import urllib.error
 import urllib.request
+import zlib
 from collections.abc import Callable
 from datetime import datetime, timezone
 from html import escape
@@ -38,10 +42,11 @@ from typing import NamedTuple
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))  # `python3 -I` drops the script folder from the path
 
+import pages  # noqa: E402
 import sitelib as sl  # noqa: E402
 import tool_registry  # noqa: E402
-from topbar import CSP  # noqa: E402
-from versions import ASSETS  # noqa: E402
+import topbar  # noqa: E402
+from versions import ASSETS, JS_REF, SCRIPTS, Versions  # noqa: E402
 
 SOURCE = tool_registry.SOURCE
 RELEASE = "page"
@@ -83,7 +88,8 @@ Gh = Callable[..., str]
 
 
 def warn(text: str) -> None:
-    print(f"::warning::{text}", flush=True)
+    """One line, also when TEXT has words of a page in it."""
+    print(f"::warning::{' '.join(text.split())[:1000]}", flush=True)
 
 
 def published(tool: str, repo: str, ask: Gh) -> list[tuple[int, str, dict]]:
@@ -101,7 +107,12 @@ def published(tool: str, repo: str, ask: Gh) -> list[tuple[int, str, dict]]:
         if not m or asset["state"] != "uploaded" or asset["size"] > MAX_ALL:
             continue
         # From the page's commit to main: "ahead" when main holds that commit.
-        way = json.loads(ask("api", f"repos/{repo}/compare/{m.group(1)}...main?per_page=1"))
+        try:
+            way = json.loads(ask("api", f"repos/{repo}/compare/{m.group(1)}...main?per_page=1"))
+        except ToolPageError as e:
+            if "HTTP 404" not in str(e):
+                raise
+            way = {"status": "unknown"}  # the repository has no such commit
         if way["status"] in ("ahead", "identical"):
             found.append((way["ahead_by"], m.group(1), asset))
         else:
@@ -133,14 +144,7 @@ def newest(tool: str, repo: str, folder: Path, ask: Gh = gh, sleep=time.sleep) -
         if asset.get("digest") != f"sha256:{sha256}":
             bad = "its bytes are not those that GitHub lists"
         else:
-            bad = proved(file, repo, commit, ask, sleep)
-        if not bad:
-            with tempfile.TemporaryDirectory() as t:
-                try:
-                    unpack(file, Path(t) / "page")
-                    bad = "; ".join(problems_of(Path(t) / "page", commit))
-                except ToolPageError as e:
-                    bad = str(e)
+            bad = proved(file, repo, commit, ask, sleep) or refused(file, tool, commit)
         if not bad:
             return Page(file, commit, sha256, asset["updated_at"])
         warn(f"{asset['name']} is not taken, the one before it is tried: {bad}")
@@ -164,12 +168,12 @@ def unpack(file: Path, dest: Path) -> None:
                     raise ToolPageError(f"{name}: too large, or too many files")
                 (dest / name).parent.mkdir(parents=True, exist_ok=True)
                 (dest / name).write_bytes(tar.extractfile(m).read())
-    except (tarfile.TarError, OSError, EOFError) as e:
+    except (tarfile.TarError, zlib.error, OSError, EOFError) as e:
         raise ToolPageError(f"{file.name} cannot be unpacked: {e}") from e
 
 
 def policy_problems(html: str) -> list[str]:
-    m = CSP.search(html)
+    m = topbar.CSP.search(html)
     rules = {w[0].lower(): w[1:] for p in (m.group(2).split(";") if m else []) if (w := p.split())}
     bad = []
     if rules.get("default-src") != ["'none'"]:
@@ -187,13 +191,21 @@ def problems_of(folder: Path, commit: str) -> list[str]:
     index = folder / "index.html"
     if not index.is_file():
         return ["no index.html"]
-    bad = policy_problems(index.read_text(encoding="utf-8"))
-    kept = [re.escape(p.name) for p in folder.rglob("*") if p.is_file() and p.suffix in ASSETS]
-    plain = re.compile(rf"""["'`](?:\./)?({'|'.join(kept) or '(?!)'})["'`]""")
-    for page in [*sorted(folder.rglob("*.html")), *sorted(folder.rglob("*.js"))]:
-        rel, text = page.relative_to(folder).as_posix(), page.read_text(encoding="utf-8")
-        bad += [f"{rel}: {name} without its version" for name in sorted(set(plain.findall(text)))]
+    texts = {}
+    for page in sorted(p for p in folder.rglob("*") if p.is_file() and p.suffix in {".html", *SCRIPTS}):
+        try:
+            texts[page] = page.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            return [f"{page.relative_to(folder).as_posix()}: not UTF-8 text"]
+    bad = policy_problems(texts[index])
+    kept = "|".join(re.escape(p.name) for p in folder.rglob("*") if p.is_file() and p.suffix in ASSETS) or "(?!)"
+    named = re.compile(rf"""["'`](?:\./)?({kept})(\?[^"'`#]*)?["'`]""")
+    for page, text in texts.items():
+        rel = page.relative_to(folder).as_posix()
+        bad += [f"{rel}: {name} {'with the wrong version ' + query if query else 'without its version'}"
+                for name, query in sorted(set(named.findall(text))) if query != f"?v={commit[:12]}"]
         if page.suffix != ".html":
+            bad += [f"{rel}: {why}" for m in JS_REF.finditer(text) if (why := astray(m.group(1), m.group(3), page, folder))]
             continue
         bad += [f"{rel}: a script in the page itself" for tag in SCRIPT.findall(text) if "src=" not in tag.lower()]
         for link in LINK.findall(text):
@@ -201,9 +213,50 @@ def problems_of(folder: Path, commit: str) -> list[str]:
                 bad.append(f"{rel}: link to {link}")
             elif ":" not in link and not (page.parent / link).exists():
                 bad.append(f"{rel}: no file {link}")
-    if f'"app.js?v={commit[:12]}"' not in index.read_text(encoding="utf-8"):
+    if f'"app.js?v={commit[:12]}"' not in texts[index]:
         bad.append(f"index.html does not load app.js of commit {commit[:12]}")
     return bad
+
+
+def astray(prefix: str, path: str, script: Path, folder: Path) -> str:
+    """Why a name in a SCRIPT (a match of JS_REF) leads to no file of the page, or ""."""
+    if not path.startswith(("./", "../")):
+        return ""
+    target = (script.parent / path).resolve()
+    if not target.is_relative_to(folder.resolve()):
+        return f"{path} is outside the page"
+    return f"no file {path}" if prefix.lstrip().startswith(("from", "import")) and not target.is_file() else ""
+
+
+def rehearse(folder: Path, tool: str, commit: str) -> list[str]:
+    """What would stop the build of the site with the page in FOLDER: a small site with this one tool goes through the
+    steps that change the page (build.sh) and the checks after them, up to the folder that is uploaded."""
+    with tempfile.TemporaryDirectory() as t:
+        site = Path(t) / "site"
+        shutil.copytree(folder, site / tool)
+        (site / tool / SOURCE).write_text(json.dumps({"commit": commit}), encoding="utf-8")
+        (site / "index.html").write_text(sl.page("Labs", "", commit, depth=0), encoding="utf-8")
+        for entry in topbar.web_tools():  # the menu leads to these folders
+            if not entry.id.startswith("https://"):
+                (site / entry.id).mkdir(parents=True, exist_ok=True)
+        topbar.inject_site(site)
+        Versions(site).apply()
+        bad = problems_of(site / tool, commit) + topbar.problems(site) + Versions(site).problems()
+        if not bad:
+            pages.stage(site, Path(t) / "pages")
+        return bad
+
+
+def refused(file: Path, tool: str, commit: str) -> str:
+    """Why the page in FILE cannot be served, or "". Whatever goes wrong while it is looked at is a fault of this
+    file and never the end of the search, so every exception counts, also one that nobody thought of."""
+    with tempfile.TemporaryDirectory() as t:
+        folder = Path(t) / tool
+        try:
+            unpack(file, folder)
+            return "; ".join(problems_of(folder, commit) or rehearse(folder, tool, commit))
+        except Exception as e:  # noqa: BLE001
+            return f"{type(e).__name__}: {e}"
 
 
 def place(out: Path, tool: str, repo: str, page: Page) -> None:
@@ -231,6 +284,8 @@ def take(out: Path, local: dict[str, Path], allow_stand_in: bool, ask: Gh = gh, 
                     if not m:
                         raise SystemExit(f"tool_pages: {text}: the name must hold the commit of the page")
                     page = Page(local[tool], m.group(0), hashlib.sha256(local[tool].read_bytes()).hexdigest(), "")
+                    if bad := refused(page.file, tool, page.commit):
+                        raise ToolPageError(f"{text}: {bad}")
                 else:
                     page = newest(tool, repo, Path(t), ask, sleep)
                 place(out, tool, repo, page)
