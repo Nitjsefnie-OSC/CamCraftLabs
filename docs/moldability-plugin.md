@@ -46,8 +46,8 @@ parts, with the results: [moldability-moldcraft.md](moldability-moldcraft.md).
     `src/steps/make.rs`: the wall, then the draft, then the corners). After a fix the status counts
     places: "Fixed. Places to consider: 3 → 1".
   - **All**: **Fix draft**, **Round corners** and **Export report**, the score and the details, the
-    findings and the hints. A click on any row of a finding (entry `show`) selects and frames its
-    faces.
+    findings, the hints and the advice for the pour. A click on any row of a finding (entry `show`)
+    selects and frames its faces.
   - **Make mold**: the button, what it does, and what is missing for it.
 
   The panel of the last check is kept in the approved folder (`moldability-panel.json`,
@@ -72,6 +72,12 @@ parts, with the results: [moldability-moldcraft.md](moldability-moldcraft.md).
   count the hints, and the `check` reply has them under `hints` (with `source`). The panel takes
   the suggested gate, or the gate points of the dialog (`gate_at`); show and load faces are options
   of the command-line tool and MCP.
+- Under the hints, the table **Before you pour** (bind `/pour`, CamCraftLabs#1406) has the advice for
+  a first pour in a sand mold or a metal mold (see [mold.md](mold.md)), the safety lines first. A
+  click on a line (`show` with a row id `pour|<step>|<row>`) opens its reason and sources, a second
+  click closes it; one step is open at a time and no face is selected. The `check` reply has the
+  steps under `pour`, with the whole address of each source. Any other process has one line that
+  says so, and no `pour` in the reply.
 - **Make mold** (entry `make-mold`, a job; CamCraftLabs#576) runs the plan of
   [`mold make`](mold.md) (`mold::make::make`, the same function the CLI calls) on a design of one
   body with the saved settings and the injection machine chosen in the dialog (`machine`, section

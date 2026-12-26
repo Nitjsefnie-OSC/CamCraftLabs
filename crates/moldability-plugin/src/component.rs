@@ -249,6 +249,10 @@ fn show(params: &Value) -> Result<Value, PluginError> {
     if crate::report::is_info_row(row) {
         return Ok(json!({ "selected": null, "info_row": row }));
     }
+    // A line of the advice for the pour opens or closes (pour.rs).
+    if let Some(k) = crate::pour::step(row) {
+        return step::pour(k);
+    }
     // Rows of another shape may name other faces: nothing is selected.
     let last = last_check()?;
     let (now, shape) = (token()?, fingerprint());

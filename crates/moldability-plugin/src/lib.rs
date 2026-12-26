@@ -35,6 +35,7 @@ pub mod memory;
 pub mod mesh_size;
 pub mod options;
 pub mod pick;
+pub mod pour;
 pub mod reply;
 pub mod report;
 pub mod stale;
@@ -172,6 +173,10 @@ pub fn check_brep(
     let mut reply = report::reply(&check, &rows, brep.faces.len(), named);
     reply["hints"] = hints::reply(&check, &hint_rows);
     let mut panel = report::panel(&check, &rows, bodies, brep.faces.len());
+    panel.pour = pour::Shown::of(&check.process)?;
+    if let Some(advice) = &panel.pour.advice {
+        reply["pour"] = serde_json::json!(advice);
+    }
     panel.hints = hints::hint_rows(&check, &hint_rows);
     let names: Vec<Vec<String>> = rows.iter().map(|r| r.faces.clone()).collect();
     let report = mold::shop::report(&check, &names).to_markdown();

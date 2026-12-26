@@ -109,6 +109,7 @@ mod partial;
 pub mod parting;
 pub mod picture;
 mod picture_size;
+pub mod pour;
 pub mod press;
 mod rect;
 mod refine;

@@ -140,7 +140,7 @@ fn the_summary_and_findings_are_whole_sentences_with_no_empty_row() {
     for name in ["undercut", "draft", "boss", "clean"] {
         let bodies = ["Box".to_string()];
         let c = check(&part(name), &mold::Settings::default(), &bodies, &[]).expect("check");
-        for bind in ["summary", "step", "rating", "findings", "hints"] {
+        for bind in ["summary", "step", "rating", "findings", "hints", "pour"] {
             for (_, t) in table(&c.cells(), bind).values() {
                 assert!(!t.trim().is_empty(), "{name} {bind}: empty row");
                 assert!(!t.ends_with("..."), "{name} {bind}: {t}");
@@ -222,6 +222,7 @@ fn the_declarations_bind_the_tables_the_cells_fill() {
             "/rating",
             "/findings",
             "/hints",
+            "/pour",
             "/mold"
         ]
     );

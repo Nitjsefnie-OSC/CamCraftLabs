@@ -10,7 +10,7 @@
 use crate::cast::Feeder;
 use crate::topo::closest_on_triangle;
 use crate::voxels::{Grid, Item, offsets};
-use machinability::geom::{Mesh, V, len, scale, sub};
+use machinability::geom::{Mesh, V, add, dot, len, scale, sub};
 use std::collections::BinaryHeap;
 
 /// The least reading of the narrowest place, in voxels, for a way that is told: it stands for
@@ -118,10 +118,28 @@ fn through(g: &Grid, start: usize, end: usize, least: f64) -> Option<Vec<usize>>
     Some(out)
 }
 
+/// The free top straight above `heart`, when the metal keeps the thick place's `section` all the
+/// way up to it, such as the top of a boss: a feeder can stand there, whatever the rest of the part
+/// is like (CamCraftLabs#1424). Measured on the mesh at `STEPS` places, so it needs no voxels.
+fn own_top(mesh: &Mesh, (heart, section): (V, f64), pull: V) -> Option<V> {
+    const STEPS: u32 = 8;
+    let (up, i) = mesh.hit(heart, pull)?;
+    let top = add(heart, scale(pull, up));
+    let looks_up = dot(mesh.tris.get(i)?.n, pull) >= 0.99;
+    if !looks_up || mesh.blocked(add(top, scale(pull, 1e-3)), pull) {
+        return None;
+    }
+    let keeps = |k: u32| {
+        let p = add(heart, scale(pull, up * f64::from(k) / f64::from(STEPS)));
+        across(mesh, p).is_some_and(|thick| thick >= SAME * section)
+    };
+    (0..STEPS).all(keeps).then_some(top)
+}
+
 /// The best way from `heart`, a point in the middle of a thick place of `section` mm, to one of
 /// `feeders`. None when no way is found, when the voxels are too coarse to find it, or when it is
 /// only a little thinner than the thick place.
-pub fn way(
+fn searched(
     (g, mesh): (&Grid, &Mesh),
     (heart, section): (V, f64),
     feeders: &[Feeder],
@@ -160,4 +178,15 @@ pub fn way(
         return None;
     };
     Some(Way { feeder, neck })
+}
+
+/// The best way from `heart` to one of `feeders`. When a thin place cuts that one off, but the thick
+/// place's own metal goes up to a free top, the way to that top.
+pub fn way(on: (&Grid, &Mesh), thick: (V, f64), feeders: &[Feeder], pull: V) -> Option<Way> {
+    let found = searched(on, thick, feeders, pull)?;
+    if found.neck.is_none() {
+        return Some(found);
+    }
+    let own = own_top(on.1, thick, pull).map(|feeder| Way { feeder, neck: None });
+    Some(own.unwrap_or(found))
 }

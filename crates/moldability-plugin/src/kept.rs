@@ -28,6 +28,9 @@ pub struct Kept {
     /// The rows of the findings and of the hints: (row id, text).
     pub findings: Vec<(String, String)>,
     pub hints: Vec<(String, String)>,
+    /// The advice for the pour, under the hints (pour.rs).
+    #[serde(default)]
+    pub pour: crate::pour::Shown,
     /// What the tab Make mold says.
     pub mold: Vec<String>,
     /// Why **Make mold** made none, when that is too long for the status rows.
@@ -55,6 +58,7 @@ impl Kept {
         out.extend(panel::text_rows(DETAILS, &details));
         out.extend(panel::list_rows("findings", &self.findings));
         out.extend(panel::list_rows(crate::hints::BIND, &self.hints));
+        out.extend(panel::list_rows(crate::pour::BIND, &self.pour.rows()));
         let mold: Vec<String> = self.mold_told.iter().chain(&self.mold).cloned().collect();
         out.extend(panel::text_rows(MOLD, &mold));
         out

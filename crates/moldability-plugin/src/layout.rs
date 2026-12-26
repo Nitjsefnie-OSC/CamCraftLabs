@@ -1,6 +1,6 @@
 //! The panel's widgets (CamCraftLabs#571, #1386): at the top the check, the answer and the status;
-//! under them the tabs Fix (one step at a time), All (the score, the findings and the hints with
-//! their buttons) and Make mold, as `runtime.ui` in plugin.json and `ui-provider.describe` give
+//! under them the tabs Fix (one step at a time), All (the score, the findings, the hints and the
+//! advice for the pour, with their buttons) and Make mold, as `runtime.ui` in plugin.json and `ui-provider.describe` give
 //! them. The widgets and the declarations are the `plugin-panel` crate's (CamCraftLabs#575).
 //! Provenance: our own layout against SolidCraft's panel widgets (Apache-2.0), v0.60.2.
 
@@ -33,20 +33,20 @@ pub const MOLD_BUTTONS: [(&str, &str); 1] = [("make-mold", "button.make-mold")];
 /// SolidCraft calls `describe` before the `design.changed` listener too, and building it
 /// through JSON costs too much of the listener's fixed fuel (CamCraftLabs#384). Each label is a
 /// text id; the declarations look it up (text.rs).
-pub const LAYOUT: [Widget; 16] = [
+pub const LAYOUT: [Widget; 17] = [
     Widget::Group(&[1, 2, 3]),
     Widget::Toolbar(&TOP_BUTTONS),
     panel::table("/summary", "panel.summary"),
     Widget::Tabs(&[
         ("panel.tab.fix", 4),
         ("panel.tab.all", 8),
-        ("button.make-mold", 13),
+        ("button.make-mold", 14),
     ]),
     Widget::Group(&[5, 6, 7]),
     panel::table("/step", "panel.step"),
     Widget::Toolbar(&STEP_FIX),
     Widget::Toolbar(&STEP_BUTTONS),
-    Widget::Group(&[9, 10, 11, 12]),
+    Widget::Group(&[9, 10, 11, 12, 13]),
     Widget::Toolbar(&PART_BUTTONS),
     panel::table("/rating", "panel.rating"),
     Widget::Table {
@@ -59,7 +59,12 @@ pub const LAYOUT: [Widget; 16] = [
         label: "panel.hints",
         on_select: Some("show"),
     },
-    Widget::Group(&[14, 15]),
+    Widget::Table {
+        bind: "/pour",
+        label: "panel.pour",
+        on_select: Some("show"),
+    },
+    Widget::Group(&[15, 16]),
     Widget::Toolbar(&MOLD_BUTTONS),
     panel::table("/mold", "panel.mold"),
 ];
