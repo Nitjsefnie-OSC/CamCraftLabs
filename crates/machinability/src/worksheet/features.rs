@@ -3,6 +3,7 @@
 //! Provenance: our own geometry on the B-rep faces, the hole groups and the piece that comes free.
 
 use super::depth;
+use super::necks;
 use super::places::Share;
 use super::route::{ALIGN, Clamp, Kind};
 use super::steps::BELOW;
@@ -209,8 +210,16 @@ fn level<'a>(faces: impl Iterator<Item = &'a Face>, d: V) -> f64 {
 }
 
 /// The narrowest places of the part for an end mill, in mm: twice each inside corner, the widths
-/// of the pockets, slots and slits, and the milled holes.
-pub fn narrow(brep: &Brep, floors: &[f64], clamps: &[Clamp], all: &[Features]) -> Vec<f64> {
+/// of the pockets, slots and slits, the necks between the walls round each floor, and the milled
+/// holes. The probes on a floor can all miss a short neck between two rooms; its walls cannot
+/// (CamCraftLabs#1420), so the neck is measured like the rest.
+pub fn narrow(
+    brep: &Brep,
+    mesh: &Mesh,
+    floors: &[f64],
+    clamps: &[Clamp],
+    all: &[Features],
+) -> Vec<f64> {
     let upright = |g: &CylGroup| {
         clamps.iter().any(|c| {
             let own = g.faces.iter().any(|f| c.setup.faces.contains(f));
@@ -220,9 +229,16 @@ pub fn narrow(brep: &Brep, floors: &[f64], clamps: &[Clamp], all: &[Features]) -
     let corners = cyl::groups(brep).into_iter();
     let corners = corners.filter(|g| !g.is_hole() && upright(g));
     let holes = all.iter().flat_map(|f| &f.holes).filter(|h| h.milled);
+    let neck = clamps.iter().zip(all).flat_map(|(c, f)| {
+        let up = c.setup.direction;
+        f.floors
+            .iter()
+            .map(move |(face, _)| necks::least(brep, mesh, *face, up))
+    });
     corners
         .map(|g| 2.0 * g.radius)
         .chain(floors.iter().copied())
+        .chain(neck.filter(|wide| *wide < f64::MAX))
         .chain(all.iter().flat_map(|f| f.slits.iter().copied()))
         .chain(holes.map(|h| h.diameter))
         .collect()

@@ -206,7 +206,10 @@ pub fn make(file: &str, brep: &Brep, s: &Settings, answers: &Answers) -> Result<
     let acc = access::compute(&mesh, &s);
     let floors = walls::pocket_floors(brep, &mesh, &acc, &s);
     let widths: Vec<f64> = floors.iter().map(|f| f.width).collect();
-    let mills = tools::end_mills(&table, &features::narrow(brep, &widths, &clamps, &all));
+    let mills = tools::end_mills(
+        &table,
+        &features::narrow(brep, &mesh, &widths, &clamps, &all),
+    );
     if let Ok(mills) = &mills {
         features::cut_slits(&mut all, mills);
         let part = places::Part {
