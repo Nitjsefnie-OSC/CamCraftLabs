@@ -1,18 +1,33 @@
 //! The pull axis of a part, for the repeats of MOLD-WALL-UNIFORM about it (CamCraftLabs#967).
 //! Provenance: our own geometry (the normals of a turned face meet its axis); no outside source.
 
+use crate::copies::{COPY_MM, SAME_MM};
+use machinability::brep::Brep;
 use machinability::geom::{Mesh, V, add, cross, dot, len, scale, sub, unit};
 use std::collections::BTreeMap;
+use std::f64::consts::TAU;
 
 /// A face turns about an axis when its normals pass the axis within this share of its radius (our
 /// own choice: the flats of a meshed face do not pass it exactly).
 const TURNED_SHARE: f64 = 0.1;
+/// How far (mm) the centre of a ring may be from the middle of the surface and still be the same
+/// axis, better placed (our own choice: a ring is matched within `copies::COPY_MM`, so its centre
+/// lies within a few of those of the middle; CamCraftLabs#1342).
+const STEADY_MM: f64 = 1.0;
+/// Two rings with their centres within this many mm turn about the same axis (our own choice: far
+/// under the 0.1 mm at which a moved axis gave more rows, and over the rounding of a file).
+const AGREE_MM: f64 = 0.01;
+/// Two surfaces that differ by less than this share are the same (rounding only).
+const SAME_PART: f64 = 1e-6;
 
 /// A point on the axis, the pull, and two directions across it.
+#[derive(Debug)]
 pub(crate) struct Axis {
     at: V,
     pull: V,
     across: (V, V),
+    /// False when the axis is the middle of the surface, without a round face to place it.
+    turned: bool,
 }
 
 /// Sums over the triangles of one face, weighted by area, seen along the pull: of the lines along
@@ -60,6 +75,34 @@ impl Turned {
     }
 }
 
+/// The ring of faces that a face repeats in about the pull, as a place for the axis.
+struct Ring {
+    /// The point about which the middles of the faces turn into one another.
+    centre: V,
+    /// How far (mm) the centre is from the axis the ring was found about.
+    off: f64,
+    /// The most (mm) a middle is from its even turn about the centre.
+    worst: f64,
+}
+
+impl Ring {
+    /// True when this ring places the axis better than `other`, each with the surface that turns
+    /// about its centre: more surface is better, so a small post beside the axis does not count for
+    /// more than the arms, however many sides it has, and one ring that is a little off does not
+    /// count for more than the others together. Of two with the same surface, the one that turns
+    /// better, and then the one nearer to the axis it was found about: the order of the faces in
+    /// the file does not choose.
+    fn before(&self, surface: f64, (other, most): (&Ring, f64)) -> bool {
+        if (surface - most).abs() > SAME_PART * most {
+            return surface > most;
+        }
+        if (self.worst - other.worst).abs() > SAME_MM {
+            return self.worst < other.worst;
+        }
+        self.off < other.off - SAME_MM
+    }
+}
+
 impl Axis {
     /// The axis comes from the part, so it moves and turns with it: the axis of the largest face
     /// that turns about the pull and goes round the middle of the surface, or else that middle.
@@ -102,7 +145,80 @@ impl Axis {
             at: add(middle, add(scale(e1, at[0]), scale(e2, at[1]))),
             pull,
             across: (e1, e2),
+            turned: most > 0.0,
         }
+    }
+
+    /// The axis every row of the wall rule serves (CamCraftLabs#1342). The middle of the surface
+    /// moves when one arm is low, and the step of another arm then stands on the ramp of this one
+    /// turned about it, so `copies::place` reads the copies as differing. The middles of the faces
+    /// that repeat about the axis put it where the repeats are: the centre of a ring of them, when
+    /// the ring turns about it within `copies::COPY_MM` and the centre lies within `STEADY_MM` of
+    /// the middle. Of such centres, the one that the most surface turns about is the axis
+    /// (`Ring::before`). A round face already places the axis, so this leaves it alone.
+    pub(crate) fn steady(self, brep: &Brep, mesh: &Mesh) -> Axis {
+        if self.turned {
+            return self;
+        }
+        let middles = crate::copies::middles(brep, mesh);
+        let copies = crate::copies::copies(brep, mesh, &self);
+        // The ring of each face that has one, with the surface of that face.
+        let fits = |r: &Ring| r.worst <= COPY_MM && r.off <= STEADY_MM;
+        let rings = copies.iter().zip(&middles).filter_map(|(faces, m)| {
+            let ring = self.ring(&middles, faces.as_ref()?)?;
+            fits(&ring).then_some((ring, m.1))
+        });
+        let rings: Vec<(Ring, f64)> = rings.collect();
+        let mut best: Option<(&Ring, f64)> = None;
+        for (ring, _) in &rings {
+            let with = rings
+                .iter()
+                .filter(|(r, _)| len(sub(r.centre, ring.centre)) <= AGREE_MM);
+            let surface = with.map(|(_, area)| area).sum();
+            if best.is_none_or(|b| ring.before(surface, b)) {
+                best = Some((ring, surface));
+            }
+        }
+        match best {
+            Some((ring, _)) => Axis {
+                at: ring.centre,
+                ..self
+            },
+            None => self,
+        }
+    }
+
+    /// The centre c and the first middle p about it for which the middles m_k of `faces`, seen
+    /// across the pull, are best (least squares) c + R^k p, with R the even turn of the ring. The
+    /// even turns of p add up to nothing, so c is the mean of the middles and p the mean of the
+    /// middles turned back: every face counts the same, and it does not matter which comes first.
+    fn ring(&self, middles: &[(V, f64)], faces: &[usize]) -> Option<Ring> {
+        let n = faces.len();
+        if n < 3 {
+            return None;
+        }
+        let (e1, e2) = self.across;
+        let seen = |f: usize| {
+            let v = sub(middles[f].0, self.at);
+            [dot(v, e1), dot(v, e2)]
+        };
+        let at: Vec<[f64; 2]> = faces.iter().map(|&f| seen(f)).collect();
+        let mean = |i: usize| at.iter().map(|m| m[i]).sum::<f64>() / n as f64;
+        let c = [mean(0), mean(1)];
+        let back = |(k, m): (usize, &[f64; 2])| {
+            let (sin, cos) = (TAU * k as f64 / n as f64).sin_cos();
+            let (x, y) = (m[0] - c[0], m[1] - c[1]);
+            [x * cos + y * sin, y * cos - x * sin]
+        };
+        let back: Vec<[f64; 2]> = at.iter().enumerate().map(back).collect();
+        let first = |i: usize| back.iter().map(|m| m[i]).sum::<f64>() / n as f64;
+        let p = [first(0), first(1)];
+        let miss = back.iter().map(|m| (m[0] - p[0]).hypot(m[1] - p[1]));
+        Some(Ring {
+            centre: add(self.at, add(scale(e1, c[0]), scale(e2, c[1]))),
+            off: c[0].hypot(c[1]),
+            worst: miss.fold(0.0, f64::max),
+        })
     }
 
     /// A place about the axis: (distance from the axis, height along it, angle around it).
@@ -130,82 +246,5 @@ impl Axis {
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-    use machinability::geom::Tri;
-
-    /// A face through the points of a quad.
-    fn quad(face: usize, q: [V; 4]) -> [Tri; 2] {
-        let tri = |a: V, b: V, c: V| {
-            let n = cross(sub(b, a), sub(c, a));
-            let area = len(n) / 2.0;
-            Tri {
-                a,
-                b,
-                c,
-                n: unit(n),
-                face,
-                area,
-            }
-        };
-        [tri(q[0], q[1], q[2]), tri(q[0], q[2], q[3])]
-    }
-
-    /// A tube wall about `c` from z 0 to 40, tapered, in 48 flats, as face `face`.
-    fn wall(face: usize, c: [f64; 2], r: f64) -> Vec<Tri> {
-        let at = |k: usize, r: f64, z: f64| {
-            let (s, x) = (k as f64 * std::f64::consts::TAU / 48.0).sin_cos();
-            [c[0] + r * x, c[1] + r * s, z]
-        };
-        let flat = |k| {
-            [
-                at(k, r, 0.0),
-                at(k + 1, r, 0.0),
-                at(k + 1, r + 2.0, 40.0),
-                at(k, r + 2.0, 40.0),
-            ]
-        };
-        (0..48).flat_map(|k| quad(face, flat(k))).collect()
-    }
-
-    fn axis(tris: Vec<Tri>) -> V {
-        let mesh = Mesh {
-            tris,
-            ..Mesh::default()
-        };
-        Axis::of(&mesh, [0.0, 0.0, 1.0]).at
-    }
-
-    #[test]
-    fn a_handle_and_a_small_boss_do_not_move_the_axis_of_a_cup() {
-        let mut tris = wall(0, [5.0, -3.0], 25.0);
-        tris.extend(wall(1, [15.0, 0.0], 3.0));
-        let handle = [
-            [28.0, 0.0, 5.0],
-            [60.0, 0.0, 5.0],
-            [60.0, 0.0, 35.0],
-            [28.0, 0.0, 35.0],
-        ];
-        tris.extend(quad(2, handle));
-        let at = axis(tris);
-        assert!(
-            (at[0] - 5.0).abs() < 1e-6 && (at[1] + 3.0).abs() < 1e-6,
-            "{at:?}"
-        );
-    }
-
-    #[test]
-    fn without_a_turned_face_round_it_the_axis_is_the_middle_of_the_surface() {
-        let plate = [
-            [0.0, 0.0, 0.0],
-            [40.0, 0.0, 0.0],
-            [40.0, 20.0, 0.0],
-            [0.0, 20.0, 0.0],
-        ];
-        let at = axis(quad(0, plate).to_vec());
-        assert!(
-            (at[0] - 20.0).abs() < 1e-9 && (at[1] - 10.0).abs() < 1e-9,
-            "{at:?}"
-        );
-    }
-}
+#[path = "axis_tests.rs"]
+mod tests;
