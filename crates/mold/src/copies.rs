@@ -146,15 +146,14 @@ pub(crate) fn wall_tol(step: &Step) -> f64 {
     WALL_TOL_MM + CHANGE_PART * step.2
 }
 
-/// The step at the `k`-th of the `n` even turns: both ends on the same walls as at the first
-/// turn, and the change measured there over the tolerance (CamCraftLabs#1061: a place counts only
-/// when a step over the tolerance is measured there).
-fn place(
+/// The rays at the two ends of the step at the `k`-th of the `n` even turns, when both ends stand on
+/// the same walls as at the first turn.
+fn rays(
     (mesh, axis, field, copies): (&Mesh, &Axis, &Field, &Copies),
     step: &Step,
     k: usize,
     n: usize,
-) -> Place {
+) -> Option<[f64; 2]> {
     let tol = wall_tol(step);
     let angle = TAU * k as f64 / n as f64;
     let walls = [field.wall(step.0), field.wall(step.1)];
@@ -167,19 +166,34 @@ fn place(
             copy(copies, sm.face, k, n),
         )
     });
-    // Both ends stand on the same walls as at the first turn ...
     let same = there
         .iter()
         .zip(&walls)
         .all(|(t, w)| matches!((t, w), (Some(t), Some(w)) if (t - w).abs() <= tol));
-    if !same {
-        return Place::Differs;
+    same.then_some([there[0]?, there[1]?])
+}
+
+/// The step at the `k`-th of the `n` even turns: both ends on the same walls as at the first
+/// turn, and the change measured there over the tolerance (CamCraftLabs#1061: a place counts only
+/// when a step over the tolerance is measured there).
+fn place(part: (&Mesh, &Axis, &Field, &Copies), step: &Step, k: usize, n: usize) -> Place {
+    match rays(part, step, k, n) {
+        Some([a, b]) if (a - b).abs() > tolerance(a.min(b)) => Place::Step([a, b]),
+        Some(_) => Place::Under,
+        None => Place::Differs,
     }
-    // ... and the step measured at this place is over the tolerance.
-    match (there[0], there[1]) {
-        (Some(a), Some(b)) if (a - b).abs() > tolerance(a.min(b)) => Place::Step([a, b]),
-        _ => Place::Under,
-    }
+}
+
+/// True when the step is on every copy but for rounding: on the same walls at every one of the `n`
+/// turns, and nowhere under the tolerance by more than `tie` mm (CamCraftLabs#1352).
+pub(crate) fn all_but_ties(
+    part: (&Mesh, &Axis, &Field, &Copies),
+    step: &Step,
+    n: usize,
+    tie: f64,
+) -> bool {
+    let over = |[a, b]: [f64; 2]| (a - b).abs() > tolerance(a.min(b)) - tie;
+    (1..n).all(|k| rays(part, step, k, n).is_some_and(over))
 }
 
 /// How the step stands on all the copies of `n` turns: `Differs` when the copies differ at any
@@ -298,12 +312,16 @@ pub(crate) fn row_places(
     n: usize,
     reach: f64,
 ) -> (usize, (f64, f64)) {
+    let shown = steps.get(row.1).map_or(0.0, |s| change_of(part.2, s));
     let found = claims(part, steps, row, n, reach);
-    found.map_or((0, (0.0, 0.0)), |(_, turns, range)| (turns.len(), range))
+    found.map_or((0, (0.0, 0.0)), |(_, places, (lo, hi))| {
+        (places.len(), (lo.min(shown), hi.max(shown)))
+    })
 }
 
-/// What a row claims: the step it is measured with, the turns from there, and the range.
-type Claims<'a> = (&'a Step, Vec<usize>, (f64, f64));
+/// What a row claims: the step it is measured with, its places as turns from there with the walls of
+/// each, and the least and the greatest change at them.
+type Claims<'a> = (&'a Step, Vec<At>, (f64, f64));
 
 /// The places of `row_places`, as turns of the step that is measured at the most of them.
 pub(crate) fn claims<'a>(
@@ -356,10 +374,12 @@ pub(crate) fn claims<'a>(
     let mut places: Vec<At> = others.collect();
     places.extend(&walls);
     let at = |&(k, walls): &At| largest_at(part.2, walls, found(k), largest);
-    let range = places.iter().map(at).fold((largest, largest), |r, c| {
-        (f64::min(r.0, c), f64::max(r.1, c))
-    });
-    Some((step, places.iter().map(|p| p.0).collect(), range))
+    let own = change(step);
+    let range = places
+        .iter()
+        .map(at)
+        .fold((own, own), |r, c| (f64::min(r.0, c), f64::max(r.1, c)));
+    Some((step, places, range))
 }
 
 #[cfg(test)]

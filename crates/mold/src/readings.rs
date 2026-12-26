@@ -5,9 +5,10 @@
 
 use crate::refine::Step;
 use crate::sample::Field;
-use std::collections::BTreeSet;
+use machinability::geom::{Mesh, V, dot};
+use std::collections::BTreeMap;
 
-/// A ray meets the other side squarely when the cosine of the angle is within this of 1 (rounding).
+/// Two directions are the same when the cosine of the angle is within this of 1 (rounding only).
 const SQUARE: f64 = 1e-9;
 
 /// Two steps are at the same part of the wall when their walls share more than this part of the smaller
@@ -16,24 +17,38 @@ const SQUARE: f64 = 1e-9;
 /// one ends where the other starts; on arms that differ they were seen to share 38 %.
 const PART_SHARE: f64 = 0.4;
 
-/// The faces with a sample whose ray meets a surface that is parallel to the face, from the face and
-/// the `Field::facing` of each sample: no ramps.
-pub(crate) fn level(samples: impl Iterator<Item = (usize, f64)>) -> BTreeSet<usize> {
-    let level = samples.filter(|(_, facing)| *facing <= SQUARE - 1.0);
-    level.map(|(face, _)| face).collect()
+/// The flat faces of the part, each with true when one of the `samples`, as its face and its
+/// `Field::facing`, meets a surface that is parallel to the face (`Field::flat`).
+pub(crate) fn flat(
+    mesh: &Mesh,
+    samples: impl Iterator<Item = (usize, f64)>,
+) -> BTreeMap<usize, bool> {
+    let mut normals: BTreeMap<usize, Option<V>> = BTreeMap::new();
+    for t in &mesh.tris {
+        let normal = normals.entry(t.face).or_insert(Some(t.n));
+        *normal = normal.filter(|n| dot(*n, t.n) >= 1.0 - SQUARE);
+    }
+    let flat = normals.into_iter().filter(|(_, n)| n.is_some());
+    let mut flat: BTreeMap<usize, bool> = flat.map(|(face, _)| (face, false)).collect();
+    for (face, facing) in samples {
+        if let Some(level) = flat.get_mut(&face) {
+            *level |= facing <= SQUARE - 1.0;
+        }
+    }
+    flat
 }
 
 /// The part of the ray of sample `i` that is the wall there (CamCraftLabs#1098): all of it, but less on
-/// a ramp over a flat face. The ray runs along the ramp's normal, so it is longer than the wall: two
+/// a flat ramp over a flat face. The ray runs along the ramp's normal, so it is longer than the wall: two
 /// samples of a 45 degree ramp show 1.4 times the change between them, which can be over the height of
 /// the step. The distance from the flat face is the ray's times the cosine of the slope. A sample of
 /// the flat face under a ramp reads the true wall, and a part whose walls all curve or taper has no
 /// flat face to measure from.
 fn square(field: &Field, i: usize) -> f64 {
-    let slope = field.facing[i].abs();
-    let on_level = field.ray[i].is_some_and(|(_, face)| field.level.contains(&face));
-    if on_level && slope < 1.0 - SQUARE {
-        slope
+    let level = |face: usize| field.flat.get(&face).copied();
+    let over = field.ray[i].and_then(|(_, face)| level(face));
+    if level(field.samples[i].face) == Some(false) && over == Some(true) {
+        field.facing[i].abs()
     } else {
         1.0
     }

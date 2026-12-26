@@ -6,7 +6,7 @@
 
 use crate::topo::closest_on_triangle;
 use machinability::geom::{Mesh, Sample, Tri, V, add, dot, len, sample_surface, scale, sub};
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 /// At most about this many samples; a large part gets a wider spacing.
 pub const MAX_SAMPLES: f64 = 6000.0;
@@ -28,8 +28,9 @@ pub struct Field {
     pub back: Vec<V>,
     /// Diameter of the largest inside ball that touches the surface at the sample.
     pub ball: Vec<f64>,
-    /// The faces that a sample measures squarely: no ramps. Only MOLD-WALL-UNIFORM reads it.
-    pub level: BTreeSet<usize>,
+    /// The flat faces, each with true when the ray of a sample of it meets a surface parallel to it.
+    /// The others are ramps. Only MOLD-WALL-UNIFORM reads it.
+    pub flat: BTreeMap<usize, bool>,
     pub spacing: f64,
 }
 
@@ -93,7 +94,7 @@ impl Field {
             .map(|(sm, n)| dot(sm.n, *n))
             .collect();
         let faces = samples.iter().map(|sm| sm.face);
-        let level = crate::readings::level(faces.zip(facing.iter().copied()));
+        let flat = crate::readings::flat(mesh, faces.zip(facing.iter().copied()));
         let ball = samples
             .iter()
             .zip(&ray)
@@ -108,7 +109,7 @@ impl Field {
             facing,
             back,
             ball,
-            level,
+            flat,
             spacing,
         }
     }

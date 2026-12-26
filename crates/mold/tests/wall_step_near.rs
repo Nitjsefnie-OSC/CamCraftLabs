@@ -209,7 +209,7 @@ fn sweep() {
         parts.push((1 + usize::from(two), format!("random {k}"), part, arms));
     }
     // Every eighth part to a thread, so that each has parts of all kinds.
-    let lines: Vec<Vec<([usize; 6], Vec<Row>)>> =std::thread::scope(|s| {
+    let lines: Vec<Vec<([usize; 6], Vec<Row>)>> = std::thread::scope(|s| {
         let parts = &parts;
         let job = |t: usize| {
             let own = parts.iter().skip(t).step_by(8);

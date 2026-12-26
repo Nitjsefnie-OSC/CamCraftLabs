@@ -40,7 +40,7 @@ fn fine_field(mesh: &Mesh) -> Field {
         back,
         facing,
         ball,
-        level: Default::default(),
+        flat: Default::default(),
         spacing,
     }
 }
