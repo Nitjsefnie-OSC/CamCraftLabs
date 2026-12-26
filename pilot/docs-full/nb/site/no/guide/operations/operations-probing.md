@@ -1,6 +1,6 @@
 +++
 title = "Probing"
-description = "Operasjonen for touch-probe: hva den finner, innstillingene og standardverdiene, hva den skriver inn i programmet, og sikringene rundt målestiften."
+description = "Operasjonen Probe (touch-probe): hva den finner, innstillingene og standardverdiene, hva den skriver inn i programmet, og sikringene rundt målestiften."
 weight = 3
 aliases = ["guide/operations-probing/"]
 +++
@@ -17,7 +17,7 @@ Lengder er i mm (tommer i et tommedokument), matehastigheter i mm/min (in/min).
 
 Blått viser bevegelsen i operasjonen; stiplet oransje viser tilkjøring og retur; grått viser arbeidsstykket. Disse skissene er ikke genererte NC-baner og har ingen målestokk.
 
-## Touch-probe
+## Probe (touch-probe)
 
 <!-- catalog:examples:start -->
 **Eksempeltilfeller**
@@ -42,17 +42,17 @@ Det som touch-proben ikke kan berøre på en pålitelig måte, avvises: "the pic
 
 | Fane | Innstilling | Standard |
 |---|---|---|
-| Geometri | Finn | Flate (Kant, Utvendig hjørne, Senter i boring, Senter i tapp, Rektangulær tapp / steg, Rektangulær lomme / not) |
-| Geometri | Berør mot | -Z (et hjørne: berøringsretninger i X og Y, +Y for Y) |
-| Geometri | Radius (boring / tapp) | 10 |
-| Geometri | Lengde i X / Bredde i Y (rektangel) | 0 / 0 (0 hopper over den aksen) |
-| Geometri | Forventet kontakt X / Y / Z | 0, 0, 0 (valget setter den) |
-| Høyder | Sikkerhetshøyde (trygt plan) | 25 over toppen av emnet |
-| Passeringer | Sikkerhetsavstand ved tilkjøring | 5 |
-| Passeringer | Søkeavstand for touch-probe | 1 |
-| Passeringer | Tilbaketrekking | 1 |
-| Passeringer | Dybde under kant / Innrykk fra hjørne | 3 / 5 |
-| Matehastigheter | Søkematehastighet / Målematehastighet | 300 / 30 |
+| Geometry (geometri) | Finn | Face, flate (Edge, kant; Outside corner, utvendig hjørne; Bore centre, senter i boring; Boss centre, senter i tapp; Rectangular boss / web, rektangulær tapp / steg; Rectangular pocket / slot, rektangulær lomme / not) |
+| Geometry (geometri) | Berør mot | -Z (et hjørne: berøringsretninger i X og Y, +Y for Y) |
+| Geometry (geometri) | Radius (boring / tapp) | 10 |
+| Geometry (geometri) | Lengde i X / Bredde i Y (rektangel) | 0 / 0 (0 hopper over den aksen) |
+| Geometry (geometri) | Forventet kontakt X / Y / Z | 0, 0, 0 (valget setter den) |
+| Heights (høyder) | Sikkerhetshøyde (trygt plan) | 25 over toppen av emnet |
+| Passes (passeringer) | Sikkerhetsavstand ved tilkjøring | 5 |
+| Passes (passeringer) | Søkeavstand for touch-probe | 1 |
+| Passes (passeringer) | Tilbaketrekking | 1 |
+| Passes (passeringer) | Dybde under kant / Innrykk fra hjørne | 3 / 5 |
+| Feeds (matehastigheter) | Søkematehastighet / Målematehastighet | 300 / 30 |
 | Maskin | Resultat | Sett G54 (Rapporter og stopp, Sett G54 til G59) |
 | Maskin | Toleranse | 0.5 |
 
@@ -65,8 +65,8 @@ Hver berøring er et raskt søk, en tilbaketrekking og en ny, langsom målende b
 | Parameter | Finn | Verdi |
 |---|---|---|
 | `#190`, `#191` | alle moduser | avviket for hver akse som er funnet, i rekkefølgen X, Y, Z: funnet posisjon minus forventet posisjon. En boring eller tapp gir senteravviket i X (`#190`) og i Y (`#191`) |
-| `#192` | Senter i boring, senter i tapp, et rektangel målt i X og Y | diameteravviket (eller størrelsesavviket) i X: den målte diameteren over X-berøringene minus to ganger **Radius**, eller for et rektangel den målte lengden minus **Length in X** |
-| `#193` | Senter i boring, senter i tapp, et rektangel målt i X og Y | diameteravviket (eller størrelsesavviket) i Y, det samme over Y-berøringene |
+| `#192` | Bore centre (senter i boring), Boss centre (senter i tapp), et rektangel målt i X og Y | diameteravviket (eller størrelsesavviket) i X: den målte diameteren over X-berøringene minus to ganger **Radius**, eller for et rektangel den målte lengden minus **Length in X** |
+| `#193` | Bore centre (senter i boring), Boss centre (senter i tapp), et rektangel målt i X og Y | diameteravviket (eller størrelsesavviket) i Y, det samme over Y-berøringene |
 
 Et positivt diameteravvik er en boring eller en tapp som er større enn sin nominelle størrelse. Diameteren er avstanden mellom de to motstående utløsningene pluss diameteren på målekulen (boring) eller minus den (tapp). Kulediameteren er diameteren på touch-probe-verktøyet. Diameteravviket blir bare rapportert: ingen toleranse gjelder for det, og det endrer aldri en nullpunktsforflytning. Størrelsesavviket for et rektangel er den samme verdien over de to motstående berøringene, og `DEBUG`-linjen viser `DIA ERROR` også. Et rektangel som måles med touch-probe bare i én akse (et steg eller en not), har én funnet akse: avviket er `#190` og størrelsesavviket er `#191`.
 

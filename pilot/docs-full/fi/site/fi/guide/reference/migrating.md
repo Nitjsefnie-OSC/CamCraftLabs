@@ -17,7 +17,7 @@ CamCraft lukee omia tiedostomuotojaan ja neutraaleja muotoja. Se ei lue minkää
 
 CamCraft 0.26.0 tallentaa projektimuodossa **78**. Se avaa tuetut vanhemmat projektit ja muuntaa ne latauksen yhteydessä. Vanhemmat versiot, myös 0.25.0, eivät avaa versiolla 0.26.0 tallennettua projektia. Säilytä vanhempi kopio, jos joku toinen tarvitsee vielä vanhempaa versiota. Tähän tiedostomuodon muutokseen sisältyvät jäysteenpoiston jänteen leveyden merkitys, asetusten luontijärjestys ja tallennetut työkaluvaraukset.
 
-Luo jokainen **kappaleen katkaisu** -työvaihe uudelleen ennen kuin ajat vanhemman projektin postprosessorin läpi. Leikkausura on nyt kokonaan katkaisutason tangon puoleisella puolella; aiemmin välimuistiin tallennettua rataa ei voi ajaa postprosessorin läpi ennen kuin se on luotu uudelleen.
+Generoi jokainen **kappaleen katkaisu** -työvaihe uudelleen ennen kuin ajat vanhemman projektin postprosessorin läpi. Leikkausura on nyt kokonaan katkaisutason tangon puoleisella puolella; aiemmin välimuistiin tallennettua rataa ei voi ajaa postprosessorin läpi ennen kuin se on generoitu uudelleen.
 
 Myöhemmät julkaisut muuttivat projektimuotoa uudelleen. Julkaisutiedoissa luetellaan jokainen muutos, ja vanhempi CamCraft ei avaa uudempaa projektia.
 
@@ -142,7 +142,7 @@ Suorita se komennolla `python convert.py tools.csv shop.camtools`. Jos työkaluk
 Valitse sivulla **Tool library** **Import library...** ja valitse tiedosto. Painikkeen vieressä oleva tilavalinta määrää, mitä tehdään nimille, jotka asiakirjassa jo on:
 
 - **Add (rename duplicates)**: ei koskaan korvaa mitään. Työkalu, joka on identtinen jo olemassa olevan kanssa, ohitetaan; samanniminen mutta erilainen työkalu tuodaan uudella nimellä, kuten `Name (2)`.
-- **Update same-named**: samanniminen työkalu saa paikallaan tiedoston määrittelyn ja säilyttää työkalun numeron, joten sitä käyttävät työvaiheet pysyvät liitettyinä siihen ja näkyvät vanhentuneina, kunnes luot ne uudelleen. Asiakirjasta puuttuvat nimet lisätään.
+- **Update same-named**: samanniminen työkalu saa paikallaan tiedoston määrittelyn ja säilyttää työkalun numeron, joten sitä käyttävät työvaiheet pysyvät liitettyinä siihen ja näkyvät vanhentuneina, kunnes generoit ne uudelleen. Asiakirjasta puuttuvat nimet lisätään.
 - **Replace library**: tiedostosta tulee asiakirjan koko työkaluvalikoima. Työkalut, joita tiedostossa ei ole, poistetaan; jos jokin työvaihe käyttää yhtä niistä, koko tuonti hylätään eikä mikään muutu.
 
 Tuonti raportoi, mitä se teki (lisätyt, uudelleen nimetyt, ohitetut, päivitetyt sekä Replace-tilassa poistetut), ja jokainen tuonti on yksi kumottava vaihe. Sama tuonti on käytettävissä komentosarjasta kutsulla `cam.importTools(path, "add" | "update" | "replace")`, ja `cam.exportTools(path)` kirjoittaa asiakirjan työkalut takaisin kirjastotiedostoksi, joka toimii myös kätevänä varmuuskopiona. Suorita komentosarja komennolla `camcraft-cli script`; komennot on lueteltu tiedostossa `assets/scripts/cam.d.ts`.

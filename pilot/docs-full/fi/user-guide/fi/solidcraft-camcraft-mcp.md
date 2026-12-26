@@ -6,7 +6,7 @@
 
 > Tämä sivu on konekäännös. Yksikään äidinkielinen puhuja ei ole vielä tarkistanut sitä. Jos se poikkeaa englanninkielisestä sivusta, englanninkielinen sivu on oikeassa.
 
-Yksi ulkoinen MCP-asiakas, kuten Claude Code, voi muodostaa yhteyden molempiin työpöytäsovelluksiin samassa keskustelussa. SolidCraft tekee koneenosan. CamCraft tuo tallennetun geometrian ja ohjelmoi sen lastuamiset. Kyse ei ole siitä, että CamCraftin sisäänrakennettu AI Chat toimisi SolidCraftin asiakkaana.
+Yksi ulkoinen MCP-asiakas, kuten Claude Code, voi muodostaa yhteyden molempiin työpöytäsovelluksiin samassa keskustelussa. SolidCraft tekee kappaleen. CamCraft tuo tallennetun geometrian ja ohjelmoi sen lastuamiset. Kyse ei ole siitä, että CamCraftin sisäänrakennettu AI Chat toimisi SolidCraftin asiakkaana.
 
 Tässä oppaassa käytetään paikallisia tiedostoja ja kahta näkyvää työpöytäikkunaa. Se päättyy ohjelmistolliseen todentamiseen. Siinä ei ajeta konetta eikä varmisteta koneen turvallisuutta. Komentoesimerkit on tarkistettu lähdekoodia ja ohjetekstejä vasten, mutta niitä ei ole kokeiltu kokonaisena kahden sovelluksen istuntona. Käytä asennettujen versioidesi työkalukaavioita.
 
@@ -52,7 +52,7 @@ Käytä tyhjiä esimerkkidokumentteja, älä olemassa olevaa työtä. Tallenna k
 
 > Tee SolidCraftilla millimetreissä yksi levy, 40 x 30 x 10, jossa on yksi 6 mm läpireikä kohdassa X20 Y15. Tallenna se paikallisesti. Tuo se CamCraftiin ja valmistele yksi poraustyövaihe valmiiksi mitoitetulle aihiolle. Generoi ja todenna, mutta älä aja postprosessoria. Kysy ennen koneeseen tai postprosessoriin tehtäviä muutoksia. Pysähdy jokaiseen virheeseen tai odottamattomaan mittaan. Älä lähetä näyttökuvia tai CAD-dataa pilvipalvelun tarjoajalle ilman nimenomaista lupaani.
 
-### 1. Tee ja tallenna koneenosa SolidCraftissa
+### 1. Tee ja tallenna kappale SolidCraftissa
 
 Tarkista, että SolidCraftin dokumentin yksiköt ovat millimetrejä. Tarkista asennettujen komentojen määrittelyt sen `describe_command`-työkalulla argumenteilla `{"id":"solid.box"}` ja `{"id":"solid.hole"}`. Julkinen [mallinnusviite](https://github.com/tangency-labs/solidcraft/blob/69ac4646de58dc64befd804157e95120a1622803/skills/solidcraft-modeling/reference.md) kuvaa näiden komentojen rakenteen. Lähetä jokainen rivi **SolidCraft**-palvelimelle järjestyksessä:
 
@@ -76,7 +76,7 @@ CamCraft lukee `.sc`- ja `.solidcraft`-säiliötiedostoja, mutta vain niiden vä
 
 Nykyiset välimuistirakenteet ovat `solidcraft-model-cache/8` ja `solidcraft-model-cache/10`, ja niiden tuottaja on `solidcraft-truck-adapter/4`. Uudemmalla SolidCraftilla tehty tallennus voi olla yhteensopimaton, vaikka sen tiedostopääte on `.sc`. Lue hylkäysilmoitus; älä kierrä hylkäystä äläkä vaihda tiedostopäätettä.
 
-Jos natiivituonti hylätään, käytä **SolidCraft**-palvelimen työkalua `export` argumenteilla `{"path":"/home/USER/cad-cam-demo/plate.step","format":"step"}`. Käytä sitten tätä STEP-polkua alla olevassa CamCraft-tuonnissa ja -linkityksessä. Vie vain tarkoitettu koneenosa, kun suunnitelmassa on muita kappaleita; käytä SolidCraftin viennin `bodies`-suodatinta ja todellisia kappaleiden nimiä. STEP on geometrian siirtoa varten, ei parametrisen tai sovellusten välisen historian siirtoon. Komponentteja (linkitetty suunnitelma, sijoitettu kopio tai siirretty komponentti) sisältävän suunnitelman STEP-kopio on kokoonpano-STEP-tiedosto. CamCraft hylkää sen ja mainitsee viestissä nimeltä, mistä on kyse, kun kokoonpano siirtää, kääntää tai toistaa koneenosaa, koska se ei vielä huomioi kokoonpanon sijoitteluja (#6707).
+Jos natiivituonti hylätään, käytä **SolidCraft**-palvelimen työkalua `export` argumenteilla `{"path":"/home/USER/cad-cam-demo/plate.step","format":"step"}`. Käytä sitten tätä STEP-polkua alla olevassa CamCraft-tuonnissa ja -linkityksessä. Vie vain tarkoitettu kappale, kun suunnitelmassa on muita solideja; käytä SolidCraftin viennin `bodies`-suodatinta ja todellisia solidien nimiä. STEP on geometrian siirtoa varten, ei parametrisen tai sovellusten välisen historian siirtoon. Komponentteja (linkitetty suunnitelma, sijoitettu kopio tai siirretty komponentti) sisältävän suunnitelman STEP-kopio on kokoonpano-STEP-tiedosto. CamCraft hylkää sen ja mainitsee viestissä nimeltä, mistä on kyse, kun kokoonpano siirtää, kääntää tai toistaa kappaletta, koska se ei vielä huomioi kokoonpanon sijoitteluja (#6707).
 
 ### 2. Tuo malli ja tarkasta linkki CamCraftissa
 
@@ -88,7 +88,7 @@ Lähetä nämä kutsut **CamCraft**-palvelimelle. Kun ikkunassa pyydetään lupa
 | `get_job` | `{}` |
 | `list_features` | `{"model":"Plate"}` |
 
-Tiedostosta tuominen linkittää mallin jo valmiiksi. Tarkasta `get_job`-vastauksesta `models[].source`: siihen on tallennettu `path` ja `sha256`. Varmista mitat ja suunta ikkunassa. Jos nimi on jo jonkin mallin käytössä, tuonti päivittää kyseisen mallin, joten älä käytä nimeä `Plate` uudelleen toiselle, tähän liittymättömälle koneenosalle.
+Tiedostosta tuominen linkittää mallin jo valmiiksi. Tarkasta `get_job`-vastauksesta `models[].source`: siihen on tallennettu `path` ja `sha256`. Varmista mitat ja suunta ikkunassa. Jos nimi on jo jonkin mallin käytössä, tuonti päivittää kyseisen mallin, joten älä käytä nimeä `Plate` uudelleen toiselle, tähän liittymättömälle kappaleelle.
 
 Kun haluat linkittää olemassa olevan mallin erikseen, käytä **CamCraft**-palvelimen työkalua `set_model_link` argumenteilla `{"model":"Plate","path":"/home/USER/cad-cam-demo/plate.sc"}`. Tämä tallentaa tiedoston nykyisen tiivisteen; se **ei** tuo tiedostoa. Jos geometria on eri, synkronoi se työkalulla `import_model` ennen linkin asettamista. Lopeta valvonta antamalla samalle työkalulle `{"model":"Plate","path":null}`. `set_model_link` on rekisterissä, jonka `tools.rs::all()` kokoaa. `LinkWatch` on ikkunan sisäinen palvelu, ei kutsuttava MCP-työkalu.
 
@@ -111,7 +111,7 @@ Tämä esimerkki alkaa aihiosta, joka on jo mitoitettu levyn ulkomittojen mukais
 
 Varmista, että `DR-0600` on asennetussa luettelossa 6 mm pora. Tarkista ennen generointia sen ulottuma, työkalunpidin, syöttöarvot, karan pyörimisnopeus, reikien koordinaatit, syvyydet, läpäisy, aihio ja WCS. WCS on tässä levyn yläkulmassa. `detect_holes` täyttää olemassa olevan poraus-, väljennys- tai kierretyövaiheen; sen argumentti on työvaiheen `name`, ei malli. Tarkista, että se löysi täsmälleen tarkoitetun reiän. Älä jatka, jos reikäluettelo on tyhjä tai odottamaton.
 
-Jos koneenosassa on sen sijaan taskuja, **CamCraft**-palvelimen `detect_pockets` argumenteilla `{"model":"Plate"}` luetteloi tunnistetut taskut ja urat luomatta työvaihetta. Kun olet tarkastanut tuloksen, kutsu sitä niin, että annat palautetun piirteen `index`-arvon parametrina `create` sekä dokumentissa olevan, piirteeseen sopivan työkalun parametrina `tool` ja työvaiheen nimen parametrina `name`. Esimerkiksi `{"model":"Plate","create":0,"tool":"EM-0400-2FL","name":"Pocket1"}` kelpaa vasta, kun kyseinen työkalu on lisätty ja piirre 0 on vahvistettu. Läpireiällinen levy ei vaadi taskutyövaihetta. Tunnistus perustuu geometriaan, eikä se lupaa, että jokaista CAD-piirrettä vastaa jokin CAM-työvaihe.
+Jos kappaleessa on sen sijaan taskuja, **CamCraft**-palvelimen `detect_pockets` argumenteilla `{"model":"Plate"}` luetteloi tunnistetut taskut ja urat luomatta työvaihetta. Kun olet tarkastanut tuloksen, kutsu sitä niin, että annat palautetun piirteen `index`-arvon parametrina `create` sekä dokumentissa olevan, piirteeseen sopivan työkalun parametrina `tool` ja työvaiheen nimen parametrina `name`. Esimerkiksi `{"model":"Plate","create":0,"tool":"EM-0400-2FL","name":"Pocket1"}` kelpaa vasta, kun kyseinen työkalu on lisätty ja piirre 0 on vahvistettu. Läpireiällinen levy ei vaadi taskutyövaihetta. Tunnistus perustuu geometriaan, eikä se lupaa, että jokaista CAD-piirrettä vastaa jokin CAM-työvaihe.
 
 ### 4. Generoi, todenna ja tallenna CamCraftissa
 
@@ -127,9 +127,9 @@ Lue jokainen generoinnin huomautus ja todennuksen havainto. `verify` raportoi ke
 
 Tallenna SolidCraftissa tahallinen geometrian muutos samaan `.sc`-polkuun. Jos käytät STEP-varatapaa, vie STEP uudelleen samaan linkitettyyn STEP-polkuun; pelkkä `.sc`-tiedoston tallentaminen ei muuta kyseistä STEP-tiedostoa.
 
-Kun CamCraftin projekti on auki työpöytäsovelluksen ikkunassa, `LinkWatch` tarkistaa linkitetyt tiedostot noin kerran sekunnissa. Se tarkistaa tiivisteen, kun tiedoston koko tai muokkausaika on muuttunut. Uusi SHA-256 lisää jonoon uudelleentuonnin samalla mallin nimellä `UpdateModel`-toiminnon kautta. Muutoksen koskemat työvaiheet siirtyvät tilaan **Stale**; myös kyseisestä mallista tehty aihio päivittyy. Mitään ei luoda uudelleen eikä ajeta postprosessorin läpi itsestään. Jos lähdetiedosto puuttuu tai sitä ei voi lukea, vanha malli jää paikalleen ja ongelmasta ilmoitetaan. Odota, että tuonti valmistuu, ja tarkasta mallin ja työvaiheiden tila komennolla `get_job` ennen kuin jatkat.
+Kun CamCraftin projekti on auki työpöytäsovelluksen ikkunassa, `LinkWatch` tarkistaa linkitetyt tiedostot noin kerran sekunnissa. Se tarkistaa tiivisteen, kun tiedoston koko tai muokkausaika on muuttunut. Uusi SHA-256 lisää jonoon uudelleentuonnin samalla mallin nimellä `UpdateModel`-toiminnon kautta. Muutoksen koskemat työvaiheet siirtyvät tilaan **Stale**; myös kyseisestä mallista tehty aihio päivittyy. Mitään ei generoida uudelleen eikä ajeta postprosessorin läpi itsestään. Jos lähdetiedosto puuttuu tai sitä ei voi lukea, vanha malli jää paikalleen ja ongelmasta ilmoitetaan. Odota, että tuonti valmistuu, ja tarkasta mallin ja työvaiheiden tila komennolla `get_job` ennen kuin jatkat.
 
-Kun reikiä on muokattu, tarkista piirrevalinnat uudelleen ja suorita `detect_holes` uudelleen. Kun taskua on muokattu, tarkasta `detect_pockets` uudelleen ja käy läpi sen työvaiheen geometria ja syvyydet. Luo sen jälkeen radat erikseen uudelleen ja verifioi uudelleen. Ilman käyttöliittymää ajettavassa CamCraftissa ei ole automaattista tiedostovahtia: toista `import_model` itse samalla mallin nimellä. Absoluuttiset tiedostopolut välttävät epäselvyydet; ikkunassa käytettävät suhteelliset linkit tulkitaan tallennetun projektin kansiosta lähtien.
+Kun reikiä on muokattu, tarkista piirrevalinnat uudelleen ja suorita `detect_holes` uudelleen. Kun taskua on muokattu, tarkasta `detect_pockets` uudelleen ja käy läpi sen työvaiheen geometria ja syvyydet. Generoi sen jälkeen radat erikseen uudelleen ja verifioi uudelleen. Ilman käyttöliittymää ajettavassa CamCraftissa ei ole automaattista tiedostovahtia: toista `import_model` itse samalla mallin nimellä. Absoluuttiset tiedostopolut välttävät epäselvyydet; ikkunassa käytettävät suhteelliset linkit tulkitaan tallennetun projektin kansiosta lähtien.
 
 ## Pintavalinnat seuraavat SolidCraftin nimiä
 

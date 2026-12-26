@@ -7,8 +7,10 @@
 //! Provenance: our own wording and layout against SolidCraft's panel widgets (Apache-2.0), v0.60.2.
 
 use crate::Cell;
+use crate::width::{cut, of, split};
 
-/// The most characters of one panel row: about what the side panel shows at its opening width.
+/// The most columns of one panel row (width.rs): about what the side panel shows at its opening
+/// width.
 pub const WIDTH: usize = 44;
 /// The rows of the score sentence, the first rows of the summary table (CamCraftLabs#384):
 /// SolidCraft 0.60.2 gives a table with more widgets under it only what they leave, about three
@@ -23,30 +25,34 @@ pub const STATUS_ROWS: usize = 3;
 /// The first row of the rest of the summary, under the status rows.
 pub const RATING_ROW: usize = STATUS_ROW + STATUS_ROWS;
 
-/// `text` broken into rows of at most `width` characters, at spaces where it can; a word longer
-/// than a row is cut.
+/// `text` broken into rows of at most `width` columns ([`crate::width::of`]), at spaces where it
+/// can; a word longer than a row is cut.
 pub fn wrap(text: &str, width: usize) -> Vec<String> {
+    broken(text, width, false)
+}
+
+/// [`wrap`], and with `hyphen` a word that is cut between two letters gets a "-" there.
+pub(crate) fn broken(text: &str, width: usize, hyphen: bool) -> Vec<String> {
     let width = width.max(1);
     let mut rows = Vec::new();
     let mut row = String::new();
     for word in text.split_whitespace() {
-        let mut word = word.to_string();
-        while word.chars().count() > width {
+        let mut word = word;
+        while of(word) > width {
             if !row.is_empty() {
                 rows.push(std::mem::take(&mut row));
             }
-            let head: String = word.chars().take(width).collect();
-            word = word.chars().skip(width).collect();
+            let (head, tail) = cut(word, width, hyphen);
             rows.push(head);
+            word = tail;
         }
-        let need = row.chars().count() + usize::from(!row.is_empty()) + word.chars().count();
-        if !row.is_empty() && need > width {
+        if !row.is_empty() && of(&row) + 1 + of(word) > width {
             rows.push(std::mem::take(&mut row));
         }
         if !row.is_empty() {
             row.push(' ');
         }
-        row.push_str(&word);
+        row.push_str(word);
     }
     if !row.is_empty() {
         rows.push(row);
@@ -60,7 +66,7 @@ pub fn rows_of(text: &str, max: usize) -> Vec<String> {
     if rows.len() > max {
         rows.truncate(max);
         if let Some(last) = rows.last_mut() {
-            let keep: String = last.chars().take(WIDTH.saturating_sub(3)).collect();
+            let (keep, _) = split(last, WIDTH.saturating_sub(3));
             *last = format!("{}...", keep.trim_end());
         }
     }

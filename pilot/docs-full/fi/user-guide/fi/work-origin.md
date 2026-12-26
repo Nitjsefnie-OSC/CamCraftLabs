@@ -6,13 +6,13 @@
 
 > Tämä sivu on konekäännös. Yksikään äidinkielinen puhuja ei ole vielä tarkistanut sitä. Jos se poikkeaa englanninkielisestä sivusta, englanninkielinen sivu on oikeassa.
 
-Jokaisella asetuksella on yksi työn alkupiste (WCS). Se on piste, jota ohjelma kutsuu nimellä X0 Y0 Z0, ja piste, jonka haet koneella koskettamalla. Jos koneen nollapiste ja CamCraftin alkupiste eivät ole sama piste, ohjelma lastuaa väärässä paikassa, esimerkiksi ilmassa kappaleen yläpuolella. Tarkista se ennen ensimmäistä lastua.
+Jokaisella asetuksella on yksi työn alkupiste (WCS). Se on piste, jota ohjelma kutsuu nimellä X0 Y0 Z0, ja piste, jonka haet koneella koskettamalla. Jos koneen nollapiste ja CamCraftin alkupiste eivät ole sama piste, ohjelma lastuaa väärässä paikassa, esimerkiksi ilmassa kappaleen yläpuolella. Tarkista se ennen ensimmäistä lastuamista.
 
 ## Missä CamCraft ilmoittaa alkupisteen olevan
 
 - **WCS-sivu** (napsauta selaimessa asetuksen **WCS**-riviä). Otsikon alla oleva rivi kertoo sanallisesti, missä alkupiste on, esimerkiksi `G54 origin: top of stock, front-left corner - the program's zero point`.
 - **Asetuslomakkeessa** on samat sanat sen `origin:`-rivillä, WCS-numeroiden alla.
-- **Näkymäikkuna** piirtää alkupisteen WCS-akseliristikkona.
+- **Näkymäikkuna** piirtää alkupisteen WCS-koordinaattiristinä.
 
 Sanallinen kuvaus ilmoittaa alkupisteen sijainnin aihion rajauslaatikkoon nähden tai, jos aihiota ei ole, mallin äärirajoihin nähden. Vasen ja oikea ovat X-suunnassa, etu ja taka Y-suunnassa (seisot edessä, -Y:n puolella) sekä ala ja ylä Z-suunnassa. Jos alkupiste ei ole laatikon kulmassa, särmän keskellä tai keskipisteessä, se ilmoitetaan sen sijaan etäisyyksinä laatikon vasemmasta sivusta, etusivusta ja yläpinnasta.
 

@@ -277,7 +277,7 @@ Simulatoren viser ikke chucken din, verktøylengdene dine eller retningen bordet
 2. **Kontroller spennhylsemutteren mot chucken.** A90-planflaten når lengst inn mot chucken. Verktøysenteret der når X-1 ved Z0.357. Kontroller sikkerhetsavstanden til mutteren i den posisjonen med 1.5 in av stangen utenfor bakkene.
 3. **Kontroller svingen på toppen av Z.** Jogg Z til topps (`G53 G0 Z0`) og forsikre deg om at verktøyspissen og mutteren går klar av stangen, chucken og bakkene gjennom en hel omdreining av A. Svingkontrollen ved indeksering kjenner bare til emnet og delen.
 4. **Kjenn G30-posisjonen din.** Hvert verktøyskift går til den lagrede G30-posisjonen, og A kan dreie der. La den lagrede G30 Z være på toppen av vandringen, og forsikre deg om at verktøyet går klar av delen ved den lagrede A.
-5. **Kjør ledig kutt først.** Flytt G54 Z opp 1 in og kjør programmet med lav overstyring av mating og hurtiggang, i enkeltblokk. Følg med på hver `G0 A`-linje.
+5. **Prøvekjør i luft først, uten kontakt med materialet.** Flytt G54 Z opp 1 in og kjør programmet med lav overstyring av mating og hurtiggang, i enkeltblokk. Følg med på hver `G0 A`-linje.
 6. **Ta snittet.** Sett deretter G54 Z tilbake og maskiner delen. Hold en hånd på knappen for stans av mating (feed hold). Ved X-0.68 in måler du 0.712 in over A-90- og A90-planflatene. Ved X-0.35 in måler du 0.714 in over A0- og A180-planflatene.
 
 <a id="what-the-post-refuses"></a>
@@ -294,7 +294,7 @@ Simulatoren viser ikke chucken din, verktøylengdene dine eller retningen bordet
 | En A-vinkel utenfor vandringen i maskinfilen | `is beyond the A axis travel` |
 | En bue i en indeksert operasjon | `arc on an indexed A` ... `the indexed frame posts lines only` |
 
-Kontinuerlig 4-akset utdata for microARC 4 støttes. Fire håndskrevne bevegelsestester i PathPilot-simulatoren bekrefter hvordan styringen oppfører seg. Det postede kontinuerlige programmet trenger fortsatt en kjøring i simulator og en kontroll på maskinvaren. Kjør et kontinuerlig program sakte i ledig kutt før du tar snitt med det.
+Kontinuerlig 4-akset utdata for microARC 4 støttes. Fire håndskrevne bevegelsestester i PathPilot-simulatoren bekrefter hvordan styringen oppfører seg. Det postede kontinuerlige programmet trenger fortsatt en kjøring i simulator og en kontroll på maskinvaren. Prøvekjør et kontinuerlig program sakte i luft, uten kontakt med materialet, før du tar snitt med det.
 
 Andre begrensninger for indeksert arbeid i dag:
 

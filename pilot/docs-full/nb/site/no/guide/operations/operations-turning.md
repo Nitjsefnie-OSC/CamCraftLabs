@@ -11,7 +11,7 @@ aliases = ["guide/operations-turning/"]
 
 > Denne siden er maskinoversatt. Ingen med språket som morsmål har kontrollert den ennå. Hvis den avviker fra den engelske siden, er det den engelske siden som gjelder.
 
-Denne siden er referansen for typene i gruppen **Turning** på båndet for [operasjoner](@/guide/operations/_index.md): Plandreiing, Profil grov, Profil finkutt, Spor grov, Spor finkutt, Avstikking, Gjenging, Fas, Konisk, Flerpass, Form og Boring. Båndet viser dem i et dokument for dreiebenk eller mill-turn (drevne verktøy). For selve fanene, se den siden; for hva en avvisning betyr generelt, se [Slik leser du en avvisning](@/guide/reference/refusals.md).
+Denne siden er referansen for typene i gruppen **Turning** på båndet for [operasjoner](@/guide/operations/_index.md): Facing (plandreiing), Profile Rough (profilgrovdreiing), Profile Finish (profilfinkutt), Groove Rough (sporgrovdreiing), Groove Finish (sporfinkutt), Part (avstikking), Threading (gjengedreiing), Chamfer (avfasing), Taper (konisk dreiing), Multi-Pass (flere passeringer), Form (formdreiing) og Bore (utboring). Båndet viser dem i et dokument for dreiebenk eller mill-turn (drevne verktøy). For selve fanene, se den siden; for hva en avvisning betyr generelt, se [Slik leser du en avvisning](@/guide/reference/refusals.md).
 
 > **To betydninger av «mill-turn».**
 >
@@ -20,23 +20,23 @@ Denne siden er referansen for typene i gruppen **Turning** på båndet for [oper
 >
 > I denne veiledningen betyr «mill-turn» alltid typen med drevne verktøy.
 
-Lengder er i mm (tommer i et tommedokument), matehastigheter i mm/min (in/min). Standardverdiene nedenfor er det en nyopprettet operasjon starter med: mating 1200, innstikksmating 300, sikkerhetshøyde 25 over toppen av emnet, delens topp-Z ved toppen av modellen, den nedre høyden (delens bunn-Z eller avstikkingsplanets Z) ved bunnen av modellen, og toleranse 0.05. Plandreiing er unntaket: den starter ved toppen av emnet og plandreier ned til toppen av modellen. En operasjon som har fått endret type, beholder tallene den allerede hadde.
+Lengder er i mm (tommer i et tommedokument), matehastigheter i mm/min (in/min). Standardverdiene nedenfor er det en nyopprettet operasjon starter med: mating 1200, innstikksmating 300, sikkerhetshøyde 25 over toppen av emnet, delens topp-Z ved toppen av modellen, den nedre høyden (delens bunn-Z eller avstikkingsplanets Z) ved bunnen av modellen, og toleranse 0.05. Facing (plandreiing) er unntaket: den starter ved toppen av emnet og plandreier ned til toppen av modellen. En operasjon som har fått endret type, beholder tallene den allerede hadde.
 
 Blått viser bevegelsen i operasjonen; stiplet oransje viser tilkjøring og retur; grått viser arbeidsstykket. Disse skissene er ikke genererte NC-baner og har ingen målestokk.
 
 ## Dette har alle typer dreiing felles
 
-**Start- og utkjøringspunkter.** En type dreiing arbeider ut fra modellen dreid om sin akse: grensen er den dreide profilens egen silhuett, lest mellom de to høydene, og innstillingene for begrensning gjelder ikke. Alle typer unntatt Gjenging har et **Start point** og et **Exit point** på fanen Geometry, hvert av dem et punkt i dreiebenkens (Z, X)-plan (MCP: `picks`, der hvert valg oppgir sin `z`, og radiusen leses om dreieaksen). Det første passet starter i startpunktet, og det siste passet forlater i utkjøringspunktet. Når ingen punkt er oppgitt, er banen den samme som før. Gjenging beholder sin egen startregel. Et punkt som ikke kan brukes, avvises med navns nevnelse, med operasjonen og punktet:
+**Start- og utkjøringspunkter.** En type dreiing arbeider ut fra modellen dreid om sin akse: grensen er den dreide profilens egen silhuett, lest mellom de to høydene, og innstillingene for begrensning gjelder ikke. Alle typer unntatt Threading (gjengedreiing) har et **Start point** og et **Exit point** på fanen Geometry, hvert av dem et punkt i dreiebenkens (Z, X)-plan (MCP: `picks`, der hvert valg oppgir sin `z`, og radiusen leses om dreieaksen). Den første passeringen starter i startpunktet, og den siste passeringen kjører ut i utkjøringspunktet. Når ingen punkt er oppgitt, er banen den samme som før. Threading beholder sin egen startregel. Et punkt som ikke kan brukes, avvises med navns nevnelse, med operasjonen og punktet:
 
-- Plandreiing, Profil grov, Profil finkutt, Fas, Konisk og Flerpass (typene med vendeskjær med neseradius): punktet må ligge i fri luft, hurtiggangen til og fra det må ikke krysse stangen, og matingen mellom punktet og snittet må holde skjærnesen klar av delen. Et umulig punkt avvises med navns nevnelse.
-- Spor grov og Spor finkutt: regelen for bladet kontrollerer bredden på bladet, ikke én sirkel. Følgende avvises alle: et punkt innenfor stangradiusen eller foran den frie enden av stangen med en halv bladbredde, en hurtiggang som krysser stangen, en mating der båndet berører delen pluss arbeidsmonnet (slik at en side av bladet ville gå gjennom en sporvegg), en mating som ikke kommer langs lengden av bladet, og et punkt på en bladbane som har en bue.
-- Avstikking beholder sentrum av snittsporet, begge bladflankene og den valgte biten; den siste kontrollen av snittsporet kjøres på hele banen. Formdreiing beholder kroneprofilen og det radiale snittet i hver bunn, og en endring i Z går klar av materialet, i luft, ved den valgte radiusen. Boring bruker en radius ved den radiale innkjøringen eller tilbaketrekkingen mellom den sentrerte nesen og veggen, og, ved den sentrerte neseradiusen, en Z langs den aksiale ruten. Boring kontrollerer nesen, hodet og skaftet mot delen, råemnet og de fullførte snittene, og avviser en diagonal rute som den ikke kan bevise. Kontrollen av hele vendeskjæret omfatter faste fiksturer og roterende bakker, og postprosesseringen gjentar den mot den gjeldende plasseringen av fiksturen. Et valg kan bli avvist ved siden av et lokalt trinn fordi sikkerhetsavstanden rundt de utvendige typene er konservativt beregnet.
+- Facing (plandreiing), Profile Rough (profilgrovdreiing), Profile Finish (profilfinkutt), Chamfer (avfasing), Taper (konisk dreiing) og Multi-Pass (flere passeringer) (typene med vendeskjær med neseradius): punktet må ligge i fri luft, hurtiggangen til og fra det må ikke krysse stangen, og matingen mellom punktet og snittet må holde skjærnesen klar av delen. Et umulig punkt avvises med navns nevnelse.
+- Groove Rough (sporgrovdreiing) og Groove Finish (sporfinkutt): regelen for bladet kontrollerer bredden på bladet, ikke én sirkel. Følgende avvises alle: et punkt innenfor stangradiusen eller foran den frie enden av stangen med en halv bladbredde, en hurtiggang som krysser stangen, en mating der båndet berører delen pluss arbeidsmonnet (slik at en side av bladet ville gå gjennom en sporvegg), en mating som ikke kommer langs lengden av bladet, og et punkt på en bladbane som har en bue.
+- Part (avstikking) beholder sentrum av snittsporet, begge bladflankene og den valgte biten; den siste kontrollen av snittsporet kjøres på hele banen. Form Turning (formdreiing) beholder kroneprofilen og det radiale snittet i hver bunn, og en endring i Z går klar av materialet, i luft, ved den valgte radiusen. Bore (utboring) bruker en radius ved den radiale innkjøringen eller tilbaketrekkingen mellom den sentrerte nesen og veggen, og, ved den sentrerte neseradiusen, en Z langs den aksiale ruten. Bore kontrollerer nesen, hodet og skaftet mot delen, råemnet og de fullførte snittene, og avviser en diagonal rute som den ikke kan bevise. Kontrollen av hele vendeskjæret omfatter faste fiksturer og roterende bakker, og postprosesseringen gjentar den mot den gjeldende plasseringen av fiksturen. Et valg kan bli avvist ved siden av et lokalt trinn fordi sikkerhetsavstanden rundt de utvendige typene er konservativt beregnet.
 
-**Verktøyet.** Hver type kontrollerer sin verktøytype: Plandreiing, Profilgrovdreiing, Profilfinkutt, Fas, Konisk dreiing og Flerpass bruker et vendeskjær for dreiing; Sporgrovdreiing, Sporfinkutt og Avstikking et sporstål; Gjengedreiing et gjengeskjær; Formdreiing et formstål; Boring en borestang. Et feil verktøy avvises med en melding som nevner det ved navn ("'<tool>' is a <kind>; a <operation> operation cuts with a ..."). Vendeskjærets neseradius, stålets bredde, gjengeskjærets bredde og profilvinkel og formstålets båndbredde og kroneradius stilles inn på verktøyet, ikke på operasjonen.
+**Verktøyet.** Hver type kontrollerer sin verktøytype: Facing (plandreiing), Profile Rough (profilgrovdreiing), Profile Finish (profilfinkutt), Chamfer (avfasing), Taper (konisk dreiing) og Multi-Pass (flere passeringer) bruker et vendeskjær for dreiing; Groove Rough (sporgrovdreiing), Groove Finish (sporfinkutt) og Part (avstikking) et sporstål; Threading (gjengedreiing) et gjengeskjær; Form (formdreiing) et formstål; Bore (utboring) en borestang. Et feil verktøy avvises med en melding som nevner det ved navn ("'<tool>' is a <kind>; a <operation> operation cuts with a ..."). Vendeskjærets neseradius, stålets bredde, gjengeskjærets bredde og profilvinkel og formstålets båndbredde og kroneradius stilles inn på verktøyet, ikke på operasjonen.
 
 **Spindelaksen.** Dreiebenken programmerer alle diametre om verdens Z-akse gjennom nullpunktsforflytningen. En del med en akse som heller i forhold til verdens Z, eller ligger utenfor origo, med mer enn postprosessoren kan skrive, avvises, både før generering og igjen ved postprosesseringen: "the part's axis of revolution is not the lathe spindle: it leans ... degrees off world Z ...; align the part's axis with world Z and move the work offset onto it".
 
-**Skjærehastighet og mating per omdreining.** Et vendeskjær for dreiing, sporstål, formstål eller en borestang kan angi dreiedata på verktøysiden: **Surface speed** (m/min, ft/min i et tommedokument), **Feed per rev** (mm/rev) og sin egen **Max rpm**. Når dette er angitt, poster alle typer for dreiing unntatt Gjengedreiing konstant skjærehastighet (G96); uten det postes verktøyets turtall (G97). Gjengedreiing går alltid med konstant turtall: en synkronisert passering krever det. Forslaget i fanen Feeds leser emnets svingdiameter; når det tas i bruk, settes matingene i mm/min som postes som tabellens mating per omdreining.
+**Skjærehastighet og mating per omdreining.** Et vendeskjær for dreiing, sporstål, formstål eller en borestang kan angi dreiedata på verktøysiden: **Surface speed** (m/min, ft/min i et tommedokument), **Feed per rev** (mm/rev) og sin egen **Max rpm**. Når dette er angitt, poster alle typer for dreiing unntatt Threading (gjengedreiing) konstant skjærehastighet (G96); uten det postes verktøyets turtall (G97). Threading går alltid med konstant turtall: en synkronisert passering krever det. Forslaget i fanen Feeds leser emnets svingdiameter; når det tas i bruk, settes matingene i mm/min som postes som tabellens mating per omdreining.
 
 **Turtallstaket.** En oppspenning kan angi merket maksimalt turtall for chucken eller spennhylsen (raden for emneoppspenning på siden Setups). Konstant skjærehastighet begrenses til den laveste av maskinens grense, verktøyets grense og denne grensen. Et avsnitt med konstant turtall over den avvises ved postprosesseringen, og det kappes aldri i stillhet: "<op>: turns the work at ... rpm (G97), over setup '...''s workholding maximum of ... rpm - lower tool ...'s rpm or state the chuck's real rating".
 
@@ -45,7 +45,7 @@ Blått viser bevegelsen i operasjonen; stiplet oransje viser tilkjøring og retu
 **Ikke på arbeidsspindelen.** En postprosessor for dreiebenk roterer emnet for typene for dreiing og for en Drill på spindelaksen. En type for fresing som sendes til en postprosessor for dreiebenk, avvises ("a <kind> operation would be posted on the work spindle
 - ..."), med mindre banen angir en C-vinkel: det er arbeid med drevet verktøy, der verktøyet roterer og emnet holdes på C.
 
-## Plandreiing
+## Facing (plandreiing)
 
 <!-- catalog:examples:start -->
 **Eksempeltilfeller**
@@ -59,16 +59,16 @@ Blått viser bevegelsen i operasjonen; stiplet oransje viser tilkjøring og retu
 
 | Fane | Innstilling | Standard |
 |---|---|---|
-| Høyder | Sikkerhetshøyde Z / Topp av del Z / Plandreiingsplan Z | 25 over toppen av emnet / toppen av emnet / toppen av modellen |
-| Høyder | Kuttdybde (aksial tilførsel per trinn) | 0.5 |
-| Passeringer | Toleranse | 0.05 |
-| Matehastigheter | Mating / Nedstikksmating | 1200 / 300 |
+| Heights (høyder) | Clearance Z / Top of Part Z / Facing Plane Z | 25 over toppen av emnet / toppen av emnet / toppen av modellen |
+| Heights (høyder) | Kuttdybde (aksial tilførsel per trinn) | 0.5 |
+| Passes (passeringer) | Toleranse | 0.05 |
+| Feeds (matehastigheter) | Mating / Nedstikksmating | 1200 / 300 |
 
 Kuttdybden må holde seg under det dobbelte av vendeskjærets neseradius, ellers blir ryggen mellom trinnene stående.
 
 **Vanlige avvisninger:** "a stepdown of ... is past the nose's reach ... - tighten the stepdown"; "facing is an arc, not a line - a nose radius of ... is a mathematical point, and a point cannot face"; "nothing to face - the facing plane stands at or above the top of both the part and its stock"; "the facing ladder would run ... stations - the stepdown is far too fine ...".
 
-## Profilgrovdreiing
+## Profile Rough (profilgrovdreiing)
 
 <!-- catalog:examples:start -->
 **Eksempeltilfeller**
@@ -78,23 +78,23 @@ Kuttdybden må holde seg under det dobbelte av vendeskjærets neseradius, ellers
 
 {{ <icon name="op-profile-rough" /> }} ![Sidevisning av påfølgende passeringer for grovdreiing utenfor en dreid profil.](../../../operation-paths.svg#ProfileRough)
 
-**Til:** grovdreiing av den utvendige profilen nedover en rekke radiale trinn, slik at det blir igjen et tynt lag til en finkuttpassering. Velg den før Profilfinkutt; velg Flerpass for grovdreiing og finbearbeiding i én operasjon.
+**Til:** grovdreiing av den utvendige profilen nedover en rekke radiale trinn, slik at det blir igjen et tynt lag til en finkuttpassering. Velg den før Profile Finish (profilfinkutt); velg Multi-Pass (flere passeringer) for grovdreiing og finbearbeiding i én operasjon.
 
 | Fane | Innstilling | Standard |
 |---|---|---|
-| Høyder | Sikkerhetshøyde Z / Topp av del Z / Bunn av del Z | 25 over toppen av emnet / toppen av modellen / bunnen av modellen |
-| Høyder | Kuttdybde (radialt skall per trinn) | 0.5 |
-| Høyder | Arbeidsmonn | 0.25 |
-| Passeringer | Toleranse | 0.05 |
-| Matehastigheter | Mating / Nedstikksmating | 1200 / 300 |
+| Heights (høyder) | Clearance Z / Top of Part Z / Bottom of Part Z | 25 over toppen av emnet / toppen av modellen / bunnen av modellen |
+| Heights (høyder) | Kuttdybde (radialt skall per trinn) | 0.5 |
+| Heights (høyder) | Arbeidsmonn | 0.25 |
+| Passes (passeringer) | Toleranse | 0.05 |
+| Feeds (matehastigheter) | Mating / Nedstikksmating | 1200 / 300 |
 
 Verktøyet stikker inn i den ene enden av vinduet og glir ut i den andre.
 
-Profilgrovdreiing godtar en rotasjonssymmetrisk del med en konus og rettvinklede skuldre. En generering som tidligere avviste en slik modell fordi normalene ikke hadde noen felles rotasjonsakse, tilpasser nå fellespunktet for fasettnormalene på nytt innenfor den vanlige avstandstoleransen, og bruker den nye tilpasningen bare når alle de opprinnelige kontaktene holder seg innenfor den toleransen. Anleggs- og avvisningskontrollene beholder grensene sine, og en del med en stor klump utenfor aksen avvises fortsatt med en melding som nevner den ved navn.
+Profile Rough (profilgrovdreiing) godtar en rotasjonssymmetrisk del med en konus og rettvinklede skuldre. En generering som tidligere avviste en slik modell fordi normalene ikke hadde noen felles rotasjonsakse, tilpasser nå fellespunktet for fasettnormalene på nytt innenfor den vanlige avstandstoleransen, og bruker den nye tilpasningen bare når alle de opprinnelige kontaktene holder seg innenfor den toleransen. Anleggs- og avvisningskontrollene beholder grensene sine, og en del med en stor klump utenfor aksen avvises fortsatt med en melding som nevner den ved navn.
 
 **Vanlige avvisninger:** "a stepdown of ... is past the nose's reach: a ball of radius ... clears a shell ... thick ... - tighten the stepdown"; "stock to leave of ... is stock to remove - the finish pass owns the profile itself ..."; "nothing to turn - the height window holds no length of the bar"; "the roughing ladder holds no rung"; "the roughing ladder would run ... radial rungs - the stepdown is far too ...".
 
-## Profilfinkutt
+## Profile Finish (profilfinkutt)
 
 <!-- catalog:examples:start -->
 **Eksempeltilfeller**
@@ -104,19 +104,19 @@ Profilgrovdreiing godtar en rotasjonssymmetrisk del med en konus og rettvinklede
 
 {{ <icon name="op-profile-finish" /> }} ![Sidevisning av én passering for finbearbeiding langs en dreid profil.](../../../operation-paths.svg#ProfileFinish)
 
-**Til:** én kjøring med vendeskjærets nese langs den ferdige profilen. Velg den etter Profilgrovdreiing (eller etter et emne som allerede er nær målet).
+**Til:** én kjøring med vendeskjærets nese langs den ferdige profilen. Velg den etter Profile Rough (profilgrovdreiing) (eller etter et emne som allerede er nær målet).
 
 | Fane | Innstilling | Standard |
 |---|---|---|
-| Høyder | Sikkerhetshøyde Z / Topp av del Z / Bunn av del Z | 25 over toppen av emnet / toppen av modellen / bunnen av modellen |
-| Passeringer | Toleranse | 0.05 |
-| Matehastigheter | Mating / Nedstikksmating | 1200 / 300 |
+| Heights (høyder) | Clearance Z / Top of Part Z / Bottom of Part Z | 25 over toppen av emnet / toppen av modellen / bunnen av modellen |
+| Passes (passeringer) | Toleranse | 0.05 |
+| Feeds (matehastigheter) | Mating / Nedstikksmating | 1200 / 300 |
 
 Det finnes ingen kuttdybde: mønsteret er én kjøring.
 
 **Vanlige avvisninger:** "profiling is an arc, not a line - a nose radius of ... is a mathematical point, and a point cannot ride a profile"; "nothing to turn - the height window holds no length of the bar"; "the turned profile has nothing to ride".
 
-## Sporgrovdreiing
+## Groove Rough (sporgrovdreiing)
 
 <!-- catalog:examples:start -->
 **Eksempeltilfeller**
@@ -126,21 +126,21 @@ Det finnes ingen kuttdybde: mønsteret er én kjøring.
 
 {{ <icon name="op-groove-rough" /> }} ![Sidevisning av påfølgende innstikk med stålet på tvers av et spor.](../../../operation-paths.svg#GrooveRough)
 
-**Til:** å stikke ned et spor med et sporstål, innstikk for innstikk, slik at det blir igjen et tynt lag på veggene og bunnen. Velg den framfor Profilgrovdreiing der profilen har undersnitt (et spor som et vendeskjær med nese ikke når inn i); gjør ferdig med Sporfinkutt.
+**Til:** å stikke ned et spor med et sporstål, innstikk for innstikk, slik at det blir igjen et tynt lag på veggene og bunnen. Velg den framfor Profile Rough (profilgrovdreiing) der profilen har undersnitt (et spor som et vendeskjær med nese ikke når inn i); gjør ferdig med Groove Finish (sporfinkutt).
 
 | Fane | Innstilling | Standard |
 |---|---|---|
-| Høyder | Sikkerhetshøyde Z / Topp av del Z / Bunn av del Z | 25 over toppen av emnet / toppen av modellen / bunnen av modellen |
-| Høyder | Kuttdybde | 0.5 |
-| Høyder | Arbeidsmonn | 0.25 |
-| Passeringer | Toleranse | 0.05 |
-| Matehastigheter | Innstikksmating | 300 |
+| Heights (høyder) | Clearance Z / Top of Part Z / Bottom of Part Z | 25 over toppen av emnet / toppen av modellen / bunnen av modellen |
+| Heights (høyder) | Kuttdybde | 0.5 |
+| Heights (høyder) | Arbeidsmonn | 0.25 |
+| Passes (passeringer) | Toleranse | 0.05 |
+| Feeds (matehastigheter) | Innstikksmating | 300 |
 
 Stålets bredde er snittbredden: sporet skjæres etter sentre på tvers av vinduet.
 
 **Vanlige avvisninger:** "the window is ... long and the blade ... wide - narrower than the blade: a groove cannot fit where it was asked"; "a blade of width ... cuts no band ..."; "stock to leave of ... is stock to remove - the floor is the floor; negative leave is not a thing"; "grooving needs a positive stepdown"; "the center sweep would run more than ... passes - the blade is far too narrow for the window ...".
 
-## Sporfinkutt
+## Groove Finish (sporfinkutt)
 
 <!-- catalog:examples:start -->
 **Eksempeltilfeller**
@@ -151,17 +151,17 @@ Stålets bredde er snittbredden: sporet skjæres etter sentre på tvers av vindu
 
 {{ <icon name="op-groove-finish" /> }} ![Sidevisning av innstikk med stålet ned til den ferdige bunnen av sporet.](../../../operation-paths.svg#GrooveFinish)
 
-**Til:** ett innstikk per senter ned til bunnen av sporet, uten arbeidsmonn igjen. Velg den etter Sporgrovdreiing.
+**Til:** ett innstikk per senter ned til bunnen av sporet, uten arbeidsmonn igjen. Velg den etter Groove Rough (sporgrovdreiing).
 
 | Fane | Innstilling | Standard |
 |---|---|---|
-| Høyder | Sikkerhetshøyde Z / Topp av del Z / Bunn av del Z | 25 over toppen av emnet / toppen av modellen / bunnen av modellen |
-| Passeringer | Toleranse | 0.05 |
-| Matehastigheter | Innstikksmating | 300 |
+| Heights (høyder) | Clearance Z / Top of Part Z / Bottom of Part Z | 25 over toppen av emnet / toppen av modellen / bunnen av modellen |
+| Passes (passeringer) | Toleranse | 0.05 |
+| Feeds (matehastigheter) | Innstikksmating | 300 |
 
-**Vanlige avvisninger:** avvisningene for vindu og stål i Sporgrovdreiing, og "nothing to groove - the height window holds no length of the bar".
+**Vanlige avvisninger:** avvisningene for vindu og stål i Groove Rough (sporgrovdreiing), og "nothing to groove - the height window holds no length of the bar".
 
-## Avstikking
+## Part (avstikking)
 
 <!-- catalog:examples:start -->
 **Eksempeltilfeller**
@@ -176,15 +176,15 @@ Stålets bredde er snittbredden: sporet skjæres etter sentre på tvers av vindu
 
 | Fane | Innstilling | Standard |
 |---|---|---|
-| Høyder | Sikkerhetshøyde Z / Avstikkingsplan Z | 25 over toppen av emnet / bunnen av modellen |
-| Høyder | Kuttdybde (radial tilførsel per trinn) | 0.5 |
-| Passeringer | Toleranse | 0.05 |
-| Passeringer | Delen er | Avstukket stykke |
-| Passeringer | Bakre emnetillegg | 0 |
-| Matehastigheter | Innstikksmating | 300 |
-| Stangmater | Last inn stang før snittet / Stangframmating | av / Materstopp |
-| Stangmater | Ta ut delen etter snittet / Overfør til subspindel | av / av |
-| Stangmater | Budsjett for touch-probe | Av |
+| Heights (høyder) | Clearance Z / Parting Plane Z | 25 over toppen av emnet / bunnen av modellen |
+| Heights (høyder) | Kuttdybde (radial tilførsel per trinn) | 0.5 |
+| Passes (passeringer) | Toleranse | 0.05 |
+| Passes (passeringer) | Delen er | Avstukket stykke |
+| Passes (passeringer) | Bakre emnetillegg | 0 |
+| Feeds (matehastigheter) | Innstikksmating | 300 |
+| Bar feeder (stangmater) | Last inn stang før snittet / Stangframmating | av / Materstopp |
+| Bar feeder (stangmater) | Ta ut delen etter snittet / Overfør til subspindel | av / av |
+| Bar feeder (stangmater) | Budsjett for touch-probe | Av |
 
 **The part is** velger hvilket stykke som er den ferdige delen. **Cut-off piece** beholder stykket som skjæres av den frie enden. **Chuck piece** beholder stykket i chucken og skjærer en stubb av den frie enden. Hele snittbredden blir liggende på avfallssiden av avstikkingsplanet.
 
@@ -194,7 +194,7 @@ Fanen Bar feeder former ingen verktøybane: den angir hva det postede programmet
 
 **Vanlige avvisninger:** "nothing to part - the parting plane stands off the end of the bar"; "nothing to part - the parting plane stands in the air past the bar's top"; "parting needs a positive stepdown".
 
-## Gjengedreiing
+## Threading (gjengedreiing)
 
 <!-- catalog:examples:start -->
 **Eksempeltilfeller**
@@ -208,15 +208,15 @@ Fanen Bar feeder former ingen verktøybane: den angir hva det postede programmet
 
 | Fane | Innstilling | Standard |
 |---|---|---|
-| Høyder | Sikkerhetshøyde Z / Topp av del Z / Bunn av del Z | 25 over toppen av emnet / toppen av modellen / bunnen av modellen |
-| Passeringer | Toleranse | 0.05 |
-| Passeringer | Stigning | 2 |
-| Passeringer | Dybde | 1.08 |
-| Passeringer | Tilførsel | 0.4 |
-| Passeringer | Gjengeretning | Høyregjenge |
-| Matehastigheter | Mating / Nedstikksmating | 1200 / 300 |
+| Heights (høyder) | Clearance Z / Top of Part Z / Bottom of Part Z | 25 over toppen av emnet / toppen av modellen / bunnen av modellen |
+| Passes (passeringer) | Toleranse | 0.05 |
+| Passes (passeringer) | Stigning | 2 |
+| Passes (passeringer) | Dybde | 1.08 |
+| Passes (passeringer) | Tilførsel | 0.4 |
+| Passes (passeringer) | Gjengeretning | Høyregjenge |
+| Feeds (matehastigheter) | Mating / Nedstikksmating | 1200 / 300 |
 
-V-ens vinkel kommer fra verktøyet (profilvinkelen), ikke fra operasjonen. Høyregjenge postes med M03; venstregjenge med M04, med vendeskjæret montert for motsatt rotasjon. Gjengedreiing poster konstant turtall (G97).
+V-ens vinkel kommer fra verktøyet (profilvinkelen), ikke fra operasjonen. Høyregjenge postes med M03; venstregjenge med M04, med vendeskjæret montert for motsatt rotasjon. Threading (gjengedreiing) poster konstant turtall (G97).
 
 **Repeat each depth**, som er av som standard i Passes, gjentar hver grovdreiingspassering med samme dybde, flanke og skruelinjefase. Den gjentar ikke finbearbeidingspasseringene eller fjærpasseringene i gjengebunnen. G32/G33-utdata har med disse gjentatte passeringene; G76-syklusene til Fanuc og Tormach PathPilot avviser valget fordi syklusene deres tar bare ett snitt i hver grovbearbeidingsdybde.
 
@@ -226,7 +226,7 @@ Gjengekjernen avviser en stigning, dybde eller tilførsel som ikke er endelig og
 
 **Vanlige avvisninger:** "nothing to thread - no valley ... down from the bar's surface stands in the window: threading cuts a MODELED thread ..." (ingenting å gjenge - ingen dal ned fra stangens overflate ligger i vinduet: gjenging tar snitt i en MODELLERT gjenge); "a ... wide insert does not fit a ... pitch - the V is wider than the groove it was asked to cut ..." (vendeskjæret har ikke pasning til stigningen - V-en er bredere enn sporet den skulle skjære); "a thread ... deep on a bar of ... crest radius runs past the axis ..." (gjengen går forbi aksen); "a thread ... deep within its own tolerance ... has no valley that can be told from its crest - deepen the thread or tighten the tolerance" (gjengen har innenfor sin egen toleranse ingen dal som kan skilles fra toppen - gjør gjengen dypere eller toleransen strammere); "the bar's axis stands ... degrees off the spindle ..." (stangens akse står skjevt i forhold til spindelen); "the thread would run more than ... turns ..." (gjengen ville få for mange omdreininger); "threading needs a positive pitch" (gjenging krever en positiv stigning; eller dybde eller tilførsel).
 
-## Avfasing
+## Chamfer (avfasing)
 
 <!-- catalog:examples:start -->
 **Eksempeltilfeller**
@@ -240,14 +240,14 @@ Gjengekjernen avviser en stigning, dybde eller tilførsel som ikke er endelig og
 
 | Fane | Innstilling | Standard |
 |---|---|---|
-| Høyder | Sikkerhetshøyde Z / Topp av del Z / Bunn av del Z | 25 over toppen av emnet / toppen av modellen / bunnen av modellen |
-| Passeringer | Toleranse | 0.05 |
-| Passeringer | Vinkel fra sylinder | 45° |
-| Matehastigheter | Mating / Nedstikksmating | 1200 / 300 |
+| Heights (høyder) | Clearance Z / Top of Part Z / Bottom of Part Z | 25 over toppen av emnet / toppen av modellen / bunnen av modellen |
+| Passes (passeringer) | Toleranse | 0.05 |
+| Passes (passeringer) | Vinkel fra sylinder | 45° |
+| Feeds (matehastigheter) | Mating / Nedstikksmating | 1200 / 300 |
 
 **Vanlige avvisninger:** "the model is not a ...-degree chamfer in this window - its skin stands ... off the authored cone at station ... ; model the face or narrow the window to it" (modellen er ikke en fas med denne vinkelen i vinduet - overflaten avviker fra den angitte kjeglen; modeller flaten eller snevre inn vinduet til den); "a chamfer of ... degrees is a face - facing is its own kind" (en fas med denne vinkelen er en planflate - plandreiing er en egen type); "a chamfer of ... degrees is a cylinder - the kind only speaks a cone ..." (en fas med denne vinkelen er en sylinder - typen håndterer bare en kjegle).
 
-## Konisk
+## Taper (konisk dreiing)
 
 <!-- catalog:examples:start -->
 **Eksempeltilfeller**
@@ -261,16 +261,16 @@ Gjengekjernen avviser en stigning, dybde eller tilførsel som ikke er endelig og
 
 | Fane | Innstilling | Standard |
 |---|---|---|
-| Høyder | Sikkerhetshøyde Z / Topp av del Z / Bunn av del Z | 25 over toppen av emnet / toppen av modellen / bunnen av modellen |
-| Passeringer | Toleranse | 0.05 |
-| Passeringer | Bunndiameter / toppdiameter | 20 / 16 |
-| Matehastigheter | Mating / Nedstikksmating | 1200 / 300 |
+| Heights (høyder) | Clearance Z / Top of Part Z / Bottom of Part Z | 25 over toppen av emnet / toppen av modellen / bunnen av modellen |
+| Passes (passeringer) | Toleranse | 0.05 |
+| Passes (passeringer) | Bunndiameter / toppdiameter | 20 / 16 |
+| Feeds (matehastigheter) | Mating / Nedstikksmating | 1200 / 300 |
 
 Diametrene er et løfte som modellen må holde innenfor toleransen.
 
 **Vanlige avvisninger:** "the model is not the authored cone - its skin stands ... off the taper line at station ... ; rough the bar near it or profile the cone into the model" (modellen er ikke den angitte kjeglen - overflaten avviker fra den koniske linjen; grovdrei stangen nær den, eller legg kjeglen inn i modellens profil); "a diameter of ... is not a size - the taper's ends stand on the axis or ..." (diameteren er ikke et mål - endene på den koniske flaten ligger på aksen eller ...); "a taper that stands on the axis at both ends is a line, not a part ..." (en konisk form som ligger på aksen i begge ender, er en linje, ikke en del).
 
-## Flere passeringer
+## Multi-Pass (flere passeringer)
 
 <!-- catalog:examples:start -->
 **Eksempeltilfeller**
@@ -284,12 +284,12 @@ Diametrene er et løfte som modellen må holde innenfor toleransen.
 
 | Fane | Innstilling | Standard |
 |---|---|---|
-| Høyder | Sikkerhetshøyde Z / Topp av del Z / Bunn av del Z | 25 over toppen av emnet / toppen av modellen / bunnen av modellen |
-| Passeringer | Toleranse | 0.05 |
-| Passeringer | Kuttdybde | 0.5 |
-| Passeringer | Arbeidsmonn | 0.25 |
-| Passeringer | Finbearbeidingspasseringer | 3 |
-| Matehastigheter | Mating / Nedstikksmating | 1200 / 300 |
+| Heights (høyder) | Clearance Z / Top of Part Z / Bottom of Part Z | 25 over toppen av emnet / toppen av modellen / bunnen av modellen |
+| Passes (passeringer) | Toleranse | 0.05 |
+| Passes (passeringer) | Kuttdybde | 0.5 |
+| Passes (passeringer) | Arbeidsmonn | 0.25 |
+| Passes (passeringer) | Finbearbeidingspasseringer | 3 |
+| Feeds (matehastigheter) | Mating / Nedstikksmating | 1200 / 300 |
 
 **Vanlige avvisninger:** "multi-pass turning with no finishing ride leaves the stock standing - the finish owns the profile" (dreiing med flere passeringer uten en passering for finbearbeiding lar emnet stå igjen - finkuttet har ansvaret for profilen); "... finishing rides is a polishing sequence, not a turning program - the kind caps the ladders at 64" (så mange passeringer for finbearbeiding er en poleringssekvens, ikke et program for dreiing - typen setter et tak på antall trinn); avvisningene for kuttdybde og arbeidsmonn i Profile Rough.
 
@@ -307,15 +307,15 @@ Diametrene er et løfte som modellen må holde innenfor toleransen.
 
 | Fane | Innstilling | Standard |
 |---|---|---|
-| Høyder | Sikkerhetshøyde Z / Topp av del Z / Bunn av del Z | 25 over toppen av emnet / toppen av modellen / bunnen av modellen |
-| Passeringer | Toleranse | 0.05 |
-| Matehastigheter | Mating / Nedstikksmating | 1200 / 300 |
+| Heights (høyder) | Clearance Z / Top of Part Z / Bottom of Part Z | 25 over toppen av emnet / toppen av modellen / bunnen av modellen |
+| Passes (passeringer) | Toleranse | 0.05 |
+| Feeds (matehastigheter) | Mating / Nedstikksmating | 1200 / 300 |
 
 Det er ingen dybde å stille inn: modellen angir den, og kronen kommer fra verktøyet.
 
 **Vanlige avvisninger:** "nothing to form - no surface stands ... down from the bar in this window ..." (ingenting å forme - ingen overflate ligger ned fra stangen i dette vinduet); "a crown of radius ... is no arc at all - a flat floor is a wide blade ..." (en krone med denne radiusen er ingen bue - en flat bunn krever et bredt blad); "a ... wide band is ground past the reach of its own ... crown ... grind narrower or crown shallower" (båndet er slipt bredere enn det kronen rekker over - slip smalere eller gjør kronen grunnere); "the window holds ... formed surfaces - more than this kernel will program in one operation; split the window" (vinduet har flere formede overflater enn denne kjernen vil lage program for i én operasjon; del vinduet); "the crown that fits the valley at station ... stands on the axis or through it - that is a hole, and holes are boring work" (kronen med pasning til dalen ligger på aksen eller går gjennom den - det er et hull, og hull er utboringsarbeid).
 
-## Utboring
+## Bore (utboring)
 
 <!-- catalog:examples:start -->
 **Eksempeltilfeller**
@@ -329,9 +329,9 @@ Det er ingen dybde å stille inn: modellen angir den, og kronen kommer fra verkt
 
 | Fane | Innstilling | Standard |
 |---|---|---|
-| Høyder | Sikkerhetshøyde Z / Topp av del Z / Bunn av del Z | 25 over toppen av emnet / toppen av modellen / bunnen av modellen |
-| Passeringer | Toleranse | 0.05 |
-| Matehastigheter | Mating / Nedstikksmating | 1200 / 300 |
+| Heights (høyder) | Clearance Z / Top of Part Z / Bottom of Part Z | 25 over toppen av emnet / toppen av modellen / bunnen av modellen |
+| Passes (passeringer) | Toleranse | 0.05 |
+| Feeds (matehastigheter) | Mating / Nedstikksmating | 1200 / 300 |
 
 Målet som boringen holder, kommer fra borestangens neseradius, som stilles inn på verktøyet.
 

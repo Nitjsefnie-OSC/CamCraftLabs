@@ -25,7 +25,7 @@ Hver oppføring forklarer hvordan CamCraft bruker begrepet og lenker til siden i
 
 **Dialekt.** Styringens egen variant av G-kode, som et postskript skriver. Post-siden tilbyr dialektene etter navn. Se [Posting](@/guide/check-and-post/posting.md#post-processors).
 
-**Tørrkjøring.** Å kjøre et program uten å ta snitt (ledig kutt) for å finne alarmer og feil bevegelser på en trygg måte. Se [Fra modell til maskin](@/guide/model-to-machine.md#at-the-machine).
+**Tørrkjøring.** Å kjøre et program uten å ta snitt (prøvekjøring i luft) for å finne alarmer og feil bevegelser på en trygg måte. Se [Fra modell til maskin](@/guide/model-to-machine.md#at-the-machine).
 
 **Dutchman.** Et separat konverteringsprogram fra native CAD-filer til SolidCraft-konstruksjoner (`.sc`). Det er ikke en del av CamCraft. Se [Fra modell til maskin](@/guide/model-to-machine.md#design-files-native-and-neutral).
 

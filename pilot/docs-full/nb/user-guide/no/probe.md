@@ -2,11 +2,11 @@
 >
 > **Work in progress.** This is a translation preview, not the official documentation. For the real docs, go to <https://github.com/NeoTech/Camcraft/blob/main/docs/user-guide/probe.md>.
 
-# Touch-probe-operasjonen: hvor hver post lagrer resultatet
+# Probe-operasjonen (touch-probe): hvor hver post lagrer resultatet
 
 > Denne siden er maskinoversatt. Ingen med språket som morsmål har kontrollert den ennå. Hvis den avviker fra den engelske siden, er det den engelske siden som gjelder.
 
-Touch-probe-operasjonen berører delen med en touch-probe og måler den. I modusene **Bore** og **Boss** måler den senteret til elementet på X og Y, og også diameterfeilen i X og Y: den målte bredden minus den nominelle diameteren, i programmets enhet (mm eller tommer). En positiv feil betyr at elementet er større enn nominelt, en negativ feil at det er mindre.
+Probe-operasjonen berører delen med en touch-probe og måler den. I modusene **Bore** og **Boss** måler den senteret til elementet på X og Y, og også diameterfeilen i X og Y: den målte bredden minus den nominelle diameteren, i programmets enhet (mm eller tommer). En positiv feil betyr at elementet er større enn nominelt, en negativ feil at det er mindre.
 
 Programmet lagrer hver verdi i en parameter i styringen. Tabellen nevner parameterne for hver post. På en boring eller en boss er senteravvikene de to første parameterne (X, deretter Y), og diameterfeilene er de to neste.
 

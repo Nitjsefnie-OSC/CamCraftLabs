@@ -3,17 +3,18 @@
 //! machinability's.
 
 use crate::axis::Axis;
+use crate::readings::{change_of, squared, walls_of};
 use crate::refine::{Step, tolerance};
 use crate::repeat::{Copies, copy, same_change, same_faces};
 use crate::sample::{Field, dist};
 use machinability::brep::Brep;
-use machinability::geom::{Mesh, V, add, dot, scale};
+use machinability::geom::{Mesh, V, add, scale};
 use std::collections::BTreeSet;
 use std::f64::consts::TAU;
 
 /// The middles of the copies of a face are the turned middle of the first one within this many mm
 /// (our own choice, for the tolerance of the mesh of a curved face).
-const COPY_MM: f64 = 0.5;
+pub(crate) const COPY_MM: f64 = 0.5;
 /// The wall at a turned point is the same when it differs by at most this (mm, for the flat
 /// triangles of a curved face) plus CHANGE_PART of the change of the step (our own choice).
 const WALL_TOL_MM: f64 = 0.1;
@@ -24,8 +25,6 @@ const CHANGE_PART: f64 = 0.125;
 const ROUND: usize = 36;
 /// Two changes within this many mm are equal: the rounding of a turned copy must not tell them apart.
 pub(crate) const SAME_MM: f64 = 1e-6;
-/// The normals of one flat face differ by no more than this in their dot product (rounding only).
-const FLAT: f64 = 1e-9;
 
 /// The middle of the surface of each face, and its area, from the mesh.
 pub(crate) fn middles(brep: &Brep, mesh: &Mesh) -> Vec<(V, f64)> {
@@ -134,7 +133,7 @@ pub(crate) fn counts(copies: &Copies, faces: [usize; 2]) -> Vec<usize> {
 #[derive(Clone, Copy, PartialEq, Debug)]
 pub(crate) enum Place {
     /// Both ends stand on the same walls as at the first turn, and the change is over the
-    /// tolerance: the thinner and the thicker wall measured there.
+    /// tolerance: the rays measured there, at the one end of the step and at the other.
     Step([f64; 2]),
     /// Both ends stand on the same walls, but the change measured there is not over the tolerance.
     Under,
@@ -147,15 +146,14 @@ pub(crate) fn wall_tol(step: &Step) -> f64 {
     WALL_TOL_MM + CHANGE_PART * step.2
 }
 
-/// The step at the `k`-th of the `n` even turns: both ends on the same walls as at the first
-/// turn, and the change measured there over the tolerance (CamCraftLabs#1061: a place counts only
-/// when a step over the tolerance is measured there).
-fn place(
+/// The rays at the two ends of the step at the `k`-th of the `n` even turns, when both ends stand on
+/// the same walls as at the first turn.
+fn rays(
     (mesh, axis, field, copies): (&Mesh, &Axis, &Field, &Copies),
     step: &Step,
     k: usize,
     n: usize,
-) -> Place {
+) -> Option<[f64; 2]> {
     let tol = wall_tol(step);
     let angle = TAU * k as f64 / n as f64;
     let walls = [field.wall(step.0), field.wall(step.1)];
@@ -168,21 +166,34 @@ fn place(
             copy(copies, sm.face, k, n),
         )
     });
-    // Both ends stand on the same walls as at the first turn ...
     let same = there
         .iter()
         .zip(&walls)
         .all(|(t, w)| matches!((t, w), (Some(t), Some(w)) if (t - w).abs() <= tol));
-    if !same {
-        return Place::Differs;
+    same.then_some([there[0]?, there[1]?])
+}
+
+/// The step at the `k`-th of the `n` even turns: both ends on the same walls as at the first
+/// turn, and the change measured there over the tolerance (CamCraftLabs#1061: a place counts only
+/// when a step over the tolerance is measured there).
+fn place(part: (&Mesh, &Axis, &Field, &Copies), step: &Step, k: usize, n: usize) -> Place {
+    match rays(part, step, k, n) {
+        Some([a, b]) if (a - b).abs() > tolerance(a.min(b)) => Place::Step([a, b]),
+        Some(_) => Place::Under,
+        None => Place::Differs,
     }
-    // ... and the step measured at this place is over the tolerance.
-    match (there[0], there[1]) {
-        (Some(a), Some(b)) if (a - b).abs() > tolerance(a.min(b)) => {
-            Place::Step([a.min(b), a.max(b)])
-        }
-        _ => Place::Under,
-    }
+}
+
+/// True when the step is on every copy but for rounding: on the same walls at every one of the `n`
+/// turns, and nowhere under the tolerance by more than `tie` mm (CamCraftLabs#1352).
+pub(crate) fn all_but_ties(
+    part: (&Mesh, &Axis, &Field, &Copies),
+    step: &Step,
+    n: usize,
+    tie: f64,
+) -> bool {
+    let over = |[a, b]: [f64; 2]| (a - b).abs() > tolerance(a.min(b)) - tie;
+    (1..n).all(|k| rays(part, step, k, n).is_some_and(over))
 }
 
 /// How the step stands on all the copies of `n` turns: `Differs` when the copies differ at any
@@ -211,19 +222,14 @@ pub(crate) fn on_every_copy(part: (&Mesh, &Axis, &Field, &Copies), step: &Step, 
     fit(part, step, n).is_none()
 }
 
-/// The thinner and the thicker wall of a step where it was found.
-pub(crate) fn walls_of(field: &Field, step: &Step) -> [f64; 2] {
-    let [a, b] = [step.0, step.1].map(|i| field.wall(i).unwrap_or(0.0));
-    [a.min(b), a.max(b)]
-}
-
 /// The turns, of the `n` even ones, where the step is over the tolerance, each with the two walls
 /// measured there (CamCraftLabs#1061): the places a row of the step may claim. The first place is
 /// where the step was found, so it keeps the walls it was found with: the ray of `wall_at` starts
-/// outside the part and can meet a near body there that the first measure passed.
+/// outside the part and can meet a near body there that the first measure passed. All the walls are
+/// measured squarely (`readings::squared`).
 fn step_walls(part: (&Mesh, &Axis, &Field, &Copies), step: &Step, n: usize) -> Vec<At> {
     let walls = |k: usize| match place(part, step, k, n) {
-        Place::Step(walls) => Some((k, walls)),
+        Place::Step(rays) => Some((k, squared(part.2, step, rays))),
         _ => None,
     };
     std::iter::once((0, walls_of(part.2, step)))
@@ -233,30 +239,6 @@ fn step_walls(part: (&Mesh, &Axis, &Field, &Copies), step: &Step, n: usize) -> V
 
 /// A turn of a pattern, with the thinner and the thicker wall of a step there.
 type At = (usize, [f64; 2]);
-
-/// The part of a measured wall that counts when the samples of a row are compared (CamCraftLabs#1098):
-/// all of it, but less for two samples of one flat ramp over a flat face. Their rays run along the
-/// ramp's normal, so both are longer than the wall there: on a 45 degree ramp they show 1.4 times the
-/// change between them, which can be over the height of the step. The distance from the flat face is
-/// the ray's times the cosine of the slope. Two samples of the flat face under the ramp count less
-/// too, though they read the true wall: from the two normals alone the faces look the same. That
-/// only leaves the choice to a sample off the ramp, if the row has one.
-pub(crate) fn square(field: &Field, step: &Step) -> f64 {
-    let (i, j) = (step.0, step.1);
-    let one = |a: V, b: V| dot(a, b) >= 1.0 - FLAT;
-    let flat = one(field.samples[i].n, field.samples[j].n) && one(field.back[i], field.back[j]);
-    let slope = field.facing[i].abs();
-    if flat && slope < 1.0 - FLAT {
-        slope
-    } else {
-        1.0
-    }
-}
-
-/// The change of a step for the choice of the sample that a row shows (`square`).
-pub(crate) fn square_change(field: &Field, step: &Step) -> f64 {
-    step.2 * square(field, step)
-}
 
 /// The steps that the samples found within `reach` mm of `step` turned to its place `k`, on the same
 /// copy (CamCraftLabs#1098). A face round the axis is on every copy, so it does not tell which one a
@@ -297,15 +279,15 @@ fn largest_at<'a>(
         lo <= thin + WALL_TOL_MM && hi >= thick - WALL_TOL_MM
     };
     let change = thick - thin;
-    let larger = found.filter(|s| s.2 > change && s.2 <= most + SAME_MM);
-    let larger = larger.filter(holds).map(|s| s.2.min(most));
-    larger.fold(change, f64::max)
+    let larger = found.filter(holds).map(|s| change_of(field, s));
+    let larger = larger.filter(|&c| c > change && c <= most + SAME_MM);
+    larger.map(|c| c.min(most)).fold(change, f64::max)
 }
 
-/// The step of a row that the row shows: the largest change (`square_change`); of equal ones, the one
-/// at the thinnest wall, so that rounding does not choose between two steps of one height.
+/// The step of a row that the row shows: the largest change (`readings::change_of`); of equal ones, the
+/// one at the thinnest wall, so that rounding does not choose between two steps of one height.
 pub(crate) fn shown(field: &Field, steps: &[Step], row: &[usize]) -> Option<usize> {
-    let change = |k: usize| steps.get(k).map_or(0.0, |s| square_change(field, s));
+    let change = |k: usize| steps.get(k).map_or(0.0, |s| change_of(field, s));
     let thin = |k: usize| steps.get(k).map_or(0.0, |s| walls_of(field, s)[0]);
     let most = row.iter().map(|&k| change(k)).fold(0.0, f64::max);
     let all = row.iter().copied().filter(|&k| change(k) >= most - SAME_MM);
@@ -330,12 +312,16 @@ pub(crate) fn row_places(
     n: usize,
     reach: f64,
 ) -> (usize, (f64, f64)) {
+    let shown = steps.get(row.1).map_or(0.0, |s| change_of(part.2, s));
     let found = claims(part, steps, row, n, reach);
-    found.map_or((0, (0.0, 0.0)), |(_, turns, range)| (turns.len(), range))
+    found.map_or((0, (0.0, 0.0)), |(_, places, (lo, hi))| {
+        (places.len(), (lo.min(shown), hi.max(shown)))
+    })
 }
 
-/// What a row claims: the step it is measured with, the turns from there, and the range.
-type Claims<'a> = (&'a Step, Vec<usize>, (f64, f64));
+/// What a row claims: the step it is measured with, its places as turns from there with the walls of
+/// each, and the least and the greatest change at them.
+type Claims<'a> = (&'a Step, Vec<At>, (f64, f64));
 
 /// The places of `row_places`, as turns of the step that is measured at the most of them.
 pub(crate) fn claims<'a>(
@@ -346,18 +332,17 @@ pub(crate) fn claims<'a>(
     reach: f64,
 ) -> Option<Claims<'a>> {
     let shown = steps.get(shown)?;
-    let largest = shown.2;
-    let walls = |s: &Step| walls_of(part.2, s).map(|w| w * square(part.2, s));
-    let [thin, thick] = walls(shown);
+    let change = |s: &Step| change_of(part.2, s);
+    let largest = change(shown);
+    let [thin, thick] = walls_of(part.2, shown);
     let one = |s: &Step| {
-        let [lo, hi] = walls(s);
+        let [lo, hi] = walls_of(part.2, s);
         hi.min(thick) - lo.max(thin) > (hi - lo).min(thick - thin) / 2.0
     };
     let like = row.iter().filter_map(|&s| steps.get(s));
     let mut like: Vec<&Step> = like
-        .filter(|s| same_change(s.2, largest) && one(s))
+        .filter(|s| same_change(change(s), largest) && one(s))
         .collect();
-    let change = |s: &Step| square_change(part.2, s);
     like.sort_by(|a, b| change(b).total_cmp(&change(a)));
     let mut most: Option<(&Step, Vec<At>)> = None;
     for step in like {
@@ -382,16 +367,19 @@ pub(crate) fn claims<'a>(
     };
     let others = (0..n).filter(|k| walls.iter().all(|w| w.0 != *k));
     let others = others.filter_map(|k| {
-        let most = found(k).filter(like).max_by(|a, b| a.2.total_cmp(&b.2));
+        let most = found(k).filter(like);
+        let most = most.max_by(|a, b| change(a).total_cmp(&change(b)));
         most.map(|s| (k, walls_of(part.2, s)))
     });
     let mut places: Vec<At> = others.collect();
     places.extend(&walls);
     let at = |&(k, walls): &At| largest_at(part.2, walls, found(k), largest);
-    let range = places.iter().map(at).fold((largest, largest), |r, c| {
-        (f64::min(r.0, c), f64::max(r.1, c))
-    });
-    Some((step, places.iter().map(|p| p.0).collect(), range))
+    let own = change(step);
+    let range = places
+        .iter()
+        .map(at)
+        .fold((own, own), |r, c| (f64::min(r.0, c), f64::max(r.1, c)));
+    Some((step, places, range))
 }
 
 #[cfg(test)]

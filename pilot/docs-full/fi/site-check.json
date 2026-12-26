@@ -6,8 +6,8 @@
    "missing": 0,
    "glossary": {
     "uses": 8490,
-    "ok": 7174,
-    "other_sense": 1030,
+    "ok": 6954,
+    "other_sense": 1207,
     "violations": [
      {
       "page": "guide/automate/mcp.md",
@@ -341,8 +341,23 @@
      },
      {
       "page": "guide/getting-started/keyboard-and-mouse.md",
+      "hash": "0257e6653c8faf10",
+      "term": "boundary"
+     },
+     {
+      "page": "guide/getting-started/keyboard-and-mouse.md",
+      "hash": "b8fcbd0fc5cdccde",
+      "term": "boundary"
+     },
+     {
+      "page": "guide/getting-started/keyboard-and-mouse.md",
       "hash": "4060b5d511cacbca",
       "term": "path"
+     },
+     {
+      "page": "guide/getting-started/workflows.md",
+      "hash": "cc125f624815d9ba",
+      "term": "peck"
      },
      {
       "page": "guide/getting-started/workflows.md",
@@ -398,6 +413,11 @@
       "page": "guide/multi-axis/continuous-4-axis.md",
       "hash": "0687dc7c8f03da11",
       "term": "axial"
+     },
+     {
+      "page": "guide/multi-axis/indexed.md",
+      "hash": "fc75b2cada990c0a",
+      "term": "boundary"
      },
      {
       "page": "guide/multi-axis/indexed.md",
@@ -526,6 +546,11 @@
      },
      {
       "page": "guide/multi-axis/operations-multiaxis.md",
+      "hash": "202227ead0f330e2",
+      "term": "boundary"
+     },
+     {
+      "page": "guide/multi-axis/operations-multiaxis.md",
       "hash": "a69a636b7f8f15cb",
       "term": "retract"
      },
@@ -626,8 +651,23 @@
      },
      {
       "page": "guide/operations/_index.md",
+      "hash": "9766c860a61168d9",
+      "term": "peck"
+     },
+     {
+      "page": "guide/operations/_index.md",
+      "hash": "0c359ef074ba9030",
+      "term": "boundary"
+     },
+     {
+      "page": "guide/operations/_index.md",
       "hash": "17f193c08d05cdff",
       "term": "retract"
+     },
+     {
+      "page": "guide/operations/_index.md",
+      "hash": "5159ded5f27de3e2",
+      "term": "boundary"
      },
      {
       "page": "guide/operations/_index.md",
@@ -643,6 +683,16 @@
       "page": "guide/operations/operations-2d.md",
       "hash": "ff7ec6cc5c3b1448",
       "term": "retract"
+     },
+     {
+      "page": "guide/operations/operations-2d.md",
+      "hash": "0c59a7610967b946",
+      "term": "boundary"
+     },
+     {
+      "page": "guide/operations/operations-2d.md",
+      "hash": "8f606668f3cf7d76",
+      "term": "boundary"
      },
      {
       "page": "guide/operations/operations-2d.md",
@@ -662,11 +712,6 @@
      {
       "page": "guide/operations/operations-2d.md",
       "hash": "5a790e85d9b48198",
-      "term": "path"
-     },
-     {
-      "page": "guide/operations/operations-2d.md",
-      "hash": "43bf9d5678a96d1f",
       "term": "path"
      },
      {
@@ -701,8 +746,18 @@
      },
      {
       "page": "guide/operations/operations-2d.md",
+      "hash": "a5883648d8468020",
+      "term": "boundary"
+     },
+     {
+      "page": "guide/operations/operations-2d.md",
       "hash": "9d27c1ff73afba9f",
       "term": "lead-in"
+     },
+     {
+      "page": "guide/operations/operations-2d.md",
+      "hash": "ae33d25f4597a74e",
+      "term": "boundary"
      },
      {
       "page": "guide/operations/operations-2d.md",
@@ -726,8 +781,8 @@
      },
      {
       "page": "guide/operations/operations-2d.md",
-      "hash": "1e4ec04b17f0c9ef",
-      "term": "path"
+      "hash": "6d2ee1ad4f22751d",
+      "term": "boundary"
      },
      {
       "page": "guide/operations/operations-2d.md",
@@ -738,6 +793,11 @@
       "page": "guide/operations/operations-2d.md",
       "hash": "a7f2a7cefda3027d",
       "term": "path"
+     },
+     {
+      "page": "guide/operations/operations-2d.md",
+      "hash": "556480b0b82ae924",
+      "term": "boundary"
      },
      {
       "page": "guide/operations/operations-2d.md",
@@ -772,7 +832,17 @@
      {
       "page": "guide/operations/operations-2d.md",
       "hash": "12514f8ba73a089e",
+      "term": "boundary"
+     },
+     {
+      "page": "guide/operations/operations-2d.md",
+      "hash": "12514f8ba73a089e",
       "term": "retract"
+     },
+     {
+      "page": "guide/operations/operations-2d.md",
+      "hash": "43c8679aedf9a577",
+      "term": "boundary"
      },
      {
       "page": "guide/operations/operations-2d.md",
@@ -816,6 +886,11 @@
      },
      {
       "page": "guide/operations/operations-2d.md",
+      "hash": "c05a163c5986f76c",
+      "term": "boundary"
+     },
+     {
+      "page": "guide/operations/operations-2d.md",
       "hash": "6ad45bafcccb0e24",
       "term": "path"
      },
@@ -851,8 +926,18 @@
      },
      {
       "page": "guide/operations/operations-2d.md",
+      "hash": "0b9fe0ce12b7bbc5",
+      "term": "exit"
+     },
+     {
+      "page": "guide/operations/operations-2d.md",
       "hash": "c0d12a1be36ccd70",
       "term": "boring"
+     },
+     {
+      "page": "guide/operations/operations-2d.md",
+      "hash": "269a052f6509fb27",
+      "term": "bore"
      },
      {
       "page": "guide/operations/operations-2d.md",
@@ -866,6 +951,21 @@
      },
      {
       "page": "guide/operations/operations-3d.md",
+      "hash": "9e149e04038ba048",
+      "term": "boundary"
+     },
+     {
+      "page": "guide/operations/operations-3d.md",
+      "hash": "77db5496b885d214",
+      "term": "boundary"
+     },
+     {
+      "page": "guide/operations/operations-3d.md",
+      "hash": "5b3fbdb4e9eb16f8",
+      "term": "boundary"
+     },
+     {
+      "page": "guide/operations/operations-3d.md",
       "hash": "718381da37e1f5ff",
       "term": "retract"
      },
@@ -876,8 +976,18 @@
      },
      {
       "page": "guide/operations/operations-3d.md",
+      "hash": "a07c6788fb0fb4eb",
+      "term": "retract"
+     },
+     {
+      "page": "guide/operations/operations-3d.md",
       "hash": "d1f84b9197cb0b37",
       "term": "surface"
+     },
+     {
+      "page": "guide/operations/operations-3d.md",
+      "hash": "7d7e16233551f7b0",
+      "term": "boundary"
      },
      {
       "page": "guide/operations/operations-3d.md",
@@ -951,6 +1061,16 @@
      },
      {
       "page": "guide/operations/operations-edm.md",
+      "hash": "a3c48a342442abc3",
+      "term": "datum"
+     },
+     {
+      "page": "guide/operations/operations-edm.md",
+      "hash": "e607200b916796cb",
+      "term": "datum"
+     },
+     {
+      "page": "guide/operations/operations-edm.md",
       "hash": "abf60c26970470a5",
       "term": "retract"
      },
@@ -961,6 +1081,11 @@
      },
      {
       "page": "guide/operations/operations-edm.md",
+      "hash": "31e22f2917174dc3",
+      "term": "datum"
+     },
+     {
+      "page": "guide/operations/operations-edm.md",
       "hash": "121de8cacbc7c6b0",
       "term": "path"
      },
@@ -968,6 +1093,16 @@
       "page": "guide/operations/operations-edm.md",
       "hash": "9759e91e0a774326",
       "term": "path"
+     },
+     {
+      "page": "guide/operations/operations-edm.md",
+      "hash": "d344f7cab09d5c8c",
+      "term": "datum"
+     },
+     {
+      "page": "guide/operations/operations-edm.md",
+      "hash": "c9a1f6b7b1e19ad8",
+      "term": "datum"
      },
      {
       "page": "guide/operations/operations-laser.md",
@@ -1031,6 +1166,11 @@
      },
      {
       "page": "guide/operations/operations-turning.md",
+      "hash": "92f04de05b7c8275",
+      "term": "boundary"
+     },
+     {
+      "page": "guide/operations/operations-turning.md",
       "hash": "5b086979f8bbeb99",
       "term": "bar"
      },
@@ -1086,8 +1226,28 @@
      },
      {
       "page": "guide/operations/operations-turning.md",
+      "hash": "a8bc44d8e7734de6",
+      "term": "part"
+     },
+     {
+      "page": "guide/operations/operations-turning.md",
+      "hash": "a8bc44d8e7734de6",
+      "term": "facing"
+     },
+     {
+      "page": "guide/operations/operations-turning.md",
+      "hash": "a8bc44d8e7734de6",
+      "term": "plane"
+     },
+     {
+      "page": "guide/operations/operations-turning.md",
       "hash": "2c8e3ed2b9a531fa",
       "term": "nose radius"
+     },
+     {
+      "page": "guide/operations/operations-turning.md",
+      "hash": "896f35fbd46d417b",
+      "term": "part"
      },
      {
       "page": "guide/operations/operations-turning.md",
@@ -1123,6 +1283,11 @@
       "page": "guide/operations/operations-turning.md",
       "hash": "0052848801b1e5b9",
       "term": "grooving"
+     },
+     {
+      "page": "guide/operations/operations-turning.md",
+      "hash": "c495255aad64987f",
+      "term": "plane"
      },
      {
       "page": "guide/operations/operations-turning.md",
@@ -1256,6 +1421,21 @@
      },
      {
       "page": "guide/reference/refusals.md",
+      "hash": "2fec080afbce260f",
+      "term": "boundary"
+     },
+     {
+      "page": "guide/reference/refusals.md",
+      "hash": "01c1c496cb9c1d10",
+      "term": "boundary"
+     },
+     {
+      "page": "guide/reference/refusals.md",
+      "hash": "53788d744d25712e",
+      "term": "boundary"
+     },
+     {
+      "page": "guide/reference/refusals.md",
       "hash": "bd031a7171451821",
       "term": "contour"
      },
@@ -1281,7 +1461,17 @@
      },
      {
       "page": "guide/reference/refusals.md",
+      "hash": "400c6ff9d28f031e",
+      "term": "component"
+     },
+     {
+      "page": "guide/reference/refusals.md",
       "hash": "2f3ea8f896fb452e",
+      "term": "component"
+     },
+     {
+      "page": "guide/reference/refusals.md",
+      "hash": "7525b96d69997f78",
       "term": "component"
      },
      {
@@ -1372,6 +1562,11 @@
      {
       "page": "guide/set-up/setups.md",
       "hash": "999e4afb14756a8a",
+      "term": "boundary"
+     },
+     {
+      "page": "guide/set-up/setups.md",
+      "hash": "999e4afb14756a8a",
       "term": "path"
      },
      {
@@ -1438,6 +1633,26 @@
       "page": "guide/set-up/tools.md",
       "hash": "7b2a393e3c942ce4",
       "term": "nose radius"
+     },
+     {
+      "page": "guide/set-up/tools.md",
+      "hash": "e080901226b7e770",
+      "term": "component"
+     },
+     {
+      "page": "guide/set-up/tools.md",
+      "hash": "5394f983c31bb89d",
+      "term": "component"
+     },
+     {
+      "page": "guide/set-up/tools.md",
+      "hash": "44e732d11c331458",
+      "term": "component"
+     },
+     {
+      "page": "guide/set-up/tools.md",
+      "hash": "9c2251283e5712a8",
+      "term": "component"
      }
     ]
    }

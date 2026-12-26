@@ -16,14 +16,50 @@
 4. Pages with a warning word in English got a second read by another fresh Opus reader that saw only the final text and the English; its findings were applied the same way and are counted apart.
 5. `build` and `check`. For each glossary violation that `check` reported, a fresh Opus agent either put in a glossary word that fits, or kept the text with a reason (another sense declared, or an inflection that the check does not see). Then `build` and `check` again.
 
-Third meaning read: no. Rule: when read 2 makes more than 1 class A correction in 100 warning segments, the pages with a warning word get a third read by another fresh Opus reader. Read 2: 22 class A in 5159 warning segments (0.43 in 100).
+The run made no third meaning read; it came later, see "Read 3". Rule of the run: when read 2 makes more than 1 class A correction in 100 warning segments, the pages with a warning word get a third read by another fresh Opus reader. Read 2: 22 class A in 5159 warning segments (0.43 in 100).
 
 ## Numbers
 
 | Part | Segments planned | Accepted | Still refused (open) | Read 1: A / B (applied) | Read 2: A / B (applied) | Read 3: A / B (applied) | Glossary flags: fixed / kept |
 |---|---:|---:|---:|---|---|---|---|
-| docs/user-guide | 530 | 530 | 0 | 3 / 9 (12) | 1 / 0 (1) | not run | 0 / 57 |
-| site/content | 4772 | 4743 | 29 | 28 / 55 (83) | 21 / 19 (40) | not run | 12 / 445 |
+| docs/user-guide | 530 | 530 | 0 | 3 / 9 (12) | 1 / 0 (1) | see "Read 3" | 0 / 57 |
+| site/content | 4772 | 4743 | 29 | 28 / 55 (83) | 21 / 19 (40) | see "Read 3" | 12 / 445 |
+
+## Read 3
+
+A third meaning read (2026-12-26) by fresh Claude Opus readers that had no part in the earlier steps: 6 subagents of the agent that ran
+the read, in 25 parts.
+
+- **What was read:** a script listed each segment whose English has a warning, a prohibition, an order of steps, an axis, a direction, a
+  side, a sign, a unit or a limit. That is 3993 of the 5273 segments with words. A reader had the English beside each one and had to
+  name its critical words; a script checked that no segment was left out (0 of 9038 of the named words are not in the text as written).
+- **Search:** each fault that came back was searched for in all segments, also those that were not listed.
+- **Last read:** other fresh readers read the segments that this work had changed most (391), beside the English.
+
+| | A | B | Applied |
+|---|---:|---:|---:|
+| Read 3, named by the readers | 3 | 75 | 78 |
+| Same faults in other segments, found by the search | 16 | 302 | 318 |
+| Last read | 0 | 5 | 5 |
+
+Class A: a person could do something wrong at the machine by it. Class B: other. Two small steps came after the search and are not in the
+table: headings and references of `agie-wire-edm.md`; and 1 segments after the last read, cells with height fields (Clearance Z, Top Z, Bottom Z), whose names now
+stand in English as in the app. All corrections went through `plan` and `apply`; none was refused.
+
+- **A, setup as a setting:** "when the setup holds the released slug" was *подешавање*, so a person could confirm the capture for a
+  setting of the program. Now *стезање*.
+- **A, preset:** the stored work zero of the control was "a pre-adjusted position", in the check that prevents an overtravel. Now the work zero.
+- **A, peck:** Peck (G73, no full retract) was explained with the words of Deep peck.
+- **A, clearance as a level** (16, all of the search): "the height of the safety gap" and "safety gap 25". Now *сигурносна висина*,
+  *сигурносна раван*, *сигурносни полупречник*. *Сигурносни размак* stays where the English means a gap.
+- **B:** names of the app in Serbian only; a face of a solid as a page; a setup as a setting; an EDM condition as a condition of a rule.
+
+The word decisions are in `tools/docs-i18n/rules.d/sr.md`, and `scripts/site/test_docs_reports.py` has the clearance rule as a test.
+
+**Limits.** The readers were not tested with planted faults. The 1280 segments that the script did not list were searched for the
+returning faults, not read. The clearance words were corrected in a step of their own. This is not a native review.
+
+**Open.** For a native reader: *режим* for an EDM condition in about 25 segments, and *прегледач* for the browser panel of the app.
 
 ## Glossary flags kept, with the reason
 
@@ -532,8 +568,11 @@ Third meaning read: no. Rule: when read 2 makes more than 1 class A correction i
 
 ## Check
 
-- `docs/user-guide`: 1 page errors, 0 segments missing; glossary: 523 uses, 386 ok, 80 other sense, 57 violations.
-- `site/content`: 0 page errors, 0 segments missing; glossary: 6673 uses, 5512 ok, 704 other sense, 457 violations.
+- `docs/user-guide`: 0 page errors, 0 segments missing; glossary: 523 uses, 386 ok, 80 other sense, 57 violations.
+- `site/content`: 0 page errors, 0 segments missing; glossary: 6673 uses, 5365 ok, 851 other sense, 457 violations.
+
+These are the numbers after the corrections of 2026-12-26. The list of flags above is from the run. The flags that came with
+the corrections were not judged one by one; part of them are names of the app that now stand in English.
 
 ## Time and tokens
 

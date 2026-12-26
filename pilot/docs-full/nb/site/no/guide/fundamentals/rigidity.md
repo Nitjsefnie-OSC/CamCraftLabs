@@ -25,7 +25,7 @@ weight = 4
 ## Hva CamCraft gjør
 
 - **Stock to leave** i fanen Passes er overmålet for finbearbeiding: grovbearbeidingen stopper denne avstanden fra modellen, og en senere bearbeiding gjør den ferdig. Legg finbearbeidingen sist i rekkefølgen; se [Bearbeidingsrekkefølge](@/guide/check-and-post/order-of-operations.md).
-- **Holdetapper på kontur** (antall tapper, bredde og høyde) holder en konturfrest del festet til emnet mens omrisset skjæres med snitt.
+- **Holdetapper i Contour** (antall tapper, bredde og høyde) holder en konturfrest del festet til emnet mens omrisset skjæres med snitt.
 - **Sidesteg, kuttdybde og inngrep** angis per bearbeiding, så en lett finpassering på en tynn vegg er en egen bearbeiding med egne innstillinger.
 - **Verktøyholdere og utstikk** lagres på verktøyet, og kollisjoner med dem kontrolleres ([Valg av verktøy](@/guide/fundamentals/tool-selection.md)).
 - **Workholding** og fiksturer hører til oppspenningen, og kollisjoner med fiksturer kontrolleres; se [Emneoppspenning](@/guide/set-up/workholding.md).
