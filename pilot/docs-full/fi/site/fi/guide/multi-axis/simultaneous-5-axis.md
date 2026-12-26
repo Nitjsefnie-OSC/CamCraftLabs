@@ -10,7 +10,7 @@ weight = 4
 
 > Tämä sivu on konekäännös. Yksikään äidinkielinen puhuja ei ole vielä tarkistanut sitä. Jos se poikkeaa englanninkielisestä sivusta, englanninkielinen sivu on oikeassa.
 
-Samanaikaisessa 5-akselisessa työstössä **työkaluakseli liikkuu kappaleeseen nähden**, ja lineaariakselit seuraavat mukana. Kone voi kääntää karapäätä, työkappaletta tai molempia. CamCraftissa on tätä varten kahdeksan työvaihetta: 5-akselinen ääriviiva, 5-akselinen yhdensuuntainen, 5-akselinen virtaus, Swarf, Advanced Swarf, Moniakselikoneistuksen rouhinta, Moniakselikoneistuksen ääriviiva ja Moniakselikoneistuksen jäysteenpoisto, kaikki ryhmässä **Multi-axis**. Kunkin työvaiheen asetukset, oletusarvot, ennakkokulma, sivukallistus, suurin kallistus, työkalun varren törmäysten väistö ja hylkäykset ovat viiteoppaassa [Moniakselikoneistuksen työvaiheet](@/guide/multi-axis/operations-multiaxis.md). Tämä sivu kattaa sen, mitä viiteopas ei käsittele: mitä koneen ja postprosessorin täytyy tarjota, tarkistukset ja reseptin.
+Samanaikaisessa 5-akselisessa työstössä **työkaluakseli liikkuu kappaleeseen nähden**, ja lineaariakselit seuraavat mukana. Kone voi kääntää karapäätä, työkappaletta tai molempia. CamCraftissa on tätä varten kahdeksan työvaihetta: 5-Axis Contour, 5-Axis Parallel, 5-Axis Flow, Swarf, Advanced Swarf, Multi-Axis Rough, Multi-Axis Contour ja Multi-Axis Deburr, kaikki ryhmässä **Multi-axis**. Kunkin työvaiheen asetukset, oletusarvot, ennakkokulma, sivukallistus, suurin kallistus, työkalun varren törmäysten väistö ja hylkäykset ovat viiteoppaassa [Moniakselikoneistuksen työvaiheet](@/guide/multi-axis/operations-multiaxis.md). Tämä sivu kattaa sen, mitä viiteopas ei käsittele: mitä koneen ja postprosessorin täytyy tarjota, tarkistukset ja reseptin.
 
 ## Mitä tarvitaan
 
@@ -32,7 +32,7 @@ Katso [Tarkistukset](@/guide/multi-axis/checks.md). Lyhyesti: konetarkistus arvi
 ## Ei toteutettu
 
 - Yleinen singulariteettien välttäminen mielivaltaisille konekokoonpanoille. Tuettu A/B-nivelratkaisin säilyttää edellisen tilansa ja hylkää ratkaisuhaaran vaihdot lastuamisen aikana, mutta se ei mallinna jokaisen ohjauksen kiertoakselien dynamiikkaa.
-- Täydellinen koneen runkojen törmäyssimulointi. Määritelty karan runko osallistuu kappaleen kiinnitysvälineiden tarkistuksiin; se ei todista, että varmuusetäisyys riittää jokaiselle karapäälle, työpöydälle, kaapelille tai muulle kone-elimelle.
+- Täydellinen koneen runkojen törmäyssimulointi. Määritelty karan runko osallistuu kappaleen kiinnitysvälineiden tarkistuksiin; se ei todista, että varmuusetäisyys riittää jokaiselle karapäälle, työpöydälle, kaapelille tai muulle komponentille.
 - Asemoidun ohjelman arviointi aihion simuloinnissa.
 
 ---

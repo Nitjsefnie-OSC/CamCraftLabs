@@ -61,7 +61,7 @@ Forhåndsvisningen fra siden tegner holderbåndene som kollisjonskontrollen bruk
 
 En **Waterjet nozzle** er en verktøytype for vannskjæremaskiner (se [Maskintyper](@/guide/check-and-post/machines.md)).
 
-**T-notfreser, kilesporfreser og svalehalefreser** skjærer et undersnitt, med en [Undersnitt i not](@/guide/operations/operations-2d.md#slot-undercut)-operasjon. Diameteren er hodets, skjærlengden er hodets høyde, og skaftdiameteren og skaftlengden er halsens. En svalehalefres har også en **Flank angle**, vinkelen mellom bunnflaten og sideflaten, og en **Corner radius**, radiusen på hjørnet ved spissen. Hodet er bredest ved ekvator på dette hjørnet, én hjørneradius over spissen; en hjørneradius på 0 er et skarpt hjørne. Undersnittgeometrien, kontrollene mot overskjæring og emnesimuleringen leser hjørneradiusen, og redigeringsvinduet for verktøy viser den.
+**T-notfreser, kilesporfreser og svalehalefreser** skjærer et undersnitt, med en [Slot Undercut](@/guide/operations/operations-2d.md#slot-undercut)-operasjon (undersnitt i not). Diameteren er hodets, skjærlengden er hodets høyde, og skaftdiameteren og skaftlengden er halsens. En svalehalefres har også en **Flank angle**, vinkelen mellom bunnflaten og sideflaten, og en **Corner radius**, radiusen på hjørnet ved spissen. Hodet er bredest ved ekvator på dette hjørnet, én hjørneradius over spissen; en hjørneradius på 0 er et skarpt hjørne. Undersnittgeometrien, kontrollene mot overskjæring og emnesimuleringen leser hjørneradiusen, og redigeringsvinduet for verktøy viser den.
 
 En **Lollipop cutter** har et kulehode på en smalere hals. Diameteren er kulens. Skjærlengden angir hvor halsen går ut fra kulen, ikke kulens høyde: kulen fortsetter opp til én diameter over spissen. En 10 mm kule med en 4 mm hals godtar en skjærlengde fra 5 mm til omtrent 9.583 mm; en skjærlengde på 10 mm avvises. Skaftdiameteren og skaftlengden er halsens, og den oppgitte fresen må omfatte hele kulen. Kontrollene mot overskjæring og emnesimuleringen vurderer hele kulen.
 
@@ -69,7 +69,7 @@ En **Lollipop cutter** har et kulehode på en smalere hals. Diameteren er kulens
 
 ### Dreieverktøy i katalogen
 
-De fem dreieverktøyene i den innebygde katalogen (`TN-1600-0R8`, `GT-0200`, `GT-0300`, `TD-0866-60` og `TD-1732-60`) oppgir hardmetall som verktøymateriale, så forslagene til skjæredata gir svar for dem. `TN-1600-0R8` starter på 2500 rpm, som er innenfor spindelgrensen til Tormach 15L Slant-PRO, så en første plandreiingsoperasjon på den maskinen kan postprosesseres.
+De fem dreieverktøyene i den innebygde katalogen (`TN-1600-0R8`, `GT-0200`, `GT-0300`, `TD-0866-60` og `TD-1732-60`) oppgir hardmetall som verktøymateriale, så forslagene til skjæredata gir svar for dem. `TN-1600-0R8` starter på 2500 rpm, som er innenfor spindelgrensen til Tormach 15L Slant-PRO, så en første Facing-operasjon (plandreiing) på den maskinen kan postprosesseres.
 
 ## Skjæredata for tre og plast
 

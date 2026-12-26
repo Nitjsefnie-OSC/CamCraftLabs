@@ -10,7 +10,7 @@ weight = 8
 
 > Denne siden er maskinoversatt. Ingen med språket som morsmål har kontrollert den ennå. Hvis den avviker fra den engelske siden, er det den engelske siden som gjelder.
 
-Denne siden er referansen for **Laserprofil** (profil), den ene typen i gruppen **Laser** på båndet for [operasjoner](@/guide/operations/_index.md). For selve fanene og hva et klikk velger, se den siden; for hva en avvisning betyr generelt, se [Lese en avvisning](@/guide/reference/refusals.md).
+Denne siden er referansen for **Laser Profile (laserprofil)** (profil), den ene typen i gruppen **Laser** på båndet for [operasjoner](@/guide/operations/_index.md). For selve fanene og hva et klikk velger, se den siden; for hva en avvisning betyr generelt, se [Lese en avvisning](@/guide/reference/refusals.md).
 
 Lengder er i mm (tommer i et tommedokument), matehastigheter i mm/min (in/min), tider i sekunder og effekt i prosent av laserkildens maksimum.
 
@@ -26,7 +26,7 @@ Blått viser bevegelsen i operasjonen; grått viser arbeidsstykket. Skjemaet er 
 
 Postprosessoren avviser, med en melding som navngir det den gjelder, en seksjon som ikke har lasereffekt (en bane for fresing, plasma eller vannskjæring), en maskin som ikke er en laserskjærer, et turtall, kjølevæske, **In control**-korrigering (G41/G42), et snitt som endrer Z, en fast syklus og et snitt utenfor den oppgitte vandringen. En annen postprosessor på en laserskjærer avvises med en melding som navngir den. Emnesimuleringen vurderer ikke materialfjerning med laser.
 
-## Laserprofil
+## Laser Profile (laserprofil)
 
 {{ <icon name="op-laser-profile" /> }} ![Sett ovenfra: strålen skjærer først hullet fra et gjennomslag inne i det, deretter plateomrisset fra et gjennomslag i avfallet.](../../../operation-paths.svg#LaserProfile)
 
@@ -36,18 +36,18 @@ Postprosessoren avviser, med en melding som navngir det den gjelder, en seksjon 
 
 | Fane | Innstilling | Standard |
 |---|---|---|
-| Geometri | Snittbredde | Laserhode: diameteren til laserhodet |
-| Geometri | Korrigering | I datamaskinen (bane med forskyvning); eller i styringen (G41/G42) |
-| Geometri | Retning | Ytterkontur CW, hull CCW; eller omvendt: ytterkontur CCW, hull CW |
-| Geometri | Side for åpne strekk | På senterlinjen |
-| Geometri | Send buer som linjer | av (linjetoleranse 0.01 når på) |
-| Høyder | Sikkerhetshøyde (stråle av) / Oversiden av platen / Undersiden av platen | fra oppspenningen |
-| Passeringer | Hold med holdetapper | av |
-| Innkjøring / utkjøring | Form på inn-/utkjøring | Bue |
-| Innkjøring / utkjøring | Innkjøringslengde / Utkjøringslengde | 2 / 1 |
-| Matehastigheter | Matehastighet for snitt | 600 |
-| Matehastigheter | Effekt | 50 % |
-| Matehastigheter | Gjennomslagstid | 0.5 |
+| Geometry (geometri) | Snittbredde | Laserhode: diameteren til laserhodet |
+| Geometry (geometri) | Korrigering | I datamaskinen (bane med forskyvning); eller i styringen (G41/G42) |
+| Geometry (geometri) | Retning | Ytterkontur CW, hull CCW; eller omvendt: ytterkontur CCW, hull CW |
+| Geometry (geometri) | Side for åpne strekk | På senterlinjen |
+| Geometry (geometri) | Send buer som linjer | av (linjetoleranse 0.01 når på) |
+| Heights (høyder) | Sikkerhetshøyde (stråle av) / Oversiden av platen / Undersiden av platen | fra oppspenningen |
+| Passes (passeringer) | Hold med holdetapper | av |
+| Lead in / Lead out (innkjøring / utkjøring) | Form på inn-/utkjøring | Bue |
+| Lead in / Lead out (innkjøring / utkjøring) | Innkjøringslengde / Utkjøringslengde | 2 / 1 |
+| Feeds (matehastigheter) | Matehastighet for snitt | 600 |
+| Feeds (matehastigheter) | Effekt | 50 % |
+| Feeds (matehastigheter) | Gjennomslagstid | 0.5 |
 
 **Snittspalte.** Banen er strålens senter: hver skjærebevegelse ligger en halv snittbredde fra delen på avfallssiden. Ett gjennomgående snitt gjøres ved oversiden av platen; det er ingen dybdetrinn.
 

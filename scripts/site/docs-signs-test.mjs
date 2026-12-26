@@ -19,6 +19,7 @@ const KINDS = {
   "minus or plus before a number": [String.raw`(?<![\w.,)\u0590-\u05ff\u200e-])(?:\+/-|[-+\u2212\u00b1])${N}`, 40, true],
   "sign before an axis": [String.raw`(?<![\w)\u0590-\u05ff\u200e-])[-+\u2212\u00b1][XYZABCUVW](?![\w-])`, 10, true],
   "sign after an axis": [String.raw`(?<![\w/])[XYZABCUVW][-+\u2212](?![\w\u0590-\u08ff-])`, 2, true],
+  "plus after a number": [String.raw`(?<![\w.,/-])v?${N}\+(?![\w+])`, 2, true],
   range: [String.raw`(?<![\w.,/-])[-\u2212]?${N}(?:\.\.|[-\u2013])[-\u2212]?${N}(?![\w.-])`, 20, true],
   "range or pair of code words": [String.raw`(?<!\w)[GMTHPXYZ#]\d+(?: ?[-\u2013/] ?[GMTHPXYZ#]\d+)+(?!\w)`, 20, true],
   "fraction or values with a slash": [String.raw`(?<![\w.,/])${N}(?: ?/ ?${N})+(?![\w/])`, 40, true],

@@ -15,7 +15,7 @@ CamCraft leser sine egne formater og nøytrale formater. Det leser ikke verktøy
 
 ## Oppgradere til 0.26.0
 
-CamCraft 0.26.0 lagrer i prosjektformat **78**. Det åpner eldre prosjekter som støttes, og konverterer dem ved innlasting. Eldre versjoner, inkludert 0.25.0, avviser et prosjekt som er lagret med 0.26.0. Ta vare på en eldre kopi hvis en annen person fortsatt trenger en eldre versjon. Denne formatendringen omfatter betydningen av kordebredden for avgrading, rekkefølgen oppspenningene ble opprettet i, og lagrede verktøyreservasjoner.
+CamCraft 0.26.0 lagrer i prosjektformat **78**. Det åpner eldre prosjekter som støttes, og konverterer dem ved innlasting. Eldre versjoner, inkludert 0.25.0, avviser et prosjekt som er lagret med 0.26.0. Ta vare på en eldre kopi hvis en annen person fortsatt trenger en eldre versjon. Denne formatendringen omfatter betydningen av kordebredden for Deburr (avgrading), rekkefølgen oppspenningene ble opprettet i, og lagrede verktøyreservasjoner.
 
 Generer hver **part-off**-operasjon på nytt før du poster et eldre prosjekt. Snittspalten ligger nå i sin helhet på stangsiden av avstikkingsplanet; en tidligere bufret bane kan ikke postes før den er generert på nytt.
 

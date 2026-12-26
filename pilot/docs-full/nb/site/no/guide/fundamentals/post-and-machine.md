@@ -20,7 +20,7 @@ weight = 8
 
 **Verktøysenterpunkt (TCP) eller ikke.** På en maskin med tiltbare akser kan styringen enten holde verktøyspissen i det programmerte punktet mens aksene tiltes (TCP, også kalt RTCP eller TCPM, med et ord som G43.4), eller programmet kan skrives ut fra akseposisjonene. En treakset maskin har ingen av delene.
 
-**Det første programmet på en ny maskin.** Kjør først programmet som ledig kutt i luften, uten å skjære i materiale. Kontroller enhetene, verdiene for nullpunktsforflytning og verktøylengde mot det maskinen har lagret, spindelretningen og hvordan maskinen håndterer et verktøyskifte. Gå deretter videre til [innkjøring av programmet](@/guide/fundamentals/proving-out.md).
+**Det første programmet på en ny maskin.** Prøvekjør først programmet i luft, uten å skjære i materiale. Kontroller enhetene, verdiene for nullpunktsforflytning og verktøylengde mot det maskinen har lagret, spindelretningen og hvordan maskinen håndterer et verktøyskifte. Gå deretter videre til [innkjøring av programmet](@/guide/fundamentals/proving-out.md).
 
 ## Hva CamCraft gjør
 

@@ -10,7 +10,7 @@ weight = 8
 
 > Tämä sivu on konekäännös. Yksikään äidinkielinen puhuja ei ole vielä tarkistanut sitä. Jos se poikkeaa englanninkielisestä sivusta, englanninkielinen sivu on oikeassa.
 
-Tämä sivu on **Laserprofiili** -työvaiheen hakuteos. Se on [työvaiheiden](@/guide/operations/_index.md) valintanauhan **Laser**-ryhmän ainoa tyyppi. Itse välilehdet ja se, mitä napsautus poimii, kerrotaan kyseisellä sivulla; siitä, mitä hylkäys yleisesti tarkoittaa, katso [Hylkäyksen lukeminen](@/guide/reference/refusals.md).
+Tämä sivu on **Laser Profile** -työvaiheen hakuteos. Se on [työvaiheiden](@/guide/operations/_index.md) valintanauhan **Laser**-ryhmän ainoa tyyppi. Itse välilehdet ja se, mitä napsautus poimii, kerrotaan kyseisellä sivulla; siitä, mitä hylkäys yleisesti tarkoittaa, katso [Hylkäyksen lukeminen](@/guide/reference/refusals.md).
 
 Pituudet ovat millimetreinä (mm; tuumina tuumadokumentissa), syötöt yksikössä mm/min (in/min), ajat sekunteina ja teho prosentteina laserlähteen enimmäistehosta.
 
@@ -26,7 +26,7 @@ Sininen näyttää työvaiheen liikkeet ja harmaa työkappaleen. Kaaviokuva ei o
 
 Postprosessori hylkää seuraavat ja nimeää hylkäyksen syyn ilmoituksessa: osio, jossa ei ole lasertehoa (jyrsintä-, plasma- tai vesileikkausrata), kone, joka ei ole laserleikkuri, karan pyörimisnopeus, jäähdytysneste, **In control** -korjaus (G41/G42), leikkaus, joka muuttaa Z-arvoa, valmis työkierto ja ilmoitetun liikealueen ulkopuolelle menevä leikkaus. Laserleikkurille valittu muu postprosessori hylätään, ja ilmoitus nimeää sen. Aihion simulointi ei arvioi laserin tekemää materiaalinpoistoa.
 
-## Laserprofiili
+## Laser Profile
 
 {{ <icon name="op-laser-profile" /> }} ![Ylhäältä kuvattuna säde leikkaa ensin reiän sen sisäpuolelle tehdystä pistosta ja sitten levyn ääriviivan hukkamateriaaliin tehdystä pistosta.](../../../operation-paths.svg#LaserProfile)
 
@@ -41,7 +41,7 @@ Postprosessori hylkää seuraavat ja nimeää hylkäyksen syyn ilmoituksessa: os
 | Geometria | Suunta | Ulkoreuna CW, reiät CCW; tai käänteinen: ulkoreuna CCW, reiät CW |
 | Geometria | Avoimen osuuden puoli | Keskiviivalla |
 | Geometria | Lähetä kaaret viivoina | pois (viivojen toleranssi 0.01, kun päällä) |
-| Korkeudet | Varmuusetäisyys (säde pois) / Levyn yläpinta / Levyn alapinta | asetuksesta |
+| Korkeudet | Varmuuskorkeus (säde pois) / Levyn yläpinta / Levyn alapinta | asetuksesta |
 | Työstökerrat | Pidä kiinnityskannaksilla | pois |
 | Lähestyminen / Poistumisliike | Lähestymis- ja poistumisliikkeen muoto | Kaari |
 | Lähestyminen / Poistumisliike | Lähestymisen pituus / Poistumisliikkeen pituus | 2 / 1 |

@@ -52,7 +52,7 @@ Tarkista ensimmäisen ohjelmasi yksikkökoodi ja muutama koordinaatti, ennen kui
 
 Postprosessori siirtää ohjelmaan koordinaatiston siirtymän sekä Z-akselin ympäri kierretyn työkappaleen nollapisteen niissä postprosessoreissa ja työvaiheissa, jotka tukevat sitä (laskettuna valmiiksi XY-koordinaatteihin tai ohjauksen omana kiertona). Kallistettu työkappaleen nollapiste hylätään, ja ilmoitus nimeää sen. Kierto Z-akselin ympäri hylätään myös silloin, kun sitä ei ole varmennettu, esimerkiksi mittauksessa koetinkärjellä, EDM-työstössä, sorvauksessa, kiertoakselityössä, moniakselikoneistuksessa ja kallistetussa 3+2-työssä; käytä niissä asetuksen kappaleen kohdistusta.
 
-**Miksi Z-nolla on tärkeä.** Jokainen ohjelmaan kirjoitettu Z on suhteessa WCS:n alkupisteeseen. Jos alkupiste on aihion yläpinnalla, 5 mm:n syvyys kirjoitetaan postprosessorissa muodossa `Z-5`; jos se on työpöydän tasolla, sama lastu kirjoitetaan positiivisena Z-arvona. Aseta ohjauksen nollapiste koskettamalla siihen kohtaan, johon sijoitit WCS:n alkupisteen, tai ohjelma on siirtynyt näiden erotuksen verran.
+**Miksi Z-nolla on tärkeä.** Jokainen ohjelmaan kirjoitettu Z on suhteessa WCS:n alkupisteeseen. Jos alkupiste on aihion yläpinnalla, 5 mm:n syvyys kirjoitetaan postprosessorissa muodossa `Z-5`; jos se on työpöydän tasolla, sama lastuamisliike kirjoitetaan positiivisena Z-arvona. Aseta ohjauksen nollapiste koskettamalla siihen kohtaan, johon sijoitit WCS:n alkupisteen, tai ohjelma on siirtynyt näiden erotuksen verran.
 
 ## Aihio
 

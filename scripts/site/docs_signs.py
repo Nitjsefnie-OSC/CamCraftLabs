@@ -37,7 +37,7 @@ ENTITY = re.compile(r"&(?:#\d+|#[xX][0-9a-fA-F]+|\w+);")
 def pattern(lang: str) -> re.Pattern[str]:
     """A text of LANG that has to stay in its own order. The groups say that it ends in Latin text."""
     sign = SIGN[lang]
-    value = rf"{LRM}?{sign}?{LRM}?[#\u00a7]*{NUMBER}(?: ?%|\u00b0)?"
+    value = rf"{LRM}?{sign}?{LRM}?[#\u00a7]*{NUMBER}(?: ?%|\u00b0|\+(?![\w+]))?"  # also 1,000+: a thousand or more
     point = rf"[(\[]{value}(?:, ?{value}){{1,2}}[)\]]"
     row = rf"{value}(?:{BETWEEN}{value})*"
     signed = rf"(?=[\d.,{LRM} ]*[-\u2212\u00b1+]\d){value}(?:, ?{value})+"  # -0.5, 0.16: a point, also with no brackets

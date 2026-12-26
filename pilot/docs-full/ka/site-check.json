@@ -6,8 +6,8 @@
    "missing": 0,
    "glossary": {
     "uses": 6024,
-    "ok": 5303,
-    "other_sense": 418,
+    "ok": 5274,
+    "other_sense": 441,
     "violations": [
      {
       "page": "guide/automate/ai.md",
@@ -1241,8 +1241,38 @@
      },
      {
       "page": "guide/operations/operations-turning.md",
+      "hash": "706c6e4fa5f64fde",
+      "term": "part"
+     },
+     {
+      "page": "guide/operations/operations-turning.md",
+      "hash": "706c6e4fa5f64fde",
+      "term": "plane"
+     },
+     {
+      "page": "guide/operations/operations-turning.md",
+      "hash": "a8bc44d8e7734de6",
+      "term": "part"
+     },
+     {
+      "page": "guide/operations/operations-turning.md",
+      "hash": "a8bc44d8e7734de6",
+      "term": "plane"
+     },
+     {
+      "page": "guide/operations/operations-turning.md",
+      "hash": "896f35fbd46d417b",
+      "term": "part"
+     },
+     {
+      "page": "guide/operations/operations-turning.md",
       "hash": "f53a6fa6f4efb6de",
       "term": "wall"
+     },
+     {
+      "page": "guide/operations/operations-turning.md",
+      "hash": "c495255aad64987f",
+      "term": "plane"
      },
      {
       "page": "guide/operations/operations-turning.md",

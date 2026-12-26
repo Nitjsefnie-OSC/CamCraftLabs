@@ -62,7 +62,7 @@ Kroppen til en dreieverktøyholder vurderes også mot oppspenningsutstyret i opp
 
 ## Overfres og plasma
 
-CamCraft har ingen modell av vakuumbord eller lameller. For en flat plate på en overfres angir [Sheet job](@/guide/check-and-post/machines.md) platen, hvor Z-null er (toppen av platen eller offerplaten), hvor langt gjennomskjæringen kan gå ned i offerplaten, og sikkerhetsavstanden til klemmene. Fiksturer er stål som skal unngås, så en skrue eller en klemme kan modelleres som en importert fikstur eller en tilbehørsfikstur, og ingenting holder platen for deg.
+CamCraft har ingen modell av vakuumbord eller lameller. For en flat plate på en overfres angir [Sheet job](@/guide/check-and-post/machines.md) platen, hvor Z-null er (toppen av platen eller offerplaten), hvor langt gjennomskjæringen kan gå ned i offerplaten, og sikkerhetshøyden for klemmene. Fiksturer er stål som skal unngås, så en skrue eller en klemme kan modelleres som en importert fikstur eller en tilbehørsfikstur, og ingenting holder platen for deg.
 
 ## Oppspenning nummer to
 

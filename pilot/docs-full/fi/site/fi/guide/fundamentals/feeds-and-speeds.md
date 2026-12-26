@@ -27,7 +27,7 @@ Kaksi kaavaa, joilla nämä muunnetaan koneen asetuksiksi:
 
 **Sisäänpiston ja rampin syötöt.** Sisäänpisto kuormittaa työkalua aksiaalisesti, missä varsijyrsin on heikoimmillaan ja lastut eivät pääse poistumaan, joten sisäänpiston syöttö on paljon lastuamissyöttöä pienempi. Ramppi- tai kierukkasisäänajo jakaa laskeutumisen pidemmälle radalle.
 
-**Lastuamisen tulkinta.** Tasainen ja vakaa ääni on oikea. Kirskunta tai värinä tarkoittaa, että nopeus tai työkalun kosketus on väärä. Lastujen pitäisi irrota siisteinä, tasavärisinä kiehkuroina. Siniset tai tummat lastut teräksessä tai sulaneet, hitsautuneet lastut alumiinissa tarkoittavat, että lämpöä syntyy liikaa syöttöön nähden. Nämä ovat vihjeitä ensimmäisiä lastuja varten, eivät lukuarvoja.
+**Lastuamisen tulkinta.** Tasainen ja vakaa ääni on oikea. Kirskunta tai värinä tarkoittaa, että nopeus tai työkalun kosketus on väärä. Lastujen pitäisi irrota siisteinä, tasavärisinä kiehkuroina. Siniset tai tummat lastut teräksessä tai sulaneet, hitsautuneet lastut alumiinissa tarkoittavat, että lämpöä syntyy liikaa syöttöön nähden. Nämä ovat vihjeitä ensimmäisiä lastuamisia varten, eivät lukuarvoja.
 
 **Vähemmän jäykkä kone** tarvitsee pienemmän työkalun kosketuksen ja pienemmän syötön ennen kuin se tarvitsee pienemmän nopeuden. Säteittäisen kosketuksen pienentäminen on yleensä ensimmäinen muutos.
 
@@ -48,7 +48,7 @@ Työvaiheen **Feeds**-välilehdellä:
 
 Asetukselle, joka pyörittää työkappaletta, voi ilmoittaa myös **kappaleen kiinnityksen kierroslukurajan (rpm)** (istukan tai kiinnitysholkin luokitus). Vakiolastuamisnopeudella kierroslukukatoksi tulee pienin koneen, työkalun ja kappaleen kiinnityksen rajoista. Vakiokierrosluvulla rajan ylittävä työvaihe hylätään ja sen nimi mainitaan ilmoituksessa, eikä kierroslukua rajoiteta, koska lastuaminen suunniteltiin tuolle nopeudelle. Tämä koskee myös jyrsinkoneella tehtävää sorvausta, jossa kappale on karassa; se edellyttää kiinnitysholkin luokitusta. Tavallisessa jyrsinnässä työkappale ei pyöri. Katso [Asetukset](@/guide/set-up/setups.md) ja [Kappaleen kiinnitys](@/guide/set-up/workholding.md).
 
-CamCraft ei mittaa ääntä eikä lastun väriä eikä mallinna koneen jäykkyyttä. Vasta ensimmäinen lastu osoittaa, ovatko luvut sopivat.
+CamCraft ei mittaa ääntä eikä lastun väriä eikä mallinna koneen jäykkyyttä. Vasta ensimmäinen lastuaminen osoittaa, ovatko luvut sopivat.
 
 ---
 

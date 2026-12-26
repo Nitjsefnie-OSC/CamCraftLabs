@@ -18,7 +18,7 @@ WORDS = {"ar": ("عند", "تدور"), "he": ("ציר", "נע"), "fa": ("محو�
 # Each is one run: a browser draws it in another order without the mark.
 ONE_RUN = (
     "-0.375", "\u22121", "+0.5", "\u00b1200", "\u00b10.02 mm", "+/-180", "-360000",  # minus, plus, plus-minus
-    "-90..90", "-45..225 deg", "1\u20135", "0-9", "10-25 GB", "50\u20139000 rpm", "0.0001-0.0005 mm",  # ranges
+    "1,000+", "-90..90", "-45..225 deg", "1\u20135", "0-9", "10-25 GB", "50\u20139000 rpm", "0.0001-0.0005 mm",  # ranges
     "+X", "-Z", "X+", "X-", "+X, -Y, +Z",  # an axis with its side
     "(-20, 0)", "(-20, 0) / (20, 0)", "-0.5, -0.16", "-1.00, 0", "1, 0, 0", "0 / 0 / 90",  # points, directions, angles
     "1/8 in", "3/4 in", "1/5", "3+1", "4x2", "6 x 2 x 1.5", "100 \u00d7 60 \u00d7 20 mm",  # fractions and sizes
