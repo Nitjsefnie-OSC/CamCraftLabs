@@ -20,6 +20,7 @@ pub(crate) fn add_missed(
     found: &mut (Field, Vec<Step>),
 ) {
     let (field, pairs) = found;
+    field.level.extend(&normal.level);
     let middle = |f: &Field, s: &Step| scale(add(f.samples[s.0].p, f.samples[s.1].p), 0.5);
     let mids: Vec<V> = pairs.iter().map(|s| middle(field, s)).collect();
     let grid = Grid::new(mids.iter().copied().enumerate(), reach);

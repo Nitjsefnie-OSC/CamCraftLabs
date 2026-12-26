@@ -28,6 +28,8 @@ pub struct Field {
     pub back: Vec<V>,
     /// Diameter of the largest inside ball that touches the surface at the sample.
     pub ball: Vec<f64>,
+    /// The faces that a sample measures squarely: no ramps (`readings::level`).
+    pub(crate) level: BTreeSet<usize>,
     pub spacing: f64,
 }
 
@@ -85,11 +87,13 @@ impl Field {
             .iter()
             .map(|h| h.map_or([0.0; 3], |(_, _, n)| n))
             .collect();
-        let facing = samples
+        let facing: Vec<f64> = samples
             .iter()
             .zip(&back)
             .map(|(sm, n)| dot(sm.n, *n))
             .collect();
+        let faces = samples.iter().map(|sm| sm.face);
+        let level = crate::readings::level(faces.zip(facing.iter().copied()));
         let ball = samples
             .iter()
             .zip(&ray)
@@ -104,6 +108,7 @@ impl Field {
             facing,
             back,
             ball,
+            level,
             spacing,
         }
     }

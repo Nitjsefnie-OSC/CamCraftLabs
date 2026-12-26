@@ -150,15 +150,16 @@ fn a_row_that_joins_brings_its_faces() {
     assert_eq!(rows[0].1, BTreeSet::from([0, 2, 4, 16, 18, 20]));
 }
 
-/// The low arm's ramp starts 0.1 mm further out, so the row is made with a sample of 0.34 mm. The
-/// samples of 0.35 mm are the same step: they join, and the row shows one of them.
+/// The low arm's ramp starts 0.1 mm further out, so the row is made with a sample on the ramps, which
+/// read 0.34 mm along its slanted rays. The samples of 0.35 mm are the same step: they join, and the
+/// row shows one of them and the height of the two arms (CamCraftLabs#1352).
 #[test]
 fn a_little_larger_sample_joins_and_is_shown() {
     let rows = marks_of(&arms(3, 0.35, &[2], 0.25), 14.0, &[0.0, 0.0, 0.1]);
     assert_eq!(rows.len(), 1, "{rows:#?}");
     let what = &rows[0].0;
     assert!(what.contains("from 2.35 to 2.00 mm"), "{what}");
-    assert!(what.contains("of 0.34 to 0.35 mm is found at 2 places"));
+    assert!(what.contains("The same step is found at 2 places"), "{what}");
 }
 
 /// The rows of arms with two steps each: `a` mm over the 2 mm wall, `flat` mm of level wall, and `b`

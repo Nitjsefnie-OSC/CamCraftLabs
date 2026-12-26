@@ -104,6 +104,7 @@ pub mod parting;
 pub mod picture;
 mod picture_size;
 pub mod press;
+mod readings;
 mod rect;
 mod refine;
 mod release;

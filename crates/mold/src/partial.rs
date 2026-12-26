@@ -2,17 +2,17 @@
 //! the number of places, and only the faces of those places (CamCraftLabs#1163).
 //! Provenance: our own rule; no outside source.
 
-use crate::copies::{Place, SAME_MM, claims, counts, fit, shown, wall_at, wall_tol};
+use crate::copies::{SAME_MM, claims, counts, fit, shown, wall_at, wall_tol};
+use crate::readings::same_part;
 use crate::refine::{Grid, Step, tolerance};
 use crate::repeat::{closes, copy, one_ring, same_change, steps_of_one};
 use crate::ring::{Part, Repeat};
 use crate::sample::dist;
 use machinability::geom::{V, add, dot, scale, sub};
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeMap;
 use std::f64::consts::TAU;
 
 mod readings;
-use readings::{level, same_part};
 
 /// Added to the change of a step (mm) when its copies are looked at, so that rounding does not choose
 /// between a copy that is under the tolerance and one that differs. Far below any measure.
@@ -51,8 +51,6 @@ struct Look<'a> {
     part: Part<'a>,
     steps: &'a [Step],
     reach: f64,
-    /// The faces that have a sample whose ray meets the other side squarely: no ramps.
-    level: BTreeSet<usize>,
 }
 
 impl Look<'_> {
@@ -61,17 +59,18 @@ impl Look<'_> {
         self.part.3.get(face).is_some_and(Option::is_some)
     }
 
-    /// The turns of the feature of the step `s`, when the step stands on the same walls at every
-    /// copy and is under the tolerance at some (`Place::Under`, CamCraftLabs#1061). Copies that
-    /// differ are not one step on the feature.
+    /// The turns of the feature of the step `s`, when the step is not over the tolerance on the same
+    /// walls at every copy: under the tolerance at some (`Place::Under`, CamCraftLabs#1061), or on
+    /// other walls there (`Place::Differs`), as an upper step is where the step under it is low
+    /// (CamCraftLabs#1352). Such a copy is no place of the row.
     fn turns(&self, s: usize) -> Option<usize> {
         let faces = self.faces(s);
         let n = *counts(self.part.3, faces).first()?;
         // A copy whose wall is off by just the tolerance is under it, whichever way it rounds.
         let (i, j, change, d) = self.steps[s];
         let step = (i, j, change + TIE_MM, d);
-        let under = || matches!(fit(self.part, &step, n), Some(Place::Under));
-        (faces.iter().any(|&f| self.repeated(f)) && under()).then_some(n)
+        let some = || fit(self.part, &step, n).is_some();
+        (faces.iter().any(|&f| self.repeated(f)) && some()).then_some(n)
     }
 
     /// The steps `ids` of `n` turns in groups of one step each: one height and distance from the
@@ -82,7 +81,7 @@ impl Look<'_> {
         let alike = |a: usize, b: usize| {
             one_ring(polar(a), polar(b))
                 && steps_of_one(&close, self.faces(a), self.faces(b))
-                && same_change(self.steps[a].2, self.steps[b].2)
+                && same_change(self.change(a), self.change(b))
         };
         let mut groups: Vec<Vec<usize>> = Vec::new();
         for &s in ids {
@@ -233,7 +232,7 @@ impl Look<'_> {
             let mut there = (0..other.turns).map(|k| self.part.1.turned(self.middle(s), turned(k)));
             there.all(|p| self.place_of(row, grid, p).is_some())
         };
-        let fits = |&s: &usize| self.change(s) <= row.most + SAME_MM;
+        let fits = |&s: &usize| self.no_larger(row, s);
         same_part(self.walls(other.shown), row.walls)
             && other.steps.iter().all(fits)
             && other.steps.iter().any(every)
@@ -307,7 +306,7 @@ impl Look<'_> {
         let repeat = &mut row.repeat;
         if let Some(s) = shown(self.part.2, self.steps, &repeat.steps) {
             repeat.shown = s;
-            repeat.range.1 = repeat.range.1.max(self.steps[s].2);
+            repeat.range.1 = repeat.range.1.max(self.change(s));
         }
     }
 }
@@ -327,7 +326,6 @@ pub(crate) fn add_partial(
         part,
         steps,
         reach,
-        level: level(part.2),
     };
     let mut by_turns: BTreeMap<usize, Vec<usize>> = BTreeMap::new();
     let mut rest = Vec::new();
@@ -352,6 +350,7 @@ pub(crate) fn add_partial(
             }
         }
     }
+    look.join_whole(&mut rest, &mut partial, rows);
     // The row with the most places first, and of those the largest step, so that others join it.
     let change = |r: &Row| look.change(r.repeat.shown);
     partial.sort_by(|a, b| {
