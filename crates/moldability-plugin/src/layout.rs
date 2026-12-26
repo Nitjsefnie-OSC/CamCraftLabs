@@ -1,7 +1,7 @@
 //! The panel's widgets (CamCraftLabs#571, #1386): at the top the check, the answer and the status;
 //! under them the tabs Fix (one step at a time), All (one line for each kind of problem or tip, the
-//! details of the chosen one, and their buttons, CamCraftLabs#1415) and Make mold, as `runtime.ui`
-//! in plugin.json and `ui-provider.describe` give them. The widgets and the declarations are the
+//! details of the chosen one, and their buttons, CamCraftLabs#1415) Make mold and Pour (the advice for the
+//! pour, CamCraftLabs#1406), as `runtime.ui` in plugin.json and `ui-provider.describe` give them. The widgets and the declarations are the
 //! `plugin-panel` crate's (CamCraftLabs#575).
 //! Provenance: our own layout against SolidCraft's panel widgets (Apache-2.0), v0.60.2.
 
@@ -42,7 +42,7 @@ pub const MOLD_BUTTONS: [(&str, &str); 1] = [("make-mold", "button.make-mold")];
 /// SolidCraft calls `describe` before the `design.changed` listener too, and building it
 /// through JSON costs too much of the listener's fixed fuel (CamCraftLabs#384). Each label is a
 /// text id; the declarations look it up (text.rs).
-pub const LAYOUT: [Widget; 15] = [
+pub const LAYOUT: [Widget; 17] = [
     Widget::Group(&[1, 2, 3]),
     Widget::Toolbar(&TOP_BUTTONS),
     panel::table("/summary", "panel.summary"),
@@ -50,6 +50,7 @@ pub const LAYOUT: [Widget; 15] = [
         ("panel.tab.fix", 4),
         ("panel.tab.all", 8),
         ("button.make-mold", 12),
+        ("panel.tab.pour", 15),
     ]),
     Widget::Group(&[5, 6, 7]),
     panel::table("/step", "panel.step"),
@@ -70,6 +71,12 @@ pub const LAYOUT: [Widget; 15] = [
     Widget::Group(&[13, 14]),
     Widget::Toolbar(&MOLD_BUTTONS),
     panel::table("/mold", "panel.mold"),
+    Widget::Group(&[16]),
+    Widget::Table {
+        bind: "/pour",
+        label: "panel.pour",
+        on_select: Some("show"),
+    },
 ];
 
 /// The panel, as `runtime.ui` in plugin.json and `ui-provider.describe` give them.

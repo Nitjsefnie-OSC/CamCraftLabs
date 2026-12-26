@@ -131,7 +131,7 @@ open-source CAM program. It runs in [SolidCraft](https://solidcraft.io/)
 ([GitHub: tangency-labs/solidcraft](https://github.com/tangency-labs/solidcraft)), the CAD program.
 This plugin is independent: it is not made, reviewed or endorsed by SolidCraft's makers, Tangency
 Labs. The same converter runs in your browser on the
-[nc2sc web page](https://mkinney.github.io/nc2sc/), with nothing uploaded.
+[nc2sc web page](https://labs.craftydevs.org/nc2sc/), with nothing uploaded.
 
 ## Releasing (maintainers)
 

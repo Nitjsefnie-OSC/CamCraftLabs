@@ -1,0 +1,3 @@
+- New `mold::pour::advice`: steps for a first pour in a sand mold or a metal mold, the safety lines first, each with its sources. They are no findings and change no score. No step gives a pouring temperature (CamCraftLabs#1406).
+- `CAST-RISER` no longer says that a thin place cuts a thick section off when the section has a free top of its own, such as the second of two bosses on a plate. The finding stays (CamCraftLabs#1424).
+- `CAST-RISER` no longer steps over a short neck on the way to a feeder and says that the metal never gets thinner there: the way is measured at least every 0.5 mm (review of CamCraftLabs#1427).
