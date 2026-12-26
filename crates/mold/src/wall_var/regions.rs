@@ -63,9 +63,9 @@ pub fn regions(rules: &Rules, p: &Part, leaders: &[usize]) -> Result<Vec<Region>
     for &(i, t) in &by_the_ball {
         if foot_ring::is_ring_measure(p, i, t, &common.pairs) {
             common.rings.insert(i);
-        } else if plate_rim::is_plate_rim_measure(p, i, t, &common.pairs) {
+        } else if let Some(top) = plate_rim::plate_rim_top(p, i, t, &common.pairs) {
             common.rings.insert(i);
-            common.pairs.rim_widths.push(t);
+            common.pairs.rim_widths.push((top, t));
         }
     }
     // Asked once: the skins of a measure do not change below, so neither does the answer.
@@ -78,7 +78,7 @@ pub fn regions(rules: &Rules, p: &Part, leaders: &[usize]) -> Result<Vec<Region>
         for &(i, t) in all.iter().filter(|(i, t)| asked.get(i) != Some(t)) {
             if !common.rings.contains(&i)
                 && (foot_ring::is_ring_measure(p, i, t, &common.pairs)
-                    || plate_rim::is_plate_rim_measure(p, i, t, &common.pairs))
+                    || plate_rim::plate_rim_top(p, i, t, &common.pairs).is_some())
             {
                 common.rings.insert(i);
             }

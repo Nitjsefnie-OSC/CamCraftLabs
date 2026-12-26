@@ -1,6 +1,6 @@
 ---
 issue: 1322
-summary: "the width of a low rim on one face of a plate, and the height of the rim with the plate, are no wall of MOLD-WALL-VAR: the plate under the rim is the wall; a rim that goes on through the plate as one wall, and the short thick end of a plate, keep their findings"
+summary: "the width of a low rim on one face of a plate, and the height of the rim with the plate, are no wall of MOLD-WALL-VAR: the plate under the rim is the wall; a rim that goes on through the plate as one wall, the short thick end of a plate, and a band whose sides are as steep as draft keep their findings"
 ---
 
 ## CamCraftLabs#1322 - the width of a low rim on one face of a plate is a lip on the plate
@@ -12,16 +12,17 @@ the new `wall_var/plate_rim.rs`:
   is left out (CamCraftLabs#1284): a measure thicker than the nominal wall whose rim does not go on
   through the plate as one wall (`rises::past_a_plate`, so the rim of a wheel and the uneven rims of
   CamCraftLabs#1194 and #1213 keep their measures), and which is across a band that ends near by:
-  from the middle of the measure one of the eight ways square to it (every 22.5 degrees) finds the
+  from the middle of the measure one of the sixteen ways square to it (every 22.5 degrees) finds the
   part ending near by, meets a face nearly square to the way (within about 41 degrees, `SQUARE`)
-  whose chord along the measure is narrower than the measure and at least two thirds of it wide
+  whose chord along the measure is not wider than the measure and at least two thirds of it wide
   (`BAND`), and finds the way down meeting the bottom of the part nearly square at least the
   nominal wall below the measure, the whole height of the band less than the nominal wall and the
   width together. The width of the band's top tells a rim from a slot or notch in the bottom of the
   part: the rim slopes to a tip 0.8 times as wide as its foot, so its top is nearly as wide as the
   measure across it; the wall of a slot is much less -- half the measure under the thick base of a
-  channel (CamCraftLabs#1365), whose base keeps its finding. The thicknesses left out are kept by
-  `taper::Pairs::rim_widths`.
+  channel (CamCraftLabs#1365), whose base keeps its finding. The rim must also narrow from its foot
+  to its top by more than 0.22 of its height (`DRAFT`), see below. The thicknesses left out are kept
+  by `taper::Pairs::rim_widths`, each with the skin on top of its rim.
 - The height of the rim with the plate is **not reported**: a region is no wall when it is that
   height (`plate_rim::is_rim_height`), neither by the ball that fills it nor by the section shortcut
   (`solid::is_wall_earlier`), nor by the added measure of CamCraftLabs#1053 (`regions.rs`): every
@@ -30,8 +31,30 @@ the new `wall_var/plate_rim.rs`:
   chord of its skin through the sample, or one of the two ways across the band of the skin, along
   its nearest edge and square to it (`Skins::across_widths`), where the least chord is cut short by
   the end of the part near the sample and the top of a rim along a long part ends with the part --
-  and the part has a rim of that width left out as a lip on the plate. A region is a wall by a taper only when the taper leads up to it from a thinner wall
+  and a rim of that width, whose top is a skin of the measure, is left out as a lip on the plate. A
+  region is a wall by a taper only when the taper leads up to it from a thinner wall
   (`rises::rises_to`, CamCraftLabs#1183): the slope of a low rim leads to no wall.
+
+**A thick end or a low rim** (review of CamCraftLabs#1405). By its numbers alone a thick end is a low
+rim: an end 2.85 mm long on a plate of 2 mm, 1 mm higher than the plate, is 1.43 times as wide as the
+plate is thick and 0.35 of its width high. The shape of the sides tells them apart. A rim of
+CamCraftLabs#1322 narrows to 0.8 of its foot, by 0.267 to 0.5 of its height. Mold draft narrows a band
+much less: 5 degrees on one side by 0.087 of its height, on two sides by 0.175. The limit of 0.22 is
+between the two. So the finding of CamCraftLabs#1063 wins for an end whose step has draft, and a rim
+at the other end of the plate does not take it away. A rib on a plate, with the same steep sides,
+keeps its finding too, as before CamCraftLabs#1322. Measured at steps of 0, 0.5, 1, 2, 5, 8, 12 and
+20 degrees, for four sizes of an end and of a rib, straight and turned at 96 steps, pulls x and z
+(256 runs): each result is the one of `main`.
+
+**Stored parts.** All `*.brep.json` parts of `data` and `crates`, pulls x, y and z, pp and abs, at 1 mm:
+no finding is lost and none is new. Two parts change, at pulls x and y only, to the result that
+`main` gives at pull z:
+
+- `medallion`: `2.95 to 6.00 mm` to `2.95 to 5.60 mm`. 6.00 mm is the height of the 3 mm wide and 2 mm
+  high rim with the plate, the height of a low rim; 5.60 mm is the raised center.
+- `turned-diagonal`: `10.00 to 20.00 mm` to `12.00 to 20.00 mm`. 10 mm is the thickness of the block
+  beside a pocket 8 mm deep, lower than it is thick; 12 mm is the floor. The same block without the
+  corner reliefs keeps `10.00 to 20.00 mm`, as on `main`.
 
 **Why.** The issue measured the sweep of CamCraftLabs#1252: a plate of 1.5, 2 or 2.5 mm with a rim
 1.2 to 1.7 times as wide as the plate is thick, sloped to a tip 0.8 times as wide, gave on 336 runs
@@ -56,6 +79,13 @@ keep their findings, and so does the short thick end of a plate (CamCraftLabs#10
 whose width is left out, and the pairing of `is_rim_height` fails on it.
 
 **Dropped.**
+- A half turn of ways, asked for both orders of the two skins: the way up to the top of the rim was
+  not tried in 4 or 6 of the 24 poses of a part, and those poses kept the finding.
+- Any narrowing at all as the sign of a rim: half a degree of draft on the step of a thick end took
+  its finding away.
+- The height of a rim paired with a width left out anywhere on the part: a low rim at one end of a
+  plate took the finding of a thick end at the other. A pairing by distance missed heights, for the
+  samples of the width are few on a low foot.
 - Leaving out the height measure by measure, as CamCraftLabs#1068 does for a narrow rim
   (`rim::is_ledge`): the local geometry of the height column of a wide low rim is that of a thick
   end of a plate — a band on a plate — and no per-measure test tells them apart. The region test
@@ -74,8 +104,11 @@ whose width is left out, and the pairing of `is_rim_height` fails on it.
 lose its finding: the chord of a face as wide as the measure slants to a little less than the
 measure, and the short part passes the low test. The 60 mm rod of the tests keeps its finding — the
 way down reaches the bottom far below the part. A rim whose top slopes more than about 41 degrees is
-not left out and keeps its finding, and a part with a low rim and a thick end lower than the rim is
-wide can lose the end. A rim whose top is less than two thirds as wide as the measure across it is
+not left out and keeps its finding. So does a low rim or a rib with sides as steep as draft: a rib
+2.55 mm wide and 1.02 mm high on a plate of 1.5 mm gives 1.50 to 2.52 mm. A band that
+slopes evenly from its foot to its top, also at 20 degrees, keeps its finding for the same parts as
+before: the width is measured between parallel skins, so the rule sees a rim only by the straight
+part at its foot. A rim whose top is less than two thirds as wide as the measure across it is
 not left out and keeps its finding.
 
 **Cost to change.** `wall_var/plate_rim.rs`, one condition in `is_wall_earlier`

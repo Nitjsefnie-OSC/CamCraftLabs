@@ -7,6 +7,7 @@
 mod turned_parts;
 
 use machinability::brep::Brep;
+use machinability::geom::{V, cross, dot};
 use mold::Settings;
 use turned_parts::{prism, turned};
 
@@ -88,6 +89,115 @@ fn low_rims_give_no_finding() {
                 }
             }
         }
+    }
+}
+
+/// The width at the tip of a turned low rim, as wide as its top, is no wall either: at 64 and 96
+/// steps, pull z, 1 mm, these rims gave 1.50 to 1.80 mm (the sweep of CamCraftLabs#1252).
+#[test]
+fn the_tip_of_a_low_rim_is_no_wall() {
+    for steps in [64, 96] {
+        let part = turned(&rim(1.5, 2.25, 0.9, 0.0), steps);
+        let found = findings(&part, [0.0, 0.0, 1.0], 1.0);
+        assert!(found.is_empty(), "{steps} steps: {found:?}");
+    }
+}
+
+/// `v` turned by the rows of `m`.
+fn turn(m: [V; 3], v: V) -> V {
+    m.map(|row| dot(row, v))
+}
+
+/// The 24 poses of a part on its six sides, each turned by quarter turns.
+fn poses() -> Vec<[V; 3]> {
+    let unit = |k: usize, sign: f64| {
+        let mut v = [0.0; 3];
+        v[k] = sign;
+        v
+    };
+    let mut out = Vec::new();
+    for i in 0..3 {
+        for j in (0..3).filter(|&j| j != i) {
+            for (a, b) in [(1.0, 1.0), (1.0, -1.0), (-1.0, 1.0), (-1.0, -1.0)] {
+                let (x, y) = (unit(i, a), unit(j, b));
+                out.push([x, y, cross(x, y)]);
+            }
+        }
+    }
+    out
+}
+
+/// The findings of the part turned by `m` with its pull, which is x as it is drawn.
+fn findings_in(part: &Brep, m: [V; 3]) -> Vec<String> {
+    let mut part = part.clone();
+    for f in &mut part.faces {
+        f.normal = turn(m, f.normal);
+        f.vertices.iter_mut().for_each(|p| *p = turn(m, *p));
+    }
+    findings(&part, turn(m, [1.0, 0.0, 0.0]), 1.0)
+}
+
+/// How the part lies does not change what a low rim is: no pose of the part, turned with its pull,
+/// has a finding (review of CamCraftLabs#1405, where 4 or 6 of the 24 poses had one).
+#[test]
+fn a_low_rim_gives_no_finding_in_any_pose() {
+    let poses = poses();
+    assert_eq!(poses.len(), 24);
+    let parts = [
+        ("1.5 1.7 0.4", prism(&rim(1.5, 2.55, 1.02, 0.0), 20.0)),
+        ("2 1.7 0.75", prism(&rim(2.0, 3.4, 2.55, 0.0), 20.0)),
+        ("1.5 1.7 0.4 turned", turned(&rim(1.5, 2.55, 1.02, 0.0), 48)),
+        ("2 1.2 0.5 turned", turned(&rim(2.0, 2.4, 1.2, 0.0), 48)),
+    ];
+    std::thread::scope(|s| {
+        for (name, part) in &parts {
+            for some in poses.chunks(12) {
+                s.spawn(move || {
+                    for m in some {
+                        let found = findings_in(part, *m);
+                        assert!(found.is_empty(), "low {name}, {m:?}: {found:?}");
+                    }
+                });
+            }
+        }
+    });
+}
+
+/// The section of a plate 2 mm thick and 40 mm long with an end 2.85 mm long and 3 mm thick, whose
+/// step has `draft` degrees; with a low rim at its other end when `rimmed`.
+fn thick_end(draft: f64, rimmed: bool) -> Vec<[f64; 2]> {
+    let mut out = vec![[0.0, 0.0], [40.0, 0.0], [40.0, 3.0]];
+    out.extend([[37.15 + draft.to_radians().tan(), 3.0], [37.15, 2.0]]);
+    if rimmed {
+        out.extend([[2.4, 2.0], [2.4, 2.36], [1.92, 2.84], [1.92, 3.2]]);
+        out.push([0.0, 3.2]);
+    } else {
+        out.push([0.0, 2.0]);
+    }
+    out
+}
+
+/// Draft on the step of a thick end does not make the end a low rim, and neither does a low rim at
+/// the other end of the plate: the end keeps the finding of CamCraftLabs#1063 (review of
+/// CamCraftLabs#1405).
+#[test]
+fn a_thick_end_with_draft_keeps_its_finding() {
+    for (draft, rimmed) in [
+        (0.0, false),
+        (0.5, false),
+        (1.0, false),
+        (2.0, false),
+        (5.0, false),
+        (0.0, true),
+        (1.0, true),
+    ] {
+        let part = prism(&thick_end(draft, rimmed), 20.0);
+        let found = findings(&part, [0.0, 0.0, 1.0], 1.0);
+        assert_eq!(found.len(), 1, "{draft} degrees, {rimmed}: {found:?}");
+        assert!(
+            found[0].contains("2.00 to 3.00 mm"),
+            "{draft} degrees, {rimmed}: {found:?}"
+        );
     }
 }
 
