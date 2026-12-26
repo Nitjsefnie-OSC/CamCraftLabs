@@ -51,6 +51,7 @@ fn rendered() -> Vec<Json> {
         }],
         ray: vec![Some((1.234, 1))],
         facing: vec![-1.0],
+        level: Default::default(),
         back: vec![[-1.0, 0.0, 0.0]],
         ball: vec![1.234],
         spacing: 2.0,

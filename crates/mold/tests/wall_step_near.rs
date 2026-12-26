@@ -113,9 +113,9 @@ fn walls(what: &str) -> [f64; 2] {
 }
 
 /// The numbers of a part: its rows; the rows that name a wall which none of their arms has, with
-/// places and without; the steps over the tolerance on an arm that no row marks; the arms under it that a
-/// row marks; and the steps that no row names on their arm.
-fn line(part: &Arms, arms: &[Vec<Ramp>]) -> [usize; 6] {
+/// places and without; the arms with a step over the tolerance that no row marks; the arms without one
+/// that a row marks; and the steps that no row names on their arm. With the rows.
+fn line(part: &Arms, arms: &[Vec<Ramp>]) -> ([usize; 6], Vec<Row>) {
     let rows: Vec<Row> = part.rows(arms);
     let steps = |arm: &Vec<Ramp>| {
         let mut thin = part.wall;
@@ -138,9 +138,6 @@ fn line(part: &Arms, arms: &[Vec<Ramp>]) -> [usize; 6] {
         rows.filter(|r| !named(r)).count()
     };
     let mut out = [rows.len(), odd(true), odd(false), 0, 0, 0];
-    for r in rows.iter().filter(|r| r.0.contains("places") && !named(r)) {
-        println!("ODD {} {} {:?} {arms:?} {:?}", part.wall, part.width, r.1, r.0);
-    }
     for (k, arm) in arms.iter().enumerate() {
         let on: Vec<&Row> = rows.iter().filter(|r| r.1.contains(&k)).collect();
         let high: Vec<_> = steps(arm).into_iter().filter(over).collect();
@@ -152,13 +149,16 @@ fn line(part: &Arms, arms: &[Vec<Ramp>]) -> [usize; 6] {
             let [thick, thin] = walls(&r.0);
             thick.min(s[0]) - thin.max(s[1]) > 0.5 * (s[0] - s[1])
         };
-        out[5] += high.iter().filter(|s| !on.iter().any(|r| shares(r, s))).count();
+        out[5] += high
+            .iter()
+            .filter(|s| !on.iter().any(|r| shares(r, s)))
+            .count();
     }
-    out
+    (out, rows)
 }
 
-/// The numbers of `line` over many parts, for a comparison of two versions of the check. It prints
-/// them and asks only that no arm over the tolerance is without a mark.
+/// The numbers of `line` and the rows over many parts, for a comparison of two versions of the check.
+/// It asks only that each row names walls that one of its arms has.
 #[test]
 #[ignore = "a sweep for a comparison: run it in a release build with --nocapture"]
 fn sweep() {
@@ -209,7 +209,7 @@ fn sweep() {
         parts.push((1 + usize::from(two), format!("random {k}"), part, arms));
     }
     // Every eighth part to a thread, so that each has parts of all kinds.
-    let lines: Vec<Vec<[usize; 6]>> = std::thread::scope(|s| {
+    let lines: Vec<Vec<([usize; 6], Vec<Row>)>> =std::thread::scope(|s| {
         let parts = &parts;
         let job = |t: usize| {
             let own = parts.iter().skip(t).step_by(8);
@@ -220,9 +220,13 @@ fn sweep() {
         done.collect()
     });
     let mut sums = [[0; 6]; 3];
-    for (i, (kind, name, ..)) in parts.iter().enumerate() {
-        let of = lines[i % 8][i / 8];
+    for (i, (kind, name, part, arms)) in parts.iter().enumerate() {
+        let (of, rows) = &lines[i % 8][i / 8];
         println!("{name} {of:?}");
+        println!("  arms {} x {:.2}: {arms:.2?}", part.wall, part.width);
+        for (what, on) in rows {
+            println!("  row {on:?} {what}");
+        }
         for (sum, x) in sums[*kind].iter_mut().zip(of) {
             *sum += x;
         }
@@ -230,5 +234,6 @@ fn sweep() {
     println!("[rows, odd walls with places, odd walls, unmarked, wrongly marked, not named]");
     for (kind, sum) in ["near", "one ramp", "two ramps"].iter().zip(sums) {
         println!("SUM {kind}: {sum:?}");
+        assert_eq!(sum[1..3], [0, 0], "{kind}: walls that no arm has");
     }
 }

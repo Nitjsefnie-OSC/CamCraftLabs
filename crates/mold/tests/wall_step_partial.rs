@@ -159,7 +159,10 @@ fn a_little_larger_sample_joins_and_is_shown() {
     assert_eq!(rows.len(), 1, "{rows:#?}");
     let what = &rows[0].0;
     assert!(what.contains("from 2.35 to 2.00 mm"), "{what}");
-    assert!(what.contains("The same step is found at 2 places"), "{what}");
+    assert!(
+        what.contains("The same step is found at 2 places"),
+        "{what}"
+    );
 }
 
 /// The rows of arms with two steps each: `a` mm over the 2 mm wall, `flat` mm of level wall, and `b`

@@ -5,11 +5,10 @@
 
 use crate::refine::Step;
 use crate::sample::Field;
-use machinability::geom::{V, dot};
 use std::collections::BTreeSet;
 
-/// The normals of one flat face differ by no more than this in their dot product (rounding only).
-const FLAT: f64 = 1e-9;
+/// A ray meets the other side squarely when the cosine of the angle is within this of 1 (rounding).
+const SQUARE: f64 = 1e-9;
 
 /// Two steps are at the same part of the wall when their walls share more than this part of the smaller
 /// of the two changes (our own choice, between two measures). The walls of the fluted cup taper, and
@@ -17,47 +16,56 @@ const FLAT: f64 = 1e-9;
 /// one ends where the other starts; on arms that differ they were seen to share 38 %.
 const PART_SHARE: f64 = 0.4;
 
-/// The faces with a sample whose ray meets a surface that is parallel to the face, for the faces and
-/// the `facing` of the samples: no ramps.
+/// The faces with a sample whose ray meets a surface that is parallel to the face, from the face and
+/// the `Field::facing` of each sample: no ramps.
 pub(crate) fn level(samples: impl Iterator<Item = (usize, f64)>) -> BTreeSet<usize> {
-    let level = samples.filter(|(_, facing)| *facing <= FLAT - 1.0);
+    let level = samples.filter(|(_, facing)| *facing <= SQUARE - 1.0);
     level.map(|(face, _)| face).collect()
 }
 
-/// The part of the two measured walls of a step that counts (CamCraftLabs#1098): all of them, but less
-/// for two samples of one flat ramp over a flat face. Their rays run along the ramp's normal, so both
-/// are longer than the wall there: on a 45 degree ramp they show 1.4 times the change between them,
-/// which can be over the height of the step. The distance from the flat face is the ray's times the
-/// cosine of the slope. Two samples of the flat face under a ramp land on the ramp and read the true
-/// wall, and a part whose walls all curve or taper has no flat face to measure from.
-pub(crate) fn square(field: &Field, step: &Step) -> f64 {
-    let (i, j) = (step.0, step.1);
-    let one = |a: V, b: V| dot(a, b) >= 1.0 - FLAT;
-    let flat = one(field.samples[i].n, field.samples[j].n) && one(field.back[i], field.back[j]);
-    let on_level = |k: usize| field.ray[k].is_some_and(|(_, face)| field.level.contains(&face));
+/// The part of the ray of sample `i` that is the wall there (CamCraftLabs#1098): all of it, but less on
+/// a ramp over a flat face. The ray runs along the ramp's normal, so it is longer than the wall: two
+/// samples of a 45 degree ramp show 1.4 times the change between them, which can be over the height of
+/// the step. The distance from the flat face is the ray's times the cosine of the slope. A sample of
+/// the flat face under a ramp reads the true wall, and a part whose walls all curve or taper has no
+/// flat face to measure from.
+fn square(field: &Field, i: usize) -> f64 {
     let slope = field.facing[i].abs();
-    if flat && slope < 1.0 - FLAT && on_level(i) && on_level(j) {
+    let on_level = field.ray[i].is_some_and(|(_, face)| field.level.contains(&face));
+    if on_level && slope < 1.0 - SQUARE {
         slope
     } else {
         1.0
     }
 }
 
-/// The thinner and the thicker wall of a step as its rays measured them.
-pub(crate) fn rays_of(field: &Field, step: &Step) -> [f64; 2] {
-    let [a, b] = [step.0, step.1].map(|i| field.wall(i).unwrap_or(0.0));
+/// The thinner and the thicker of the walls `rays`, measured at the two ends of `step` or of its copy,
+/// squarely to the flat side.
+pub(crate) fn squared(field: &Field, step: &Step, rays: [f64; 2]) -> [f64; 2] {
+    let [a, b] = [(step.0, rays[0]), (step.1, rays[1])].map(|(i, ray)| ray * square(field, i));
     [a.min(b), a.max(b)]
 }
 
-/// The thinner and the thicker wall of a step where it was found (`square`).
+/// The thinner and the thicker wall of a step where it was found (`squared`).
 pub(crate) fn walls_of(field: &Field, step: &Step) -> [f64; 2] {
-    let part = square(field, step);
-    rays_of(field, step).map(|w| w * part)
+    let rays = [step.0, step.1].map(|i| field.wall(i).unwrap_or(0.0));
+    squared(field, step, rays)
 }
 
-/// The change of the wall over a step (`square`).
+/// The change of the wall over a step (`squared`).
 pub(crate) fn change_of(field: &Field, step: &Step) -> f64 {
-    step.2 * square(field, step)
+    let [thin, thick] = walls_of(field, step);
+    thick - thin
+}
+
+/// How far apart the two samples of a step are: along the flat side when one is on a ramp over it.
+pub(crate) fn apart(field: &Field, step: &Step) -> f64 {
+    if square(field, step.0).min(square(field, step.1)) < 1.0 {
+        let along = step.3.powi(2) - change_of(field, step).powi(2);
+        along.max(0.0).sqrt()
+    } else {
+        step.3
+    }
 }
 
 /// True for two steps, each as its thinner and its thicker wall, at the same part of the wall. Two

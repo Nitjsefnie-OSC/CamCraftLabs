@@ -322,11 +322,7 @@ pub(crate) fn add_partial(
     failed: Vec<usize>,
     rows: &mut Vec<Repeat>,
 ) -> Vec<usize> {
-    let look = Look {
-        part,
-        steps,
-        reach,
-    };
+    let look = Look { part, steps, reach };
     let mut by_turns: BTreeMap<usize, Vec<usize>> = BTreeMap::new();
     let mut rest = Vec::new();
     for s in failed {

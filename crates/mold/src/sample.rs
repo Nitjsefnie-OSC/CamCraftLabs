@@ -28,8 +28,8 @@ pub struct Field {
     pub back: Vec<V>,
     /// Diameter of the largest inside ball that touches the surface at the sample.
     pub ball: Vec<f64>,
-    /// The faces that a sample measures squarely: no ramps (`readings::level`).
-    pub(crate) level: BTreeSet<usize>,
+    /// The faces that a sample measures squarely: no ramps. Only MOLD-WALL-UNIFORM reads it.
+    pub level: BTreeSet<usize>,
     pub spacing: f64,
 }
 

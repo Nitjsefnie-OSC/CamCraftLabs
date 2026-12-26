@@ -7,7 +7,7 @@ use crate::axis::Axis;
 use crate::catalog::{f1, f2, faces_near, tr};
 use crate::hit::{Hit, HitSpec, face_list, hit, p3};
 use crate::material::Material;
-use crate::readings::{change_of, square, walls_of};
+use crate::readings::{apart, change_of, walls_of};
 use crate::refine;
 use crate::repeat::{rows, same_change, same_faces};
 use crate::ring;
@@ -254,17 +254,14 @@ pub fn uniform(
     }
     // The place `at`, on these faces, with the numbers of the pair `w`.
     let place = |faces: Vec<usize>, at: V, w: usize| {
-        let (i, j, change, d) = pairs[w];
-        // On a ramp the rays are too long, by as much as the way along it is over the flat side.
-        let part = square(&field, &(i, j, change, d));
-        let [thin, thick] = walls_of(&field, &(i, j, change, d));
+        let [thin, thick] = walls_of(&field, &pairs[w]);
         Place {
             faces,
             at,
             thick,
             thin,
-            change: change * part,
-            d: d * part,
+            change: change_of(&field, &pairs[w]),
+            d: apart(&field, &pairs[w]),
         }
     };
     let steepest = |group: &[usize]| {

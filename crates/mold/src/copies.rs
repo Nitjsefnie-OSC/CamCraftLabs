@@ -3,7 +3,7 @@
 //! machinability's.
 
 use crate::axis::Axis;
-use crate::readings::{change_of, square, walls_of};
+use crate::readings::{change_of, squared, walls_of};
 use crate::refine::{Step, tolerance};
 use crate::repeat::{Copies, copy, same_change, same_faces};
 use crate::sample::{Field, dist};
@@ -133,7 +133,7 @@ pub(crate) fn counts(copies: &Copies, faces: [usize; 2]) -> Vec<usize> {
 #[derive(Clone, Copy, PartialEq, Debug)]
 pub(crate) enum Place {
     /// Both ends stand on the same walls as at the first turn, and the change is over the
-    /// tolerance: the thinner and the thicker wall measured there.
+    /// tolerance: the rays measured there, at the one end of the step and at the other.
     Step([f64; 2]),
     /// Both ends stand on the same walls, but the change measured there is not over the tolerance.
     Under,
@@ -177,9 +177,7 @@ fn place(
     }
     // ... and the step measured at this place is over the tolerance.
     match (there[0], there[1]) {
-        (Some(a), Some(b)) if (a - b).abs() > tolerance(a.min(b)) => {
-            Place::Step([a.min(b), a.max(b)])
-        }
+        (Some(a), Some(b)) if (a - b).abs() > tolerance(a.min(b)) => Place::Step([a, b]),
         _ => Place::Under,
     }
 }
@@ -214,11 +212,10 @@ pub(crate) fn on_every_copy(part: (&Mesh, &Axis, &Field, &Copies), step: &Step, 
 /// measured there (CamCraftLabs#1061): the places a row of the step may claim. The first place is
 /// where the step was found, so it keeps the walls it was found with: the ray of `wall_at` starts
 /// outside the part and can meet a near body there that the first measure passed. All the walls are
-/// measured squarely, as the step is (`readings::square`).
+/// measured squarely (`readings::squared`).
 fn step_walls(part: (&Mesh, &Axis, &Field, &Copies), step: &Step, n: usize) -> Vec<At> {
-    let share = square(part.2, step);
     let walls = |k: usize| match place(part, step, k, n) {
-        Place::Step(walls) => Some((k, walls.map(|w| w * share))),
+        Place::Step(rays) => Some((k, squared(part.2, step, rays))),
         _ => None,
     };
     std::iter::once((0, walls_of(part.2, step)))
