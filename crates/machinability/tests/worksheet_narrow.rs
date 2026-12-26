@@ -207,7 +207,7 @@ fn fingers(overlap: f64) -> Brep {
 /// With 10 mm no ray from the middle of a triangle meets the other finger.
 #[test]
 fn a_slit_counts_however_short_it_is() {
-    for overlap in [2.0, 10.0, 25.0] {
+    for overlap in [2.0, 10.0, 30.0] {
         let text = steps(&fingers(overlap));
         let want = format!("Cut the opening through with the {SMALL}");
         assert!(text.contains(&want), "{overlap}: {text}");
