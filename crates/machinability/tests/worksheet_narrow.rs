@@ -1,5 +1,6 @@
 //! Which end mill of the Make it page cuts which place (CamCraftLabs#1412): a wide step beside a
-//! small slot, a short slit between two fingers, and small inside corners of the outline.
+//! small slot, a pocket with a neck, a short slit between two fingers, and small inside corners of
+//! the outline.
 //! Provenance: our own tests, on parts built here; the depths are worked out by hand.
 
 mod common;
@@ -11,7 +12,7 @@ use machinability::brep::Brep;
 use machinability::geom::V;
 use machinability::worksheet::{Answers, make, words};
 use machinability::{Settings, reader};
-use shapes::{P, Shape, band, closed};
+use shapes::{P, Shape, Z, band, closed, down, up};
 
 const STRONG: &str = "1/4 in (6.3 mm) end mill";
 const SMALL: &str = "1/8 in (3.2 mm) end mill";
@@ -65,15 +66,17 @@ fn ears(line: &[P]) -> Vec<Vec<P>> {
     out
 }
 
-/// A part with the outline `corners`, which runs to the left, `h` thick. A corner with a radius
-/// gets that round; it must be square and an inside corner. `lie` turns each point.
-fn prism(corners: &[(P, f64)], h: f64, lie: fn(V) -> V) -> Brep {
+/// The direction from `a` to `b`.
+fn to(a: P, b: P) -> P {
+    let d = [b[0] - a[0], b[1] - a[1]];
+    let l = d[0].hypot(d[1]);
+    [d[0] / l, d[1] / l]
+}
+
+/// The points and the sides of the outline `corners`, which runs to the left. A corner with a radius
+/// gets that round; it must be square.
+fn outline(corners: &[(P, f64)]) -> (Vec<P>, Vec<Side>) {
     let n = corners.len();
-    let to = |a: P, b: P| {
-        let d = [b[0] - a[0], b[1] - a[1]];
-        let l = d[0].hypot(d[1]);
-        [d[0] / l, d[1] / l]
-    };
     let mut line: Vec<P> = Vec::new();
     // Each side: its points, and the middle and the radius of a round one.
     let mut sides: Vec<Side> = Vec::new();
@@ -106,6 +109,13 @@ fn prism(corners: &[(P, f64)], h: f64, lie: fn(V) -> V) -> Brep {
             k += 1;
         }
     }
+    (line, sides)
+}
+
+/// A part with the outline `corners`, which runs to the left, `h` thick. A corner with a radius
+/// gets that round; it must be square and an inside corner. `lie` turns each point.
+fn prism(corners: &[(P, f64)], h: f64, lie: fn(V) -> V) -> Brep {
+    let (line, sides) = outline(corners);
     let mut s = Shape::default();
     let turned = |q: Vec<V>| -> Vec<V> { q.into_iter().map(lie).collect() };
     let flat = ears(&line);
@@ -258,4 +268,110 @@ fn a_pocket_with_small_corners_keeps_one_end_mill() {
     let text = steps(&cover);
     assert_eq!(text.matches("Cut the pocket or step").count(), 1, "{text}");
     assert!(!text.contains("Cut the narrow places"), "{text}");
+}
+
+/// A block 80 x 50 x 20 with a pocket of two rooms, `deep` deep, and a slot 4 x 25, 3 deep, beside it.
+/// The neck between the rooms has its middle at `at` and is `long` and `wide`.
+fn rooms(deep: f64, at: P, long: f64, wide: f64) -> Brep {
+    let (x0, x1) = (at[0] - long / 2.0, at[0] + long / 2.0);
+    let (y0, y1) = (at[1] - wide / 2.0, at[1] + wide / 2.0);
+    let pocket = [
+        ([6.0, 8.0], 4.0),
+        ([x0, 8.0], 4.0),
+        ([x0, y0], 0.0),
+        ([x1, y0], 0.0),
+        ([x1, 8.0], 4.0),
+        ([50.0, 8.0], 4.0),
+        ([50.0, 42.0], 4.0),
+        ([x1, 42.0], 4.0),
+        ([x1, y1], 0.0),
+        ([x0, y1], 0.0),
+        ([x0, 42.0], 4.0),
+        ([6.0, 42.0], 4.0),
+    ];
+    let slot = [[62.0, 12.0], [66.0, 12.0], [66.0, 37.0], [62.0, 37.0]].map(|p| (p, 1.9));
+    let block = |x0: f64, x1: f64| [[x0, 0.0], [x1, 0.0], [x1, 50.0], [x0, 50.0]];
+    let (left, right) = (block(0.0, 54.0), block(54.0, 80.0));
+    let mut s = Shape::default();
+    let under = [left, right].map(|p| down(&p, 0.0));
+    s.plane([0.0, 0.0, -1.0], under.to_vec());
+    // The long sides have a point at 54, as the top has.
+    let long = |y: f64, x: [f64; 3]| x.map(|x| [x, y]).to_vec();
+    let outer = [
+        (long(0.0, [0.0, 54.0, 80.0]), [0.0, -1.0, 0.0]),
+        (vec![[80.0, 0.0], [80.0, 50.0]], [1.0, 0.0, 0.0]),
+        (long(50.0, [80.0, 54.0, 0.0]), [0.0, 1.0, 0.0]),
+        (vec![[0.0, 50.0], [0.0, 0.0]], [-1.0, 0.0, 0.0]),
+    ];
+    for (line, n) in outer {
+        s.plane(n, band(&line, &line, 0.0, 20.0));
+    }
+    let mut top = Vec::new();
+    let mut rounds = Vec::new();
+    for (around, corners, deep) in [(left, &pocket[..], deep), (right, &slot[..], 3.0)] {
+        let (line, sides) = outline(corners);
+        // The top runs round the block, goes over to the hole, and round it the other way.
+        let hole = line[..1].iter().chain(line.iter().rev());
+        let ring = around.iter().chain(&around[..1]).chain(hole);
+        top.extend(ears(&ring.copied().collect::<Vec<P>>()));
+        let floor = ears(&line).into_iter().map(|t| up(&t, 20.0 - deep));
+        s.plane(Z, floor.collect());
+        rounds.push(None);
+        for (points, round) in sides {
+            let back: Vec<P> = points.iter().rev().copied().collect();
+            let quads = band(&back, &back, 20.0 - deep, 20.0);
+            if let Some((_, r)) = round {
+                s.round(r, quads);
+            } else {
+                let d = to(points[0], points[1]);
+                s.plane([-d[1], d[0], 0.0], quads);
+            }
+            rounds.push(round);
+        }
+    }
+    s.plane(Z, top.into_iter().map(|t| up(&t, 20.0)).collect());
+    let mut b = s.done();
+    // The underside and the four outer sides come first.
+    for (f, round) in b.faces.iter_mut().skip(5).zip(rounds) {
+        if let Some((middle, _)) = round {
+            f.origin = Some([middle[0], middle[1], 0.0]);
+            f.concave = Some(true);
+        }
+    }
+    b
+}
+
+/// The thick end mill does not go through a neck of 4 mm, wherever the neck is and however short.
+/// The probes on the floor are too far apart to find each of these.
+#[test]
+fn a_neck_in_a_pocket_stops_the_thick_end_mill() {
+    let mut wrong = Vec::new();
+    for long in [2.0, 8.0, 10.0] {
+        for x in [26.0, 28.0, 31.0] {
+            for y in [21.0, 25.0, 28.0] {
+                let (ready, text) = page(&rooms(15.0, [x, y], long, 4.0));
+                if ready || !text.contains("would have to cut 15 mm deep") {
+                    wrong.push((long, x, y));
+                }
+            }
+        }
+    }
+    assert!(wrong.is_empty(), "{} of 27: {wrong:?}", wrong.len());
+}
+
+/// Not so deep, the small end mill cuts the pocket with the neck.
+#[test]
+fn a_pocket_with_a_neck_goes_to_the_small_end_mill() {
+    let text = steps(&rooms(9.0, [28.0, 25.0], 8.0, 4.0));
+    assert!(text.contains("in layers, down to 9 mm"), "{text}");
+    let wrong = format!("Cut the pocket or step with the {STRONG}");
+    assert!(!text.contains(&wrong), "{text}");
+}
+
+/// A neck that the thick end mill goes through changes nothing.
+#[test]
+fn a_wide_neck_keeps_the_thick_end_mill() {
+    let text = steps(&rooms(15.0, [28.0, 25.0], 8.0, 12.0));
+    let wide = format!("Cut the pocket or step with the {STRONG}, in layers, down to 15 mm");
+    assert!(text.contains(&wide), "{text}");
 }
