@@ -5,13 +5,14 @@
 //! Provenance: our own rule on the floors, their widths and the inside corners.
 
 use super::features::Features;
+use super::necks;
 use super::route::{ALIGN, Clamp, Kind};
 use super::steps::BELOW;
 use super::tools::fits;
 use crate::access::Access;
 use crate::brep::Brep;
 use crate::cyl::{self, CylGroup};
-use crate::geom::{V, dot};
+use crate::geom::{Mesh, V, dot};
 use crate::walls::Floor;
 
 /// Levels within this are the same, mm.
@@ -49,6 +50,7 @@ impl Corner {
 /// The part, and what is known of its floors.
 pub struct Part<'a> {
     pub brep: &'a Brep,
+    pub mesh: &'a Mesh,
     pub floors: &'a [Floor],
     pub acc: &'a Access,
     /// The directions of `acc`.
@@ -57,12 +59,16 @@ pub struct Part<'a> {
 
 impl Part<'_> {
     /// An end mill of `d` inches along `up` fits everywhere on the floor `face`. A floor with a wall
-    /// on one side only has no width.
+    /// on one side only has no width. The probes on the floor can miss a short neck; `necks` finds it.
     fn is_wide(&self, face: usize, up: V, d: f64) -> bool {
         let k = self.directions.iter().position(|x| dot(*x, up) > ALIGN);
         let seen = k.is_some_and(|k| self.acc.face_reach(face, k) >= REACHED);
         let mut own = self.floors.iter().filter(|f| f.face == face);
-        seen && own.all(|f| fits(d, f.least))
+        seen && own.all(|f| fits(d, f.least)) && fits(d, self.neck(face, up))
+    }
+
+    fn neck(&self, face: usize, up: V) -> f64 {
+        necks::least(self.brep, self.mesh, face, up)
     }
 
     /// The least and the greatest level of `faces` along `d`.

@@ -10,6 +10,7 @@ mod depth;
 mod far;
 pub mod features;
 mod grip;
+mod necks;
 pub mod page;
 mod picture;
 pub mod places;
@@ -210,6 +211,7 @@ pub fn make(file: &str, brep: &Brep, s: &Settings, answers: &Answers) -> Result<
         features::cut_slits(&mut all, mills);
         let part = places::Part {
             brep,
+            mesh: &mesh,
             floors: &floors,
             acc: &acc,
             directions: &s.directions,

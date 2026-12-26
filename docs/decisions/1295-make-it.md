@@ -32,7 +32,9 @@ summary: "The Make it page: one way to make a small part on one sheet; speeds, l
 - *Each end mill has its own limit of depth* (CamCraftLabs#1350). The first one is checked and printed with the outline
   and the wide places, the last one with the openings, slits and narrow places. A place is wide only when it is sure
   (CamCraftLabs#1412): a tool from above reaches the whole floor, the first end mill fits at each point where the width
-  is measured, and no smaller corner stands on it. A part gets no steps when an end mill is too short for its places.
+  is measured and between each two walls round the floor that face each other, and no smaller corner stands on it. The
+  walls are measured because the points can all miss a short neck. A part gets no steps when an end mill is too short
+  for its places.
 - *Metal that stays is said, and does not stop the page* (CamCraftLabs#1412). This is for a small corner of the outline
   that the last end mill is too short for: the part is safe to make, but it is not the part of the drawing.
 - *A number only from a page that was opened*, in `data/machinability/worksheet.json`, each with its source:
