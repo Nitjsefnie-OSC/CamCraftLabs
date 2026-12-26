@@ -16,6 +16,7 @@ import { open } from "./glue.js";
 import { createLinkFlow } from "./link.js";
 import { isStl, notChecked } from "./mold-files.js";
 import { materialsOf, options, summaryParts } from "./mold-settings.js";
+import { showPour } from "./pour.js";
 import { createView } from "./view.js";
 import { createViewBar } from "./viewbar.js";
 
@@ -110,12 +111,14 @@ function showResult(r, name) {
   view?.setBoxes({});
   list.show(findings, c.marks, r.cards, cleanItem(document, c.checks));
   showClean(findings.length === 0);
+  showPour($("pour"), r.pour, $("language").value);
 }
 
 function clearResult() {
   full?.leave(); // the view goes away, and the message is on the page
   $("summary").hidden = true;
   $("workspace").hidden = true;
+  showPour($("pour"), null);
   list.show([], []);
 }
 
