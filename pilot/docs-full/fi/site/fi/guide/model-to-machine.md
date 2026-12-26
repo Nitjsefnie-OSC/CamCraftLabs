@@ -21,7 +21,7 @@ Kappale kulkee viiden vaiheen läpi. Jokainen vaihe antaa yhden asian seuraavall
 | Vaihe | Mitä se tekee | Esimerkkejä | Antaa eteenpäin |
 |---|---|---|---|
 | 1. **CAD** | Piirtää muodon. Se ei tiedä mitään työkaluista eikä koneista. | SolidCraft, Fusion, SolidWorks, Onshape, FreeCAD | STEP, `.sc`, DXF (2D) |
-| 2. **CAM** | Määrittää aihion, kappaleen kiinnityksen, työkalut ja työvaiheet. Luo työstöradan ja tarkistaa sen sitten ylilastuamisten ja törmäysten varalta. | CamCraft | CL-data (projektin sisällä), tallennetaan `.cc`-tiedostoon |
+| 2. **CAM** | Määrittää aihion, kappaleen kiinnityksen, työkalut ja työvaiheet. Luo työstöradan ja tarkistaa sen sitten ylileikkausten ja törmäysten varalta. | CamCraft | CL-data (projektin sisällä), tallennetaan `.cc`-tiedostoon |
 | 3. **Post** | Muuntaa neutraalin työstöradan yhden ohjauksen G-koodimurteeksi: sanat, lukumuoto, ohjelman alku, työkalunvaihto, lastuamisneste. | CamCraftin mukana toimitettavat `.cps`-postprosessorit | G-koodi (`.nc` ja muut tiedostopäätteet) |
 | 4. **Ohjaus** | Lukee G-koodia rivi riviltä ja ohjaa moottoreita. Jokainen merkki puhuu omaa murrettaan ja hylkää sen, mitä se ei tunne. | PathPilot, Mach3 ja Mach4, LinuxCNC, grblHAL, Fanuc, Haas, Heidenhain, Siemens, Sodick | Käynnissä oleva ohjelma ja koneenkäyttäjän määrittämät siirrot |
 | 5. **Machine** | Akselit, kara tai lanka, työkalunvaihtaja, kiertoakselin työpöytä. Koneen koko ja raja-arvot ratkaisevat, mikä on mahdollista. | Tormach, Sienci AltMill, Haas | Lastuja (tai kipinöitä) |
@@ -35,7 +35,7 @@ Postprosessori on kääntäjä eikä mitään muuta. Jos työstörata on väär�
 **Keskusteleva ohjelmointi** ohittaa vaiheet 1–3. Koneenkäyttäjä täyttää ohjauksella lomakkeen yksinkertaista työtä varten (tasaa kappaleen pinta, koneista suorakaiteen muotoinen tasku, poraa reikäympyrä, lastua kierre), ja ohjaus kirjoittaa G-koodin itse. CAD-mallia, CAMia ja postprosessoria ei ole.
 
 - **Sopii:** nopeisiin yksittäiskappaleisiin ja yksinkertaisiin muotoihin. Se on nopeaa koneella, eikä tietokonetta tarvita.
-- **Käytä sen sijaan CADia ja CAMia:** todellisiin 3D-muotoihin, useisiin työvaiheisiin, toistuviin kappaleisiin ja kaikkeen, mitä haluat simuloida ja tarkistaa ylilastuamisten varalta ennen lastuamista.
+- **Käytä sen sijaan CADia ja CAMia:** todellisiin 3D-muotoihin, useisiin työvaiheisiin, toistuviin kappaleisiin ja kaikkeen, mitä haluat simuloida ja tarkistaa ylileikkausten varalta ennen lastuamista.
 
 Esimerkkejä keskustelevista ohjauksista ovat PathPilot conversational (Tormach), Hurco WinMax, Mazak Mazatrol, Haas VPS ja Sodickin lankakipinäohjauksen keskusteleva puoli. Monet työosastot käyttävät molempia: keskustelevaa ohjelmointia nopeisiin töihin ja CAMia muihin. CamCraft ei korvaa keskustelevaa ohjausta.
 
@@ -171,14 +171,14 @@ Nämä konetiedostot ja postprosessorit toimitetaan CamCraftin mukana. Konetiedo
 | Mach4-jyrsinkone | Mach4 | Ei omaa tiedostoa | `mach4.cps` | Toimitetaan mukana |
 | Sodick ALC400G -lankasahauskone | **Ei varmistettu.** Postprosessori on kirjoitettu Mark 21 / EX21 -ohjaukselle. | `sodick-alc400g.mch` | `sodick-wire.cps` | Toimitetaan mukana. Valitse postprosessori käsin. Ei ole varmistettu, että ALC400G:n ohjaus vastaa Mark 21 -postprosessoria. |
 | Sodick LN2W -lankasahauskone (AQ400L, AQ600L) | LN2W | `sodick-aq600l.mch` | `sodick-ln2w.cps` | Toimitetaan mukana. Vain millimetrit. Korvaa esimerkkinä annetut teknologia-arvot (työstöehdot, ohjainten korkeudet) oman ohjauksesi arvoilla ennen lastuamista. |
-| Brother HS-70A -lankasahauskone | Brother HS | `brother-hs70a.mch` | `brother-hs-wire.cps` | Luonnos, jota ei ole varmennettu ohjauksella. Syötä liikealueet ja korvaa esimerkkinä annetut työstöehdot. Lue `docs/user-guide/brother-hs70a-first-test.md` ennen ensimmäistä lastua. |
+| Brother HS-70A -lankasahauskone | Brother HS | `brother-hs70a.mch` | `brother-hs-wire.cps` | Luonnos, jota ei ole varmennettu ohjauksella. Syötä liikealueet ja korvaa esimerkkinä annetut työstöehdot. Lue `docs/user-guide/brother-hs70a-first-test.md` ennen ensimmäistä lastuamista. |
 
 ## Minkä postprosessorin valitsen?
 
 1. **Selvitä ohjauksesi.** Katso merkki ja malli ohjauksen aloitusnäytöstä tai tyyppikilvestä: esimerkiksi Siemens 840D sl, Fanuc 0i-MF, PathPilot, Mach4, grblHAL tai Sodick LN2W. Koneen merkki ei riitä: sama yläjyrsinkonemalli voidaan toimittaa eri ohjauksilla.
 2. **Käytä tarkkaa vastinetta.** Jos CamCraftissa on postprosessori kyseiselle ohjaukselle, käytä sitä. Käytä vastaavaa konetiedostoa, kun sellainen on.
 3. **Muuten valitse lähin murre.** Useimmat Fanuc-tyyliset jyrsinkoneet lukevat Fanuc-postprosessorin koodia. LinuxCNC ja PathPilot ovat läheistä sukua. Siemensillä ja Heidenhainilla on omat postprosessorinsa.
-4. **Ensin tyhjä lastu.** Kun kokeilet postprosessoria ensimmäistä kertaa, aja tyhjä lastu ilmassa (kara pysäytettynä, Z nostettuna). Kirjaa jokainen rivi, jonka ohjaus hylkää tai josta se varoittaa.
+4. **Ensin koeajo ilmassa.** Kun kokeilet postprosessoria ensimmäistä kertaa, aja ohjelma ilmassa lastuamatta (kara pysäytettynä, Z nostettuna). Kirjaa jokainen rivi, jonka ohjaus hylkää tai josta se varoittaa.
 5. **Eikö vieläkään löydy sopivaa?** Kysy [CamCraft Discordissa](https://discord.gg/bBWjkAgX5) tai avaa issue. Ilmoita ohjauksen malli ja sen viestit. Kuvaile, mitä ohjaus vaatii. Älä lähetä muilla CAM-ohjelmistoilla tehtyjä ohjelmia.
 
 <a id="at-the-machine"></a>
@@ -192,7 +192,7 @@ Ohjelma on kirjoitettu. Ohjauksella tehdään kolme asiaa ennen metallin lastuam
    - **Nollapisteen siirto** (`G54` ja muut) kertoo, missä kappaleen nollapiste on. Etsi se reunanhakijalla tai kosketusjärjestelmällä.
    - **Työkalujen pituudet** haetaan koskettamalla tai mitataan työkalun asetuslaitteella, ja ne tallennetaan ohjauksen työkalutaulukkoon kunkin työkalun numeron kohdalle.
    - CamCraftin asetuskortti kertoo, mitä nollapistettä ja mitä työkaluja ohjelma edellyttää. Katso [Asetuskortit](@/guide/set-up/setups.md#setup-sheets).
-3. **Koeaja ohjelma.** Aja **tyhjä lastu** kappaleen yläpuolella (kuiva-ajo). Aja sitten ensimmäiset liikkeet **lause kerrallaan** -tilassa **syötön säätö** pienennettynä, ja pidä käsi lähellä syötön pysäytystä. Tarkista ensimmäinen sisäänpisto ja jokainen työkalunvaihto, ennen kuin annat ohjelman käydä. Katso [Koeajo](@/guide/fundamentals/proving-out.md).
+3. **Koeaja ohjelma.** Aja ohjelma **ilmassa lastuamatta** kappaleen yläpuolella (kuiva-ajo). Aja sitten ensimmäiset liikkeet **lause kerrallaan** -tilassa **syötön säätö** pienennettynä, ja pidä käsi lähellä syötön pysäytystä. Tarkista ensimmäinen sisäänpisto ja jokainen työkalunvaihto, ennen kuin annat ohjelman käydä. Katso [Koeajo](@/guide/fundamentals/proving-out.md).
 
 ## Miten voit auttaa CamCraftia tukemaan konettasi
 
@@ -204,7 +204,7 @@ Useimmat uudet koneet ja postprosessorit saadaan omistajilta, jotka kertovat mei
 - **Valmistajan käsikirjat:** koneen tai ohjauksen valmistajan ohjelmointi- tai käyttöohjeet sekä G-, M- ja T-koodiluettelot PDF-tiedostona tai linkkinä.
 - **Mitä ohjauksesi hyväksyy**, omin sanoin. Esimerkiksi: "se antaa hälytyksen koodista G21", "se vaatii Z0:n ennen kierteitystä", "kaaret tarvitsevat R:n, eivät I/J:tä".
 - **Tarkat hälytysviestit** ja rivi, joka aiheutti kunkin niistä.
-- **Tyhjän lastun ja kuiva-ajon tulokset** CamCraft-ohjelmista, jotka lähetämme sinulle.
+- **Ilmassa tehtyjen koeajojen ja kuiva-ajojen tulokset** CamCraft-ohjelmista, jotka lähetämme sinulle.
 - **Koneesi lukuarvot:** liikealueet, karan kierrosalue, työkalunvaihtajan koko, kiertoakselien sijoittelu, ohjainten korkeudet.
 
 **Älä jaa:**
@@ -235,7 +235,7 @@ Nämä termit löytyvät myös [sanastosta](@/guide/reference/glossary.md).
 | **Työkalun pituuskorjaus ja sädekorjaus** (`H`, `D`) | Työkalun mitattu pituus ja säde, jotka on tallennettu ohjaukseen työkalun numeron alle. |
 | **Makasiinipaikan tai työkalun numero** | `T`-numero, jota ohjelma kutsuu. Sen täytyy vastata koneen siihen paikkaan ladattua työkalua. |
 | **Yksittäislause** | Ohjaus suorittaa yhden rivin ja odottaa sitten. Se on turvallinen tapa käydä uusi ohjelma läpi askel kerrallaan. |
-| **Kuiva-ajo tai ilmalastu** | Ohjelman ajaminen ilman lastuamista, jotta hälytykset ja väärät liikkeet löydetään turvallisesti. |
+| **Kuiva-ajo tai koeajo ilmassa** | Ohjelman ajaminen ilman lastuamista, jotta hälytykset ja väärät liikkeet löydetään turvallisesti. |
 
 ---
 

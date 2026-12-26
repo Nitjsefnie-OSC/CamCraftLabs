@@ -13,15 +13,15 @@ aliases = ["guide/operations-2d/"]
 
 Denne siden er oppslagsverket for typene i gruppene **Milling 2D** og **Drilling** på båndet for [operasjoner](@/guide/operations/_index.md) (se [Måling med touch-probe](@/guide/operations/operations-probing.md) for Probe). Se den siden om selve fanene og hva et klikk velger; se [Slik leser du en avvisning](@/guide/reference/refusals.md) om hva en avvisning generelt betyr.
 
-Lengder er i mm (tommer i et tommedokument), matehastigheter i mm/min (in/min). Standardverdiene nedenfor er det en nyopprettet operasjon starter med: matehastighet 1200, matehastighet ved nedstikk 300, medfresing på, sikkerhetshøyde 25 over toppen av emnet, topp ved toppen av modellen, bunn ved bunnen av modellen, kuttdybde 5, kuttbredde 3 og, der en type har det, et returplan 10 over toppen av emnet. En operasjon som har fått ny type, beholder tallene den allerede hadde. Lomme, 2D Adaptive og 2D-forskyvning setter skruelinjen for innkjøringen til 0.4 x verktøyradiusen når de opprettes med et verktøy.
+Lengder er i mm (tommer i et tommedokument), matehastigheter i mm/min (in/min). Standardverdiene nedenfor er det en nyopprettet operasjon starter med: matehastighet 1200, matehastighet ved nedstikk 300, medfresing på, sikkerhetshøyde 25 over toppen av emnet, topp ved toppen av modellen, bunn ved bunnen av modellen, kuttdybde 5, kuttbredde 3 og, der en type har det, et returplan 10 over toppen av emnet. En operasjon som har fått ny type, beholder tallene den allerede hadde. Pocket (lomme), 2D Adaptive og 2D Offset (forskyvning) setter skruelinjen for innkjøringen til 0.4 x verktøyradiusen når de opprettes med et verktøy.
 
-Hver type kontrollerer verktøyet sitt. Planfresing, Kontur, Lomme, Adaptive, Forskyvning, Not, Virvelfresing av not, Circular og Utboring skjærer med en flat endefres eller bull-nose; en Not med en **Floor radius** (en not med rund bunn) skjærer med en kuleendefres; Trace og Engrave godtar en hvilken som helst fres eller et konisk verktøy; V-Carve godtar bare en fasfres (V-bit); Not med undersnitt godtar bare en T-notfres, kilesporfres, svalehalefres eller lollipop-fres. Feil verktøy avvises med en melding som nevner det ved navn ("'<tool>' is a <kind>; a <operation> operation cuts with a ..."), og et dokument uten noe egnet verktøy får beskjed om å legge til et i verktøybiblioteket.
+Hver type kontrollerer verktøyet sitt. Face (planfresing), Contour (kontur), Pocket (lomme), Adaptive, Offset (forskyvning), Slot (not), Trochoidal slot (virvelfresing av not), Circular og Bore (utboring) skjærer med en flat endefres eller bull-nose; en Slot med en **Floor radius** (en not med rund bunn) skjærer med en kuleendefres; Trace og Engrave godtar en hvilken som helst fres eller et konisk verktøy; V-Carve godtar bare en fasfres (V-bit); Slot Undercut (undersnitt i not) godtar bare en T-notfres, kilesporfres, svalehalefres eller lollipop-fres. Feil verktøy avvises med en melding som nevner det ved navn ("'<tool>' is a <kind>; a <operation> operation cuts with a ..."), og et dokument uten noe egnet verktøy får beskjed om å legge til et i verktøybiblioteket.
 
-Bruk Ctrl+click for å bygge opp et utvalg av elementer fra flere kanter. CamCraft godtar den første kanten selv når den kanten alene ikke kan definere et område; **Generate** kontrollerer det ferdige utvalget. En aktivert Boundary-rad godtar flater og kanter uavhengig av valgmodusen på verktøylinjen. Den åpne begrensningen kan inneholde separate kjeder som beholder området mellom seg. Kjeder som krysser hverandre, berører hverandre eller er tvetydige, avvises; Kontur følger fortsatt én åpen begrensningskjede. Include- og Exclude-begrensninger må fortsatt være lukkede. En Include- eller Exclude-begrensning kan også være en lukket kjede eller et helt lag i en plassert DXF-skisse. En åpen kjede der avvises med en melding som nevner den ved navn ("an include / exclude boundary must close - its picks spell an open chain; use it as the open boundary instead").
+Bruk Ctrl+click for å bygge opp et utvalg av elementer fra flere kanter. CamCraft godtar den første kanten selv når den kanten alene ikke kan definere et område; **Generate** kontrollerer det ferdige utvalget. En aktivert Boundary-rad godtar flater og kanter uavhengig av valgmodusen på verktøylinjen. Den åpne begrensningen kan inneholde separate kjeder som beholder området mellom seg. Kjeder som krysser hverandre, berører hverandre eller er tvetydige, avvises; Contour (kontur) følger fortsatt én åpen begrensningskjede. Include- og Exclude-begrensninger må fortsatt være lukkede. En Include- eller Exclude-begrensning kan også være en lukket kjede eller et helt lag i en plassert DXF-skisse. En åpen kjede der avvises med en melding som nevner den ved navn ("an include / exclude boundary must close - its picks spell an open chain; use it as the open boundary instead").
 
-En begrensning begrenser banen, eller den avvises. I en utfresingsoperasjon som 2D-lomme vil en Include som ligger helt inne i området som allerede er bearbeidet, "adds no area, so it limits nothing", og den avvises med en melding som nevner den ved navn når du genererer: for å holde snittet innenfor den sløyfen, angi den som **Boundary** i stedet. En begrensning som ses rett fra kanten langs operasjonens verktøyakse, avgrenser ikke noe område der, og den avvises når du angir den. En verktøybane som ble lagret før denne regelen, vises som **Stale** én gang og genereres på nytt.
+En begrensning begrenser banen, eller den avvises. I en utfresingsoperasjon som 2D Pocket (lomme) vil en Include som ligger helt inne i området som allerede er bearbeidet, "adds no area, so it limits nothing", og den avvises med en melding som nevner den ved navn når du genererer: for å holde snittet innenfor den sløyfen, angi den som **Boundary** i stedet. En begrensning som ses rett fra kanten langs operasjonens verktøyakse, avgrenser ikke noe område der, og den avvises når du angir den. En verktøybane som ble lagret før denne regelen, vises som **Stale** én gang og genereres på nytt.
 
-På **Geometry > Boundary > Tool** flytter **Inside boundary offset** den valgte kanten eller flatesløyfen før verktøyinneslutningen: en positiv verdi utvider området utover, og en negativ verdi krymper det. **Outside boundary offset** flytter bare grensen på emnesiden av en åpen begrensning; den valgte kanten blir liggende. For eksempel trekker Outside boundary offset -2 mm passeringene i ledig kutt 2 mm innover uten å flytte kanten på delsiden. Et lukket område har ingen ytterside, så innstillingen har ingen virkning der. Begrensninger som krysser hverandre eller er tvetydige, avvises fortsatt; rett opp valgene i stedet for å legge til en forskyvning.
+På **Geometry > Boundary > Tool** flytter **Inside boundary offset** den valgte kanten eller flatesløyfen før verktøyinneslutningen: en positiv verdi utvider området utover, og en negativ verdi krymper det. **Outside boundary offset** flytter bare grensen på emnesiden av en åpen begrensning; den valgte kanten blir liggende. For eksempel trekker Outside boundary offset -2 mm passeringene i luft 2 mm innover uten å flytte kanten på delsiden. Et lukket område har ingen ytterside, så innstillingen har ingen virkning der. Begrensninger som krysser hverandre eller er tvetydige, avvises fortsatt; rett opp valgene i stedet for å legge til en forskyvning.
 
 Blått viser bevegelsen i operasjonen; stiplet oransje viser tilkjøring og retur; grått viser arbeidsstykket. Disse skissene er ikke genererte NC-baner og har ingen målestokk.
 
@@ -29,17 +29,17 @@ Blått viser bevegelsen i operasjonen; stiplet oransje viser tilkjøring og retu
 
 ## DXF-profiler
 
-En DXF-profil hører til emnet i en oppspenning; den er ikke en volummodell. Se [Plasser en DXF-profil](@/guide/set-up/setups.md#place-a-dxf-profile). En 2D-operasjon kan angi profilen som kilde. **2D-kontur, 2D-fas, Trace, Engrave, Not, Virvelfresing av not, 2D-lomme, 2D Adaptive og 2D-forskyvning genererer fra valgte kjeder eller lag.** Andre 2D-typer, inkludert Planfresing, avvises med en melding som nevner dem ved navn, og lager ingen verktøybane. 2D-kontur, 2D-fas, Trace og Engrave genererer også fra en hel profil. Fas krever lukkede tegnede kjeder: en åpen tegning angir ingen materialside. For å fase en åpen kant på delen, velg heller den kanten på modellen; en åpen modellkant får siden sin fra veggen under den. Kontur, Trace og Engrave støtter også åpne kjeder, med sine egne restriksjoner. En hel profil avvises som kilde for 2D-lomme, Adaptive og Forskyvning. Velg i stedet de tiltenkte lukkede kjedene eller et lag. Not og Virvelfresing av not krever ett valgt notomriss eller én valgt senterlinje, ikke hele profilen. Én operasjon skjærer én kjede: lag én operasjon for hver not i et lag. En senterlinje kan være rett eller buet (linjer og tangerende buer, se Not nedenfor). En lukket kjede leses alltid som et notomriss, aldri som en senterlinje. Wire Contour, utenfor gruppen for fresing, støtter én valgt lukket kjede, med forbehold om kontrollene for tråd og emne. En profil har ingen modelltopp eller modellbunn: bruk emne eller faste høydereferanser. Skråstilte 3+2-operasjoner på profiler avvises.
+En DXF-profil hører til emnet i en oppspenning; den er ikke en volummodell. Se [Plasser en DXF-profil](@/guide/set-up/setups.md#place-a-dxf-profile). En 2D-operasjon kan angi profilen som kilde. **2D Contour (kontur), 2D Chamfer (fas), Trace, Engrave, Slot (not), Trochoidal slot (virvelfresing av not), 2D Pocket (lomme), 2D Adaptive og 2D Offset (forskyvning) genererer fra valgte kjeder eller lag.** Andre 2D-typer, inkludert Face (planfresing), avvises med en melding som nevner dem ved navn, og lager ingen verktøybane. 2D Contour, 2D Chamfer, Trace og Engrave genererer også fra en hel profil. Chamfer krever lukkede tegnede kjeder: en åpen tegning angir ingen materialside. For å fase en åpen kant på delen, velg heller den kanten på modellen; en åpen modellkant får siden sin fra veggen under den. Contour, Trace og Engrave støtter også åpne kjeder, med sine egne restriksjoner. En hel profil avvises som kilde for 2D Pocket, Adaptive og Offset. Velg i stedet de tiltenkte lukkede kjedene eller et lag. Slot og Trochoidal slot krever ett valgt notomriss eller én valgt senterlinje, ikke hele profilen. Én operasjon skjærer én kjede: lag én operasjon for hver not i et lag. En senterlinje kan være rett eller buet (linjer og tangerende buer, se Slot nedenfor). En lukket kjede leses alltid som et notomriss, aldri som en senterlinje. Wire Contour, utenfor gruppen for fresing, støtter én valgt lukket kjede, med forbehold om kontrollene for tråd og emne. En profil har ingen modelltopp eller modellbunn: bruk emne eller faste høydereferanser. Skråstilte 3+2-operasjoner på profiler avvises.
 
-For [2D-fas](#2d-chamfer) gir en tegnet kjede ingen tillatelse til å fase en del som skal beholdes. Overlappskontrollen for hele utvalget bruker de samplede områdene, med slingringsmonnet for kurver og rutenett som er beskrevet nedenfor. Den er ikke en eksakt skjæringstest for de opprinnelige kurvene. Identiske kjeder og nøstede kjeder som deler en begrensning, avvises også. Disse kontrollene utføres før generering ved hver spissforskyvning og materialside, inkludert Auto. Samplede områder som er adskilte, strengt nøstede, berører hverandre langs en kant eller i et punkt, er fortsatt tillatt, med forbehold om kontrollene for side, verktøy og forskyvningsklaring nedenfor. Analytisk nøstede kurver som ligger tettere enn samplingsfeilen, kan få samplede begrensninger som krysser hverandre, og bli avvist. Ørsmå rutenettaliaser kan også gjøre en reell berøring til en avvisning på grunn av sammenfallende begrensninger; det er ingen garanti for at hver reelle berøring eller nøstede kurve vil bli generert.
+For [2D Chamfer](#2d-chamfer) (fas) gir en tegnet kjede ingen tillatelse til å fase en del som skal beholdes. Overlappskontrollen for hele utvalget bruker de samplede områdene, med slingringsmonnet for kurver og rutenett som er beskrevet nedenfor. Den er ikke en eksakt skjæringstest for de opprinnelige kurvene. Identiske kjeder og nøstede kjeder som deler en begrensning, avvises også. Disse kontrollene utføres før generering ved hver spissforskyvning og materialside, inkludert Auto. Samplede områder som er adskilte, strengt nøstede, berører hverandre langs en kant eller i et punkt, er fortsatt tillatt, med forbehold om kontrollene for side, verktøy og forskyvningsklaring nedenfor. Analytisk nøstede kurver som ligger tettere enn samplingsfeilen, kan få samplede begrensninger som krysser hverandre, og bli avvist. Ørsmå rutenettaliaser kan også gjøre en reell berøring til en avvisning på grunn av sammenfallende begrensninger; det er ingen garanti for at hver reelle berøring eller nøstede kurve vil bli generert.
 
 ## Emne igjen på bunnen
 
-På **Heights** i **Face**, **2D-kontur** eller **2D-lomme**, angir du **Emne igjen på bunnen** for å justere det siste snittnivået. En positiv verdi lar det stå igjen materiale over **Bottom Z** eller **Cut Z**. En negativ verdi skjærer under den høyden der kontrollene av del, emne og fikstur tillater det. Null beholder de vanlige snittnivåene. **Stock to leave** angir fortsatt det radiale tillegget på veggen. CamCraft avviser et siste nivå på eller over operasjonens **Top Z**. For et tillegg ulik null i **Face**, slå på **Stage down to Cut Z** og angi **Top Z** og **Stepdown**. **Top Z** gir CamCraft en uttrykkelig grense for det siste snittet. For **Face** i ett enkelt plan uten **Top Z**, la **Emne igjen på bunnen** stå på null.
+På **Heights** i **Face**, **2D Contour (kontur)** eller **2D Pocket (lomme)**, angir du **Emne igjen på bunnen** for å justere det siste snittnivået. En positiv verdi lar det stå igjen materiale over **Bottom Z** eller **Cut Z**. En negativ verdi skjærer under den høyden der kontrollene av del, emne og fikstur tillater det. Null beholder de vanlige snittnivåene. **Stock to leave** angir fortsatt det radiale tillegget på veggen. CamCraft avviser et siste nivå på eller over operasjonens **Top Z**. For et tillegg ulik null i **Face**, slå på **Stage down to Cut Z** og angi **Top Z** og **Stepdown**. **Top Z** gir CamCraft en uttrykkelig grense for det siste snittet. For **Face** i ett enkelt plan uten **Top Z**, la **Emne igjen på bunnen** stå på null.
 
 Eldre prosjekter og snittoppskrifter uten lagret **Emne igjen på bunnen** lastes med null. Et bibliotek som inneholder et tillegg ulik null, bruker versjon 2 av snittoppskriften. En eldre CamCraft avviser hele biblioteket så lenge en oppskrift i det har et tillegg ulik null. Et bibliotek der alle tillegg er null, bruker versjon 1.
 
-## Planfresing
+## Face (planfresing)
 
 <!-- catalog:examples:start -->
 **Eksempeltilfeller**
@@ -50,7 +50,7 @@ Eldre prosjekter og snittoppskrifter uten lagret **Emne igjen på bunnen** laste
 
 {{ <icon name="op-face" /> }} ![Toppvisning av parallelle passeringer for planfresing over toppen av emnet.](../../../operation-paths.svg#Face)
 
-**Til:** å fjerne emnet over delen, vanligvis den første operasjonen. En ny Planfresing skjærer fra toppen av emnet ned til toppen av delen, i trinn. På fanen **Geometry** har gruppene Start point og Exit point (utkjøring) hver sin **Pick**-knapp: et klikk på delen eller emnet skriver punktet, og generatoren fester det til et hjørne av flaten. Valget er bare aktivt på den fanen. Velg den fremfor en lomme når området som skal ryddes, er hele toppen av emnet, ikke et område inne i delen.
+**Til:** å fjerne emnet over delen, vanligvis den første operasjonen. En ny Face (planfresing) skjærer fra toppen av emnet ned til toppen av delen, i trinn. På fanen **Geometry** har gruppene Start point og Exit point (utkjøring) hver sin **Pick**-knapp: et klikk på delen eller emnet skriver punktet, og generatoren fester det til et hjørne av flaten. Valget er bare aktivt på den fanen. Velg den fremfor en lomme når området som skal ryddes, er hele toppen av emnet, ikke et område inne i delen.
 
 **Picks:** ingen er nødvendige. Den planfreser hele emneomrisset som standard; valg avgrenser den til et mindre område.
 
@@ -58,24 +58,24 @@ Når du velger en flate, viser høydeforklaringen i visningsvinduet en **Picked 
 
 | Fane | Innstilling | Standard |
 |---|---|---|
-| Høyder | Snitt-Z | toppen av modellen + 0 (toppen av emnet + 0 når ingen del er lastet inn) |
-| Høyder | Trinnvis ned til snitt-Z (Topp-Z, kuttdybde) | på: Topp-Z tom (fra toppen av emnet), kuttdybde 0.5 mm |
-| Høyder | Emne igjen på bunnen | 0 |
-| Passeringer | Kuttbredde (Y-avstand) | 3 |
-| Passeringer | Hull | Løft over (eller Snitt tvers gjennom luften, løft over øyer; Snitt rett gjennom) |
-| Passeringer | Passeringen starter ved | Auto, brukes ikke: radene går fra kant til kant, så det finnes ingen rekkefølge innenfra eller utenfra |
+| Heights (høyder) | Snitt-Z | toppen av modellen + 0 (toppen av emnet + 0 når ingen del er lastet inn) |
+| Heights (høyder) | Trinnvis ned til snitt-Z (Topp-Z, kuttdybde) | på: Topp-Z tom (fra toppen av emnet), kuttdybde 0.5 mm |
+| Heights (høyder) | Emne igjen på bunnen | 0 |
+| Passes (passeringer) | Kuttbredde (Y-avstand) | 3 |
+| Passes (passeringer) | Hull | Løft over (eller Snitt tvers gjennom luften, løft over øyer; Snitt rett gjennom) |
+| Passes (passeringer) | Passeringen starter ved | Auto, brukes ikke: radene går fra kant til kant, så det finnes ingen rekkefølge innenfra eller utenfra |
 
 På **Passes** slår du på **Arc turns at row ends** for å runde av vendingene mellom radene i planfresingen. Med **Arc radius = half the row spacing** er vendingen en halvsirkel der den får plass. For å angi en mindre **Arc radius**, fjern haken i den avmerkingsboksen. Der det er plass, forbinder CamCraft to kvartbuer med en rett bevegelse utenfor området for planfresing.
 
 **Do not touch** finnes under **Geometry > Boundary > Boundaries**. Velg **Pick protected**, velg modellflater eller kantkjeder, og velg deretter **Done** og **Apply**. **Clearance** legger til plass rundt hele verktøyoppsettet (skjærdel, skaft og verktøyholder). Planfresingsradene stopper før de beskyttede elementene når hvert nivå beholder trygg plass; materialet der blir ikke planfrest. Når et beskyttet element sperrer ett eller flere nedre planfresingsnivåer, slik at planfresingen ville stoppet over **Cut Z**, avviser CamCraft operasjonen og navngir elementet (`cannot face down to Cut Z <floor> clear of protected 'Do not touch' <names>: <n> lower facing level(s) have no safe room, so the face would stop at Z <reached> - set Cut Z to <reached>, use a smaller clearance, or remove the item`) i stedet for å stoppe for tidlig med bare en merknad. Når ingen nivåer har trygg plass til planfresing, avviser CamCraft med `cannot face clear of protected 'Do not touch' <names>: no safe facing room remains`. Beskyttede elementer forblir uthevet mens operasjonen er valgt.
 
-**Største kuttbredde.** En planfresing avviser en kuttbredde som er større enn det verktøyet dekker i én rad: en ribbe ville blitt stående mellom to rader. En endefres dekker hele diameteren sin. En hjørneradiusfres dekker den flate delen, det vil si diameteren minus to hjørneradier: en 10 mm hjørneradiusfres med 1 mm hjørneradius tar høyst 8 mm. En planfres med vendeskjær dekker skjærediameteren ved spissen (DC) minus to neseradier, ikke den større diameteren øverst i snittet: en 45 degree fres med DC 50 og 0.8 mm neseradius tar høyst 48.4 mm. Inntil en vegg etterlater en slik fres et bånd som den ikke når, og operasjonen sier fra om det. En ny planfresing starter på 3 mm for hvert verktøy, så angi en mindre kuttbredde for en 2 mm endefres. En planfresing som bare tar én rad, leser ingen kuttbredde.
+**Største kuttbredde.** En Face (planfresing) avviser en kuttbredde som er større enn det verktøyet dekker i én rad: en ribbe ville blitt stående mellom to rader. En endefres dekker hele diameteren sin. En hjørneradiusfres dekker den flate delen, det vil si diameteren minus to hjørneradier: en 10 mm hjørneradiusfres med 1 mm hjørneradius tar høyst 8 mm. En planfres med vendeskjær dekker skjærediameteren ved spissen (DC) minus to neseradier, ikke den større diameteren øverst i snittet: en 45 degree fres med DC 50 og 0.8 mm neseradius tar høyst 48.4 mm. Inntil en vegg etterlater en slik fres et bånd som den ikke når, og operasjonen sier fra om det. En ny Face starter på 3 mm for hvert verktøy, så angi en mindre kuttbredde for en 2 mm endefres. En planfresing som bare tar én rad, leser ingen kuttbredde.
 
 **Vanlige avslag:** "stepover ... mm leaves bands the tool cannot reach (at most ... mm for this tool)" (kuttbredden etterlater bånd som verktøyet ikke når); "staged facing needs a positive stepdown" (trinnvis planfresing krever en positiv kuttdybde); "Top Z (first cut level) is below Cut Z" (nivået for det første snittet ligger under Cut Z); "clearance plane not above the first cut level" (sikkerhetsplanet ligger ikke over nivået for det første snittet); "cannot face down to Cut Z ... clear of protected 'Do not touch' ..." (kan ikke planfrese ned til Cut Z uten å komme i konflikt med beskyttede elementer).
 
 <a id="2d-contour"></a>
 
-## 2D-kontur
+## 2D Contour (kontur)
 
 <!-- catalog:examples:start -->
 **Eksempeltilfeller**
@@ -89,14 +89,14 @@ På **Passes** slår du på **Arc turns at row ends** for å runde av vendingene
 
 **Valg:** flater eller lukkede kantkjeder for veggen; en åpen kjede kan legges til som en åpen begrensning.
 
-**Contour-siden.** 2D-kontur har en side med én kolonne, ikke faner. Et statusfelt øverst viser ett statusord: **Never generated**, **Up to date**, **Needs regenerate**, **Review**, **Post refused**, **Failed** eller **Blocked**. Under det ligger innstillingene i seks sammenleggbare grupper: **Tool and cutting data**, **Geometry**, **Heights**, **Passes**, **Lead in / Lead out** og **Accuracy and output**. En sammenlagt gruppe viser et sammendrag av verdiene på én linje, og en gruppe med et problem viser et varselmerke. Hver høyderad (**Clearance**, **Retract**, **Top**, **Bottom**) viser under seg resultatet som Z i oppspenningens nullpunktsforflytning; der ingen Z i nullpunktsforflytningen kan oppgis (en dreid eller vendt WCS, eller en WCS med delen i spindelen), viser den verdens-Z og forklarer hvorfor. **Generate**, **Apply** og **Close** står nederst på siden; **Rename**, **Clear toolpath** og **Delete operation** ligger i sidens meny for flere valg.
+**Contour-siden.** 2D Contour (kontur) har en side med én kolonne, ikke faner. Et statusfelt øverst viser ett statusord: **Never generated**, **Up to date**, **Needs regenerate**, **Review**, **Post refused**, **Failed** eller **Blocked**. Under det ligger innstillingene i seks sammenleggbare grupper: **Tool and cutting data**, **Geometry**, **Heights**, **Passes**, **Lead in / Lead out** og **Accuracy and output**. En sammenlagt gruppe viser et sammendrag av verdiene på én linje, og en gruppe med et problem viser et varselmerke. Hver høyderad (**Clearance**, **Retract**, **Top**, **Bottom**) viser under seg resultatet som Z i oppspenningens nullpunktsforflytning; der ingen Z i nullpunktsforflytningen kan oppgis (en dreid eller vendt WCS, eller en WCS med delen i spindelen), viser den verdens-Z og forklarer hvorfor. **Generate**, **Apply** og **Close** står nederst på siden; **Rename**, **Clear toolpath** og **Delete operation** ligger i sidens meny for flere valg.
 
 **Finish in this operation** (gruppen Passes) tar en sekvens med finsnitt etter grovpasseringen. Når den er av, har operasjonen ingen oppføring for finbearbeiding. Når den er på, starter den med en **Finish allowance** (`A`) på 0.25 mm (det radiale materialet oppå **Stock to leave** `S` som finbearbeidingspasseringene fjerner), **Finishing passes** (`N`) 1 (1 til 64) og **Spring passes** 0 (0 til 4).
 
 - **Radiale bånd:** grovbåndet skjærer ved `S + A`, hver finbearbeidingspassering `i` (`1..=N`) skjærer ved `S + A * ((N - i) / N)`, slik at den siste finbearbeidingspasseringen havner på `S`, og hver fjærpassering gjentar den siste banen langs veggen ved `S`. Endelig **Stock to leave** (`S`) blir igjen på veggen og i bunnen. For eksempel gir `S = 0` mm, `A = 0.30` mm, `N = 2` og `1` fjærpassering båndene arbeidsmonnene `0.30, 0.15, 0, 0` mm: grovbåndet etterlater `0.30` mm, finbearbeidingspassering 1 etterlater `0.15` mm, finbearbeidingspassering 2 skjærer til `0` mm (`S`), og fjærpasseringen gjentar denne banen langs veggen ved `0` mm. Med `S = 0.10` mm og samme `A`, `N` og fjærpassering er hvert bånd `0.10` mm større (`0.40, 0.25, 0.10, 0.10`), og det blir igjen `0.10` mm arbeidsmonn; finmonnet `A` er materialet mellom grovbåndet og `S`, ikke det som til slutt blir igjen på emnet.
 - **Finish feed:** **Override finish feed** (gruppen Tool and cutting data) kopierer gjeldende **Feed** til **Finish feed** når den slås på, og holder deretter verdien uavhengig av senere endringer i **Feed**; når den slås av, arver finbearbeidings- og fjærpasseringene **Feed** igjen. Overstyringen blir værende i operasjonen mens sekvensen er av.
 - **Inn- og utløp, returer og avslag:** hvert bånd bruker operasjonens innstillinger for inn- og utløp på nytt og går i retur til sikkerhetsplanet mellom de radiale båndene. De eksisterende begrensningene for verktøyradiuskorrigering (G41/G42) gjelder, og hvis et senere bånd ikke kan tas med et rent snitt, avvises operasjonen og navngis.
-- **Når du bør bruke en separat operasjon:** bruk separate operasjoner for grov- og finbearbeiding når finbearbeidingen krever et annet verktøy eller en annen innkjøringsstrategi, og bruk en separat finpassering med **2D-lomme** ved utfresing av en lomme i stedet for å gjenta en bane som rydder området. Apply sender verdiene gjennom den samme angrebare redigeringen som MCP, og en ugyldig verdi avvises og navngis.
+- **Når du bør bruke en separat operasjon:** bruk separate operasjoner for grov- og finbearbeiding når finbearbeidingen krever et annet verktøy eller en annen innkjøringsstrategi, og bruk en separat finpassering med **2D Pocket (lomme)** ved utfresing av en lomme i stedet for å gjenta en bane som rydder området. Apply sender verdiene gjennom den samme angrebare redigeringen som MCP, og en ugyldig verdi avvises og navngis.
 
 For en plassert DXF-profil har hver åpne skissekjede et valg mellom **Centerline**, **Left** eller **Right** under **Per-chain overrides**. Left og Right plasserer verktøysenteret én fresradius pluss **Stock to leave** fra kjeden. Det første primitivet i importrekkefølgen som tilhører kjeden, bestemmer retningen. Direkte entiteter kommer før utvidede INSERT-er; en blokks egne elementer kommer før nestede INSERT-er. Speiling utføres før dette valget. Primitiver med blandede retninger gir ingen entydig tegnet retning, så kontroller de rapporterte endepunktene og forhåndsvisningen. Left og Right bruker denne retningen etter **Reverse**; å endre operasjonens innstilling for medfresing/motfresing endrer skjæreretningen, ikke den valgte fysiske siden. Centerline beholder den eksisterende kjøringen på selve kjeden. Et uttrykkelig valg av Left/Right går foran operasjonens Side-innstilling for den kjeden. Lukkede skissekjeder beholder valgene Auto, Inside og Outside.
 
@@ -114,15 +114,15 @@ Med **Do not touch** viser forhåndsvisningen fortsatt den nominelle kjørebanen
 
 | Gruppe | Innstilling | Standard |
 |---|---|---|
-| Geometri | Side | Auto (Inside, Outside); Auto kan ende på Inside ut fra de valgte ringene, og sier da fra om det |
-| Høyder | Retur (mellom passeringer) | emnets topp + 10 |
-| Høyder | Kuttdybde | 5 |
-| Høyder | Emne igjen på bunnen | 0 |
-| Passeringer | Arbeidsmonn | 0 |
-| Passeringer | Antall / bredde / høyde for holdetapper | 0 / 5 / 1 |
-| Innkjøring / utkjøring | Til-/frakjøring | Linear, lengde 8 (None, Arc, Tangential, Perpendicular) |
-| Innkjøring / utkjøring | Innkjøring | Plunge, skruelinjeradius 1 |
-| Nøyaktighet og utdata | Toleranse | 0.01 |
+| Geometry (geometri) | Side | Auto (Inside, Outside); Auto kan ende på Inside ut fra de valgte ringene, og sier da fra om det |
+| Heights (høyder) | Retur (mellom passeringer) | emnets topp + 10 |
+| Heights (høyder) | Kuttdybde | 5 |
+| Heights (høyder) | Emne igjen på bunnen | 0 |
+| Passes (passeringer) | Arbeidsmonn | 0 |
+| Passes (passeringer) | Antall / bredde / høyde for holdetapper | 0 / 5 / 1 |
+| Lead in / Lead out (innkjøring / utkjøring) | Til-/frakjøring | Linear, lengde 8 (None, Arc, Tangential, Perpendicular) |
+| Lead in / Lead out (innkjøring / utkjøring) | Innkjøring | Plunge, skruelinjeradius 1 |
+| Accuracy and output (nøyaktighet og utdata) | Toleranse | 0.01 |
 
 En holdetapp må ikke være høyere enn snittet. Når holdetapper er slått på, avvises en holdetapphøyde som er større enn snittdybden (Top Z minus Bottom Z) med en melding som navngir feilen, for eksempel "tab height 14.7 mm is more than the cut depth 5 mm (top minus bottom)", slik at et hopp over en holdetapp aldri kan gå høyere enn sikkerhetsplanet.
 
@@ -130,7 +130,7 @@ En holdetapp må ikke være høyere enn snittet. Når holdetapper er slått på,
 
 **Side Auto på en valgt ring** leser delen på ringens eget nivå. Den ser like under toppen og like over bunnen av høydeområdet til valgene og undersøker hvilken side som har materiale. Kanten på en blind boring får derfor snittet fra innsiden, selv om bunnen i boringen fyller delens omriss sett ovenfra. Hvis de to nivåene ikke stemmer overens, eller det er materiale på begge sider, avviser Auto med en melding som navngir årsaken: "Side Auto cannot tell which side of the picked ring holds the material at Z ...: ... - set Side to Inside or Outside". Still da inn Side selv. Hvis ingen nivåer viser materiale på noen av sidene (en platedel), avgjør delens omriss.
 
-En valgt ring der den valgte siden ligger inne i delen på alle nivåer, avvises også, i stedet for at bare topplanet skjæres i ledig kutt. For eksempel Outside på en hullvegg: meldingen navngir ringen, toppen av delen og løsningen: "the picked ring at (x, y) meets its wall at no level below the part top Z ...: the cutter Outside this ring stands in the part material - if the ring bounds a hole, set Side to Inside; else check the tool containment". En Contour av hele modellen er uendret. Der en Contour av hele modellen lar emne stå igjen mellom sveipene til to omriss, angir en merknad stedet og høyden ("whole-model contour: stock stays near (x, y) between the sweeps of two outlines, up to Top Z ... - the contour does not clear it, and a thin wall there can break off"). Verktøybanen er den samme; fjern dette emnematerialet med en lomme, eller kontroller at veggen kan bli stående.
+En valgt ring der den valgte siden ligger inne i delen på alle nivåer, avvises også, i stedet for at bare topplanet kjøres i luft. For eksempel Outside på en hullvegg: meldingen navngir ringen, toppen av delen og løsningen: "the picked ring at (x, y) meets its wall at no level below the part top Z ...: the cutter Outside this ring stands in the part material - if the ring bounds a hole, set Side to Inside; else check the tool containment". En Contour av hele modellen er uendret. Der en Contour av hele modellen lar emne stå igjen mellom sveipene til to omriss, angir en merknad stedet og høyden ("whole-model contour: stock stays near (x, y) between the sweeps of two outlines, up to Top Z ... - the contour does not clear it, and a thin wall there can break off"). Verktøybanen er den samme; fjern dette emnematerialet med en lomme, eller kontroller at veggen kan bli stående.
 
 En åpen strekning valgt på en del skjæres på siden uten materiale, med en forskyvning lik verktøyradiusen pluss arbeidsmonnet. For en strekning valgt på emnet velger **Side** i stedet forskyvningen: Inside går mot emnet, og Outside går bort fra det. Auto går bort fra delen; det krever at det på alle nivåer er entydig hvilken side delen ligger på. En tvetydig side avvises. Kontroller den genererte banen før postprosessering. CamCraft avviser en åpen strekning der den materialfrie siden skifter, eller der forskyvningen gir et snitt i delen som skal beholdes. En strekning med delen som kilde og uten delmateriale ved siden av beholder kjøring på senterlinjen, og banemerknadene sier fra om det.
 
@@ -158,21 +158,21 @@ Med korrigering i styringen eller slitasjekorrigering (**In control (G41/G42)** 
 
 **Vanlige avvisninger:** "the bore is narrower than the tool - switch Side to Outside or pick a smaller tool" (boringen er smalere enn verktøyet – bytt Side til Outside eller velg et mindre verktøy); "cannot cut the gap at (x, y): it is narrower than the tool's ... diameter" (kan ikke ta snitt i spalten: den er smalere enn diameteren til verktøyet); "a Contour's open boundary must be an open chain" (den åpne begrensningen til en kontur må være en åpen kjede); "<control|wear> compensation does not ride a <Ramp|Helix> <entry|level transition>" (korrigeringen kan ikke brukes på den valgte innkjøringen eller nivåovergangen).
 
-2D-kontur tar imot flater og kanter for **Do not touch** (gruppen Geometry, **Boundaries**). Hele verktøyet holder seg klar av dem i snitt, til- og frakjøringer, forbindelser og dykk. Et snitt som ikke kan holde seg klar, avvises med en melding som navngir det.
+2D Contour (kontur) tar imot flater og kanter for **Do not touch** (gruppen Geometry, **Boundaries**). Hele verktøyet holder seg klar av dem i snitt, til- og frakjøringer, forbindelser og dykk. Et snitt som ikke kan holde seg klar, avvises med en melding som navngir det.
 
-**Finbearbeidingssekvens.** Med **Finish in this operation** slått på (gruppen Passes) kjører konturoperasjonen en finbearbeidingssekvens på valgte lukkede ringer, på valgte åpne strekk og på kilder fra hele modellen og emnet. Grovbåndet skjærer ved arbeidsmonnet pluss **Finish allowance**. Finbearbeidingspasseringene rykker deretter inn mot veggen i like store deler til arbeidsmonnet gjenstår, og hver fjærpassering skjærer ved arbeidsmonnet. Bunnen blir stående med arbeidsmonnet i alle bånd. Grovbåndet skjærer med **Feed**; finbearbeidings- og fjærbåndene skjærer med **Finish feed**, eller med Feed når ingen egen verdi er satt, og matehastighetene for til- og frakjøring følger matehastigheten til båndet sitt. Hvert bånd planlegges på nytt med egne til- og frakjøringer og dybdenivåer, og verktøyet løftes til sikkerhetsplanet mellom båndene. Ett radialt bånd skjæres helt ferdig, med alle sine ringer, strekk og dybdenivåer, før neste bånd starter. Et bånd som ikke kan skjæres, gjør at operasjonen avvises med en melding som navngir båndet og avstanden fra veggen, for eksempel `rough band 1 of 2 at 6.0000 mm from the wall`.
+**Finbearbeidingssekvens.** Med **Finish in this operation** slått på (gruppen Passes) kjører Contour (konturoperasjonen) en finbearbeidingssekvens på valgte lukkede ringer, på valgte åpne strekk og på kilder fra hele modellen og emnet. Grovbåndet skjærer ved arbeidsmonnet pluss **Finish allowance**. Finbearbeidingspasseringene rykker deretter inn mot veggen i like store deler til arbeidsmonnet gjenstår, og hver fjærpassering skjærer ved arbeidsmonnet. Bunnen blir stående med arbeidsmonnet i alle bånd. Grovbåndet skjærer med **Feed**; finbearbeidings- og fjærbåndene skjærer med **Finish feed**, eller med Feed når ingen egen verdi er satt, og matehastighetene for til- og frakjøring følger matehastigheten til båndet sitt. Hvert bånd planlegges på nytt med egne til- og frakjøringer og dybdenivåer, og verktøyet løftes til sikkerhetsplanet mellom båndene. Ett radialt bånd skjæres helt ferdig, med alle sine ringer, strekk og dybdenivåer, før neste bånd starter. Et bånd som ikke kan skjæres, gjør at operasjonen avvises med en melding som navngir båndet og avstanden fra veggen, for eksempel `rough band 1 of 2 at 6.0000 mm from the wall`.
 
 Én valgliste kan inneholde lukkede ringer sammen med åpne strekk. Hvert radiale bånd skjærer da ringene først og strekkene etterpå, og verktøyet løftes til sikkerhetsplanet mellom de to. Holdetapper, elementer for **Do not touch**, styrings- eller slitasjekorrigering, en 3+2-tilt og en DXF-skissekilde avvises sammen med sekvensen, med en melding som navngir dem, og skjæres ikke som en enkelt passering.
 
 **Startpunkt på et åpent strekk.** Et startpunkt som du velger på et åpent strekk på delen eller emnet, tas i den enden av strekket der snittet starter. Punktet er et punkt på strekket, ikke på verktøybanen. Et valg i den andre enden, langs strekket, eller på en start som to ender kan eie, avvises med en melding som navngir det, og avvisningen navngir enden du skal velge.
 
-**Uleselige deler avvises.** En konturoperasjon melder ikke lenger om et snitt, eller "the part is solid below it" (delen er massiv under det), når et dybdesnitt gjennom delen ikke kan leses. Baner fra hele modellen, fra del, fra unngåelse og fra valg avviser med en melding som navngir at snittet ikke kan leses (for eksempel et åpent eller ikke-manifold skall). Et ytre omriss som normaliseres til ingenting, tolkes ikke lenger som fritt for materiale. Reparer modellen eller importer den på nytt, og generer deretter igjen.
+**Uleselige deler avvises.** En Contour (konturoperasjon) melder ikke lenger om et snitt, eller "the part is solid below it" (delen er massiv under det), når et dybdesnitt gjennom delen ikke kan leses. Baner fra hele modellen, fra del, fra unngåelse og fra valg avviser med en melding som navngir at snittet ikke kan leses (for eksempel et åpent eller ikke-manifold skall). Et ytre omriss som normaliseres til ingenting, tolkes ikke lenger som fritt for materiale. Reparer modellen eller importer den på nytt, og generer deretter igjen.
 
 **Verktøy uten senterskjær.** Et verktøy uten senterskjær dykker ved en tilkjøring, eller fra nivå til nivå, bare der hele skiven går klar av det deklarerte emnet i oppspenningen. CamCraft beviser dette mot en konservativ overdekning av emnet, utvidet med emnets gitternettfeil (for en rund stang er den virkelige rundingen mellom kordene i gitternettet tatt med). Uten deklarert emne, eller der skiven overlapper overdekningen, avvises dykket med en melding som navngir det, og det samme gjelder et emne der nøyaktigheten til gitternettet er ukjent.
 
-**Høyde for matestart.** Gruppen **Feed start** i fanen Lead in / Lead out, der et dykk går over fra hurtiggang til mating, leses bare av 2D-kontur og 2D-lomme. Alle andre operasjonstyper avviser en angitt høyde med en melding som navngir den (`only 2D Contour and 2D Pocket read the feed-start height - set it to Auto for this operation`). **Auto** godtas fortsatt i alle typer. Et prosjekt som er lagret i en tidligere utgave med en angitt høyde i en annen type, åpnes med høyden lest som Auto og en merknad ved innlasting som navngir operasjonen.
+**Høyde for matestart.** Gruppen **Feed start** i fanen Lead in / Lead out, der et dykk går over fra hurtiggang til mating, leses bare av 2D Contour (kontur) og 2D Pocket (lomme). Alle andre operasjonstyper avviser en angitt høyde med en melding som navngir den (`only 2D Contour and 2D Pocket read the feed-start height - set it to Auto for this operation`). **Auto** godtas fortsatt i alle typer. Et prosjekt som er lagret i en tidligere utgave med en angitt høyde i en annen type, åpnes med høyden lest som Auto og en merknad ved innlasting som navngir operasjonen.
 
-## 2D-lomme
+## 2D Pocket (lomme)
 
 <!-- catalog:examples:start -->
 **Eksempeltilfeller**
@@ -192,14 +192,14 @@ På en DXF-profil velger du lukkede kjeder eller et lag i profilen. En kjede inn
 
 | Fane | Innstilling | Standard |
 |---|---|---|
-| Passeringer | Strategi | Auto (Zigzag, Waterline, Offset rings (forskyvningsringer)); Auto velger Waterline for et rundt omriss, ellers Zigzag |
-| Passeringer | Kuttbredde | 3 |
-| Passeringer | Arbeidsmonn | 0 |
-| Passeringer | Optimal belastning (% av D) | omtrent 14.6 (brukes av Offset rings (forskyvningsringer)) |
-| Passeringer | Passeringen starter ved | Auto (Inside, Outside); brukes av Waterline og Offset rings (forskyvningsringer) |
-| Høyder | Kuttdybde | 5 |
-| Høyder | Emne igjen på bunnen | 0 |
-| Innkjøring / utkjøring | Innkjøring | Helix (skruelinje), radius 1 (Plunge, Ramp, Arc) |
+| Passes (passeringer) | Strategi | Auto (Zigzag, Waterline, Offset rings (forskyvningsringer)); Auto velger Waterline for et rundt omriss, ellers Zigzag |
+| Passes (passeringer) | Kuttbredde | 3 |
+| Passes (passeringer) | Arbeidsmonn | 0 |
+| Passes (passeringer) | Optimal belastning (% av D) | omtrent 14.6 (brukes av Offset rings (forskyvningsringer)) |
+| Passes (passeringer) | Passeringen starter ved | Auto (Inside, Outside); brukes av Waterline og Offset rings (forskyvningsringer) |
+| Heights (høyder) | Kuttdybde | 5 |
+| Heights (høyder) | Emne igjen på bunnen | 0 |
+| Lead in / Lead out (innkjøring / utkjøring) | Innkjøring | Helix (skruelinje), radius 1 (Plunge, Ramp, Arc) |
 
 **Et steg som er for lite til å postprosesseres.** Avstanden mellom passeringene (kuttbredden, eller steget som **Optimal load** gir) må være minst 0.001 mm, det minste steget en postprosessert koordinat kan vise. Et mindre steg ville gitt bevegelser som avrundes til samme ord, så det avvises med en melding som navngir det, før noen geometri bygges ("stepover ... mm is below the 0.001 mm posting lattice", eller "optimal-load step ...").
 
@@ -290,10 +290,10 @@ Et hull som ikke er påvist, tolkes aldri som tomrom. Der ingen hull er påvist 
 
 | Fane | Innstilling | Standard |
 |---|---|---|
-| Passeringer | Optimal belastning (% av D) | omtrent 14.6 |
-| Passeringer | Arbeidsmonn | 0 |
-| Høyder | Kuttdybde | 5 |
-| Innkjøring / utkjøring | Innkjøring | Skruelinje, radius 1 |
+| Passes (passeringer) | Optimal belastning (% av D) | omtrent 14.6 |
+| Passes (passeringer) | Arbeidsmonn | 0 |
+| Heights (høyder) | Kuttdybde | 5 |
+| Lead in / Lead out (innkjøring / utkjøring) | Innkjøring | Helix (skruelinje), radius 1 |
 
 Adaptive og Offset rings fordeler passeringene etter **Optimal load** x verktøydiameteren, ikke etter en kuttbredde. Et MCP- eller skriptkall som angir en `stepover` for 2D Adaptive, eller for en 2D eller 3D Pocket med Adaptive eller Offset rings, avvises med en melding som navngir den: angi `optimal_load` (kuttbredde / verktøydiameter, høyst 0.5) og utelat `stepover`. En kuttbredde som et tidligere kall har lagret, avvises ikke.
 
@@ -307,11 +307,11 @@ Med **Entry positions (pre-drilled)** slått på kan Spiral-planen starte i et p
 
 | Fane | Innstilling | Standard |
 |---|---|---|
-| Passeringer | Maks. inngrep | 90 grader; steget framover minskes for å holde denne grensen |
-| Passeringer | Sløyfebredde | All tilgjengelig plass; begrens eventuelt båndet som sløyfesentrene sveiper over |
-| Passeringer | Retur | Auto: et mikroløft på 0.3 mm hvis sikkerhetshøyden tillater det, ellers Retract |
-| Passeringer | Mikroløfthøyde | 0.3 mm når Microlift er valgt |
-| Matehastigheter | Returmating | Skjæremating; angi eventuelt en annen mating |
+| Passes (passeringer) | Maks. inngrep | 90 grader; steget framover minskes for å holde denne grensen |
+| Passes (passeringer) | Sløyfebredde | All tilgjengelig plass; begrens eventuelt båndet som sløyfesentrene sveiper over |
+| Passes (passeringer) | Retur | Auto: et mikroløft på 0.3 mm hvis sikkerhetshøyden tillater det, ellers Retract |
+| Passes (passeringer) | Mikroløfthøyde | 0.3 mm når Microlift er valgt |
+| Feeds (matehastigheter) | Returmating | Skjæremating; angi eventuelt en annen mating |
 
 Maks. inngrep må være over 0 og høyst 180 grader. En angitt sløyfebredde må være positiv; den tilgjengelige kanalen begrenser den faktiske bredden. Et mikroløft som går over sikkerhetshøyden, avvises. Velg Retract når returen må gå høyere. Disse innstillingene gjelder ikke for Spiral.
 
@@ -339,7 +339,7 @@ Ingen katalogtilfeller ennå.
 
 **Formål:** grovfresing av en lomme i konsentriske ringer fra begrensningen og innover med fast kuttbredde. Velg den framfor Adaptive når du vil ha et jevnt mønster med forskyvning i stedet for konstant belastning.
 
-**Valg:** som i Pocket. **Innstillinger:** Kuttbredde 3, Kuttdybde 5, Arbeidsmonn 0, Innkjøring Skruelinje radius 1.
+**Valg:** som i Pocket. **Innstillinger:** Kuttbredde 3, Kuttdybde 5, Arbeidsmonn 0, Innkjøring Helix (skruelinje), radius 1.
 
 På en DXF-profil tar 2D Offset de samme valgene som 2D Pocket.
 
@@ -392,7 +392,7 @@ Hvert snitt med full verktøybredde er navngitt på banen. Les disse merknadene 
 
 **Vanlige avvisninger:** som for Pocket; valg av et element som allerede er i operasjonens bearbeidingsutvalg eller Include-begrensning; eller at det ikke blir igjen trygg plass til å skjære rundt et beskyttet element.
 
-## Not
+## Slot (not)
 
 <!-- catalog:examples:start -->
 **Eksempeltilfeller**
@@ -406,22 +406,22 @@ Hvert snitt med full verktøybredde er navngitt på banen. Les disse merknadene 
 
 | Fane | Innstilling | Standard |
 |---|---|---|
-| Geometri | A X, A Y / B X, B Y | (-20, 0) / (20, 0) |
-| Geometri | Notbredde | 4 |
-| Geometri | Forleng forbi A / Forleng forbi B | 0 / 0 |
-| Geometri | Bunnradius | 0 (flat bunn) |
-| Passeringer | Kuttbredde / arbeidsmonn | 3 / 0 |
-| Passeringer | Passeringen starter ved | Auto (fast) |
-| Høyder | Kuttdybde | 5 |
-| Innkjøring / utkjøring | Innkjøring | Plunge, skruelinjeradius 1 |
+| Geometry (geometri) | A X, A Y / B X, B Y | (-20, 0) / (20, 0) |
+| Geometry (geometri) | Notbredde | 4 |
+| Geometry (geometri) | Forleng forbi A / Forleng forbi B | 0 / 0 |
+| Geometry (geometri) | Bunnradius | 0 (flat bunn) |
+| Passes (passeringer) | Kuttbredde / arbeidsmonn | 3 / 0 |
+| Passes (passeringer) | Passeringen starter ved | Auto (fast) |
+| Heights (høyder) | Kuttdybde | 5 |
+| Lead in / Lead out (innkjøring / utkjøring) | Innkjøring | Plunge, skruelinjeradius 1 |
 
-Operasjonen Not skjærer én sammenhengende passering i hver dybde. Den følger senterlinjen når snittbredden er lik verktøydiameteren. Et bredere snitt forbinder radene og avslutter med en runde langs veggene.
+Operasjonen Slot (not) skjærer én sammenhengende passering i hver dybde. Den følger senterlinjen når snittbredden er lik verktøydiameteren. Et bredere snitt forbinder radene og avslutter med en runde langs veggene.
 
-**Buet senterlinje fra en DXF-profil.** Velg én åpen kjede av linjer og tangentielle buer. Endene på noten hentes fra endene på kjeden, og den inntastede bredden gjelder. Not og Virvelfresing av not følger kjeden, og bearbeidingsområdet er kanalen som bredden sveiper ut langs den. Disse avvises med en melding som navngir problemet: et skarpt hjørne i kjeden ("the picked centerline has a sharp corner"), en bue som er trangere enn halve notbredden ("the picked centerline bends at a radius of ..."), og en not som er smalere enn verktøyet. På en buet senterlinje er endeforlengelser, rund bunn, valg av start- eller utkjøringspunkt, forboret innkjøring og buevendinger ved radendene ikke tilgjengelig ennå. I en bøy kan Virvelfresing av not avvise sløyfer som fyller hele kanalen ("the centre line turns too tightly for loops this wide"): angi en sløyfebredde som er litt mindre enn kanalen.
+**Buet senterlinje fra en DXF-profil.** Velg én åpen kjede av linjer og tangentielle buer. Endene på noten hentes fra endene på kjeden, og den inntastede bredden gjelder. Slot (not) og Trochoidal slot (virvelfresing av not) følger kjeden, og bearbeidingsområdet er kanalen som bredden sveiper ut langs den. Disse avvises med en melding som navngir problemet: et skarpt hjørne i kjeden ("the picked centerline has a sharp corner"), en bue som er trangere enn halve notbredden ("the picked centerline bends at a radius of ..."), og en not som er smalere enn verktøyet. På en buet senterlinje er endeforlengelser, rund bunn, valg av start- eller utkjøringspunkt, forboret innkjøring og buevendinger ved radendene ikke tilgjengelig ennå. I en bøy kan Trochoidal slot avvise sløyfer som fyller hele kanalen ("the centre line turns too tightly for loops this wide"): angi en sløyfebredde som er litt mindre enn kanalen.
 
 På **Passes** slår du på **Arc turns at row ends** for å avrunde hjørnene der radene i noten møtes. **Arc radius = tool radius** er den automatiske innstillingen. Fjern haken for å angi en **Arc radius**. En not med én rad har ingen vending å avrunde. På bredere noter må du lese merknadene til banen om materiale som blir stående igjen på grunn av avrundingen.
 
-For planfresing, 2D-kontur og not er buevendinger slått av som standard. En uttrykkelig angitt radius må være minst 0.01 mm og høyst lik verktøyradiusen.
+For Face (planfresing), 2D Contour (kontur) og Slot (not) er buevendinger slått av som standard. En uttrykkelig angitt radius må være minst 0.01 mm og høyst lik verktøyradiusen.
 
 Feltene A og B ligger i sin egen seksjon **Manual** på fanen Geometry; Slot width (notbredden) og radene for forlengelse ligger utenfor den. Når fanen Geometry er åpen på operasjonen, ingenting er valgt og Properties er synlig, markerer visningsvinduet A og B med kryss og tegner linjen mellom dem. Merkene følger hver endring før du velger Apply. De er bare for visning; den bekreftede endringen er parameterendringen som kan angres.
 
@@ -439,7 +439,7 @@ Med **Entry positions (pre-drilled)** slått på stikker en Slot-not ned i et hu
 
 **Extend past A** og **Extend past B** lar passeringen gå forbi hver ende, i notens lengderetning. Verdiene må være endelige og ikke negative. Forlengelsene går fortsatt gjennom kontrollene mot delen. En forlengelse inn i materiale som skal bli stående, blokkerer postprosesseringen.
 
-## Virvelfresing av not
+## Trochoidal slot (virvelfresing av not)
 
 <!-- catalog:examples:start -->
 **Eksempeltilfeller**
@@ -455,16 +455,16 @@ Med **Entry positions (pre-drilled)** slått på stikker en Slot-not ned i et hu
 
 | Fane | Innstilling | Standard |
 |---|---|---|
-| Geometri | A / B | (-20, 0) / (20, 0) |
-| Geometri | Notbredde | 16 |
-| Geometri | Sløyfebredde | All tilgjengelig plass (bredden minus verktøyet) |
-| Høyder | Kuttdybde | 5 |
-| Passeringer | Steg framover | 1 |
-| Passeringer | Maks. inngrep | 90 deg |
-| Passeringer | Retur | Microlift, høyde 0.3 (eller Retract-retur) |
-| Passeringer | Glattingsradius | 1 |
-| Passeringer | Passeringen starter ved | Auto (fast) |
-| Matehastigheter | Returmating | 2 x skjærematingen |
+| Geometry (geometri) | A / B | (-20, 0) / (20, 0) |
+| Geometry (geometri) | Notbredde | 16 |
+| Geometry (geometri) | Sløyfebredde | All tilgjengelig plass (bredden minus verktøyet) |
+| Heights (høyder) | Kuttdybde | 5 |
+| Passes (passeringer) | Steg framover | 1 |
+| Passes (passeringer) | Maks. inngrep | 90 deg |
+| Passes (passeringer) | Retur | Microlift, høyde 0.3 (eller Retract-retur) |
+| Passes (passeringer) | Glattingsradius | 1 |
+| Passes (passeringer) | Passeringen starter ved | Auto (fast) |
+| Feeds (matehastigheter) | Returmating | 2 x skjærematingen |
 
 I hver dybde åpner verktøyet en boring for innkjøring og freser overlappende sløyfer langs noten. En Microlift-retur går tilbake langs buen den nettopp har frest, i en litt høyere Z. Snittet rykker fram i denne rekkefølgen, slik at hver sløyfe starter fra materiale som det foregående snittet har fjernet.
 
@@ -472,7 +472,7 @@ I hver dybde åpner verktøyet en boring for innkjøring og freser overlappende 
 
 <a id="slot-undercut"></a>
 
-## Undersnitt i not
+## Slot Undercut (undersnitt i not)
 
 <!-- catalog:examples:start -->
 **Eksempeltilfeller**
@@ -490,13 +490,13 @@ Ingen katalogtilfeller ennå.
 
 | Fane | Innstilling | Standard |
 |---|---|---|
-| Geometri | A / B | (-20, 0) / (20, 0) |
-| Geometri | Bulge (krumning) | 0 (rett) |
-| Geometri | Undersnittbredde | 20 |
-| Geometri | Tilløp ved innkjøring | 15 |
-| Geometri | Notbredde for halsen | 0 (ingenting over halsen) |
-| Høyder | Bunn-Z | bunnen i undersnittet (fresens spiss) |
-| Passeringer | Kuttbredde | 3 |
+| Geometry (geometri) | A / B | (-20, 0) / (20, 0) |
+| Geometry (geometri) | Bulge (krumning) | 0 (rett) |
+| Geometry (geometri) | Undersnittbredde | 20 |
+| Geometry (geometri) | Tilløp ved innkjøring | 15 |
+| Geometry (geometri) | Notbredde for halsen | 0 (ingenting over halsen) |
+| Heights (høyder) | Bottom Z | bunnen i undersnittet (fresens spiss) |
+| Passes (passeringer) | Kuttbredde | 3 |
 
 Undersnittbredden måles på det bredeste punktet på fresen: ytterkanten på en T-notfres eller kilesporfres, spisshjørnet på en svalehalefres, ekvator på en lollipop-fres. Den første passeringen går på senterlinjen. Hvert par passeringer etter den gjør undersnittet bredere med kuttbredden.
 
@@ -528,7 +528,7 @@ For å merke et emne uten en 3D-del plasserer du en skisse på emnet og velger p
 
 **Do not touch** under **Geometry > Boundary > Boundaries** beskytter modellflater eller kantkjeder. Velg **Pick protected**, fullfør valget og trykk på **Apply**. Trace deler opp skjærebanene rundt beskyttede elementer og kontrollerer innkjøringer, løft og forbindelser i hurtiggang mot hele verktøyoppstillingen. **Clearance** legger til ekstra sikkerhetsavstand; et helt blokkert snitt avvises med en melding som oppgir navnet. Avvisningen nevner alle beskyttede elementer som verktøyet treffer, ikke bare det første, slik at du kan rette alle i én omgang. Ikke legg det samme elementet i både utvalget for bearbeiding og det beskyttede utvalget.
 
-Trace har et **Start point** og et **Exit point**, som tastes inn i modellens X og Y (de samme radene som i 2D-kontur) eller settes via MCP `edit_operation`. Sløyfen nærmest startpunktet følges først, fra stedet der punktet møter den; sløyfen nærmest utkjøringspunktet følges sist, og banen stopper der utkjøringspunktet møter den. Et valg flytter bare startpunktene til lukkede sløyfer og rekkefølgen på sløyfene, så snittet er det samme som uten valg. Et valg avvises, med en melding som navngir det, når det er utenfor rekkevidde (mer enn 1.5 verktøydiametre fra en sløyfe), når det har samme avstand til to steder, når én lukket sløyfe ikke kan ha både start og utkjøring, og på en vippet Trace eller en som er valgt fra en skisse.
+Trace har et **Start point** og et **Exit point**, som tastes inn i modellens X og Y (de samme radene som i 2D Contour (kontur)) eller settes via MCP `edit_operation`. Sløyfen nærmest startpunktet følges først, fra stedet der punktet møter den; sløyfen nærmest utkjøringspunktet følges sist, og banen stopper der utkjøringspunktet møter den. Et valg flytter bare startpunktene til lukkede sløyfer og rekkefølgen på sløyfene, så snittet er det samme som uten valg. Et valg avvises, med en melding som navngir det, når det er utenfor rekkevidde (mer enn 1.5 verktøydiametre fra en sløyfe), når det har samme avstand til to steder, når én lukket sløyfe ikke kan ha både start og utkjøring, og på en vippet Trace eller en som er valgt fra en skisse.
 
 ## Engrave
 
@@ -578,11 +578,11 @@ Midtlinjen er **medialaksen**: sentrene til sirkler som får plass inne i omriss
 
 | Fane | Innstilling | Standard |
 |---|---|---|
-| Høyder | Top Z | modelltoppen (startdybden) |
-| Høyder | Bunn-Z | 2 under Top Z (største dybde for spissen) |
-| Høyder | Kuttdybde | 5 |
-| Passeringer | Rydding av flat bunn | av |
-| Passeringer | Sidesteg i bunnen | 0.25 (vises bare når rydding av flat bunn er på) |
+| Heights (høyder) | Top Z | modelltoppen (startdybden) |
+| Heights (høyder) | Bottom Z | 2 under Top Z (største dybde for spissen) |
+| Heights (høyder) | Kuttdybde | 5 |
+| Passes (passeringer) | Rydding av flat bunn | av |
+| Passes (passeringer) | Sidesteg i bunnen | 0.25 (vises bare når rydding av flat bunn er på) |
 
 Der formen er bredere enn konusen ved største dybde, stopper spissen ved Bottom Z. Rydding av flat bunn tar da snitt som gjør denne bunnen flat, med sidesteget for bunnen; når den er av, beholder de brede stedene materialet som konusen ikke når.
 
@@ -590,7 +590,7 @@ Der formen er bredere enn konusen ved største dybde, stopper spissen ved Bottom
 
 <a id="2d-chamfer"></a>
 
-## 2D-fas
+## 2D Chamfer (fas)
 
 <!-- catalog:examples:start -->
 **Eksempeltilfeller**
@@ -600,11 +600,11 @@ Der formen er bredere enn konusen ved største dybde, stopper spissen ved Bottom
 
 {{ <icon name="op-chamfer2d" /> }} ![Snittvisning av konusen på fasverktøyet som ligger langs fasflaten.](../../../operation-paths.svg#Chamfer2D)
 
-**Til:** å bryte en toppkant med en fasfres i én passering: konusen på verktøyet ligger mot fasflaten. Velg den fremfor avgrading for en fas med angitt bredde på 2D-kanter.
+**Til:** å bryte en toppkant med en fasfres i én passering: konusen på verktøyet ligger mot fasflaten. Velg den fremfor Deburr (avgrading) for en fas med angitt bredde på 2D-kanter.
 
 **Valg:** kantene eller flatene der toppkanten skal få fasen. Krever et konisk verktøy (fasverktøy) med en konus som passer til vinkelen.
 
-En 2D-fas uten vipping på lukkede sløyfer med null spissforskyvning har et **Start point** og et **Exit point**, på operasjonssiden og via MCP. Hver sløyfe skjæres fortsatt i et fullt omløp i sin egen retning, med innkjøring og utkjøring ved den valgte sømmen. Når de to valgene havner på forskjellige sløyfer, skjæres startsløyfen først og utkjøringssløyfen sist. To atskilte plasseringer på én sløyfe, åpne eller blandede forløp, skisse som inndata, et vippet verktøy og en spissforskyvning avvises, med en melding som navngir det.
+En 2D Chamfer (fas) uten vipping på lukkede sløyfer med null spissforskyvning har et **Start point** og et **Exit point**, på operasjonssiden og via MCP. Hver sløyfe skjæres fortsatt i et fullt omløp i sin egen retning, med innkjøring og utkjøring ved den valgte sømmen. Når de to valgene havner på forskjellige sløyfer, skjæres startsløyfen først og utkjøringssløyfen sist. To atskilte plasseringer på én sløyfe, åpne eller blandede forløp, skisse som inndata, et vippet verktøy og en spissforskyvning avvises, med en melding som navngir det.
 
 I en oppspenning uten vipping med emne kan en plassert DXF-profil eller valgte lukkede skissekjeder styre operasjonen uten en delmodell. **Auto** leser nestingen i hver profil: ytre sløyfer er kanter på tapper, og hull er boringskanter. **Inside** og **Outside** bruker den angitte materialsiden. Hver valgte kjede må være lukket og beholde et område som ikke er tomt, på rutenettet på 0.000001 mm. En kjede som er åpen eller klapper sammen på rutenettet, fører til at hele utvalget avvises, med en melding som navngir den; den forsvinner ikke stille ved siden av en annen kjede.
 
@@ -633,10 +633,10 @@ Hvis du vil fase bare en del av kantsløyfen på en solid modell, velger du én 
 
 | Fane | Innstilling | Standard |
 |---|---|---|
-| Geometri | Fasbredde | 0.8 |
-| Geometri | Fasvinkel | 45° |
-| Geometri | Side | Auto |
-| Geometri | Toleranse | 0.01 |
+| Geometry (geometri) | Fasbredde | 0.8 |
+| Geometry (geometri) | Fasvinkel | 45° |
+| Geometry (geometri) | Side | Auto |
+| Geometry (geometri) | Toleranse | 0.01 |
 
 Bunnen stilles ikke inn: den følger av bredden og vinkelen. Den har ingen Passes-fane.
 
@@ -658,12 +658,12 @@ På en lukket passering fra en modellkilde skriver 2D Chamfer buer med sirkulær
 
 | Fane | Innstilling | Standard |
 |---|---|---|
-| Geometri | Senter X / Senter Y | 0 / 0 |
-| Geometri | Radius | 25 |
-| Geometri | Vault - hvelvet bunn | av |
-| Passeringer | Kuttbredde / arbeidsmonn | 3 / 0 |
-| Høyder | Kuttdybde | 5 |
-| Innkjøring / utkjøring | Innkjøring | Plunge, skruelinjeradius 1 |
+| Geometry (geometri) | Senter X / Senter Y | 0 / 0 |
+| Geometry (geometri) | Radius | 25 |
+| Geometry (geometri) | Vault - hvelvet bunn | av |
+| Passes (passeringer) | Kuttbredde / arbeidsmonn | 3 / 0 |
+| Heights (høyder) | Kuttdybde | 5 |
+| Lead in / Lead out (innkjøring / utkjøring) | Innkjøring | Plunge, skruelinjeradius 1 |
 
 En flat Circular skjærer alle ringene på ett nivå i én sammenhengende gjennomgang i dybden, med én innkjøring for hvert nivå, på den første ringen i rekkefølgen **Pass starts at**. Forbindelsen fra en ring til den neste er en radial mating i snittplanet, bekreftet fri av ringregelen, så verktøyet går ikke opp og inn igjen ved hver ring. En forbindelse som ikke kan bekreftes, løftes i stedet, og en merknad på banen angir årsaken. Ringradiene og buene i hver ring endres ikke.
 
@@ -677,7 +677,7 @@ En **Vault**-bunn beholder rekkefølgen ring for ring: hver ring har sin egen dy
 
 **Vanlige avvisninger:** "circle radius must be positive"; "stepover must stay within the cutter radius - the last ring could leave an uncut core".
 
-## Gjenge
+## Thread (gjenge)
 
 <!-- catalog:examples:start -->
 **Eksempeltilfeller**
@@ -693,15 +693,15 @@ En **Vault**-bunn beholder rekkefølgen ring for ring: hver ring har sin egen dy
 
 | Fane | Innstilling | Standard |
 |---|---|---|
-| Høyder | Bunn-Z | hvert hulls egen bunn (overstyring er valgfri) |
-| Passeringer | Radial tilførsel per passering | 0.1 |
-| Matehastigheter | Medfresing | på (en høyregjenge) |
+| Heights (høyder) | Bottom Z | hvert hulls egen bunn (overstyring er valgfri) |
+| Passes (passeringer) | Radial tilførsel per passering | 0.1 |
+| Feeds (matehastigheter) | Medfresing | på (en høyregjenge) |
 
 **En gjenge under en planforsenking** skjæres fra bunnen av planforsenkingen og nedover, i den smalere boringen under den. Tre tilfeller avvises med navn, med hullets X Y: en boring som ikke går ubrutt ned til gjengens bunn ("thread milling cuts only a bore it can see"); en gjenge som rekker inn i trinnet, der den smale boringen er mindre enn én stigning dyp over gjengens bunn; og et trinn som står innenfor gjengens ytterdiameter, der tennene på gjengefresen ville skjære i det.
 
 **Vanlige avvisninger:** "thread milling needs at least one hole" (fresing av gjenger krever minst ett hull); "a thread mill needs a positive pitch to time its helix against" (en gjengefres krever en positiv stigning å tilpasse skruelinjen etter); "infeed must sit between 0 and the ... mm thread depth this pitch stands at" (tilførselen må ligge mellom null og gjengedybden som denne stigningen gir); "the thread at (...) reaches into the step ..." (gjengen strekker seg inn i trinnet); "the step above the thread at (...) stands inside the thread's ... mm major diameter ..." (trinnet over gjengen står innenfor gjengens ytre diameter).
 
-## Boring
+## Drill (boring)
 
 <!-- catalog:examples:start -->
 **Eksempeltilfeller**
@@ -713,27 +713,27 @@ En **Vault**-bunn beholder rekkefølgen ring for ring: hver ring har sin egen dy
 
 {{ <icon name="op-drill" /> }} ![Sidevisning av et aksialt boreslag og retur.](../../../operation-paths.svg#Drill)
 
-**Til:** boring, senterboring, gjengetapping og syklusutboring med faste sykluser. **Detect holes** fyller hullisten fra modellen; en ny Boring starter tom og nekter å generere før den har hull.
+**Til:** boring, senterboring, gjengetapping og syklusutboring med faste sykluser. **Detect holes** fyller hullisten fra modellen; en ny Drill (boring) starter tom og nekter å generere før den har hull.
 
 | Fane | Innstilling | Standard |
 |---|---|---|
-| Høyder | R-plan (matingen starter her) (`top_z` i MCP) | modellens topp + 2 mm |
-| Høyder | Bunn-Z | hvert hulls egen bunn; **Override the hole floors** for å angi en |
-| Passeringer | Syklus | Auto: verktøyet avgjør (en gjengetapp gjengetapper, en borestang utfører utboring, et bor velger etter dybden i materiale i forhold til diameteren sin); eller Senterboring, Boring, Trinnvis boring, Gjengetapping (stiv), Utboring, Bakutboring, Gjengetapping (flytende verktøyholder), Brotsjing, Finutboring, Dyp trinnvis boring (full retur), Gjengetapping (stiv, sponbryting) |
-| Passeringer | Dybde per trinn | Auto (etter syklusen) |
-| Passeringer | Forsinkelse ved bunnen | 0 s |
+| Heights (høyder) | R-plan (matingen starter her) (`top_z` i MCP) | modellens topp + 2 mm |
+| Heights (høyder) | Bottom Z | hvert hulls egen bunn; **Override the hole floors** for å angi en |
+| Passes (passeringer) | Syklus | Auto: verktøyet avgjør (en gjengetapp gjengetapper, en borestang utfører utboring, et bor velger etter dybden i materiale i forhold til diameteren sin); eller Spot (senterboring), Drill (boring), Peck (trinnvis boring), Tap (rigid) (stiv gjengetapping), Bore (utboring), Back bore (bakutboring), Tap (floating holder) (gjengetapping med flytende verktøyholder), Ream (brotsjing), Fine bore (finutboring), Deep peck (full retract) (dyp trinnvis boring med full retur), Tap (rigid, chip break) (stiv gjengetapping med sponbryting) |
+| Passes (passeringer) | Dybde per trinn | Auto (etter syklusen) |
+| Passes (passeringer) | Forsinkelse ved bunnen | 0 s |
 
 Verktøy: bor, gjengetapp eller borestang.
 
-I MCP (`add_operation`, `edit_operation` og `list_operation_types`) er `top_z` R-planet til boresyklusene: høyden der hurtiggangen stopper og matingen starter, ikke hullåpningen. En ny Boring setter som standard `top_z` til 2 mm over modellens topp, slik at verktøyet kommer inn klar av flaten og en gjengetapp får innløp. Hvis du setter R-planet på toppen av et hull, genererer og postprosesserer CamCraft fortsatt operasjonen, og legger til en merknad (`R plane on hole top:`) som varsler at det ikke er noen tilkjøringsavstand eller noe innløp for gjengetappen.
+I MCP (`add_operation`, `edit_operation` og `list_operation_types`) er `top_z` R-planet til boresyklusene: høyden der hurtiggangen stopper og matingen starter, ikke hullåpningen. En ny Drill (boring) setter som standard `top_z` til 2 mm over modellens topp, slik at verktøyet kommer inn klar av flaten og en gjengetapp får innløp. Hvis du setter R-planet på toppen av et hull, genererer og postprosesserer CamCraft fortsatt operasjonen, og legger til en merknad (`R plane on hole top:`) som varsler at det ikke er noen tilkjøringsavstand eller noe innløp for gjengetappen.
 
-Auto måler dybden til hvert hull fra hullåpningen, ikke fra R-planet. Luften mellom R-planet og hullet telles ikke med. Et bor bruker boresyklusen (`G81`) ned til én diameter i materiale, trinnvis boring med sponbryting (`G73`) til fire diametere, og trinnvis boring med full retur (`G83`) utover det. Velg **Deep peck (full retract)** for å få `G83` på et hvilket som helst hull, for eksempel i et seigt materiale der sponet pakker seg.
+Auto måler dybden til hvert hull fra hullåpningen, ikke fra R-planet. Luften mellom R-planet og hullet telles ikke med. Et bor bruker syklusen Drill (boring, `G81`) ned til én diameter i materiale, Peck med sponbryting (trinnvis boring, `G73`) til fire diametere, og trinnvis boring med full retur (`G83`) utover det. Velg **Deep peck (full retract)** for å få `G83` på et hvilket som helst hull, for eksempel i et seigt materiale der sponet pakker seg.
 
 Velg **Tap (rigid, chip break)** (`chip_break_tap` i MCP) for en gjengetapp som må bryte sponet i et dypt hull eller i et materiale som gir lange spon. Gjengetappen tar et snitt på én **Peck depth**, trekkes tilbake ut av gjengen og skjærer videre. Dette er trygt bare på en styring som holder spindelen og matingen synkronisert mens gjengetappen trekkes tilbake. Derfor velges den aldri automatisk, og den krever en inntastet dybde per trinn: Auto avvises, og meldingen nevner det ved navn. Bare Fanuc-postprosessoren skriver den, som `Q` på `G84` etter `M29 S`, og bare når alternativet **Rigid tap M29 before G84** er på. Alle andre postprosessorer avviser operasjonen, nevner den ved navn og skriver ingen fil. Styringen avgjør hvor langt hver tilbaketrekking går (en kort avstand eller til R-planet; Fanuc-parameter 5200 bit 5). Verktøybanen og simuleringen viser hver tilbaketrekking til R-planet, som er den lengste av de to.
 
-Boring avviser en ikke-endelig hopphøyde, bunn, trinndybde eller beregnet bunn, og nevner den ved navn, før den planlegger trinnene. En Tverrboring kontrollerer også hver hurtiggang som går over i mating, mot emneradiusen, og avviser en hurtiggang som krysser spindelen eller plasserer boreggen innenfor emneradiusen.
+Drill (boring) avviser en ikke-endelig hopphøyde, bunn, trinndybde eller beregnet bunn, og nevner den ved navn, før den planlegger trinnene. En Cross Drill (tverrboring) kontrollerer også hver hurtiggang som går over i mating, mot emneradiusen, og avviser en hurtiggang som krysser spindelen eller plasserer boreggen innenfor emneradiusen.
 
-Tverrhull er arbeid for drevne verktøy: de krever en dreiebenk eller en dreiefresemaskin med revolver. På en fresemaskin eller en plasma-, vannskjærings-, laser-, trådgnist- eller senkgnistmaskin avviser **Generate** en Tverrboring og nevner den ved navn ("cross holes are live-tooling work - the mounted machine is a ... with no turret"). **Detect holes** på en fresemaskin hopper over et radialt hull og sier hvor det er og hva du skal gjøre: "the ... mm radial hole at (x, y, z) along (dx, dy, dz) was skipped: the machine is a mill with no turret - drill it in a setup that faces it" (det radiale hullet ble hoppet over: maskinen er en fresemaskin uten revolver – bor det i en oppspenning som vender mot det).
+Tverrhull er arbeid for drevne verktøy: de krever en dreiebenk eller en dreiefresemaskin med revolver. På en fresemaskin eller en plasma-, vannskjærings-, laser-, trådgnist- eller senkgnistmaskin avviser **Generate** en Cross Drill (tverrboring) og nevner den ved navn ("cross holes are live-tooling work - the mounted machine is a ... with no turret"). **Detect holes** på en fresemaskin hopper over et radialt hull og sier hvor det er og hva du skal gjøre: "the ... mm radial hole at (x, y, z) along (dx, dy, dz) was skipped: the machine is a mill with no turret - drill it in a setup that faces it" (det radiale hullet ble hoppet over: maskinen er en fresemaskin uten revolver – bor det i en oppspenning som vender mot det).
 
 En tverrboring kan bruke en modell med redusert nøyaktighet når gitternettfeilen etterlater en positiv verifikasjonstoleranse. CamCraft øker den påkrevde avstanden, innkjøringen, rekkevidden og sikkerhetsavstanden for holderen for å ta hensyn til denne feilen. Programmet skjerper også kontrollene av delen og av de radiale hurtiggangene. Hvis feilen bruker opp hele toleransen, importerer du modellen på nytt med et høyere trinnbudsjett.
 
@@ -741,13 +741,13 @@ En tverrboring kan bruke en modell med redusert nøyaktighet når gitternettfeil
 
 Hulldeteksjonen holder koaksiale hull i separate plater atskilt. To boringer som ligger på linje på hver sin side av et lukket hulrom (en vegg som er bredere enn veggene på hver side av den, slik at intet rett verktøy når den fra noen av endene), er to hull, hvert av dem blindt ved hulrommet, og ikke ett gjennomgående trinnhull tvers gjennom luften.
 
-I Boring, Utboring og Gjenge har hver gruppe for startpunkt og utkjøringspunkt en **Pick**-knapp: et klikk på et hull skriver inn senteret til det hullet. Et klikk som ikke treffer et hull, skriver ingenting, og statuslinjen sier fra om det. En Boring som gjengetapper (**Tap (rigid)**, **Tap (floating holder)**, eller Auto med en gjengetapp) avviser et hull som ingenting har boret. CamCraft leser råemnet innenfor gjengens kjernesirkel fra toppen og ned til gjengetappens laveste punkt, og emnet som de tidligere operasjonene i oppspenningen etterlater der råemnet er i veien. Et hull som fortsatt er lukket, avvises og nevnes ved navn, med posisjonen, høyden som står i veien, og kjernediameteren som skal bores: "add a drilling operation of at least the ... mm minor diameter, deeper than the tap, before the tap". Når det ikke er tatt noe snitt på forhånd, eller et program foran ikke kan leses, regnes hullet som ikke åpent. En oppspenning uten emne regnes aldri som luft, så bare programmet foran kan åpne hullet der. Hvis du flytter Boring til etter gjengetappingen, merkes gjengetappingen som utdatert.
+I Drill (boring), Bore (utboring) og Thread (gjenge) har hver gruppe for startpunkt og utkjøringspunkt en **Pick**-knapp: et klikk på et hull skriver inn senteret til det hullet. Et klikk som ikke treffer et hull, skriver ingenting, og statuslinjen sier fra om det. En Drill som gjengetapper (**Tap (rigid)**, **Tap (floating holder)**, eller Auto med en gjengetapp) avviser et hull som ingenting har boret. CamCraft leser råemnet innenfor gjengens kjernesirkel fra toppen og ned til gjengetappens laveste punkt, og emnet som de tidligere operasjonene i oppspenningen etterlater der råemnet er i veien. Et hull som fortsatt er lukket, avvises og nevnes ved navn, med posisjonen, høyden som står i veien, og kjernediameteren som skal bores: "add a drilling operation of at least the ... mm minor diameter, deeper than the tap, before the tap". Når det ikke er tatt noe snitt på forhånd, eller et program foran ikke kan leses, regnes hullet som ikke åpent. En oppspenning uten emne regnes aldri som luft, så bare programmet foran kan åpne hullet der. Hvis du flytter Drill til etter gjengetappingen, merkes gjengetappingen som utdatert.
 
-Boring, Utboring og Gjenge melder ikke lenger om overskjæring ved hver bevegelse når et blindhull har en tynn bunn som ligger over en lavere åpning og verktøyet får plass i hullet. Den tynne bunnen viser ikke lenger åpningen under som en vegg i hullet. En vegg som står i hullet, for eksempel den flate siden i en D-boring, eller et modellhull som er trangere enn det oppgitte, holder fortsatt tilbake postprosesseringen.
+Drill (boring), Bore (utboring) og Thread (gjenge) melder ikke lenger om overskjæring ved hver bevegelse når et blindhull har en tynn bunn som ligger over en lavere åpning og verktøyet får plass i hullet. Den tynne bunnen viser ikke lenger åpningen under som en vegg i hullet. En vegg som står i hullet, for eksempel den flate siden i en D-boring, eller et modellhull som er trangere enn det oppgitte, holder fortsatt tilbake postprosesseringen.
 
 **Vanlige avvisninger:** "no holes to drill"; "the tip meets steel ... past the mouth, short of the ... mm asked - ... match the depth and size to the model"; "tap leaves no thread core" (gjengetappen etterlater ingen gjengekjerne); en gjengetapping i et hull som ikke er boret.
 
-## Utboring
+## Bore (utboring)
 
 <!-- catalog:examples:start -->
 **Eksempeltilfeller**
@@ -757,19 +757,19 @@ Boring, Utboring og Gjenge melder ikke lenger om overskjæring ved hver bevegels
 
 {{ <icon name="op-bore" /> }} ![Visning av sirkulærinterpolasjon inne i et hull.](../../../operation-paths.svg#Bore)
 
-**Til:** utfresing og finbearbeiding av et hull med en endefres som er mindre enn hullet. **Rings**-strategien tar snitt i vide hull i konsentriske ringer, nivå for nivå: på hvert nivå dykker verktøyet ned i sentrum, radiale sveip åpner hvert ringbånd, og den siste ringen finbearbeider veggen. **Helical**-strategien tar snittet i en planforsenking eller et hull på opptil to ganger verktøydiameteren uten å stikke rett ned (se nedenfor). Velg Utboring framfor en utboringssyklus i Boring når du ikke har en borestang i riktig størrelse.
+**Til:** utfresing og finbearbeiding av et hull med en endefres som er mindre enn hullet. **Rings**-strategien tar snitt i vide hull i konsentriske ringer, nivå for nivå: på hvert nivå dykker verktøyet ned i sentrum, radiale sveip åpner hvert ringbånd, og den siste ringen finbearbeider veggen. **Helical**-strategien tar snittet i en planforsenking eller et hull på opptil to ganger verktøydiameteren uten å stikke rett ned (se nedenfor). Velg Bore (utboring) framfor en utboringssyklus i Drill (boring) når du ikke har en borestang i riktig størrelse.
 
 **Valg:** hull, funnet med **Detect holes**.
 
 | Fane | Innstilling | Standard |
 |---|---|---|
-| Høyder | Kuttdybde (skruelinjens stigning for Helical) | 5 |
-| Høyder | Bunn-Z | hvert hulls egen bunn |
-| Passeringer | Strategi | Rings (nivå for nivå) |
-| Passeringer | Fjærpassering (bare Helical) | av |
-| Passeringer | Passeringen starter ved (bare Rings) | Auto |
-| Passeringer | Arbeidsmonn | 0 |
-| Passeringer | Toleranse | 0.01 |
+| Heights (høyder) | Kuttdybde (skruelinjens stigning for Helical) | 5 |
+| Heights (høyder) | Bottom Z | hvert hulls egen bunn |
+| Passes (passeringer) | Strategi | Rings (nivå for nivå) |
+| Passes (passeringer) | Fjærpassering (bare Helical) | av |
+| Passes (passeringer) | Passeringen starter ved (bare Rings) | Auto |
+| Passes (passeringer) | Arbeidsmonn | 0 |
+| Passes (passeringer) | Toleranse | 0.01 |
 
 **Pass starts at** angir rekkefølgen på ringene på hvert nivå. **Auto** tar snittene fra sentrum og utover og slutter på veggen. Et hull har ingen innervegg, så **Inside** gir samme rekkefølge. **Outside** tar snittet i veggringen først og arbeider seg deretter inn mot sentrum. Hvert nivå starter fortsatt med dykket i sentrum.
 
@@ -777,9 +777,9 @@ Boring, Utboring og Gjenge melder ikke lenger om overskjæring ved hver bevegels
 
 For et blindhull beregnes ringavstanden ut fra verktøyets rekkevidde ved bunnen, slik at en fres med hjørneradius ikke etterlater en rygg inne på bunnen. Små hull beholder én enkelt ring når bunnbåndene dens møtes. En plan som krever mer enn 4,096 (fire tusen og nittiseks) ringer, avvises før generering; kontroller størrelsene på hullet og verktøyet.
 
-Siden for Utboring har en **Entry**-gruppe (innkjøring): rett nedstikk (standard), **Ramp** eller **Helix** (skruelinje). Vinklene for tilkjøringsrampen og skruelinjen begrenser hver nedføring. En innkjøring med rampe eller skruelinje virker ned til et hull som er 0.025 mm videre enn verktøyet. En Arc-innkjøring avvises og nevnes ved navn.
+Siden for Bore (utboring) har en **Entry**-gruppe (innkjøring): rett nedstikk (standard), **Ramp** eller **Helix** (skruelinje). Vinklene for tilkjøringsrampen og skruelinjen begrenser hver nedføring. En innkjøring med rampe eller skruelinje virker ned til et hull som er 0.025 mm videre enn verktøyet. En Arc-innkjøring avvises og nevnes ved navn.
 
-En **Ramp**-innkjøring i Utboring går i sikksakk langs det første radiale sveipet. En innkjøringsvinkel som ikke er angitt, betyr 3 grader. En separat forbindelsesvinkel gjør den ikke brattere. Hvis sveipet er for kort, opplyser banen om at den i stedet bruker et rett nedstikk med nedstikksmatingen; returnedføringen til en ring nevnes også i merknadene for innkjøringen.
+En **Ramp**-innkjøring i Bore (utboring) går i sikksakk langs det første radiale sveipet. En innkjøringsvinkel som ikke er angitt, betyr 3 grader. En separat forbindelsesvinkel gjør den ikke brattere. Hvis sveipet er for kort, opplyser banen om at den i stedet bruker et rett nedstikk med nedstikksmatingen; returnedføringen til en ring nevnes også i merknadene for innkjøringen.
 
 ### Helical-strategien
 

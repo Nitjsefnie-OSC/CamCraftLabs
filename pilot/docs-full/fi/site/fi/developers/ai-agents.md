@@ -119,7 +119,7 @@ Testikappaleet ovat arvokkaita: todelliset muodot löytävät todellisia vikoja.
    - karan pyörimisnopeuden alue, työkalunvaihtaja tai käsin tehtävät työkalunvaihdot, lastuamisneste, kosketusjärjestelmä;
    - mitä nollapisteen siirtoja käytät (G54...);
    - lyhyt ohjelma, jonka ohjauksen tiedetään hyväksyvän ja jonka olet kirjoittanut käsin tai ottanut ohjauksen käyttöohjeesta.
-3. **Ensimmäinen lastu on tyhjä lastu ilmassa.** Aja jokainen uusi ohjelma kappaleen yläpuolella (tai ohjauksen simulaattorissa), ennen kuin lastuat metallia tai puuta, ja kerro, mitä ohjaus teki – hälytykset, rivi, jolle se pysähtyi, ja kaikki odottamaton.
+3. **Ensimmäinen lastuaminen on koeajo ilmassa.** Aja jokainen uusi ohjelma kappaleen yläpuolella (tai ohjauksen simulaattorissa), ennen kuin lastuat metallia tai puuta, ja kerro, mitä ohjaus teki – hälytykset, rivi, jolle se pysähtyi, ja kaikki odottamaton.
 
 ## Puhdas huone: mitä voimme käyttää ja mitä emme
 
@@ -162,7 +162,7 @@ Jokainen täällä antaa omaa aikaansa, ja jokainen pienikin panos auttaa: komme
 
 **Tietokoneeni on pieni tai hidas.** Työstä yhtä issueta kerrallaan yhdessä työpuussa (worktree), asenna sccache ja poista työpuut, kun niiden PR:t on yhdistetty. Testaaminen ja raportointi auttavat yhtä paljon kuin koodi.
 
-**Minulla on CNC-kone mutta ei kehitysympäristöä.** CNC-koneiden omistajat ovat hyödyllisimpiä auttajia: todelliset ohjaukset paljastavat sen, mitä testit eivät voi paljastaa. Katso yltä ”Minulla on CNC-kone” ja kerro Discordissa, mitä sinulla on; lähetämme pieniä ohjelmia tarkistettaviksi (aja aina ensin tyhjänä lastuna ilmassa tai kuiva-ajona).
+**Minulla on CNC-kone mutta ei kehitysympäristöä.** CNC-koneiden omistajat ovat hyödyllisimpiä auttajia: todelliset ohjaukset paljastavat sen, mitä testit eivät voi paljastaa. Katso yltä ”Minulla on CNC-kone” ja kerro Discordissa, mitä sinulla on; lähetämme pieniä ohjelmia tarkistettaviksi (tee aina ensin koeajo ilmassa tai kuiva-ajo).
 
 **Olen aivan hukassa kaiken keskellä. Mistä edes aloitan?** Tervehdi Discordissa ja kerro, mitä sinulla on ja mistä pidät. Joku osoittaa sinulle yhden pienen tehtävän. Jokainen osallistuja täällä on aloittanut yhdestä pienestä issuesta.
 

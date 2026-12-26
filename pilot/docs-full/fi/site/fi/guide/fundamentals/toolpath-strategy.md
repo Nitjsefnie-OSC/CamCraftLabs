@@ -16,7 +16,7 @@ weight = 3
 
 **Adaptiivinen (vakiokosketuksen) rouhinta** muotoilee radan niin, että työkalun kosketus pysyy kaikkialla lähellä asetettua rajaa, ja käyttää kaaria jyrkkien käännösten sijaan. Koska kuormitus on tasainen, se sallii suuremman aksiaalisen lastuamissyvyyden ja suuremman syötön sekä jakaa kulutuksen koko kierukkauran pituudelle.
 
-**Myötäjyrsiminen vai vastajyrsintä.** Myötäjyrsimisessä työkalu pyörii kosketuskohdassa syötön suuntaan: lastu on alussa paksu ja lopussa ohut. Se antaa yleensä paremman pinnanlaadun ja vähemmän hankausta ja vetää työkalua lastuun, joten se vaatii välyksettömän koneen. Vastajyrsinnässä lastu on alussa ohut ja lopussa paksu, ja työkalu työntyy poispäin. Kovan pintahilseen rouhinta suosii joskus vastajyrsintää. Myötäjyrsiminen on tavallinen oletus.
+**Myötäjyrsiminen vai vastajyrsintä.** Myötäjyrsimisessä työkalu pyörii kosketuskohdassa syötön suuntaan: lastu on alussa paksu ja lopussa ohut. Se antaa yleensä paremman pinnanlaadun ja vähemmän hankausta ja vetää työkalua lastuamiskohtaan, joten se vaatii välyksettömän koneen. Vastajyrsinnässä lastu on alussa ohut ja lopussa paksu, ja työkalu työntyy poispäin. Kovan pintahilseen rouhinta suosii joskus vastajyrsintää. Myötäjyrsiminen on tavallinen oletus.
 
 **Silitysstrategian valinta pinnan mukaan.** Jyrkille seinille sopivat työstökerrat, jotka seuraavat vakiokorkuisia Z-tasoja (waterline). Loiville ja tasaisille alueille sopivat työstökerrat, jotka seuraavat pintaa rasterina, koska waterline-työstössä työstökertojen väli kasvaa pinnan loivetessa. Pohjille sopii yksi tasainen työstökerta. Useimmat 3D-kappaleet tarvitsevat molempia: jaa kaltevuuden mukaan, jotta kumpikin strategia lastuaa ne pinnat, joihin se sopii hyvin.
 
@@ -24,10 +24,10 @@ weight = 3
 
 ## Mitä CamCraft tekee
 
-- **Adaptive** on työvaiheen tyyppi (2D). Sen **Method**-asetuksella valitaan **Spiral** tai **Trochoidal**, ja Passes-välilehdellä ovat **Optimal load** ja **Stock to leave**. Trochoidal-menetelmässä on lisäksi **Max engagement**, **Loop width** ja **Return** (**Auto**, **Microlift** tai **Retract**). **Forward step** kuuluu erilliseen Trochoidal Slot -työvaiheeseen. Myös 3D-taskussa on tasokohtainen adaptiivinen strategia.
+- **Adaptive** on työvaiheen tyyppi (2D). Sen **Method**-asetuksella valitaan **Spiral** tai **Trochoidal**, ja Passes-välilehdellä ovat **Optimal load** ja **Stock to leave**. Trochoidal-menetelmässä on lisäksi **Max engagement**, **Loop width** ja **Return** (**Auto**, **Microlift** tai **Retract**). **Forward step** kuuluu erilliseen Trochoidal Slot -työvaiheeseen. Myös 3D Pocket -työvaiheessa on tasokohtainen adaptiivinen strategia.
 - **Climb milling** on valintaruutu jyrsintätyyppien Feeds-välilehdellä (syöttöarvot).
 - **3D Finish** tarjoaa seuraavat: Waterline, Parallel, Parallel - multi, Scallop, Radial, Spiral, Contour, Project, **Steep and shallow**, Flat, Pencil, Corner, Ramp, Morphed spiral, Geodesic, Blend, Morph ja Flow. **Steep and shallow** jakaa pinnan kaltevuuden mukaan, ja kummallakin puolella on oma asetuksensa.
-- **Rest roughing** on 3D-taskun valintaruutu: lopuksi ajettava porrastettu sarja lastuaa sen, mitä tasot jättävät jäljelle. Asetusten välillä aihio voidaan siirtää edellisestä asetuksesta, jotta myöhemmät tarkistukset näkevät, mitä aiempi jätti.
+- **Rest roughing** on 3D Pocket -työvaiheen valintaruutu: lopuksi ajettava porrastettu sarja lastuaa sen, mitä tasot jättävät jäljelle. Asetusten välillä aihio voidaan siirtää edellisestä asetuksesta, jotta myöhemmät tarkistukset näkevät, mitä aiempi jätti.
 - Pencil-silitys kulkee niitä koveria kulmia pitkin, jotka suurempi vertailupallo jättää työstämättä.
 
 Täydellinen luettelo tyypeistä ja niiden asetuksista on sivulla [Työvaiheet](@/guide/operations/_index.md); niiden järjestämistä käsitellään sivulla [Työvaiheiden järjestys](@/guide/check-and-post/order-of-operations.md).

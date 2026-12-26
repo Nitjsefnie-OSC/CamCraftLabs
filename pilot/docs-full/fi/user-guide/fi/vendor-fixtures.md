@@ -13,7 +13,7 @@ Kiinnityslevyjen, pohjalevyjen ja modulaaristen koneruuvipuristimien valmistajat
 1. Valitse **File > Model** (Ctrl+O) ja poimi `.step`-tiedosto (tai `.stp`-tiedosto).
 2. STEP-tiedosto, joka ilmoittaa yksiköksi tuumat, luetaan tuumina ja näytetään millimetreinä. Vertaa yhtä mallin tunnettua mittaa valmistajan piirrokseen (esimerkiksi levyn kokonaispituutta). Jos se poikkeaa 25.4-kertaisesti, tiedoston yksikkö ei ole se, mitä piirroksessa sanotaan; pyydä valmistajalta metrinen tai korjattu malli ennen kuin jatkat.
 3. Kohdassa **Setup > Stock** on **Units**-valinta, **Millimeters** tai **Inches**. Se muuttaa vain sen, miten luvut näytetään ja syötetään. Itse malli tallennetaan aina millimetreinä.
-4. STEP-kokoonpano, joka esiintymiensä kautta siirtää, kääntää tai toistaa koneenosaa, hylätään, ja viestissä mainitaan kappaleen nimi. CamCraft ei vielä käytä kokoonpanon sijoitteluja (#6707). Ennen muutosta #6707 tällainen koneenosa tuli sisään väärään paikkaan tai vain yhtenä kopiona. Pyydä valmistajalta malli yhtenä koneenosana tai vie se CAD-ohjelmasta yhtenä koneenosana ilman kokoonpanorakennetta.
+4. STEP-kokoonpano, joka esiintymiensä kautta siirtää, kääntää tai toistaa kappaletta, hylätään, ja viestissä mainitaan solidin nimi. CamCraft ei vielä käytä kokoonpanon sijoitteluja (#6707). Ennen muutosta #6707 tällainen kappale tuli sisään väärään paikkaan tai vain yhtenä kopiona. Pyydä valmistajalta malli yhtenä kappaleena tai vie se CAD-ohjelmasta yhtenä kappaleena ilman kokoonpanorakennetta.
 
 ## 2. Suuntaa malli niin, että se on työpöydällä oikein päin
 
@@ -45,7 +45,7 @@ Mallin on oltava koneen työpöydällä kiinnityspinta alaspäin.
 
 - **Kiinnitysleukojen väli on kiinteä.** Valmistajan koneruuvipuristimen mallissa on vain yksi kiinnitysleukojen avausväli. Mallinna se sillä avausvälillä, jota aiot käyttää, tai käytä sisäänrakennettuja parametrisia koneruuvipuristimia (toimitettu PR:ssä #802, #788).
 - **Kiinnityslevyn reikäruudukko.** Sisäänrakennetut kiinnityslevyt sijoittavat kappaleen kiinnitysvälineet reikäruudukkoon yhdellä vaiheella (toimitettu PR:ssä #823, #819). Käytä toimintoa **Locate part…**, kun sijoitat kappaleen kiinnitysvälineen, joka ei ole levyn ruudukossa.
-- **Tarkista varmuusetäisyydet.** Malli on vain niin tarkka kuin valmistajan tiedosto. Tarkista varmuusetäisyys todellisesta laitteistosta ennen ensimmäistä lastua.
+- **Tarkista varmuusetäisyydet.** Malli on vain niin tarkka kuin valmistajan tiedosto. Tarkista varmuusetäisyys todellisesta laitteistosta ennen ensimmäistä lastuamista.
 
 ---
 

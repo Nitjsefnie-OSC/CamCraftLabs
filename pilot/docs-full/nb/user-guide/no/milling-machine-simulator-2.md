@@ -8,7 +8,7 @@
 
 Spillet Milling Machine Simulator 2 har en "Five-axis CNC mill" (femakset CNC-fresemaskin): en horisontal fresemaskin med samme oppbygning som en Grob G550. CamCraft har en maskinfil for den og postprosesserer programmene til den med Fanuc-postprosessoren. Denne veiledningen forklarer hvordan du postprosesserer et program, hvordan du kjører det i spillet første gang, og hva du skal kontrollere. Arbeidet er sak #7522. Fortell oss der hva du ser.
 
-CamCraft er ennå ikke kjørt mot spillet. Regn hvert program som utestet til du har kjørt settet for ledig kutt nedenfor.
+CamCraft er ennå ikke kjørt mot spillet. Regn hvert program som ikke testet til du har kjørt settet for prøvekjøring i luft nedenfor.
 
 ## Maskinen
 
@@ -52,7 +52,7 @@ CamCraft nekter å poste følgende, og nevner det ved navn:
 
 Kopier `.nc`-filen til mappen som spillet leser programmene sine fra, og åpne den på femaksefresemaskinen. Spillet viser blokkene på skjermen sin.
 
-## Den første trygge testen: settet for ledig kutt
+## Den første trygge testen: settet for prøvekjøring i luft
 
 Bruk programmene i `docs/tester-kits/horizontal-ab-5axis-mms2/` først. De holder spissen minst 10 mm fra en 100 mm kube og tar aldri noe snitt. Les README-filen i den mappen for å se hva hvert program gjør.
 

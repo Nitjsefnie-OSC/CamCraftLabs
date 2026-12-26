@@ -40,7 +40,7 @@ Når du vil legge til en roteringsakse i din egen maskinfil, følg [`docs/MACHIN
 ## Relaterte sider
 
 - En komplett indeksert jobb på Tormach 770MX og microARC 4, fra modellen til det postede programmet, finner du i [Din første 4-aksede del](@/guide/getting-started/first-4axis-part.md).
-- En kontinuerlig jobb på den samme maskinen, fra modellen til det postede programmet og et ledig kutt, finner du i [Ditt første kontinuerlige 4-aksede program](@/guide/getting-started/first-continuous-4axis-part.md).
+- En kontinuerlig jobb på den samme maskinen, fra modellen til det postede programmet og en prøvekjøring i luft, finner du i [Ditt første kontinuerlige 4-aksede program](@/guide/getting-started/first-continuous-4axis-part.md).
 - Referansen for hver enkelt fleraksebearbeiding finner du i [Fleraksebearbeidinger](@/guide/multi-axis/operations-multiaxis.md).
 - Hva hver maskintype betyr for oppspenninger og bearbeidinger, finner du i [Maskintyper](@/guide/check-and-post/machines.md).
 - Hvis en post avvises, se [Lese en avvisning](@/guide/reference/refusals.md).

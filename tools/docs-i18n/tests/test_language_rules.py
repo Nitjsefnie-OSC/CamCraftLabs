@@ -55,9 +55,9 @@ class LanguageRules(unittest.TestCase):
 
 
 class PlanWithAVariant(test_pipeline.Pipeline):
-    def plan(self, *more):
+    def plan(self, *more, lang='pt'):
         folder = self.tmp.name
-        args = ['plan', '--repo', self.repo, '--ref', 'HEAD', '--path', 'docs', '--lang', 'pt', '--glossary', folder,
+        args = ['plan', '--repo', self.repo, '--ref', 'HEAD', '--path', 'docs', '--lang', lang, '--glossary', folder,
                 '--memory', os.path.join(folder, 'memory'), '--jobs', os.path.join(folder, 'jobs')]
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             return test_pipeline.docs_i18n.main(args + list(more))
@@ -73,6 +73,15 @@ class PlanWithAVariant(test_pipeline.Pipeline):
         self.assertEqual(self.plan('--rules', 'pt-BR'), 0)
         with open(os.path.join(folder, '01.json'), encoding='utf-8') as fh:
             self.assertEqual(json.load(fh)['rules'], jobs.rules('pt-BR'))
+
+    def test_plan_takes_the_rules_of_nb_for_no(self):
+        with open(os.path.join(self.tmp.name, 'no.tsv'), 'w', encoding='utf-8') as fh:
+            fh.write(test_pipeline.ROWS.replace('\tde\t', '\tno\t'))
+        self.assertEqual(self.plan(lang='no'), 2)
+        self.assertEqual(self.plan('--rules', 'nb', lang='de'), 2)
+        self.assertEqual(self.plan('--rules', 'nb', lang='no'), 0)
+        with open(os.path.join(self.tmp.name, 'jobs', 'no', '01.json'), encoding='utf-8') as fh:
+            self.assertEqual(json.load(fh)['rules'], jobs.rules('nb'))
 
 
 def load_tests(loader, _tests, _pattern):

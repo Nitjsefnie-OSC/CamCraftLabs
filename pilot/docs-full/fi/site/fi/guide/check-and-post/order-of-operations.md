@@ -16,8 +16,8 @@ Ohjelman järjestys on koneistuksellinen päätös, ja se on yksi CAMin tärkeim
 ## Periaatteet ja niiden perustelut
 
 - **Tasaa pinta ensin.** Pinnan tasaaminen tekee yhden tasaisen peruspinnan ja tunnetun Z-arvon. Jokainen sitä seuraava syvyys mitataan lastuamastasi pinnasta eikä karkeasta sahauspinnasta.
-- **Rouhinta ennen viimeistelyä.** Rouhinta poistaa suurimman osan materiaalista ja jättää tasaisen työvaran. Viimeistelylastu lastuaa sen jälkeen kevyellä, tasaisella kuormalla, mikä pitää taipuman ja työkalun kulutuksen tasaisina ja pinnan yhtenäisenä.
-- **Raskaat lastut silloin, kun kappale on jäykkä.** Poista suurin osa materiaalista, kun aihio on vielä umpinainen kappale. Ohuet seinät, korkeat rivat ja pienet tapit tehdään viimeiseksi, koska yksinään seisoessaan ne taipuvat, värisevät ja voivat liikkua lastuamisen aikana.
+- **Rouhinta ennen viimeistelyä.** Rouhinta poistaa suurimman osan materiaalista ja jättää tasaisen työvaran. Viimeistelyn työstökerta lastuaa sen jälkeen kevyellä, tasaisella kuormalla, mikä pitää taipuman ja työkalun kulutuksen tasaisina ja pinnan yhtenäisenä.
+- **Raskaat lastuamiset silloin, kun kappale on jäykkä.** Poista suurin osa materiaalista, kun aihio on vielä umpinainen kappale. Ohuet seinät, korkeat rivat ja pienet tapit tehdään viimeiseksi, koska yksinään seisoessaan ne taipuvat, värisevät ja voivat liikkua lastuamisen aikana.
 - **Ensin suuret työkalut, sitten pienet siihen, mitä suurilta jäi.** Suuri jyrsin poistaa materiaalia nopeasti mutta ei mahdu ahtaisiin nurkkiin. Pienempi työstää sen jälkeen vain sen, mitä on jäljellä, joten se lastuaa vain vähän aikaa ja sen kulutus on pienempää.
 - **Reiät vaiheittain.** Tee ensin merkintä- tai keskiöporaus, jotta pora aloittaa oikeasta kohdasta, poraa sitten ja tee sen jälkeen kalvinta, väljennys, kierteitys kierretapilla tai kierrejyrsintä. Se, porataanko ennen vai jälkeen samassa kohdassa olevan taskun, riippuu lastunpoistosta ja läpimenosta: ensin poraaminen antaa taskujyrsimelle aloitusreiän, ja jälkeenpäin poraaminen merkitsee, että pora kohtaa tasaisen pohjan eikä katkonaista pohjaa.
 - **Viisteet ja purseenpoisto viimeiseksi.** Viistä särmä vasta, kun sen muodostavat pinnat on viimeistelty, tai muuten seuraava työstökerta jättää uuden purseen tai poistaa viisteen.
@@ -46,7 +46,7 @@ CamCraft lastuaa aihiota eteenpäin ohjelman järjestyksessä, joten työvaihe n
 - **Drill**-työvaiheen ulottuman ja pitimen tarkistukset lukevat pinnan, jonka asetuksen aiemmat työvaiheet jättävät. Taskun jälkeen tehtävää porausta arvioidaan taskun pohjaa vasten eikä aihion alkuperäistä yläpintaa vasten.
 - Uusi asetus voi ottaa aihionsa siitä, mitä sitä edeltävä asetus jättää jälkeensä, joten kyseisen asetuksen varmennus, jäännöskoneistus ja kappaleen kiinnitysvälineen tarkistukset näkevät koneistetun kappaleen. Katso [Aihion siirtäminen seuraavaan asetukseen](@/guide/set-up/setups.md#carrying-stock-to-the-next-setup).
 
-Tämän vuoksi työvaiheen siirtäminen voi muuttaa sitä, mitä toinen työvaihe tekee. Kun olet muuttanut järjestystä, luo sen jälkeen tulevat työvaiheet uudelleen ja tarkista tulos.
+Tämän vuoksi työvaiheen siirtäminen voi muuttaa sitä, mitä toinen työvaihe tekee. Kun olet muuttanut järjestystä, generoi sen jälkeen tulevat työvaiheet uudelleen ja tarkista tulos.
 
 ### Järjestyksestä riippuvat hylkäykset
 
@@ -62,7 +62,7 @@ Läpimenevä reikä voi avautua vapaaseen tilaan kappaleen alapuolella. Kun pora
 
 ### Simulointi tarkistuksena
 
-Käy **Simulate**-toiminnolla ohjelma läpi vaihe vaiheelta sen järjestyksessä ennen postprosessointia, ja katso **Deviate**-toiminnolla, mihin materiaalia jää tai missä ohjelma lastusi kappaleeseen. Väärä järjestys näkyy usein ensimmäiseksi siinä: työkalu lastuaa tyhjää, viimeistelylastu kohtaa paksun olakkeen tai pora menee lastuamattomaan aihioon.
+Käy **Simulate**-toiminnolla ohjelma läpi vaihe vaiheelta sen järjestyksessä ennen postprosessointia, ja katso **Deviate**-toiminnolla, mihin materiaalia jää tai missä ohjelma lastusi kappaleeseen. Väärä järjestys näkyy usein ensimmäiseksi siinä: työkalu kulkee ilmassa lastuamatta, viimeistelyn työstökerta kohtaa paksun olakkeen tai pora menee lastuamattomaan aihioon.
 
 ## Käytännön esimerkki
 

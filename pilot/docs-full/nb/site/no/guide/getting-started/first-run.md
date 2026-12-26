@@ -166,7 +166,7 @@ Fold sammen eller lukk kortet, så blir det til **Issues pill** nederst til vens
 
 Flere oppgaver: [Vanlige arbeidsflyter](@/guide/getting-started/workflows.md).
 
-Komplette første deler på én maskin hver: [Din første del på router](@/guide/getting-started/first-router-part.md) (en routerjobb i platemateriale) og [Din første 4-aksede del](@/guide/getting-started/first-4axis-part.md) (indeksert 3+1-bearbeiding på en Tormach 770MX med en microARC 4). På den samme maskinen kan du med [Ditt første kontinuerlige 4-akseprogram](@/guide/getting-started/first-continuous-4axis-part.md) postprosessere et program som dreier A under bevegelsene med mating, og kjøre det som ledig kutt.
+Komplette første deler på én maskin hver: [Din første del på router](@/guide/getting-started/first-router-part.md) (en routerjobb i platemateriale) og [Din første 4-aksede del](@/guide/getting-started/first-4axis-part.md) (indeksert 3+1-bearbeiding på en Tormach 770MX med en microARC 4). På den samme maskinen kan du med [Ditt første kontinuerlige 4-akseprogram](@/guide/getting-started/first-continuous-4axis-part.md) postprosessere et program som dreier A under bevegelsene med mating, og prøvekjøre det i luft.
 
 ## Angre
 

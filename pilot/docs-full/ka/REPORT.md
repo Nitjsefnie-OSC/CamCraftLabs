@@ -16,14 +16,48 @@
 4. Pages with a warning word in English got a second read by another fresh Opus reader that saw only the final text and the English; its findings were applied the same way and are counted apart.
 5. `build` and `check`. For each glossary violation that `check` reported, a fresh Opus agent either put in a glossary word that fits, or kept the text with a reason (another sense declared, or an inflection that the check does not see). Then `build` and `check` again.
 
-Third meaning read: no. Rule: when read 2 makes more than 1 class A correction in 100 warning segments, the pages with a warning word get a third read by another fresh Opus reader. Read 2: 7 class A in 5157 warning segments (0.14 in 100).
+The run made no third meaning read; it came later, see "Read 3". Rule of the run: when read 2 makes more than 1 class A correction in 100 warning segments, the pages with a warning word get a third read by another fresh Opus reader. Read 2: 7 class A in 5157 warning segments (0.14 in 100).
 
 ## Numbers
 
 | Part | Segments planned | Accepted | Still refused (open) | Read 1: A / B (applied) | Read 2: A / B (applied) | Read 3: A / B (applied) | Glossary flags: fixed / kept |
 |---|---:|---:|---:|---|---|---|---|
-| docs/user-guide | 530 | 530 | 0 | 6 / 6 (12) | 0 / 2 (2) | not run | 0 / 32 |
-| site/content | 4770 | 4741 | 29 | 23 / 88 (111) | 7 / 37 (44) | not run | 6 / 362 |
+| docs/user-guide | 530 | 530 | 0 | 6 / 6 (12) | 0 / 2 (2) | see "Read 3" | 0 / 32 |
+| site/content | 4770 | 4741 | 29 | 23 / 88 (111) | 7 / 37 (44) | see "Read 3" | 6 / 362 |
+
+## Read 3
+
+A third meaning read (2026-12-26) by fresh Claude Opus readers that had no part in the earlier steps: 6 subagents of the agent that ran
+the read, in 24 parts.
+
+- **What was read:** a script listed each segment whose English has a warning, a prohibition, an order of steps, an axis, a direction, a
+  side, a sign, a unit or a limit. That is 3990 of the 5271 segments with words. A reader had the English beside each one and had to
+  name its critical words; a script checked that no segment was left out (2 of 8878 of the named words are not in the text as written).
+- **Search:** each fault that came back was searched for in all segments, also those that were not listed.
+- **Last read:** other fresh readers read the segments that this work had changed most (182), beside the English.
+
+| | A | B | Applied |
+|---|---:|---:|---:|
+| Read 3, named by the readers | 1 | 25 | 26 |
+| Same faults in other segments, found by the search | 14 | 137 | 151 |
+| Last read | 0 | 4 | 4 |
+
+Class A: a person could do something wrong at the machine by it. Class B: other. Two small steps came after the search and are not in the
+table: the clamp clearance of a sheet job (3 segments) and headings of `agie-wire-edm.md` (3); and 39 segments after the last read, a tool holder that was still a clamp and cells with height fields (Clearance Z, Top Z, Bottom Z), whose names now
+stand in English as in the app. All corrections went through `plan` and `apply`; none was refused.
+
+- **A, capture of a punch:** "confirm the capture for each punch" was *აღბეჭდვა*, an imprint or a recorded image. Now *დაჭერა*, held.
+- **A, clearance as a level** (14, all of the search): the clearance height, plane or radius was *ღრეჩო*, a gap. Now *უსაფრთხო სიმაღლე*,
+  *უსაფრთხო სიბრტყე*, *უსაფრთხო რადიუსი*. *ღრეჩო* stays where the English means a gap.
+- **B:** names of the app in Georgian only; a fixture word or a clamp for the tool holder; a lathe tool for a milling cutter; the origin of
+  the stock for the work origin.
+
+The word decisions are in `tools/docs-i18n/rules.d/ka.md`, and `scripts/site/test_docs_reports.py` has the clearance rule as a test.
+
+**Limits.** The readers were not tested with planted faults. The 1281 segments that the script did not list were searched for the
+returning faults, not read. The clearance words were corrected in a step of their own. This is not a native review.
+
+**Open.** For a native reader: *ტორსული ფრეზი* or *თითა ფრეზი* for an end mill, *ფრეზი* or *ფრეზა*, and the labels of settings in tables that stand in Georgian only.
 
 ## Glossary flags kept, with the reason
 
@@ -424,8 +458,11 @@ Third meaning read: no. Rule: when read 2 makes more than 1 class A correction i
 
 ## Check
 
-- `docs/user-guide`: 2 page errors, 0 segments missing; glossary: 508 uses, 441 ok, 39 other sense, 28 violations.
-- `site/content`: 0 page errors, 0 segments missing; glossary: 6024 uses, 5303 ok, 418 other sense, 303 violations.
+- `docs/user-guide`: 0 page errors, 0 segments missing; glossary: 508 uses, 440 ok, 40 other sense, 28 violations.
+- `site/content`: 0 page errors, 0 segments missing; glossary: 6024 uses, 5274 ok, 441 other sense, 309 violations.
+
+These are the numbers after the corrections of 2026-12-26. The list of flags above is from the run. The flags that came with
+the corrections were not judged one by one; part of them are names of the app that now stand in English.
 
 ## Time and tokens
 

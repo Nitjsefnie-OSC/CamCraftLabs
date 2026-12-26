@@ -15,14 +15,49 @@
 4. Pages with a warning word in English got a second read by another fresh Opus reader that saw only the final text and the English; its findings were applied the same way and are counted apart.
 5. `build` and `check`. For each glossary violation that `check` reported, a fresh Opus agent either put in a glossary word that fits, or kept the text with a reason (another sense declared, or an inflection that the check does not see). Then `build` and `check` again.
 
-Third meaning read: no. Rule: when read 2 makes more than 1 class A correction in 100 warning segments, the pages with a warning word get a third read by another fresh Opus reader. Read 2: 21 class A in 5125 warning segments (0.41 in 100).
+The run made no third meaning read; it came later, see "Read 3". Rule of the run: when read 2 makes more than 1 class A correction in 100 warning segments, the pages with a warning word get a third read by another fresh Opus reader. Read 2: 21 class A in 5125 warning segments (0.41 in 100).
 
 ## Numbers
 
 | Part | Segments planned | Accepted | Still refused (open) | Read 1: A / B (applied) | Read 2: A / B (applied) | Read 3: A / B (applied) | Glossary flags: fixed / kept |
 |---|---:|---:|---:|---|---|---|---|
-| docs/user-guide | 530 | 530 | 0 | 8 / 9 (17) | 1 / 0 (1) | not run | 2 / 23 |
-| site/content | 4738 | 4709 | 29 | 105 / 142 (246) | 20 / 29 (49) | not run | 20 / 388 |
+| docs/user-guide | 530 | 530 | 0 | 8 / 9 (17) | 1 / 0 (1) | see "Read 3" | 2 / 23 |
+| site/content | 4738 | 4709 | 29 | 105 / 142 (246) | 20 / 29 (49) | see "Read 3" | 20 / 388 |
+
+## Read 3
+
+A third meaning read (2026-12-26) by fresh Claude Opus readers that had no part in the earlier steps: 6 subagents of the agent that ran
+the read, in 24 parts.
+
+- **What was read:** a script listed each segment whose English has a warning, a prohibition, an order of steps, an axis, a direction, a
+  side, a sign, a unit or a limit. That is 3961 of the 5239 segments with words. A reader had the English beside each one and had to
+  name its critical words; a script checked that no segment was left out (2 of 8565 of the named words are not in the text as written).
+- **Search:** each fault that came back was searched for in all segments, also those that were not listed.
+- **Last read:** other fresh readers read the segments that this work had changed most (381), beside the English.
+
+| | A | B | Applied |
+|---|---:|---:|---:|
+| Read 3, named by the readers | 4 | 110 | 114 |
+| Same faults in other segments, found by the search | 39 | 239 | 278 |
+| Last read | 0 | 4 | 4 |
+
+Class A: a person could do something wrong at the machine by it. Class B: other. Two small steps came after the search and are not in the
+table: the clamp clearance of a sheet job (3 segments) and two headings of `agie-wire-edm.md`; and 4 segments after the last read, cells with height fields (Clearance Z, Top Z, Bottom Z), whose names now
+stand in English as in the app. All corrections went through `plan` and `apply`; none was refused.
+
+- **A, regenerate:** *luoda uudelleen* tells the reader to make a new operation (3 segments), or to pick the edges again (1), where the
+  English says to regenerate the path. Now *generoida uudelleen*. 11 more of class A in the search.
+- **A, clearance as a level** (28 of the 39 in the search): the clearance height, plane or radius was *varmuusetäisyys*, a gap. Now
+  *varmuuskorkeus*, *varmuustaso*, *varmuussäde*. *Varmuusetäisyys* stays where the English means a gap.
+- **B:** *lastu* (chip) for a cut; an air cut as an empty chip; names of the app in Finnish only; the boundary as a restriction; a gouge;
+  *koneenosa* for the part.
+
+The word decisions are in `tools/docs-i18n/rules.d/fi.md`, and `scripts/site/test_docs_reports.py` has the clearance rule as a test.
+
+**Limits.** The readers were not tested with planted faults. The 1278 segments that the script did not list were searched for the
+returning faults, not read. The clearance words were corrected in a step of their own. This is not a native review.
+
+**Open.** The glossary rows `boundary` (*rajoitus*), `datum` (*perusviiva*), `component` (*kone-elin*) and `peck` give words that these reads did not take. The rows are not changed: a native reader decides. The same for *ylileikkaus*, which stands for a gouge and, on the plasma page, for an overcut.
 
 ## Glossary flags kept, with the reason
 
@@ -440,8 +475,11 @@ Third meaning read: no. Rule: when read 2 makes more than 1 class A correction i
 
 ## Check
 
-- `docs/user-guide`: 1 page errors, 0 segments missing; glossary: 545 uses, 468 ok, 66 other sense, 11 violations.
-- `site/content`: 0 page errors, 0 segments missing; glossary: 8490 uses, 7174 ok, 1030 other sense, 286 violations.
+- `docs/user-guide`: 0 page errors, 0 segments missing; glossary: 545 uses, 462 ok, 70 other sense, 13 violations.
+- `site/content`: 0 page errors, 0 segments missing; glossary: 8490 uses, 6954 ok, 1207 other sense, 329 violations.
+
+These are the numbers after the corrections of 2026-12-26. The list of flags above is from the run. The flags that came with
+the corrections were not judged one by one; part of them are names of the app that now stand in English.
 
 ## Time and tokens
 
