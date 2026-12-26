@@ -11,7 +11,7 @@ aliases = ["guide/operations-multiaxis/"]
 
 > Denne siden er maskinoversatt. Ingen med språket som morsmål har kontrollert den ennå. Hvis den avviker fra den engelske siden, er det den engelske siden som gjelder.
 
-Denne siden er oppslagsverket for typene i gruppen **Multi-axis** på båndet for [operasjoner](@/guide/operations/_index.md): 5-akset kontur, 5-akset parallell, 5-akset Flow, flerakset kontur, Swarf, avansert Swarf, roteringsakse-kontur, roteringsakse-parallell, roteringsakse-forskyvning, roteringsakse-Flow, roteringsakse-styrt, flerakset grovbearbeiding og flerakset avgrading. Selve fanene og hva et klikk velger, er beskrevet på den siden; hva en avvisning betyr generelt, står i [Lese en avvisning](@/guide/reference/refusals.md).
+Denne siden er oppslagsverket for typene i gruppen **Multi-axis** på båndet for [operasjoner](@/guide/operations/_index.md): 5-Axis Contour (femakset kontur), 5-Axis Parallel (femakset parallell), 5-Axis Flow (femakset flyt), Multi-Axis Contour (flerakset kontur), Swarf, Advanced Swarf (avansert Swarf), Rotary Contour (roteringsakse-kontur), Rotary Parallel (roteringsakse-parallell), Rotary Offset (roteringsakse-forskyvning), Rotary Flow (roteringsakse-flyt), Rotary Guided (roteringsakse-styrt), Multi-Axis Rough (flerakset grovfresing) og Multi-Axis Deburr (flerakset avgrading). Selve fanene og hva et klikk velger, er beskrevet på den siden; hva en avvisning betyr generelt, står i [Lese en avvisning](@/guide/reference/refusals.md).
 
 Lengder er i mm (tommer i et tommedokument), matehastigheter i mm/min (in/min), vinkler i grader. Standardverdiene nedenfor er det en nyopprettet operasjon starter med: matehastighet 1200, matehastighet for innstikk 300, medfresing på, sikkerhetshøyde 25 over toppen av emnet, topp ved toppen av modellen, bunn ved bunnen av modellen, kuttdybde 5, kuttbredde 3 og toleranse 0.05. En operasjon som har fått ny type, beholder tallene den allerede hadde; et typebytte fra en indeksert (3+2) operasjon fjerner tiltingen.
 
@@ -19,9 +19,9 @@ Blått viser bevegelsen i operasjonen; stiplet oransje viser tilkjøring og retu
 
 ## Det alle fleraksede typer har felles
 
-**Verktøyet.** Typene for finbearbeiding og grovbearbeiding nedenfor bruker en kulefres. Roteringsakse-parallell tar også en flat endefres eller et verktøy med hjørneradius (bull-nose), og roteringsakse-styrt tar en flat endefres, men et program med ett av disse kan ikke postprosesseres ennå (se [Roteringsakse-parallell](#rotary-parallel) og [Roteringsakse-styrt](#rotary-guided)). Flerakset avgrading bruker i stedet en fasfres. Et feil verktøy avvises, og meldingen navngir det.
+**Verktøyet.** Typene for finbearbeiding og grovbearbeiding nedenfor bruker en kulefres. Rotary Parallel (roteringsakse-parallell) tar også en flat endefres eller et verktøy med hjørneradius (bull-nose), og Rotary Guided (roteringsakse-styrt) tar en flat endefres, men et program med ett av disse kan ikke postprosesseres ennå (se [Rotary Parallel](#rotary-parallel) og [Rotary Guided](#rotary-guided)). Multi-Axis Deburr (flerakset avgrading) bruker i stedet en fasfres. Et feil verktøy avvises, og meldingen navngir det.
 
-**Stillingen: forvinkel, sidehelling og maks. tilting.** Hver type har de samme tre vinklene på fanen Passeringer. Standardverdiene er 0 / 0 / 90, unntatt for flerakset avgrading, der maks. tilting starter på 30 grader:
+**Stillingen: forvinkel, sidehelling og maks. tilting.** Hver type har de samme tre vinklene på fanen Passes (passeringer). Standardverdiene er 0 / 0 / 90, unntatt for Multi-Axis Deburr (flerakset avgrading), der maks. tilting starter på 30 grader:
 
 | Innstilling | Hva det gjør |
 |---|---|
@@ -29,19 +29,19 @@ Blått viser bevegelsen i operasjonen; stiplet oransje viser tilkjøring og retu
 | Sidehellingsvinkel | på tvers av matingen: en positiv verdi heller spindelenden til høyre for materetningen, sett fra spindelen; en negativ verdi heller den til venstre |
 | Maks. tilting | kjeglen som spindelen kan åpne seg til fra normalen; der overflaten krever mer, legges hellingen inn på kanten av kjeglen |
 
-Prosjektfilen og MCP beholder det lagrede navnet `lag_deg` for sidehellingen, slik at eldre prosjekter og skript beholder verdiene sine. Flerakset avgrading er annerledes: forvinkelen og **Tool lag angle** heller begge langs bevegelsen, og kjøringen heller med forvinkelen minus ettervinkelen ([Flerakset avgrading](#multi-axis-deburr)).
+Prosjektfilen og MCP beholder det lagrede navnet `lag_deg` for sidehellingen, slik at eldre prosjekter og skript beholder verdiene sine. Multi-Axis Deburr (flerakset avgrading) er annerledes: forvinkelen og **Tool lag angle** heller begge langs bevegelsen, og kjøringen heller med forvinkelen minus ettervinkelen ([Multi-Axis Deburr](#multi-axis-deburr)).
 
-Sentrum av kulen flytter seg ikke når verktøyet heller: stillingen bestemmer hvilken vei spindelen peker, ikke hvor snittet havner. Typene med kuleverktøy verifiserer snittene sine mot modellen som en sveipet kule, innenfor toleransen til typen. Flerakset avgrading sjekker i stedet kjeglen, skaftet og verktøyholderen.
+Sentrum av kulen flytter seg ikke når verktøyet heller: stillingen bestemmer hvilken vei spindelen peker, ikke hvor snittet havner. Typene med kuleverktøy verifiserer snittene sine mot modellen som en sveipet kule, innenfor toleransen til typen. Multi-Axis Deburr (flerakset avgrading) sjekker i stedet kjeglen, skaftet og verktøyholderen.
 
-**Merknader fra grunnplanen.** 5-akset kontur, 5-akset parallell, 5-akset Flow, Swarf og flerakset grovbearbeiding planlegger først snittpunktene og stiller deretter inn verktøyet på dem. Den innstilte banen beholder merknadene fra den planen, først og i rekkefølge, slik at en merknad som et avvist prøvepunkt eller en bratt sideflate som ikke er skåret, vises på statuslinjen og på operasjonen, og ikke går tapt når stillingen til verktøyet settes.
+**Merknader fra grunnplanen.** 5-Axis Contour, 5-Axis Parallel, 5-Axis Flow, Swarf og Multi-Axis Rough planlegger først snittpunktene og stiller deretter inn verktøyet på dem. Den innstilte banen beholder merknadene fra den planen, først og i rekkefølge, slik at en merknad som et avvist prøvepunkt eller en bratt sideflate som ikke er skåret, vises på statuslinjen og på operasjonen, og ikke går tapt når stillingen til verktøyet settes.
 
-**Avoid shank collisions** (5-akset kontur, 5-akset parallell, 5-akset Flow, flerakset kontur og flerakset grovbearbeiding; av som standard). Der skaftet på det innstilte verktøyet ville berøre delen, tilter spindelen til den nærmeste klare vinkelen innenfor kjeglen for maks. tilting; posisjonene flyttes aldri. Der ingen vinkel i kjeglen går klar, stopper genereringen: "the shank of the tool touches the part at move ... of the posed path, and no pose inside the max-tilt cone (... deg) clears it - widen the cone, shorten the tool, or turn shank avoidance off" (skaftet på verktøyet berører delen ved bevegelse ... i banen med verktøystillingene, og ingen stilling innenfor kjeglen for maks. tilting (... grader) går klar - utvid kjeglen, kort ned verktøyet eller slå av unngåelsen for skaftet). Med bryteren av blir et skaft som berører, likevel fanget opp av verifiseringen i porten før postprosesseringen.
+**Avoid shank collisions** (5-Axis Contour, 5-Axis Parallel, 5-Axis Flow, Multi-Axis Contour og Multi-Axis Rough; av som standard). Der skaftet på det innstilte verktøyet ville berøre delen, tilter spindelen til den nærmeste klare vinkelen innenfor kjeglen for maks. tilting; posisjonene flyttes aldri. Der ingen vinkel i kjeglen går klar, stopper genereringen: "the shank of the tool touches the part at move ... of the posed path, and no pose inside the max-tilt cone (... deg) clears it - widen the cone, shorten the tool, or turn shank avoidance off" (skaftet på verktøyet berører delen ved bevegelse ... i banen med verktøystillingene, og ingen stilling innenfor kjeglen for maks. tilting (... grader) går klar - utvid kjeglen, kort ned verktøyet eller slå av unngåelsen for skaftet). Med bryteren av blir et skaft som berører, likevel fanget opp av verifiseringen i porten før postprosesseringen.
 
 **Stillingssvinger skjer i luften, klar av materialet.** En endring av stillingen på mer enn 30 grader mellom bevegelser under sikkerhetsplanet avvises ("... pose swing ... deg at move ... - refused: a pose turn past 30 deg happens in air, never on a cut" (en så stor sving av stillingen skjer i luften, klar av materialet, aldri i et snitt)); forbindelsesbevegelsene utfører i stedet retur, sving og innstikk.
 
 **Maskinen må kunne nå stillingen.** En bevegelse med helling trenger en maskin med tiltende roteringsakser. Maskinsjekken avviser hver bevegelse som den monterte maskinen ikke kan utføre, og navngir den: "move ... tilts the tool; <machine> states no tilting rotary" (bevegelsen tilter verktøyet; maskinen oppgir ingen tiltende roteringsakse), "move ... commands B ... deg; <machine> states no B axis" (bevegelsen kommanderer B; maskinen oppgir ingen B-akse), "move ... commands A ... deg, the travel is ..." (bevegelsen kommanderer A, vandringen er ...). En maskin der den eneste roteringsaksen dreier om X (et bord for 4. akse), vurderes gjennom denne ene aksen: "<machine>'s only rotary, A about X, cannot reach that pose" (den eneste roteringsaksen, A om X, kan ikke nå stillingen). Den innebygde maskinen **Tilt-head 5-axis** kan innta stillingene; den vanlige VMC-en kan ikke, så postprosesser flerakset arbeid med en maskin som oppgir roteringsaksene sine.
 
-## 5-akset kontur
+## 5-Axis Contour (femakset kontur)
 
 <!-- catalog:examples:start -->
 **Eksempeltilfeller**
@@ -55,18 +55,18 @@ Sentrum av kulen flytter seg ikke når verktøyet heller: stillingen bestemmer h
 
 **Valg:** ingen; den legger ringer rundt hele modellen.
 
-Den kjører bare på utsiden av modellen. Der Z-båndet møter en innvendig vegg som er åpen ovenfra (et gjennomgående vindu, et hull eller en lomme), ville den la veggen stå uskåret, så den avviser nivået og navngir det med Z og X Y for åpningen: "5-Axis Contour rides the outside of the model only: at Z ... its band meets an inside wall ..." (femakset kontur kjører bare på utsiden av modellen: ved Z møter båndet en innvendig vegg). Flytt båndet (Topp Z og Bunn Z) ut av åpningen, eller bearbeid den innvendige veggen med en 2D-kontur eller 2D-lomme. En åpning som verktøyet ikke kan gå inn i ovenfra (en lomme som bare er åpen nedenfra), avvises ikke.
+Den kjører bare på utsiden av modellen. Der Z-båndet møter en innvendig vegg som er åpen ovenfra (et gjennomgående vindu, et hull eller en lomme), ville den la veggen stå uskåret, så den avviser nivået og navngir det med Z og X Y for åpningen: "5-Axis Contour rides the outside of the model only: at Z ... its band meets an inside wall ..." (femakset kontur kjører bare på utsiden av modellen: ved Z møter båndet en innvendig vegg). Flytt båndet (Top Z og Bottom Z) ut av åpningen, eller bearbeid den innvendige veggen med 2D Contour (kontur) eller 2D Pocket (lomme). En åpning som verktøyet ikke kan gå inn i ovenfra (en lomme som bare er åpen nedenfra), avvises ikke.
 
 | Fane | Innstilling | Standard |
 |---|---|---|
-| Høyder | Sikkerhetshøyde Z / Topp Z / Bunn Z | Topp er planet til den første ringen, Bunn planet til det siste nivået |
-| Høyder | Hopp under sikkerhetshøyden (retur Z) | av |
-| Passeringer | Forvinkel / sidehelling / maks. tilting | 0 / 0 / 90 |
-| Passeringer | Unngå kollisjoner med skaftet | av |
-| Passeringer | Kamhøyde | 0.05: nivåene senkes med 2 x sqrt(verktøyradius x kamhøyde) |
-| Matehastigheter | Matehastighet / matehastighet for innstikk / medfresing | 1200 / 300 / på |
+| Heights (høyder) | Clearance Z / Top Z / Bottom Z | Topp er planet til den første ringen, Bunn planet til det siste nivået |
+| Heights (høyder) | Hopp under sikkerhetshøyden (retur Z) | av |
+| Passes (passeringer) | Forvinkel / sidehelling / maks. tilting | 0 / 0 / 90 |
+| Passes (passeringer) | Unngå kollisjoner med skaftet | av |
+| Passes (passeringer) | Kamhøyde | 0.05: nivåene senkes med 2 x sqrt(verktøyradius x kamhøyde) |
+| Feeds (matehastigheter) | Matehastighet / matehastighet for innstikk / medfresing | 1200 / 300 / på |
 
-## 5-akset parallell
+## 5-Axis Parallel (femakset parallell)
 
 <!-- catalog:examples:start -->
 **Eksempeltilfeller**
@@ -82,17 +82,17 @@ Ingen katalogtilfeller ennå.
 
 | Fane | Innstilling | Standard |
 |---|---|---|
-| Passeringer | Kuttbredde | Auto: ut fra kamhøyde og verktøy etter kamloven, ganget med cosinus til helningen |
-| Passeringer | Forvinkel / sidehelling / maks. tilting | 0 / 0 / 90 |
-| Passeringer | Unngå kollisjoner med skaftet | av |
-| Passeringer | Kamhøyde | 0.05 |
-| Matehastigheter | Matehastighet / matehastighet for innstikk / medfresing | 1200 / 300 / på |
+| Passes (passeringer) | Kuttbredde | Auto: ut fra kamhøyde og verktøy etter kamloven, ganget med cosinus til helningen |
+| Passes (passeringer) | Forvinkel / sidehelling / maks. tilting | 0 / 0 / 90 |
+| Passes (passeringer) | Unngå kollisjoner med skaftet | av |
+| Passes (passeringer) | Kamhøyde | 0.05 |
+| Feeds (matehastigheter) | Matehastighet / matehastighet for innstikk / medfresing | 1200 / 300 / på |
 
 En oppgitt kuttbredde er avstanden på flatt underlag; i en helning følger den cosinus til terrenget.
 
-5-akse parallell tar et startpunkt og et utkjøringspunkt. Snittet starter i rasterhjørnet nærmest startpunktet. Den siste passeringen slutter i hjørnet nærmest utkjøringspunktet. Et valgt punkt som ikke ligger nær noe hjørne, avvises med en melding som navngir det.
+5-Axis Parallel (femakset parallell) tar et startpunkt og et utkjøringspunkt. Snittet starter i rasterhjørnet nærmest startpunktet. Den siste passeringen slutter i hjørnet nærmest utkjøringspunktet. Et valgt punkt som ikke ligger nær noe hjørne, avvises med en melding som navngir det.
 
-## 5-akse flyt
+## 5-Axis Flow (femakset flyt)
 
 <!-- catalog:examples:start -->
 **Eksempeltilfeller**
@@ -102,9 +102,9 @@ En oppgitt kuttbredde er avstanden på flatt underlag; i en helning følger den 
 
 {{ <icon name="op-flow5d" /> }} ![Visning av buede overflatepasseringer som følger overflatens retning.](../../../operation-paths.svg#Flow5D)
 
-**Til:** linjene fra 5-akse parallell, men slik at de følger overflatens egen retning med minst krumning i stedet for et rett raster. Velg den på sammenhengende, svungne områder der rette linjer går på tvers av flyten; på flate områder går snittet i rette passeringer. Innstillingene og standardverdiene er de samme som for 5-akse parallell; retningen leses fra modellen og stilles ikke inn.
+**Til:** linjene fra 5-Axis Parallel, men slik at de følger overflatens egen retning med minst krumning i stedet for et rett raster. Velg den på sammenhengende, svungne områder der rette linjer går på tvers av flyten; på flate områder går snittet i rette passeringer. Innstillingene og standardverdiene er de samme som for 5-Axis Parallel; retningen leses fra modellen og stilles ikke inn.
 
-## Flerakse-kontur
+## Multi-Axis Contour (flerakset kontur)
 
 <!-- catalog:examples:start -->
 **Eksempeltilfeller**
@@ -120,11 +120,11 @@ Ingen katalogtilfeller ennå.
 
 | Fane | Innstilling | Standard |
 |---|---|---|
-| Høyder | Sikkerhetshøyde Z / Topp Z / Bunn Z | bearbeidingsvinduet; en kjede utenfor det avvises, den klippes aldri |
-| Passeringer | Forvinkel / sidehelling / maks. tilting | 0 / 0 / 90 |
-| Passeringer | Unngå kollisjoner med skaftet | av |
-| Passeringer | Toleranse | 0.05 (kun grensen for verifiseringen; den lager ingenting) |
-| Matehastigheter | Matehastighet / matehastighet for innstikk / medfresing | 1200 / 300 / på |
+| Heights (høyder) | Clearance Z / Top Z / Bottom Z | bearbeidingsvinduet; en kjede utenfor det avvises, den klippes aldri |
+| Passes (passeringer) | Forvinkel / sidehelling / maks. tilting | 0 / 0 / 90 |
+| Passes (passeringer) | Unngå kollisjoner med skaftet | av |
+| Passes (passeringer) | Toleranse | 0.05 (kun grensen for verifiseringen; den lager ingenting) |
+| Feeds (matehastigheter) | Matehastighet / matehastighet for innstikk / medfresing | 1200 / 300 / på |
 
 **Vanlige avvisninger:** "Multi-Axis Contour needs a ball-nose tool, '...' is a ..." (Flerakse-kontur trenger et verktøy av typen kulefres, '...' er en ...); "picked chain ... stands at z ..., outside the window [..., ...]
 - widen Top/Bottom of Part Z or re-pick" (utvid topp/bunn for delens Z eller velg på nytt); "multi-axis contour found no model to ride" (flerakse-kontur fant ingen modell å følge).
@@ -139,17 +139,17 @@ Ingen katalogtilfeller ennå.
 
 {{ <icon name="op-swarf" /> }} ![Visning av passeringer langs en regelflateflanke med et skråstilt verktøy.](../../../operation-paths.svg#Swarf)
 
-**Til:** finbearbeiding av regelflateflanker (overflater som er rette i én retning, for eksempel en vegg med slippvinkel) med passeringer langs regellinjen. Velg den på vegger som er regelflater; dobbeltkrumme områder er en jobb for 5-akse parallell.
+**Til:** finbearbeiding av regelflateflanker (overflater som er rette i én retning, for eksempel en vegg med slippvinkel) med passeringer langs regellinjen. Velg den på vegger som er regelflater; dobbeltkrumme områder er en jobb for 5-Axis Parallel (femakset parallell).
 
 **Valg:** ingen; regellinjen leses fra modellen.
 
 | Fane | Innstilling | Standard |
 |---|---|---|
-| Høyder | Sikkerhetshøyde Z / Topp Z / Bunn Z | Top er planet til den første linjen, Bottom planet til den siste |
-| Passeringer | Kuttbredde | Auto: etter kamhøydeloven, på tvers av regellinjen |
-| Passeringer | Forvinkel / sidehelling / maks. tilting | 0 / 0 / 90 |
-| Passeringer | Kamhøyde | 0.05 |
-| Matehastigheter | Matehastighet / matehastighet for innstikk / medfresing | 1200 / 300 / på |
+| Heights (høyder) | Clearance Z / Top Z / Bottom Z | Top er planet til den første linjen, Bottom planet til den siste |
+| Passes (passeringer) | Kuttbredde | Auto: etter kamhøydeloven, på tvers av regellinjen |
+| Passes (passeringer) | Forvinkel / sidehelling / maks. tilting | 0 / 0 / 90 |
+| Passes (passeringer) | Kamhøyde | 0.05 |
+| Feeds (matehastigheter) | Matehastighet / matehastighet for innstikk / medfresing | 1200 / 300 / på |
 
 ![Usikkert CamCraft-eksempel på femakset swarf med røde kollisjonsbaner langs et sylindrisk blad](../../../images/guide/op-multiaxis-swarf.png)
 
@@ -159,7 +159,7 @@ Ingen katalogtilfeller ennå.
 
 Hver stigning ved utkjøring under et liggende verktøy bevises med en eksakt avstand til verktøyets sveipte volum. En retur i hurtiggang som ikke kan gå rett opp, går først ut langs kontaktnormalen.
 
-## Avansert swarf
+## Advanced Swarf (avansert Swarf)
 
 <!-- catalog:examples:start -->
 **Eksempeltilfeller**
@@ -173,7 +173,7 @@ Ingen katalogtilfeller ennå.
 
 Innstillinger som for Swarf, pluss **Pass count** på Passes-fanen: 2 på en ny operasjon, 1 til 4 (panelet begrenser verdien til dette). Avvisninger som for Swarf.
 
-## Roteringsakse-kontur
+## Rotary Contour (roteringsakse-kontur)
 
 <!-- catalog:examples:start -->
 **Eksempeltilfeller**
@@ -183,23 +183,23 @@ Innstillinger som for Swarf, pluss **Pass count** på Passes-fanen: 2 på en ny 
 
 {{ <icon name="op-rotary-contour" /> }} ![Visning av ringpasseringer rundt den tilpassede rotasjonsaksen.](../../../operation-paths.svg#RotaryContour)
 
-**Til:** finbearbeiding av et dreid arbeidsstykke i ringer rundt aksen, med verktøyet stilt ut fra den radiale retningen. Aksen følger operasjonens **Rotation axis**, ellers den monterte maskinen, ellers en tilpasning til modellen. Velg den for en del som står på aksen sin; en stang som ligger flatt, er en jobb for Roteringsakse-parallell. Verktøylinjeikonene for Roteringsakse-kontur og Roteringsakse-parallell viser denne forskjellen: en stående delakse Z og en liggende delakse X.
+**Til:** finbearbeiding av et dreid arbeidsstykke i ringer rundt aksen, med verktøyet stilt ut fra den radiale retningen. Aksen følger operasjonens **Rotation axis**, ellers den monterte maskinen, ellers en tilpasning til modellen. Velg den for en del som står på aksen sin; en stang som ligger flatt, er en jobb for Rotary Parallel. Verktøylinjeikonene for Rotary Contour og Rotary Parallel viser denne forskjellen: en stående delakse Z og en liggende delakse X.
 
 **Valg:** ingen.
 
 | Fane | Innstilling | Standard |
 |---|---|---|
-| Høyder | Sikkerhetshøyde Z / Topp Z / Bunn Z | avbildet på stasjoner langs den tilpassede aksen: Top der kjøringen starter, Bottom der den slutter |
-| Høyder | Sikkerhetsradius | av; når den er på, bestemmer radiusen hurtiggangene og forbindelsesbevegelsene, og Clearance Z beholder en merknad. Hold Clearance Z over arbeidsstykket: en verdi under det kan endre programmet. Top Z og Bottom Z blir stående: de er stasjoner langs aksen |
-| Passeringer | Forvinkel / sidehelling / maks. tilting | 0 / 0 / 90, ut fra den radiale retningen |
-| Passeringer | Kamhøyde | 0.05: stasjonene går nedover etter kamhøydeloven |
-| Matehastigheter | Matehastighet / matehastighet for innstikk / medfresing | 1200 / 300 / på |
+| Heights (høyder) | Clearance Z / Top Z / Bottom Z | avbildet på stasjoner langs den tilpassede aksen: Top der kjøringen starter, Bottom der den slutter |
+| Heights (høyder) | Sikkerhetsradius | av; når den er på, bestemmer radiusen hurtiggangene og forbindelsesbevegelsene, og Clearance Z beholder en merknad. Hold Clearance Z over arbeidsstykket: en verdi under det kan endre programmet. Top Z og Bottom Z blir stående: de er stasjoner langs aksen |
+| Passes (passeringer) | Forvinkel / sidehelling / maks. tilting | 0 / 0 / 90, ut fra den radiale retningen |
+| Passes (passeringer) | Kamhøyde | 0.05: stasjonene går nedover etter kamhøydeloven |
+| Feeds (matehastigheter) | Matehastighet / matehastighet for innstikk / medfresing | 1200 / 300 / på |
 
-**Resolved rotation axis.** På **Passes**-fanen viser Roteringsakse-kontur, Roteringsakse-parallell, Roteringsakse-forskyvning, Roteringsakse-flyt og Roteringsakse-styrt **Resolved rotation axis** med kilden (**Stated by operation**, **Stated by machine** eller **Fitted from model**), **Axis point (setup frame)** og **Axis direction**. Radene leser gjeldende utkast og bruker samme løser som genereringen. De viser **Unavailable** når løseren ikke kan gi en linje.
+**Resolved rotation axis.** På **Passes**-fanen viser Rotary Contour, Rotary Parallel, Rotary Offset, Rotary Flow og Rotary Guided **Resolved rotation axis** med kilden (**Stated by operation**, **Stated by machine** eller **Fitted from model**), **Axis point (setup frame)** og **Axis direction**. Radene leser gjeldende utkast og bruker samme løser som genereringen. De viser **Unavailable** når løseren ikke kan gi en linje.
 
 **Vanlige avvisninger:** "the model's normals share no rotation axis - a turned workpiece is rotary work; finish a freeform with the 5-Axis kinds" (modellens normaler har ingen felles rotasjonsakse – et dreid arbeidsstykke er en jobb for roteringsakse; finbearbeid en friform med femakse-typene); "every axis fits this model equally - it curves the same the world around; domed ground is 5-Axis Contour or Parallel work" (alle akser passer like godt til denne modellen – den krummer likt hele veien rundt; kuppelformede områder er en jobb for femakse-kontur eller parallell); "the work's axis lies flat on the table - a laid bar is finished with passes along it: Rotary Parallel" (arbeidsstykkets akse ligger flatt på bordet – en liggende stang finbearbeides med passeringer langs den: Roteringsakse-parallell).
 
-**En del som ikke er et omdreiningslegeme.** På en oppgitt rotasjonslinje (operasjonens egen akse eller maskinens) finbearbeider Roteringsakse-kontur en oval, fliket eller avflatet del med ringer. Ved hver aksiale stasjon går kulen én gang rundt delen, senket ned på den langs den radiale retningen, og kontrollen med sveipet kule beviser hver bevegelse. En ring stopper der den radiale kulen ikke kan finbearbeide: en flate ved kulens ekvator, et område som er tynnere enn kulen, eller det oppgitte skaftet eller den oppgitte verktøyholderen innenfor 0.5 mm fra delen. En merknad navngir hver type stopp med de aksiale stasjonene og emnematerialet som er igjen der. Verifiseringen rapporterer ikke en manglende passering, så finbearbeid dette gjenstående emnematerialet med en annen operasjon. På en slik del avvises ledevinkel, sidetilting, et radialt bånd, valgte flater og Do not touch-elementer med en melding som navngir dem. Hver lukkede ring dreier A én hel omdreining i samme retning, så A vikler seg videre, ring etter ring, og neste operasjon vikler den tilbake. Dette koster syklustid: ved en A-hastighet på 360 grader i minuttet tar hver ring minst ett minutt. Programmets merknad oppgir omdreiningene.
+**En del som ikke er et omdreiningslegeme.** På en oppgitt rotasjonslinje (operasjonens egen akse eller maskinens) finbearbeider Rotary Contour (roteringsakse-kontur) en oval, fliket eller avflatet del med ringer. Ved hver aksiale stasjon går kulen én gang rundt delen, senket ned på den langs den radiale retningen, og kontrollen med sveipet kule beviser hver bevegelse. En ring stopper der den radiale kulen ikke kan finbearbeide: en flate ved kulens ekvator, et område som er tynnere enn kulen, eller det oppgitte skaftet eller den oppgitte verktøyholderen innenfor 0.5 mm fra delen. En merknad navngir hver type stopp med de aksiale stasjonene og emnematerialet som er igjen der. Verifiseringen rapporterer ikke en manglende passering, så finbearbeid dette gjenstående emnematerialet med en annen operasjon. På en slik del avvises ledevinkel, sidetilting, et radialt bånd, valgte flater og Do not touch-elementer med en melding som navngir dem. Hver lukkede ring dreier A én hel omdreining i samme retning, så A vikler seg videre, ring etter ring, og neste operasjon vikler den tilbake. Dette koster syklustid: ved en A-hastighet på 360 grader i minuttet tar hver ring minst ett minutt. Programmets merknad oppgir omdreiningene.
 
 <a id="height-cylinders-of-the-rotary-kinds"></a>
 
@@ -207,17 +207,17 @@ Innstillinger som for Swarf, pluss **Pass count** på Passes-fanen: 2 på en ny 
 
 En høyde som er en radius om rotasjonsaksen, vises i 3D-visningen som en gjennomsiktig sylinder om den aksen. Den har fargen til høyden sin (sikkerhetshøyde, retur, topp, bunn), en sirkel i hver ende, linjer langs lengden, en lys fylling og en navnelapp. Den begynner litt før emnet og slutter litt etter det. Uten emne spenner den over modellen.
 
-- I Roteringsakse-kontur, Roteringsakse-parallell og Roteringsakse-forskyvning står sylinderen der **verktøyspissen** går. En høyde uten radius er en Z-verdi, og den vises som et flatt plan. Når **Clearance radius** er på, bruker hurtiggangsbevegelsene den radiusen og ikke Clearance Z over den på siden.
-- I Roteringsakse-parallell med **Stock to leave** ligger hurtiggangsbevegelsene og forbindelsesbevegelsene så mye som overmålet lenger ut enn sylinderen. Med 0.5 mm igjen har for eksempel en sylinder for sikkerhetsradiusen på 16.2 mm hurtiggangsbevegelsene på 16.7 mm.
-- I Roteringsakse-flyt og Roteringsakse-styrt står sylinderen der **kulesenteret** går. Navnelappen og høydenes tegnforklaring sier "(ball center)" (kulesenter).
-- Forbindelsesbevegelsene hopper på den minste av de to radiene i Roteringsakse-kontur og Roteringsakse-parallell. Hvis du setter returhøyden over sikkerhetshøyden der, vises sylinderen for returhøyden ved sikkerhetsradiusen.
+- I Rotary Contour, Rotary Parallel og Rotary Offset står sylinderen der **verktøyspissen** går. En høyde uten radius er en Z-verdi, og den vises som et flatt plan. Når **Clearance radius** er på, bruker hurtiggangsbevegelsene den radiusen og ikke Clearance Z over den på siden.
+- I Rotary Parallel med **Stock to leave** ligger hurtiggangsbevegelsene og forbindelsesbevegelsene så mye som overmålet lenger ut enn sylinderen. Med 0.5 mm igjen har for eksempel en sylinder for sikkerhetsradiusen på 16.2 mm hurtiggangsbevegelsene på 16.7 mm.
+- I Rotary Flow og Rotary Guided står sylinderen der **kulesenteret** går. Navnelappen og høydenes tegnforklaring sier "(ball center)" (kulesenter).
+- Forbindelsesbevegelsene hopper på den minste av de to radiene i Rotary Contour og Rotary Parallel. Hvis du setter returhøyden over sikkerhetshøyden der, vises sylinderen for returhøyden ved sikkerhetsradiusen.
 - Sylinderen følger en verdi mens du redigerer den. Høydenes tegnforklaring viser verdien med en "R".
 - Et klikk går gjennom sylinderen til delen. Sylinderen endrer ingen verktøybane.
 - Hvis visningen ikke viser noen sylinder, kan aksen eller radiusen ikke leses. For eksempel trenger "Stock OD" et emne.
 
 <a id="rotary-parallel"></a>
 
-## Roteringsakse-parallell
+## Rotary Parallel (roteringsakse-parallell)
 
 <!-- catalog:examples:start -->
 **Eksempeltilfeller**
@@ -253,10 +253,10 @@ Med disse to verktøyene avviser operasjonen følgende og nevner det ved navn:
 
 ### Kuttdybde i Rotary Parallel
 
-**Stepdown (radial)** på fanen Passes (mm, tom som standard) grovbearbeider stangen i nivåer med de samme passeringene som finbearbeider den, som i Rotary Flow (se [Kuttdybde i Rotary Flow](#stepdown-on-rotary-flow) for nivåene, det ledige kuttet som hoppes over, forbindelsessylinderne og **Max passes**). Dette er forskjellig:
+**Stepdown (radial)** på fanen Passes (mm, tom som standard) grovbearbeider stangen i nivåer med de samme passeringene som finbearbeider den, som i Rotary Flow (se [Kuttdybde i Rotary Flow](#stepdown-on-rotary-flow) for nivåene, luften som hoppes over, forbindelsessylinderne og **Max passes**). Dette er forskjellig:
 
 - Passeringene planlegges én gang, med operasjonens **Stock to leave**. Hvert nivå holder disse passeringene utenfor sin egen sylinder om rotasjonsaksen, så hvert nivå er finbearbeidingsrasteret, løftet der delen ligger innenfor sylinderen.
-- Det ledige kuttet som hoppes over, bestemmes ved at emnet leses som sylinderen rundt oppspenningens emne, ikke posisjon for posisjon. Derfor kjøres mer ledig kutt med mating over en trappet stang enn i Rotary Flow, aldri mindre. Med en fremvinkel eller etterslepsvinkel kjøres bevegelsene som nivået over allerede har tatt i snitt, med mating på nytt.
+- Luften som hoppes over, bestemmes ved at emnet leses som sylinderen rundt oppspenningens emne, ikke posisjon for posisjon. Derfor kjøres mer luft med mating over en trappet stang enn i Rotary Flow, aldri mindre. Med en fremvinkel eller etterslepsvinkel kjøres bevegelsene som nivået over allerede har tatt i snitt, med mating på nytt.
 - Hvert nivå kjører inn i hvert spenn det tar i snitt, langs radien. Derfor krever en kuttdybde en kulefres som skjærer i sentrum: et verktøy som må kjøre inn med rampe, avvises, og meldingen nevner det ved navn.
 - Nivåstigen henter toppen fra oppspenningens emne og bunnen fra delen. En angitt radial **Top** eller **Bottom** på fanen Heights avvises, og meldingen nevner den ved navn; Z-båndet (Top of Part Z og Bottom of Part Z) avgrenser fortsatt passeringene langs stangen. Valgte flater holder snittet på hvert nivå over de valgte flatene.
 - **Do not touch**-elementer holdes klar av bare i den ene passeringen. En kuttdybde sammen med et slikt element avvises, og meldingen nevner det ved navn: fjern elementene, eller la kuttdybden stå tom. En del som ikke er et omdreiningslegeme (omviklingspasseringene), tar heller ingen kuttdybde.
@@ -281,16 +281,16 @@ Med disse to verktøyene avviser operasjonen følgende og nevner det ved navn:
 
 | Fane | Innstilling | Standard |
 |---|---|---|
-| Høyder | Sikkerhetshøyde Z / Topp Z / Bunn Z | posisjoner langs den tilpassede aksen; nivåstigen grovbearbeider bare mellom dem |
-| Høyder | Sikkerhetsradius | av; mens den er på, er raden Clearance Z skjult: Rotary Offset leser ikke Clearance Z, og verdien kommer tilbake når radien er av. Top Z blir stående: den er en posisjon langs aksen |
-| Høyder | Kuttdybde (radial) | 5 |
-| Passeringer | Kuttbredde | 3, i utbrettet buelengde rundt stangen |
-| Passeringer | Arbeidsmonn | 0 |
-| Passeringer | Strategi | Auto (Zigzag, Waterline, Adaptive, Offset rings) |
-| Passeringer | Forvinkel / sidehelling / maks. tilting | 0 / 0 / 90 |
-| Passeringer | Toleranse | 0.05 (verifiseringsbudsjettet) |
-| Innkjøring / utkjøring | Innkjøring | Dykk, radialt nedover (også rampe, skruelinje, bue) |
-| Innkjøring / utkjøring | Nivåslutt | Rett løft (også bue) |
+| Heights (høyder) | Clearance Z / Top Z / Bottom Z | posisjoner langs den tilpassede aksen; nivåstigen grovbearbeider bare mellom dem |
+| Heights (høyder) | Sikkerhetsradius | av; mens den er på, er raden Clearance Z skjult: Rotary Offset leser ikke Clearance Z, og verdien kommer tilbake når radien er av. Top Z blir stående: den er en posisjon langs aksen |
+| Heights (høyder) | Kuttdybde (radial) | 5 |
+| Passes (passeringer) | Kuttbredde | 3, i utbrettet buelengde rundt stangen |
+| Passes (passeringer) | Arbeidsmonn | 0 |
+| Passes (passeringer) | Strategi | Auto (Zigzag, Waterline, Adaptive, Offset rings) |
+| Passes (passeringer) | Forvinkel / sidehelling / maks. tilting | 0 / 0 / 90 |
+| Passes (passeringer) | Toleranse | 0.05 (verifiseringsbudsjettet) |
+| Lead in / Lead out (innkjøring / utkjøring) | Innkjøring | Plunge (dykk), radialt nedover (også Ramp, Helix, Arc) |
+| Lead in / Lead out (innkjøring / utkjøring) | Nivåslutt | Rett løft (også bue) |
 
 **Innkjøring og nivåslutt.** Med **Entry** satt til **Plunge** starter hvert nivå med et dykk radialt ned i emnet. **Ramp** og **Helix** går ned i hvert nivå langs snittet eller rundt en boring. Rampevinkelen og skruelinjevinkelen er sanne vinkler ved verktøyspissen, på radien til hvert nivå, ikke på den utbrettede flaten, så ingen del av en innkjøring er brattere enn vinkelen du har angitt (kulesenteret, som ligger lenger ut, har en slakere vinkel). En skruelinje som er angitt med stigningen, beholder dette fallet per omdreining. En Ramp uten egen vinkel går i sikksakk med rampevinkelen fra nivå til nivå. Med **Entry** satt til **Plunge** blir ingenting omregnet: en Keep down-forbindelse mellom nivåer som ramper langs en ring, beholder rampevinkelen fra nivå til nivå slik den måles på den utbrettede flaten. Med **Level end** satt til **Arc** slutter hvert nivå med en kvartbue som stiger langs det siste snittet, i stedet for et rett løft. Radien er bueradien, eller verktøydiameteren når ingen bueradius er angitt.
 
@@ -335,19 +335,19 @@ En angitt akse krever ikke en omdreiningsform. En sylinder med gjæringssnitt (d
 
 | Fane | Innstilling | Standard |
 |---|---|---|
-| Høyder | Sikkerhetsradius | 25 over toppen av emnet, lest som en kulesentrumsradius om aksen; den vises som en [sylinder](#height-cylinders-of-the-rotary-kinds) |
-| Høyder | Returradius | av: koblinger ved sikkerhetsradien |
-| Passeringer | Rotasjonsakse | følger maskinen |
-| Passeringer | Sideforskyvning | 0: kulen står over aksen |
-| Passeringer | Arbeidsmonn | 0: kulen følger delen |
-| Passeringer | Kuttdybde (radial) | Én passering: hele dybden i ett nivå (se [Kuttdybde i Rotary Flow](#stepdown-on-rotary-flow)) |
-| Passeringer | Maks. antall passeringer | Ingen øvre grense; vises når en kuttdybde er angitt |
-| Passeringer | Kuttbredde | Auto: etter kamhøydeloven; en angitt verdi er avstanden ved båndets ytterste radius |
-| Passeringer | Koblingstype | Lift |
-| Passeringer | Forvinkel / sidehelling / maks. tilting | 0 / 0 / 90 |
-| Passeringer | Kamhøyde | 0.05: tillatt kamhøyde mellom passeringene |
-| Innkjøring / utkjøring | Tangentiell inn- og utføring | av: radialt innstikk ned på hver passering og radialt løft av den; på: en radius i mm (2 når den slås på) |
-| Matehastigheter | Matehastighet / matehastighet for innstikk / medfresing | 1200 / 300 / på |
+| Heights (høyder) | Sikkerhetsradius | 25 over toppen av emnet, lest som en kulesentrumsradius om aksen; den vises som en [sylinder](#height-cylinders-of-the-rotary-kinds) |
+| Heights (høyder) | Returradius | av: koblinger ved sikkerhetsradien |
+| Passes (passeringer) | Rotasjonsakse | følger maskinen |
+| Passes (passeringer) | Sideforskyvning | 0: kulen står over aksen |
+| Passes (passeringer) | Arbeidsmonn | 0: kulen følger delen |
+| Passes (passeringer) | Kuttdybde (radial) | Én passering: hele dybden i ett nivå (se [Kuttdybde i Rotary Flow](#stepdown-on-rotary-flow)) |
+| Passes (passeringer) | Maks. antall passeringer | Ingen øvre grense; vises når en kuttdybde er angitt |
+| Passes (passeringer) | Kuttbredde | Auto: etter kamhøydeloven; en angitt verdi er avstanden ved båndets ytterste radius |
+| Passes (passeringer) | Koblingstype | Lift |
+| Passes (passeringer) | Forvinkel / sidehelling / maks. tilting | 0 / 0 / 90 |
+| Passes (passeringer) | Kamhøyde | 0.05: tillatt kamhøyde mellom passeringene |
+| Lead in / Lead out (innkjøring / utkjøring) | Tangentiell inn- og utføring | av: radialt innstikk ned på hver passering og radialt løft av den; på: en radius i mm (2 når den slås på) |
+| Feeds (matehastigheter) | Matehastighet / matehastighet for innstikk / medfresing | 1200 / 300 / på |
 
 <a id="stock-to-leave-on-the-rotary-ball-kinds"></a>
 
@@ -374,7 +374,7 @@ En angitt akse krever ikke en omdreiningsform. En sylinder med gjæringssnitt (d
 - Sylinderen til det første nivået ligger én kuttdybde innenfor ytterradiusen til oppspenningens emne. Hvert nivå etter det holder én kuttdybde lenger inn. Det siste nivået er selve mønsteret for finbearbeiding, med operasjonens eget **Stock to leave** (eller på delen når det er 0).
 - Der delen ligger innenfor sylinderen til et nivå, følger nivået sylinderen. Der delen stikker utenfor den, følger nivået delen. På hver posisjon langs aksen tar derfor intet nivå et snitt dypere enn én kuttdybde under nivået over, målt radialt. Dette gjelder både i et spor som er for smalt for de øvre nivåene, og på den åpne diameteren.
 - Hvert nivå kontrolleres mot delen utvidet med arbeidsmonnet, etter samme regel som for Stock to leave. Verify fjerner emnet bevegelse for bevegelse, slik at skaftet og verktøyholderen på hvert nivå kontrolleres mot emnet som nivåene før har etterlatt.
-- **Ledig kutt hoppes over.** En bevegelse der hele verktøyet holder seg utenfor emnet, kjøres ikke med mating. En bevegelse der et nivå over allerede har tatt snittet, kjøres heller ikke med mating en gang til. Med koblingsstilen **Lift** deles passeringen i strekk som faktisk tar snitt. Mellom to strekk går verktøyet i retur til koblingssylinderen, indekserer og stikker ned, som mellom to passeringer. Et nivå som ikke tar noe snitt, utelates.
+- **Luft hoppes over.** En bevegelse der hele verktøyet holder seg utenfor emnet, kjøres ikke med mating. En bevegelse der et nivå over allerede har tatt snittet, kjøres heller ikke med mating en gang til. Med koblingsstilen **Lift** deles passeringen i strekk som faktisk tar snitt. Mellom to strekk går verktøyet i retur til koblingssylinderen, indekserer og stikker ned, som mellom to passeringer. Et nivå som ikke tar noe snitt, utelates.
   - Emnet leses rundt aksen, posisjon for posisjon: en trinnet stang, eller en stang der en tidligere grovbearbeiding har etterlatt en not eller en plan flate, leses slik den er, ikke som sylinderen rundt den. Hver fasett i emnets gitternett regnes ved sitt ytterste hjørne, fordi gitternettet til en rundstang er en korde-polygon og den virkelige stangen går ut til hjørnene. Derfor regnes de plane flatene på et firkantet eller sekskantet råemne ved hjørnene sine over hele sin egen bredde.
   - Testen leser hele verktøyet langs bevegelsen: kulen, skjærene, skaftet og verktøyholderen (slik verktøybiblioteket oppgir dem; ingenting over verktøyholderen). Med foroverhelling eller sidehelling heller verktøyet bort fra den radiale retningen, og en bevegelse over et lavt trinn kan likevel føre skjærene eller skaftet inn i et høyt trinn ved siden av. En slik bevegelse tar et snitt og kjøres.
   - Uten foroverhelling og uten sidehelling regnes en bevegelse som nivået over sin egen når begge kulesentrene ligger utenfor sylinderen til det nivået. Med foroverhelling eller sidehelling avhenger verktøystillingen av bevegelsesretningen, så en bevegelse regnes som nivået over sin egen bare når et nivå over har utført nøyaktig samme bevegelse: de samme spissene og de samme verktøystillingene.
@@ -383,7 +383,7 @@ En angitt akse krever ikke en omdreiningsform. En sylinder med gjæringssnitt (d
   - Et verktøy leses ut fra tallene sine (diameter, hjørneradius, skjærlengde), ikke ut fra en tegnet fresform.
   - Hullsykluser, dreiing, fres med vendeskjær, undertrykte operasjoner, medlemmer av en mønstermappe og baner med korrigering i styringen leses ikke. En operasjon som ennå ikke er generert, leses heller ikke. En kuttdybde i en mønstermappe leser ingen tidligere operasjon.
   - Ingenting leses når programmet lar styringen glatte eller blende banen: **Smoothing** slått på i postprosessorvalgene for den aktive oppspenningen eller for kuttdybdeoperasjonens egen oppspenning (uansett hvilken type den tidligere operasjonen er); Fanuc med AI-konturstyring; LinuxCNC med banestyringen G64 P (standard der); Tormach PathPilot, Mach3, Mach4 og TinyG, der programhodet alltid skriver G64; en skriptfil for postprosessoren, en postprosessor som ikke er nevnt her, eller en redigert kopi av en medfølgende postprosessor. Bruk LinuxCNC med banestyringen G61, eller en postprosessor som ikke skriver noe blendingsord, for at kuttdybdeoperasjonen skal lese de tidligere snittene.
-  - En postprosessor eller postprosessorvalg som velges først når du postprosesserer (`cam.post` i et skript, eller `--cps` og `--post-option` på kommandolinjen), kontrolleres da. Hvis de blender banen og kuttdybdeoperasjonen har lest tidligere snitt, avvises postprosesseringen, og meldingen navngir kuttdybdeoperasjonen. Velg den postprosessoren og de valgene for oppspenningen, og generer kuttdybdeoperasjonen på nytt: den kjører da gjennom dette ledige kuttet.
+  - En postprosessor eller postprosessorvalg som velges først når du postprosesserer (`cam.post` i et skript, eller `--cps` og `--post-option` på kommandolinjen), kontrolleres da. Hvis de blender banen og kuttdybdeoperasjonen har lest tidligere snitt, avvises postprosesseringen, og meldingen navngir kuttdybdeoperasjonen. Velg den postprosessoren og de valgene for oppspenningen, og generer kuttdybdeoperasjonen på nytt: den kjører da gjennom denne luften.
   - Ingen snitt som er tatt før en touch-probe som setter en nullpunktsforflytning, leses: touch-proben flytter koordinatsystemet. En undertrykt touch-probe-operasjon postprosesseres ikke og flytter ingenting.
   - Forskyvninger for verktøylengde og slitasje, og glattingen som styringen utfører etter sine egne innstillinger, regnes som satt av operatøren, som for alle andre operasjoner. På en styring som glatter som standard (for eksempel en Haas med G187 på som standard, eller en Fanuc der AI-konturstyringen er satt med en parameter), må du slå dette av, eller ikke bruke en kuttdybde etter tidligere operasjoner.
   - Luft som ligger dypere enn skjærene på kulefresen kan nå, hoppes ikke over.
@@ -394,8 +394,8 @@ En angitt akse krever ikke en omdreiningsform. En sylinder med gjæringssnitt (d
 - Notes oppgir kuttdybden, nivåene og sylindrene deres, bevegelsene som er hoppet over på hvert nivå, og eventuelle utelatte nivåer.
 - Tomt felt gir samme program som før, og prosjektfilen skriver ikke nøklene. Via MCP setter du `stepdown` og `max_passes` i `params` til `add_operation` eller `edit_operation`.
 - **Med en spiralformet koblingsstil** er hvert nivå hele spiralen, holdt utenfor nivåets sylinder, og verktøyet løftes ikke innenfor et nivå. Det siste nivået er selve finbearbeidingsspiralen. Mellom to nivåer går verktøyet ut til sylinderen for sikkerhetsradiusen, indekserer og stikker ned med matehastigheten for nedstikk.
-  - Ledig kutt hoppes bare over før det første snittet i et nivå og etter det siste snittet. Mellom disse blir verktøyet nede med matehastigheten for snitt, også der nivået over allerede har ferdigbearbeidet flaten. Notes oppgir hvor mange bevegelser på hvert nivå, og hvor mange millimeter, som kjøres med mating uten at det er noe emne igjen.
-  - **Lift** hopper over dette ledige kuttet, men går i retur og stikker ned ved hvert mellomrom mellom strekkene som tar snitt. På en rundstang i et rundt råemne er det lite eller ingenting å hoppe over, og spiralen gir det korteste programmet. På en oval eller en plan flate i et rundt råemne tar de dype nivåene snitt i bare en del av hver omdreining, og spiralen mater rundt resten.
+  - Luft hoppes bare over før det første snittet i et nivå og etter det siste snittet. Mellom disse blir verktøyet nede med matehastigheten for snitt, også der nivået over allerede har ferdigbearbeidet flaten. Notes oppgir hvor mange bevegelser på hvert nivå, og hvor mange millimeter, som kjøres med mating uten at det er noe emne igjen.
+  - **Lift** hopper over denne luften, men går i retur og stikker ned ved hvert mellomrom mellom strekkene som tar snitt. På en rundstang i et rundt råemne er det lite eller ingenting å hoppe over, og spiralen gir det korteste programmet. På en oval eller en plan flate i et rundt råemne tar de dype nivåene snitt i bare en del av hver omdreining, og spiralen mater rundt resten.
   - Hvert nivå dreier roteringsaksen samme vei, så aksevinkelen fortsetter å øke fra nivå til nivå.
   - Der spiralen dykker radialt ned langs en vegg, som ned i et ringspor, dykker hvert nivå dypere enn nivået over på samme sted, og en dypere kule sveiper over en større vinkel. Der kan siden av kulen møte mer enn én kuttdybde med emne, i en tynn strimmel langs veggen, og kjernen litt mer. På et 3 mm spor med snitt tatt med en 2.5 mm kule med 1 mm kuttdybde har vi målt opptil 1.06 mm ved kjernen og 2.56 mm ved siden med **Spiral**, og 1.13 mm og 2.68 mm med **Spiral lap**. Hvert nivå som dykker, gir en advarsel: operasjonen viser **Review**, siden for operasjonen og Issues-listen navngir nivået, og postprosesseringen holdes ikke tilbake. Advarselen leser bare verktøybanen, ikke emnet ved siden av dykket, så den er forsiktig: den kan navngi et nivå der siden holder seg innenfor én kuttdybde. Bruk **Lift** der denne belastningen har betydning: passeringene der dykker ikke.
 - En kuttdybde krever at oppspenningen har et emne. En kuttdybde som ikke er større enn 0, en Max passes under 1 eller en Max passes uten kuttdybde avvises når du bruker den eller åpner filen.
@@ -442,18 +442,18 @@ Kjeder som deler et endepunkt, slås sammen til én ledekant, og Geometry-fanen 
 
 | Fane | Innstilling | Standard |
 |---|---|---|
-| Høyder | Sikkerhetsradius | 25 over toppen av emnet, lest som en kulesentrumsradius om aksen; den vises som en [sylinder](#height-cylinders-of-the-rotary-kinds) |
-| Høyder | Returradius | av: koblinger ved sikkerhetsradien |
-| Passeringer | Rotasjonsakse | følger maskinen |
-| Passeringer | Sideforskyvning | 0: kulen står over aksen |
-| Passeringer | Arbeidsmonn | 0: kulen følger delen (som i [Rotary Flow](#stock-to-leave-on-the-rotary-ball-kinds)) |
-| Passeringer | Kuttdybde (radial) | Én passering: hele dybden i ett nivå (se [Kuttdybde i Rotary Guided](#stepdown-on-rotary-guided)) |
-| Passeringer | Maks. antall passeringer | Ingen øvre grense; vises når en kuttdybde er angitt |
-| Passeringer | Kuttbredde | Auto: etter kamhøydeloven; en angitt verdi er den største avstanden mellom kulesentrene i nabopasseringer, ved hver stasjon (passeringene får ujevn avstand) |
-| Passeringer | Kamhøyde | 0.05: tillatt kamhøyde mellom passeringene |
-| Passeringer | Aksialt vindu | av: hele delen langs aksen; fra og til i mm langs aksen fra origo for nullpunktsforflytningen |
-| Innkjøring / utkjøring | Tangentiell inn- og utføring | av: radialt innstikk ned på hver passering og radialt løft av den; på: en radius i mm (2 når den slås på) |
-| Matehastigheter | Matehastighet / matehastighet for innstikk / medfresing | 1200 / 300 / på |
+| Heights (høyder) | Sikkerhetsradius | 25 over toppen av emnet, lest som en kulesentrumsradius om aksen; den vises som en [sylinder](#height-cylinders-of-the-rotary-kinds) |
+| Heights (høyder) | Returradius | av: koblinger ved sikkerhetsradien |
+| Passes (passeringer) | Rotasjonsakse | følger maskinen |
+| Passes (passeringer) | Sideforskyvning | 0: kulen står over aksen |
+| Passes (passeringer) | Arbeidsmonn | 0: kulen følger delen (som i [Rotary Flow](#stock-to-leave-on-the-rotary-ball-kinds)) |
+| Passes (passeringer) | Kuttdybde (radial) | Én passering: hele dybden i ett nivå (se [Kuttdybde i Rotary Guided](#stepdown-on-rotary-guided)) |
+| Passes (passeringer) | Maks. antall passeringer | Ingen øvre grense; vises når en kuttdybde er angitt |
+| Passes (passeringer) | Kuttbredde | Auto: etter kamhøydeloven; en angitt verdi er den største avstanden mellom kulesentrene i nabopasseringer, ved hver stasjon (passeringene får ujevn avstand) |
+| Passes (passeringer) | Kamhøyde | 0.05: tillatt kamhøyde mellom passeringene |
+| Passes (passeringer) | Aksialt vindu | av: hele delen langs aksen; fra og til i mm langs aksen fra origo for nullpunktsforflytningen |
+| Lead in / Lead out (innkjøring / utkjøring) | Tangentiell inn- og utføring | av: radialt innstikk ned på hver passering og radialt løft av den; på: en radius i mm (2 når den slås på) |
+| Feeds (matehastigheter) | Matehastighet / matehastighet for innstikk / medfresing | 1200 / 300 / på |
 
 **Verktøyet.** En kulefres eller en flat endefres. Den flate endefresen følger kulens passeringer, med hvert punkt flyttet utover langs sin radial til den virkelige fresen (den flate endeflaten eller kanten) hviler på delen. Hver bevegelse mellom to slike punkter kontrolleres med den virkelige fresen og deles opp i kortere snitt der det må gjøres. Der en passering krysser et flatt parti mens roteringsaksen holdes i ro, settes delene på samme linje sammen igjen, slik at passeringen forblir én lang bevegelse. En hjørneradiusfres er ikke tilgjengelig for denne typen ennå: kontrollen kan ennå ikke lese hjørnet på den i en passering som dreier.
 
@@ -480,7 +480,7 @@ Verktøyet står på radialen fra aksen. Fremoverhelling og sidehelling er ikke 
 **Stepdown (radial)** på fanen Passes (mm, tom som standard) grovfreser delen i nivåer med de samme styrte passeringene som finbearbeider den. Nivåene følger regelen i [Kuttdybde i Rotary Flow](#stepdown-on-rotary-flow):
 
 - Det første nivået har passeringene utenfor en sylinder som ligger én kuttdybde innenfor ytterradiusen til oppspenningens emne; hvert nivå etter det har dem én kuttdybde lenger inn. Det siste nivået er selve finbearbeidingspasseringen, med operasjonens egen **Stock to leave** (eller på delen når den er 0). Dermed tar ingen nivåer et snitt dypere enn én kuttdybde under nivået over, målt radialt.
-- **Ledig kutt hoppes over.** Et parti av en passering som ligger utenfor emnet, eller som nivået over allerede har skåret, kjøres ikke med mating. Hver passering kjøres i de strekningene som tar snitt i emnet. Mellom to strekninger går verktøyet i retur langs radialen til forbindelsessylinderen, indekserer og stikker ned langs neste radial, som mellom to passeringer. Et nivå som ikke skjærer noe, utelates, og merknadene sier det. Denne versjonen leser emnet som sylinderen rundt oppspenningens emne, ikke emnet slik tidligere operasjoner har etterlatt det.
+- **Luft hoppes over.** Et parti av en passering som ligger utenfor emnet, eller som nivået over allerede har skåret, kjøres ikke med mating. Hver passering kjøres i de strekningene som tar snitt i emnet. Mellom to strekninger går verktøyet i retur langs radialen til forbindelsessylinderen, indekserer og stikker ned langs neste radial, som mellom to passeringer. Et nivå som ikke skjærer noe, utelates, og merknadene sier det. Denne versjonen leser emnet som sylinderen rundt oppspenningens emne, ikke emnet slik tidligere operasjoner har etterlatt det.
 - Hvert nivå kontrolleres mot delen utvidet med arbeidsmonnet, og hele programmet kontrolleres på nytt med den virkelige kulen mot delen. Verify fjerner emnet bevegelse for bevegelse, så skaftet og verktøyholderen på hvert nivå kontrolleres mot emnet som nivåene før det har etterlatt.
 - **Do not touch** virker på hvert nivå slik den gjør på finbearbeidingspasseringen: hvert nivå stopper før et beskyttet element og fortsetter etter det, og hver forbindelse og hver overgang mellom nivåer kontrolleres mot elementene. Et nivå der de beskyttede elementene ikke lar noe være igjen å ta snitt i, utelates, og merknadene sier det.
 - Koblingssylinderen og sylinderen for sikkerhetsradiusen heves der det trengs, slik at kulen går klar av emnet. Notes opplyser når de er hevet.
@@ -493,7 +493,7 @@ Verktøyet står på radialen fra aksen. Fremoverhelling og sidehelling er ikke 
 **Vanlige avvisninger:** "Rotary Guided machines picked edge chains - pick them in the Geometry section, ..." (Rotary Guided bearbeider valgte kantkjeder - velg dem i Geometry-delen); "Rotary Guided needs a ball-nose tool or a flat end mill, ..." (krever et kulefresverktøy eller en flat endefres); "Rotary Guided with a flat end mill: a stock to leave ... is not proved for a flat or bull-nose tool yet - ..." (med en flat endefres er et arbeidsmonn ennå ikke bevist for et flatt verktøy eller et hjørneradiusverktøy); "Rotary Guided: guide chain N turns back along the axis at point ... - a pass cannot follow it end to end; pick an edge that runs along the part in the pass direction, not an end loop or rim" (styrekjeden snur tilbake langs aksen; velg en kant som går langs delen i passeringsretningen, ikke en endesløyfe eller en rand); "Rotary Guided: guide chain N spans ... mm along the axis, less than one ball diameter ... - pick a longer guide: an edge that runs along the part in the pass direction, not an end loop or rim" (styrekjeden dekker mindre enn én kulediameter langs aksen; velg en lengre styrekant); "Rotary Guided: guide chains N and M disagree at axial station ... - pick guides that follow one flute, or guides at different stations" (styrekjedene er uenige ved en aksial posisjon; velg styrekanter som følger ett spor, eller styrekanter ved ulike posisjoner); "Rotary Guided: the ball would cross the rotation axis at axial station ... - use a smaller ball" (kulen ville krysset rotasjonsaksen; bruk en mindre kule); "Rotary Guided: a lateral shift needs a stated rotation axis ..." (en sideforskyvning krever en angitt rotasjonsakse); "Rotary Guided: a stepdown needs the setup's stock ..." (en kuttdybde krever oppspenningens emne); "Rotary Guided: a stepdown enters each span with a plunge along the radius ... this ball is not centre cutting ..." (hver strekning startes med et innstikk; denne kulefresen skjærer ikke i senter); "Rotary Guided: a stepdown proves each level against the stock the levels above left only along the plunge's radial ... turn the tangential lead off, or leave the stepdown empty" (kuttdybden beviser hvert nivå mot emnet bare langs innstikkets radial; slå av den tangentielle inn- og utkjøringen, eller la kuttdybden være tom); "Rotary Guided: ... needs N levels, but max passes is M - raise max passes or the stepdown" (det trengs flere nivåer enn maksimalt antall passeringer tillater; øk max passes eller kuttdybden); "max_passes caps the stepdown's levels
 - set stepdown, or clear max_passes" (max_passes begrenser kuttdybdens nivåer – angi kuttdybde, eller tøm max_passes). På en maskin med begrenset vandring på roteringsaksen avvises en passering som dreier forbi vandringen, og postprosesseringen blokkeres med en melding som nevner den ved navn.
 
-## Flerakse grovfresing
+## Multi-Axis Rough (flerakset grovfresing)
 
 <!-- catalog:examples:start -->
 **Eksempeltilfeller**
@@ -503,25 +503,25 @@ Ingen katalogtilfeller ennå.
 
 {{ <icon name="op-multiaxis-rough" /> }} ![Visning av grovfresingsnivåer med verktøyakser som heller nær vegger.](../../../operation-paths.svg#MultiAxisRough)
 
-**Til:** den nivåvise grovfresingen i 3D-lomme, bevegelse for bevegelse, med spindelen stilt på skrå der en vegg eller et hjørne krever det, og loddrett der en bunn ikke krever det. Velg den fremfor 3D-lomme når skaftet eller verktøyholderen ville nådd borti en dyp vegg i loddrett stilling.
+**Til:** den nivåvise grovfresingen i 3D Pocket (lomme), bevegelse for bevegelse, med spindelen stilt på skrå der en vegg eller et hjørne krever det, og loddrett der en bunn ikke krever det. Velg den fremfor 3D Pocket når skaftet eller verktøyholderen ville nådd borti en dyp vegg i loddrett stilling.
 
-**Valg:** ingen; den grovfreser rundt hele modellen. Som en [3D-lomme](@/guide/operations/operations-3d.md#3d-pocket) over hele modellen rydder den helt ut til emnets omriss, også emne langt fra silhuetten, og fortsetter tvers over åpne hakkmunninger uten å etterlate en rygg på en verktøyradius. Andre deler er fortsatt beskyttet av de samme kontrollene.
+**Valg:** ingen; den grovfreser rundt hele modellen. Som en [3D Pocket](@/guide/operations/operations-3d.md#3d-pocket) (lomme) over hele modellen rydder den helt ut til emnets omriss, også emne langt fra silhuetten, og fortsetter tvers over åpne hakkmunninger uten å etterlate en rygg på en verktøyradius. Andre deler er fortsatt beskyttet av de samme kontrollene.
 
 | Fane | Innstilling | Standard |
 |---|---|---|
-| Høyder | Kuttdybde | 5 |
-| Passeringer | Kuttbredde / arbeidsmonn | 3 / 0 |
-| Passeringer | Strategi | Auto (Zigzag, Waterline, Adaptive, Offset rings) |
-| Passeringer | Forvinkel / sidehelling / maks. tilting | 0 / 0 / 90 |
-| Passeringer | Unngå kollisjoner med skaftet | av |
-| Passeringer | Toleranse | 0.05 (verifiseringsbudsjettet) |
-| Innkjøring / utkjøring | Innkjøring | Innstikk |
+| Heights (høyder) | Kuttdybde | 5 |
+| Passes (passeringer) | Kuttbredde / arbeidsmonn | 3 / 0 |
+| Passes (passeringer) | Strategi | Auto (Zigzag, Waterline, Adaptive, Offset rings) |
+| Passes (passeringer) | Forvinkel / sidehelling / maks. tilting | 0 / 0 / 90 |
+| Passes (passeringer) | Unngå kollisjoner med skaftet | av |
+| Passes (passeringer) | Toleranse | 0.05 (verifiseringsbudsjettet) |
+| Lead in / Lead out (innkjøring / utkjøring) | Innkjøring | Plunge (innstikk) |
 
-Avvisningene er de samme som for 3D-lomme, pluss stillingskontrollene ovenfor.
+Avvisningene er de samme som for 3D Pocket (lomme), pluss stillingskontrollene ovenfor.
 
 <a id="multi-axis-deburr"></a>
 
-## Flerakse avgrading
+## Multi-Axis Deburr (flerakset avgrading)
 
 <!-- catalog:examples:start -->
 **Eksempeltilfeller**
@@ -531,9 +531,9 @@ Ingen katalogtilfeller ennå.
 
 {{ <icon name="op-multiaxis-deburr" /> }} ![Snitt av et fasverktøy vippet mot en kantbrytning, med én flanke i fasens plan.](../../../operation-paths.svg#MultiAxisDeburr)
 
-**Til:** kantbrytningen fra [Avgrading](@/guide/operations/operations-3d.md#deburr) med verktøyaksen vippet mot hver brytning. Én flanke på kjeglen ligger i fasens plan, slik at kanter som en loddrett kjegle ikke når, får den samme brytningen.
+**Til:** kantbrytningen fra [Deburr](@/guide/operations/operations-3d.md#deburr) (avgrading) med verktøyaksen vippet mot hver brytning. Én flanke på kjeglen ligger i fasens plan, slik at kanter som en loddrett kjegle ikke når, får den samme brytningen.
 
-**Valg:** ingen; på samme måte som avgrading finner den de eksponerte kantene på modellen, med de samme kantfiltrene og den samme størrelsen på kantbrytningen. Emnet må være selve kildemodellen. Oppspenningen kan inneholde andre deler. Hver bevegelse kontrolleres mot dem med sin egen tilt, og også mens tilten endres. Verktøyet styrer ikke utenom en annen del: en bane som går inn i en slik del, blir likevel laget, men verifiseringen merker den, og postprosessoren avviser den. Den samme kontrollen kjøres på nytt ved postprosessering, slik at en del som du legger til eller flytter senere, også blir funnet.
+**Valg:** ingen; på samme måte som Deburr (avgrading) finner den de eksponerte kantene på modellen, med de samme kantfiltrene og den samme størrelsen på kantbrytningen. Emnet må være selve kildemodellen. Oppspenningen kan inneholde andre deler. Hver bevegelse kontrolleres mot dem med sin egen tilt, og også mens tilten endres. Verktøyet styrer ikke utenom en annen del: en bane som går inn i en slik del, blir likevel laget, men verifiseringen merker den, og postprosessoren avviser den. Den samme kontrollen kjøres på nytt ved postprosessering, slik at en del som du legger til eller flytter senere, også blir funnet.
 
 En lukket kantsløyfe som vender mot verktøyet, for eksempel åpningen på et vindu eller kanten rundt en lomme, skjæres hele veien rundt i ett sammenhengende snitt. I hvert hjørne dreier verktøyet der spisslinjene til de to kantene møtes (gjæringen), ikke i verteksen, slik at både hjørnet og begge ender av hver rette kant får kantbrytningen.
 
@@ -541,12 +541,12 @@ En lukket kantsløyfe som vender mot verktøyet, for eksempel åpningen på et v
 
 | Fane | Innstilling | Standard |
 |---|---|---|
-| Geometri | Bredde på kantbrytning | 0.5 |
-| Geometri | Minste kantvinkel | 40 |
-| Geometri | Utilgjengelige kanter | Hopp over med merknad (eller Avvis) |
-| Passeringer | Aksemodus | 5-akset tilt (eller 4-akset roteringsakse, A om X) |
-| Passeringer | Forhelling / etterhelling / maks. tilt | 0 / 0 / 30 |
-| Passeringer | Vern av skaft og verktøyholder | Alltid på |
+| Geometry (geometri) | Bredde på kantbrytning | 0.5 |
+| Geometry (geometri) | Minste kantvinkel | 40 |
+| Geometry (geometri) | Utilgjengelige kanter | Hopp over med merknad (eller Avvis) |
+| Passes (passeringer) | Aksemodus | 5-akset tilt (eller 4-akset roteringsakse, A om X) |
+| Passes (passeringer) | Forhelling / etterhelling / maks. tilt | 0 / 0 / 30 |
+| Passes (passeringer) | Vern av skaft og verktøyholder | Alltid på |
 
 Tiltgrensen, forhellingen og etterhellingen er hver begrenset til 0 til 85 grader, og 0 er tillatt. En verdi utenfor området avvises med feltnavn, område og verdi, for eksempel "max_tilt_deg must be from 0 to 85 degrees (got 86)" (feltet må ligge innenfor området). En helning, det vil si forskjellen mellom forhelling og etterhelling, som er større enn tiltgrensen, avvises med de tre verdiene. MCP `list_operation_types` oppgir området for de tre feltene.
 

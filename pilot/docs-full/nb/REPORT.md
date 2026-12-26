@@ -81,6 +81,25 @@ applied. These 3 new texts were not read again by another reader.
 
 Not read a third time: the 1502 segments that the script did not list. This is not a native review.
 
+## Names of operations, and an air cut (2026-12-26)
+
+The review of #1153 asked for the English names of operations beside the Norwegian ones, as in the other languages. A search over all
+segments, each hit compared with the English:
+
+| | A | B | Applied |
+|---|---:|---:|---:|
+| Names of operations, tabs, strategies and options; an air cut | 30 | 182 | 212 |
+| Last read of 220 changed segments by fresh readers | 0 | 3 | 3 |
+
+- **Names:** an operation, a tab or a strategy stands in English, with the Norwegian word in brackets where it helps: *Drill (boring)*,
+  *Bore (utboring)*. *Boring* alone was the name of Drill and reads as Bore in English (A where a person picks the operation by it).
+- **An air cut:** *luft* alone, or a cut that is free, did not say that it is a proving run clear of the material. Now *prøvekjøring i luft*.
+- **Not in the table:** 3 segments on the clamp clearance of a sheet job, which is a height; 5 on a clearance level or an air cut; and 5 cells
+  with height fields (Clearance Z, Top Z, Bottom Z), whose names now stand in English as in the app.
+
+Labels of settings (Slot width, Stepover and others) and general words for a process stay in Norwegian. The rules are in
+`tools/docs-i18n/rules.d/nb.md`.
+
 ## Glossary flags kept, with the reason
 
 - `docs/user-guide` 3573202677212b23: 'face' here is a bounded surface of the punch model (angled faces, face lines, outer face), correctly 'flate'; the glossary word 'planfresing' is the face milling operation, which is the wrong sense on a wire EDM page. (other sense: face)
@@ -177,8 +196,11 @@ Not read a third time: the 1502 segments that the script did not list. This is n
 
 ## Check
 
-- `docs/user-guide`: 0 page errors, 0 segments missing; glossary: 508 uses, 436 ok, 72 other sense, 0 violations.
-- `site/content`: 0 page errors, 0 segments missing; glossary: 7417 uses, 6416 ok, 983 other sense, 18 violations.
+- `docs/user-guide`: 0 page errors, 0 segments missing; glossary: 508 uses, 434 ok, 72 other sense, 2 violations.
+- `site/content`: 0 page errors, 0 segments missing; glossary: 7417 uses, 6349 ok, 990 other sense, 78 violations.
+
+These are the numbers after the corrections of 2026-12-26. The list of flags above is from the run. The flags that came with
+the corrections were not judged one by one; part of them are names of the app that now stand in English.
 
 ## Time and tokens
 

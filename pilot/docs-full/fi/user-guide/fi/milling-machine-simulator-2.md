@@ -8,7 +8,7 @@
 
 Pelissä Milling Machine Simulator 2 on "Five-axis CNC mill" (viisiakselinen CNC-jyrsinkone): vaakakarainen jyrsinkone, jonka rakenne vastaa Grob G550 -konetta. CamCraftissa on sille konetiedosto, ja CamCraft tekee sen ohjelmat Fanuc-postprosessorilla. Tämä opas kertoo, miten ohjelma ajetaan postprosessorilla, miten se ajetaan pelissä ensimmäisen kerran ja mitä pitää tarkistaa. Työ on issue #7522. Kerro siellä, mitä näet.
 
-CamCraftia ei ole vielä kokeiltu peliä vastaan. Pidä jokaista ohjelmaa testaamattomana, kunnes olet ajanut alla olevan tyhjän lastun testisarjan.
+CamCraftia ei ole vielä kokeiltu peliä vastaan. Pidä jokaista ohjelmaa testaamattomana, kunnes olet ajanut alla olevan ilmassa ajettavan testisarjan.
 
 ## Kone
 
@@ -52,9 +52,9 @@ CamCraft ei suostu ajamaan postprosessoria seuraavissa tapauksissa, ja se nimeä
 
 Kopioi `.nc`-tiedosto kansioon, josta peli lukee ohjelmansa, ja avaa se viisiakselisella jyrsinkoneella. Peli näyttää lauseet näytöllään.
 
-## Ensimmäinen turvallinen testi: tyhjän lastun testisarja
+## Ensimmäinen turvallinen testi: ilmassa ajettava testisarja
 
-Käytä ensin kansion `docs/tester-kits/horizontal-ab-5axis-mms2/` ohjelmia. Ne pitävät kärjen vähintään 10 mm etäisyydellä 100 mm kuutiosta eivätkä koskaan tee lastua. Lue kansion README-tiedostosta, mitä kukin ohjelma tekee.
+Käytä ensin kansion `docs/tester-kits/horizontal-ab-5axis-mms2/` ohjelmia. Ne pitävät kärjen vähintään 10 mm etäisyydellä 100 mm kuutiosta eivätkä koskaan lastua. Lue kansion README-tiedostosta, mitä kukin ohjelma tekee.
 
 1. Aseta 100 mm kuutio työpöydälle keskitettynä B-akselille. Käytä työkalua, jonka halkaisija on enintään 10 mm ja pituus enintään 80 mm.
 2. Aseta asennossa A0 B0 G54 kuution yläpinnan keskelle. **Aseta ensimmäistä ajoa varten G54 Y 100 mm pintaa korkeammalle.** Silloin kaikki ajetaan 100 mm kuution yläpuolella.

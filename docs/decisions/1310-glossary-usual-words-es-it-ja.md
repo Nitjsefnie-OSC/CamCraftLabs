@@ -56,7 +56,12 @@ The 31 segments below that use コントローラ or 制御器 for the machine's
 confirm or overturn this**: the only support for コントローラ is a translated manual, and a native reader may take it.
 
 **Why.** JA-MONOTO (monoto.co.jp/nc/, a page written in Japanese and already cited in `ja-web-sources.tsv`) uses NC装置
-throughout for the machine's NC control; コントローラー stands there only inside the full name of the PLC.
+throughout for the machine's NC control. コントローラ stands there twice, and neither time for the glossary's subject:
+once inside the full name of the PLC (PLC（プログラマブル・ロジック・コントローラー）), and once as 制御コントローラ in
+the opening line ("金属加工の現場でよくみかける「制御コントローラ」や「タッチパネル」を備えた装置です"), where
+制御コントローラ is the control unit of the machine itself, a part of the CNC that a person stands at, and not the
+name of the machine's NC control. So the line above holds: the page names the NC control NC装置, and the only support
+for コントローラ as that name is the translated manual.
 JA-MITSUBISHIELECTRIC-4 uses 数値制御装置. The Japanese Heidenhain manual uses コントローラ 539 times for the control unit in the
 text extraction of 1358775-Y3.pdf, but it is a translation of the German original, and by 1244-web-check.md a translated
 page is `low` alone and counts as a second publisher only beside a page written in the language. 制御器 keeps its low row

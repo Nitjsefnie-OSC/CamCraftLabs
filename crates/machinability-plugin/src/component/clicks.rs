@@ -13,11 +13,12 @@ use crate::list::{self, Kind};
 use crate::options::PANEL;
 use crate::runlog;
 use crate::text::{t, tf};
+use plugin_panel::overview::MORE_ROW;
 use serde_json::{Value, json};
 
 /// A click on a row of the findings list: selects the row's faces and frames them (`view.fit`,
 /// which SolidCraft applies after the run), and opens the row in the list: a rule shows only its
-/// own findings, a group its places; the fix area then says what **Fix chosen** does to it.
+/// own findings, a group its places; the details then say what **Fix chosen** does to it.
 pub(super) fn show(params: &Value) -> Result<Value, PluginError> {
     let row = params
         .get("row")
@@ -34,7 +35,8 @@ pub(super) fn show(params: &Value) -> Result<Value, PluginError> {
     }
     // The checks row of a clean rating names no faces either: it opens or closes the list of the
     // checks that ran (CamCraftLabs#337), and leaves the row the fix buttons act on as it was.
-    if row == list::CHECKS_ROW {
+    // So does the row that opens folded details (CamCraftLabs#1415).
+    if row == list::CHECKS_ROW || row == MORE_ROW {
         return checks(row);
     }
     // The row names the body by its place in the list without the fixture bodies (the jaws of
@@ -83,8 +85,9 @@ pub(super) fn show(params: &Value) -> Result<Value, PluginError> {
     Ok(reply)
 }
 
-/// A click on the checks row of a clean rating: opens the checks (one row each) or closes them,
-/// and draws the panel again. The reply says whether the list is open.
+/// A click on the checks row of a clean rating, which opens the checks (one row each) or closes
+/// them, or on the row that opens folded details: draws the panel again. The reply says whether the
+/// list is open.
 fn checks(row: &str) -> Result<Value, PluginError> {
     let now = token()?;
     let mut saved = match load(&now) {
@@ -106,6 +109,7 @@ fn checks(row: &str) -> Result<Value, PluginError> {
         "selected": null,
         "open": saved.view.open,
         "checks": saved.model.checks.len(),
+        "more": saved.view.more,
     }))
 }
 
@@ -123,7 +127,10 @@ pub(super) fn show_all() -> Result<Value, PluginError> {
             return Ok(json!({"shown": false, "status": text}));
         }
     };
-    saved.view = list::View::default();
+    saved.view = list::View {
+        all: true,
+        ..Default::default()
+    };
     keep(&now, &saved)?;
     draw_kept(&now, &saved)?;
     shown(&now)?;
@@ -145,14 +152,11 @@ pub(super) fn log_save() -> Result<Value, PluginError> {
 }
 
 /// **Export report** (CamCraftLabs#574): rates the design again, so the report is of the shape
-/// that is open, and writes the shop report to the work folder.
+/// that is open, and writes the shop report as one web page to the work folder (page.rs).
 pub(super) fn report_save(params: &Value) -> Result<Value, PluginError> {
-    let (mut reply, made) = rate_run(params, false)?;
-    files::write_file(
-        crate::WORK_GRANT,
-        crate::REPORT_FILE,
-        made.report.as_bytes(),
-    )?;
+    let (mut reply, rated) = rate_run(params, false)?;
+    let page = crate::page::html(&rated);
+    files::write_file(crate::WORK_GRANT, crate::REPORT_FILE, page.as_bytes())?;
     status(&tf("status.saved_report", &[("file", &crate::REPORT_FILE)]))?;
     reply["saved"] = json!(crate::REPORT_FILE);
     Ok(reply)

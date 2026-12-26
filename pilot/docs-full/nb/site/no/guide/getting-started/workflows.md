@@ -102,7 +102,7 @@ Paneloppsett er programinnstillinger i `panel-setups.json`, atskilt fra prosjekt
 
 ## Ikke ennå
 
-Import av et verktøybibliotek fra et annet system og en maskinmodus for overfres (holdetapper fungerer i dag i en konturoperasjon på fresemaskin) er ikke beskrevet her, fordi de ikke finnes på `main` ennå.
+Import av et verktøybibliotek fra et annet system og en maskinmodus for overfres (holdetapper fungerer i dag i en Contour-operasjon (kontur) på fresemaskin) er ikke beskrevet her, fordi de ikke finnes på `main` ennå.
 
 ---
 

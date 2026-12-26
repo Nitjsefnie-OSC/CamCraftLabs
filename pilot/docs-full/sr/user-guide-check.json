@@ -2,9 +2,7 @@
  "commit": "44e08de6b5a8fde1826b2323b462d469fece30b6",
  "languages": {
   "sr": {
-   "page_errors": [
-    "sr/agie-wire-edm.md: the reference to the section \"Request Ra 0.35 µm for one 20 mm punch\" does not give its translated heading"
-   ],
+   "page_errors": [],
    "missing": 0,
    "glossary": {
     "uses": 523,

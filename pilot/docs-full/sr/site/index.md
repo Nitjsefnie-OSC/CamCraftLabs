@@ -68,6 +68,6 @@
 - [Јединице и координате](sr/guide/reference/units-and-coordinates.md)
 - [Решавање проблема у Windows-у](sr/guide/reference/windows-troubleshooting.md)
 - [Припремите обраду](sr/guide/set-up/_index.md)
-- [Подешавања](sr/guide/set-up/setups.md)
+- [Стезања](sr/guide/set-up/setups.md)
 - [Алати и библиотеке алата](sr/guide/set-up/tools.md)
 - [Стезни прибор и стезне направе](sr/guide/set-up/workholding.md)

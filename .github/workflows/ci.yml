@@ -376,6 +376,9 @@ jobs:
           name: docs-phone-screenshots
           path: ${{ runner.temp }}/docs-phone
           if-no-files-found: ignore
+      # CamCraftLabs#768: where the browser draws each sign, range, point and unit on the right-to-left pages.
+      - name: The signs on the right-to-left docs pages in headless Chrome (drawn order)
+        run: node scripts/site/docs-signs-test.mjs target/site
       # CamCraftLabs#1225: the glossary at 390 and 1200 px, light and dark, with the keyboard, its marks and its links.
       - name: The glossary page in headless Chrome (languages, search, marks, contrast)
         run: node scripts/site/glossary-test.mjs target/site "$RUNNER_TEMP/glossary"

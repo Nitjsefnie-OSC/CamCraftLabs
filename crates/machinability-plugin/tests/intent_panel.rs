@@ -8,6 +8,7 @@ use machinability_plugin::intent::{
     self, EDIT_ENTRY, Intent, KEY, MACHINES, SET_ENTRY, apply_change, change, dialog, edit_values,
     stored,
 };
+use machinability_plugin::list;
 use machinability_plugin::manifest::{PART_BUTTONS, RIBBON_LABELS, manifest};
 use machinability_plugin::text::t;
 use machinability_plugin::{Rated, rate};
@@ -87,8 +88,19 @@ fn the_panel_shows_every_field_of_a_full_intent() {
         );
         let joined = rows.join(" ");
         assert!(joined.starts_with(&want), "{id}: {joined}");
-        // The cells the panel draws have the same rows, none wider than the panel.
-        let cells = format!("{:?}", r.cells);
+        // The open details have the same rows, none wider than the panel.
+        let cells = format!(
+            "{:?}",
+            machinability_plugin::report::screen(&list::Saved {
+                model: r.model.clone(),
+                view: list::View {
+                    more: true,
+                    ..Default::default()
+                },
+                chosen: None,
+                status: String::new(),
+            })
+        );
         for row in rows {
             assert!(
                 row.chars().count() <= machinability_plugin::panel::WIDTH,

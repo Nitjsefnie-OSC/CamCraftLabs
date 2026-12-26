@@ -40,7 +40,7 @@ Kun lisäät kiertoakselin omaan konetiedostoosi, noudata ohjetta [`docs/MACHINE
 ## Aiheeseen liittyvät sivut
 
 - Kokonainen indeksoitu työ Tormach 770MX -koneella ja microARC 4:llä, mallista postattuun ohjelmaan, on sivulla [Ensimmäinen 4-akselinen kappaleesi](@/guide/getting-started/first-4axis-part.md).
-- Jatkuva työ samalla koneella, mallista postattuun ohjelmaan ja ilmalastuun, on sivulla [Ensimmäinen jatkuva 4-akselinen ohjelmasi](@/guide/getting-started/first-continuous-4axis-part.md).
+- Jatkuva työ samalla koneella, mallista postattuun ohjelmaan ja koeajoon ilmassa, on sivulla [Ensimmäinen jatkuva 4-akselinen ohjelmasi](@/guide/getting-started/first-continuous-4axis-part.md).
 - Moniakselikoneistuksen työvaiheiden työvaihekohtainen viiteopas on sivulla [Moniakselikoneistuksen työvaiheet](@/guide/multi-axis/operations-multiaxis.md).
 - Se, mitä kukin konetyyppi merkitsee asetusten ja työvaiheiden kannalta, kerrotaan sivulla [Konetyypit](@/guide/check-and-post/machines.md).
 - Jos postprosessorin ajo hylätään, katso [Hylkäysilmoituksen lukeminen](@/guide/reference/refusals.md).
