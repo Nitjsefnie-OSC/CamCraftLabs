@@ -1,9 +1,10 @@
 //! The pull axis of a part, for the repeats of MOLD-WALL-UNIFORM about it (CamCraftLabs#967).
 //! Provenance: our own geometry (the normals of a turned face meet its axis); no outside source.
 
+use crate::copies::{COPY_MM, SAME_MM};
 use machinability::brep::Brep;
 use machinability::geom::{Mesh, V, add, cross, dot, len, scale, sub, unit};
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeMap;
 use std::f64::consts::TAU;
 
 /// A face turns about an axis when its normals pass the axis within this share of its radius (our
@@ -13,6 +14,11 @@ const TURNED_SHARE: f64 = 0.1;
 /// axis, better placed (our own choice: a ring is matched within `copies::COPY_MM`, so its centre
 /// lies within a few of those of the middle; CamCraftLabs#1342).
 const STEADY_MM: f64 = 1.0;
+/// Two rings with their centres within this many mm turn about the same axis (our own choice: far
+/// under the 0.1 mm at which a moved axis gave more rows, and over the rounding of a file).
+const AGREE_MM: f64 = 0.01;
+/// Two surfaces that differ by less than this share are the same (rounding only).
+const SAME_PART: f64 = 1e-6;
 
 /// A point on the axis, the pull, and two directions across it.
 #[derive(Debug)]
@@ -69,6 +75,34 @@ impl Turned {
     }
 }
 
+/// The ring of faces that a face repeats in about the pull, as a place for the axis.
+struct Ring {
+    /// The point about which the middles of the faces turn into one another.
+    centre: V,
+    /// How far (mm) the centre is from the axis the ring was found about.
+    off: f64,
+    /// The most (mm) a middle is from its even turn about the centre.
+    worst: f64,
+}
+
+impl Ring {
+    /// True when this ring places the axis better than `other`, each with the surface that turns
+    /// about its centre: more surface is better, so a small post beside the axis does not count for
+    /// more than the arms, however many sides it has, and one ring that is a little off does not
+    /// count for more than the others together. Of two with the same surface, the one that turns
+    /// better, and then the one nearer to the axis it was found about: the order of the faces in
+    /// the file does not choose.
+    fn before(&self, surface: f64, (other, most): (&Ring, f64)) -> bool {
+        if (surface - most).abs() > SAME_PART * most {
+            return surface > most;
+        }
+        if (self.worst - other.worst).abs() > SAME_MM {
+            return self.worst < other.worst;
+        }
+        self.off < other.off - SAME_MM
+    }
+}
+
 impl Axis {
     /// The axis comes from the part, so it moves and turns with it: the axis of the largest face
     /// that turns about the pull and goes round the middle of the surface, or else that middle.
@@ -118,90 +152,73 @@ impl Axis {
     /// The axis every row of the wall rule serves (CamCraftLabs#1342). The middle of the surface
     /// moves when one arm is low, and the step of another arm then stands on the ramp of this one
     /// turned about it, so `copies::place` reads the copies as differing. The middles of the faces
-    /// that repeat about the axis put it where the repeats are: the least-squares centre of the
-    /// largest ring, when the ring turns about it within `copies::COPY_MM` and the centre lies
-    /// within `STEADY_MM` of the middle. A round face already places the axis, so this leaves it
-    /// alone.
+    /// that repeat about the axis put it where the repeats are: the centre of a ring of them, when
+    /// the ring turns about it within `copies::COPY_MM` and the centre lies within `STEADY_MM` of
+    /// the middle. Of such centres, the one that the most surface turns about is the axis
+    /// (`Ring::before`). A round face already places the axis, so this leaves it alone.
     pub(crate) fn steady(self, brep: &Brep, mesh: &Mesh) -> Axis {
         if self.turned {
             return self;
         }
         let middles = crate::copies::middles(brep, mesh);
         let copies = crate::copies::copies(brep, mesh, &self);
-        let mut rings: Vec<&Vec<usize>> = Vec::new();
-        let mut seen: BTreeSet<BTreeSet<usize>> = BTreeSet::new();
-        for ring in copies.iter().flatten() {
-            let set: BTreeSet<usize> = ring.iter().copied().collect();
-            if seen.insert(set) {
-                rings.push(ring);
+        // The ring of each face that has one, with the surface of that face.
+        let fits = |r: &Ring| r.worst <= COPY_MM && r.off <= STEADY_MM;
+        let rings = copies.iter().zip(&middles).filter_map(|(faces, m)| {
+            let ring = self.ring(&middles, faces.as_ref()?)?;
+            fits(&ring).then_some((ring, m.1))
+        });
+        let rings: Vec<(Ring, f64)> = rings.collect();
+        let mut best: Option<(&Ring, f64)> = None;
+        for (ring, _) in &rings {
+            let with = rings
+                .iter()
+                .filter(|(r, _)| len(sub(r.centre, ring.centre)) <= AGREE_MM);
+            let surface = with.map(|(_, area)| area).sum();
+            if best.is_none_or(|b| ring.before(surface, b)) {
+                best = Some((ring, surface));
             }
         }
-        rings.sort_by(|a, b| b.len().cmp(&a.len()).then(a[0].cmp(&b[0])));
-        for ring in rings {
-            let Some((centre, worst)) = self.ring_centre(&middles, ring) else {
-                continue;
-            };
-            if worst <= crate::copies::COPY_MM && len(sub(centre, self.at)) <= STEADY_MM {
-                return Axis {
-                    at: centre,
-                    pull: self.pull,
-                    across: self.across,
-                    turned: false,
-                };
-            }
+        match best {
+            Some((ring, _)) => Axis {
+                at: ring.centre,
+                ..self
+            },
+            None => self,
         }
-        self
     }
 
-    /// The centre about which the middles of `ring` turn into one another at the even turns of the
-    /// ring, and the most a middle is from its turn there. Middles are seen across the pull, from
-    /// this axis. The least squares of `m_k - R k m_0 = (I - R k) c` over the turns k: the normal
-    /// equations of the pairs are a multiple of the identity, so the centre is the sum of the
-    /// remainders over the sum of the turns.
-    fn ring_centre(&self, middles: &[(V, f64)], ring: &[usize]) -> Option<(V, f64)> {
-        let n = ring.len();
+    /// The centre c and the first middle p about it for which the middles m_k of `faces`, seen
+    /// across the pull, are best (least squares) c + R^k p, with R the even turn of the ring. The
+    /// even turns of p add up to nothing, so c is the mean of the middles and p the mean of the
+    /// middles turned back: every face counts the same, and it does not matter which comes first.
+    fn ring(&self, middles: &[(V, f64)], faces: &[usize]) -> Option<Ring> {
+        let n = faces.len();
         if n < 3 {
             return None;
         }
-        let at = |f: usize| {
+        let (e1, e2) = self.across;
+        let seen = |f: usize| {
             let v = sub(middles[f].0, self.at);
-            (dot(v, self.across.0), dot(v, self.across.1))
+            [dot(v, e1), dot(v, e2)]
         };
-        let (a0, b0) = at(ring[0]);
-        let turn = |k: usize| {
+        let at: Vec<[f64; 2]> = faces.iter().map(|&f| seen(f)).collect();
+        let mean = |i: usize| at.iter().map(|m| m[i]).sum::<f64>() / n as f64;
+        let c = [mean(0), mean(1)];
+        let back = |(k, m): (usize, &[f64; 2])| {
             let (sin, cos) = (TAU * k as f64 / n as f64).sin_cos();
-            let (ak, bk) = at(ring[k]);
-            // The middle m_k turned onto the first one, and the remainder of m_k beside it.
-            [
-                ak - (a0 * cos - b0 * sin),
-                bk - (a0 * sin + b0 * cos),
-                sin,
-                1.0 - cos,
-            ]
+            let (x, y) = (m[0] - c[0], m[1] - c[1]);
+            [x * cos + y * sin, y * cos - x * sin]
         };
-        let (mut sum, mut bx, mut by) = (0.0, 0.0, 0.0);
-        for k in 1..n {
-            let [px, py, sin, u] = turn(k);
-            sum += u * u + sin * sin;
-            bx += u * px - sin * py;
-            by += sin * px + u * py;
-        }
-        if sum <= 1e-12 {
-            return None;
-        }
-        let (cx, cy) = (bx / sum, by / sum);
-        let mut worst = 0.0_f64;
-        for k in 1..n {
-            let [px, py, sin, u] = turn(k);
-            let rx = px - (u * cx + sin * cy);
-            let ry = py - (u * cy - sin * cx);
-            worst = worst.max(rx.hypot(ry));
-        }
-        let centre = add(
-            self.at,
-            add(scale(self.across.0, cx), scale(self.across.1, cy)),
-        );
-        Some((centre, worst))
+        let back: Vec<[f64; 2]> = at.iter().enumerate().map(back).collect();
+        let first = |i: usize| back.iter().map(|m| m[i]).sum::<f64>() / n as f64;
+        let p = [first(0), first(1)];
+        let miss = back.iter().map(|m| (m[0] - p[0]).hypot(m[1] - p[1]));
+        Some(Ring {
+            centre: add(self.at, add(scale(e1, c[0]), scale(e2, c[1]))),
+            off: c[0].hypot(c[1]),
+            worst: miss.fold(0.0, f64::max),
+        })
     }
 
     /// A place about the axis: (distance from the axis, height along it, angle around it).
@@ -229,157 +246,5 @@ impl Axis {
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-    use machinability::geom::Tri;
-
-    /// A face through the points of a quad.
-    fn quad(face: usize, q: [V; 4]) -> [Tri; 2] {
-        let tri = |a: V, b: V, c: V| {
-            let n = cross(sub(b, a), sub(c, a));
-            let area = len(n) / 2.0;
-            Tri {
-                a,
-                b,
-                c,
-                n: unit(n),
-                face,
-                area,
-            }
-        };
-        [tri(q[0], q[1], q[2]), tri(q[0], q[2], q[3])]
-    }
-
-    /// A tube wall about `c` from z 0 to 40, tapered, in 48 flats, as face `face`.
-    fn wall(face: usize, c: [f64; 2], r: f64) -> Vec<Tri> {
-        let at = |k: usize, r: f64, z: f64| {
-            let (s, x) = (k as f64 * std::f64::consts::TAU / 48.0).sin_cos();
-            [c[0] + r * x, c[1] + r * s, z]
-        };
-        let flat = |k| {
-            [
-                at(k, r, 0.0),
-                at(k + 1, r, 0.0),
-                at(k + 1, r + 2.0, 40.0),
-                at(k, r + 2.0, 40.0),
-            ]
-        };
-        (0..48).flat_map(|k| quad(face, flat(k))).collect()
-    }
-
-    fn axis(tris: Vec<Tri>) -> V {
-        let mesh = Mesh {
-            tris,
-            ..Mesh::default()
-        };
-        Axis::of(&mesh, [0.0, 0.0, 1.0]).at
-    }
-
-    #[test]
-    fn a_handle_and_a_small_boss_do_not_move_the_axis_of_a_cup() {
-        let mut tris = wall(0, [5.0, -3.0], 25.0);
-        tris.extend(wall(1, [15.0, 0.0], 3.0));
-        let handle = [
-            [28.0, 0.0, 5.0],
-            [60.0, 0.0, 5.0],
-            [60.0, 0.0, 35.0],
-            [28.0, 0.0, 35.0],
-        ];
-        tris.extend(quad(2, handle));
-        let at = axis(tris);
-        assert!(
-            (at[0] - 5.0).abs() < 1e-6 && (at[1] + 3.0).abs() < 1e-6,
-            "{at:?}"
-        );
-    }
-
-    #[test]
-    fn without_a_turned_face_round_it_the_axis_is_the_middle_of_the_surface() {
-        let plate = [
-            [0.0, 0.0, 0.0],
-            [40.0, 0.0, 0.0],
-            [40.0, 20.0, 0.0],
-            [0.0, 20.0, 0.0],
-        ];
-        let at = axis(quad(0, plate).to_vec());
-        assert!(
-            (at[0] - 20.0).abs() < 1e-9 && (at[1] - 10.0).abs() < 1e-9,
-            "{at:?}"
-        );
-    }
-
-    /// Four arms of 8 mm about Z, evenly spaced, arm `low` with its top 0.15 mm lower: the part
-    /// of CamCraftLabs#1342, at each position of the low arm.
-    fn four_arms(low: usize) -> Brep {
-        use crate::ribbed_plate::{add_moved, prism, turned};
-        let empty = || Brep {
-            volume: 0.0,
-            faces: Vec::new(),
-            edges: Vec::new(),
-        };
-        let mut part = empty();
-        for k in 0..4usize {
-            let t = if k == low { 2.25 } else { 2.4 };
-            let outline = [
-                [0.0, 0.0],
-                [10.0, 0.0],
-                [10.0, t],
-                [2.4, t],
-                [2.0, 2.0],
-                [0.0, 2.0],
-            ];
-            let mut arm = empty();
-            add_moved(
-                &mut arm,
-                &prism(&outline.map(|p| (p, 0.0)), 8.0),
-                [20.0, 0.0, 0.0],
-            );
-            add_moved(
-                &mut part,
-                &turned(&arm, 90.0 * k as f64, 0.0),
-                [0.0, 0.0, 0.0],
-            );
-        }
-        part
-    }
-
-    /// The middle of the surface moves when one arm is low (CamCraftLabs#1342), and the middles of
-    /// the faces that repeat about the axis put the axis back where the repeats are.
-    #[test]
-    fn a_low_arm_does_not_move_the_axis_of_a_part_without_a_round_face() {
-        for low in 0..4usize {
-            let part = four_arms(low);
-            let mesh = Mesh::from_brep(&part);
-            let axis = Axis::of(&mesh, [0.0, 0.0, 1.0]);
-            let off = axis.at[0].hypot(axis.at[1]);
-            assert!(
-                off > 0.05,
-                "arm {low}: the middle is not moved: {:?}",
-                axis.at
-            );
-            let steady = axis.steady(&part, &mesh);
-            let moved = steady.at[0].hypot(steady.at[1]);
-            assert!(moved < 1e-6, "arm {low}: {steady:?}");
-        }
-    }
-
-    /// A part whose faces do not repeat keeps the middle of its surface: there is no ring to place
-    /// the axis better.
-    #[test]
-    fn a_part_without_repeats_keeps_the_middle_of_its_surface() {
-        let plate = crate::ribbed_plate::prism(
-            &[
-                ([0.0, 0.0], 0.0),
-                ([40.0, 0.0], 0.0),
-                ([40.0, 20.0], 0.0),
-                ([0.0, 20.0], 0.0),
-            ],
-            5.0,
-        );
-        let mesh = Mesh::from_brep(&plate);
-        let axis = Axis::of(&mesh, [0.0, 0.0, 1.0]);
-        let middle = axis.at;
-        let steady = axis.steady(&plate, &mesh);
-        assert_eq!(steady.at, middle, "{steady:?} vs the middle {middle:?}");
-    }
-}
+#[path = "axis_tests.rs"]
+mod tests;
