@@ -68,7 +68,7 @@
   "cast_junction.kind.t": {"from": "9a7b19a4", "text": "T 접합"},
   "cast_junction.kind.x": {"from": "b0876b4a", "text": "X 접합"},
   "cast_junction.limit": {"from": "72a8aa26", "text": "{max} mm 이하 ({ratio} x 벽)"},
-  "cast_junction.lug": {"from": "77b9ea2b", "text": "벽과 두께가 비슷한 러그나 리브는 벽의 반대쪽에 움푹한 자국을 남길 수 있습니다. 그 원인은 게이트 방안이 아니라 부품에 있습니다: 한 주조 기술자의 시험에서는 더 큰 압탕이 거의 도움이 되지 않았습니다 (olfoundryman의 영상)."},
+  "cast_junction.lug": {"from": "3d6dcd6d", "text": "벽과 두께가 비슷한 러그나 리브는 벽의 반대쪽에 움푹한 자국을 남길 수 있습니다. 그 원인은 게이트 방안이 아니라 부품에 있습니다: 한 주조 기술자가 금형으로 주조한 판에서는 이를 위해 만든 게이트와 압탕으로도 거의 해결되지 않았습니다 (olfoundryman의 영상)."},
   "cast_junction.measure": {"from": "024f9423", "text": "원 {d} mm ({ratio} x 벽 {wall} mm)"},
   "cast_junction.place": {"from": "09e883a3", "text": "면 {faces}의 안쪽 코너, {at} 근처"},
   "cast_junction.what": {"from": "ee6d2284", "text": "{kind}에 {d} mm의 원이 들어감, 거기서 만나는 가장 두꺼운 벽 ({wall} mm)의 {ratio} x"},

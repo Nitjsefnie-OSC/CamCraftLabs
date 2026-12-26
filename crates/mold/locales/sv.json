@@ -68,7 +68,7 @@
   "cast_junction.kind.t": {"from": "9a7b19a4", "text": "en T-korsning"},
   "cast_junction.kind.x": {"from": "b0876b4a", "text": "en X-korsning"},
   "cast_junction.limit": {"from": "72a8aa26", "text": "högst {max} mm ({ratio} x väggen)"},
-  "cast_junction.lug": {"from": "77b9ea2b", "text": "Ett öra eller en ribba som är ungefär lika tjock som sin vägg kan lämna en grop på andra sidan av väggen. Det beror på detaljen, inte på ingjutssystemet: i en gjutares försök hjälpte större matare knappt (video av olfoundryman)."},
+  "cast_junction.lug": {"from": "3d6dcd6d", "text": "Ett öra eller en ribba som är ungefär lika tjock som sin vägg kan lämna en grop på andra sidan av väggen. Det beror på detaljen, inte på ingjutssystemet: för en gjutares platta, gjuten i en metallform, löste ingjut och matare som gjorts för den knappt problemet (video av olfoundryman)."},
   "cast_junction.measure": {"from": "024f9423", "text": "cirkel {d} mm ({ratio} x vägg {wall} mm)"},
   "cast_junction.place": {"from": "09e883a3", "text": "innerhörn vid ytorna {faces} nära {at}"},
   "cast_junction.what": {"from": "ee6d2284", "text": "{kind} rymmer en cirkel på {d} mm, {ratio} x den tjockaste väggen som möts där ({wall} mm)"},

@@ -68,7 +68,7 @@
   "cast_junction.kind.t": {"from": "9a7b19a4", "text": "une jonction en T"},
   "cast_junction.kind.x": {"from": "b0876b4a", "text": "une jonction en X"},
   "cast_junction.limit": {"from": "72a8aa26", "text": "au plus {max} mm ({ratio} x la paroi)"},
-  "cast_junction.lug": {"from": "77b9ea2b", "text": "Une patte ou une nervure à peu près aussi épaisse que sa paroi peut laisser un creux de l'autre côté de la paroi. Cela vient de la pièce, pas du système de coulée : dans l'essai d'un fondeur, des masselottes plus grosses n'ont presque pas aidé (vidéo d'olfoundryman)."},
+  "cast_junction.lug": {"from": "3d6dcd6d", "text": "Une patte ou une nervure à peu près aussi épaisse que sa paroi peut laisser un creux de l'autre côté de la paroi. Cela vient de la pièce, pas du système de coulée : sur la plaque d'un fondeur, coulée dans un moule métallique, des attaques et des masselottes conçues pour cela n'ont guère résolu le problème (vidéo d'olfoundryman)."},
   "cast_junction.measure": {"from": "024f9423", "text": "cercle {d} mm ({ratio} x paroi {wall} mm)"},
   "cast_junction.place": {"from": "09e883a3", "text": "angles intérieurs aux faces {faces} près de {at}"},
   "cast_junction.what": {"from": "ee6d2284", "text": "{kind} contient un cercle de {d} mm, {ratio} x la paroi la plus épaisse qui s'y rejoint ({wall} mm)"},

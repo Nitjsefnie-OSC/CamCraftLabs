@@ -162,10 +162,63 @@ fn a_thick_block_behind_a_thin_web_names_the_narrow_place() {
     for f in &f {
         let why = &f.why.text;
         assert!(why.contains("freezes first and cuts"), "{why}");
-        let mm = why.split("narrows to about ").nth(1).expect("a thickness");
-        let mm: f64 = mm.split(' ').next().unwrap().parse().expect("a number");
-        assert!((mm - 6.0).abs() <= 1.5, "the web is 6 mm: {why}");
+        let mm = neck(f).expect("a thickness");
+        assert!((mm - 6.0).abs() <= 0.1, "the web is 6 mm: {why}");
     }
+}
+
+/// A plate on a web of the same thickness, with a square block along the foot of the web.
+fn plate_on_web(size: P, web: f64, block: f64) -> Brep {
+    let [x, y, z] = size;
+    let top = z - web;
+    let (w0, w1) = ((x - web) / 2.0, (x + web) / 2.0);
+    let (b0, b1) = ((x - block) / 2.0, (x + block) / 2.0);
+    cut_box(
+        size,
+        &[
+            ([0.0, 0.0, 0.0], [b0, y, top]),
+            ([b1, 0.0, 0.0], [x, y, top]),
+            ([b0, 0.0, block], [w0, y, top]),
+            ([w1, 0.0, block], [b1, y, top]),
+        ],
+    )
+}
+
+/// The narrowest place that the finding names, in mm.
+fn neck(f: &Finding) -> Option<f64> {
+    let mm = f.why.text.split("narrows to about ").nth(1)?;
+    Some(mm.split(' ').next()?.parse().expect("a number"))
+}
+
+#[test]
+fn a_thin_web_is_measured_right_or_not_spoken_of() {
+    let (mut with_finding, mut measured) = (0, 0);
+    // The parts of the reviews, and small ones whose web the voxels do resolve.
+    for (size, web, block) in [
+        ([200.0, 120.0, 120.0], 3.0, 7.5),
+        ([300.0, 200.0, 150.0], 5.0, 12.0),
+        ([400.0, 160.0, 240.0], 4.0, 12.0),
+        ([400.0, 160.0, 240.0], 5.0, 15.0),
+        ([300.0, 120.0, 180.0], 4.0, 15.0),
+        ([500.0, 300.0, 200.0], 4.0, 16.0),
+        ([600.0, 400.0, 34.0], 4.0, 12.0),
+        ([100.0, 40.0, 60.0], 5.0, 15.0),
+        ([100.0, 60.0, 60.0], 8.0, 20.0),
+        ([150.0, 80.0, 80.0], 8.0, 24.0),
+    ] {
+        let found = unfed(&plate_on_web(size, web, block));
+        with_finding += usize::from(!found.is_empty());
+        for f in &found {
+            let why = &f.why.text;
+            assert!(!why.contains("never gets thinner"), "{size:?}: {why}");
+            if let Some(mm) = neck(f) {
+                measured += 1;
+                assert!((mm - web).abs() <= 0.1, "{size:?}, web {web}: {why}");
+            }
+        }
+    }
+    assert!(with_finding >= 8, "{with_finding} parts have a finding");
+    assert!(measured > 0, "no part gave a narrowest place");
 }
 
 #[test]
@@ -199,7 +252,8 @@ fn a_lug_on_a_wall_is_told_of_the_dimple_and_a_thin_rib_is_not() {
     assert_eq!(f.len(), 1);
     let why = &f[0].why.text;
     // One founder's practice: the text says so, with the place in the video.
-    assert!(why.contains("one founder's trial"), "{why}");
+    assert!(why.contains("one founder's plate"), "{why}");
+    assert!(why.contains("metal mold"), "{why}");
     let sources = f[0].why.source.document.as_deref().unwrap_or("");
     assert!(
         sources.contains("https://youtu.be/KUJDB1jnomg?t=437"),

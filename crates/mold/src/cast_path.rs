@@ -1,14 +1,25 @@
 //! The way of the feed (CamCraftLabs#1406): from a thick place with no feeder on it to the places
 //! where a feeder can stand, the way through the metal whose narrowest place is the widest. When
-//! that place is narrower than the thick one, it freezes first and cuts the feed off.
+//! that place is narrower than the thick one, it freezes first and cuts the feed off. The voxels
+//! only find the way; its thickness is measured on the mesh, because a wall of one voxel reads
+//! as two there, and one of three as four.
 //! Provenance: our own geometry (a widest-path search on the voxels of `voxels`); that a casting
 //! has to freeze towards its feeder is in Wikipedia, Riser (casting), Theory
 //! (https://en.wikipedia.org/wiki/Riser_(casting)).
 
 use crate::cast::Feeder;
+use crate::topo::closest_on_triangle;
 use crate::voxels::{Grid, Item, offsets};
-use machinability::geom::{V, scale, sub};
+use machinability::geom::{Mesh, V, len, scale, sub};
 use std::collections::BinaryHeap;
+
+/// The least reading of the narrowest place, in voxels, for a way that is told: it stands for
+/// three voxels across. In a thinner wall the voxels cannot tell one way from another.
+const LEAST: f64 = 4.0;
+/// The way is said to narrow when its narrowest place is under this share of the thick section,
+/// and never to get thinner from `SAME` on (our own choice). Between the two nothing is said.
+const NARROW: f64 = 0.8;
+const SAME: f64 = 0.95;
 
 /// The best way from a thick place to a feeder.
 #[derive(Debug, Clone, PartialEq)]
@@ -29,44 +40,124 @@ fn voxel(g: &Grid, p: V) -> Option<usize> {
     })
 }
 
-/// The best way from `heart`, a point in the middle of a thick place, to one of `feeders`. None
-/// when no way is found, or when the voxels are too coarse to measure its narrowest place.
-pub fn way(g: &Grid, heart: V, feeders: &[Feeder], pull: V) -> Option<Way> {
-    let start = voxel(g, heart)?;
+/// The thickness of the metal at `p`, a point inside: straight across from the nearest surface.
+fn across(mesh: &Mesh, p: V) -> Option<f64> {
+    let (i, near) = mesh.nearest(p, f64::INFINITY, None, |t, _| {
+        len(sub(p, closest_on_triangle(p, t.a, t.b, t.c)))
+    })?;
+    let t = mesh.tris.get(i)?;
+    let inward = if near > 1e-6 {
+        scale(sub(p, closest_on_triangle(p, t.a, t.b, t.c)), 1.0 / near)
+    } else {
+        scale(t.n, -1.0)
+    };
+    mesh.hit(p, inward).map(|(far, _)| near + far)
+}
+
+/// True when the surface lies between `a` and `b`, such as a slit thinner than the voxels.
+fn parted(mesh: &Mesh, a: V, b: V) -> bool {
+    let d = sub(b, a);
+    let l = len(d);
+    l > 0.0 && mesh.hit(a, scale(d, 1.0 / l)).is_some_and(|(t, _)| t < l)
+}
+
+/// For each voxel, the reading at the narrowest place of the widest way to it from `start`.
+fn widest(g: &Grid, start: usize) -> Vec<f64> {
     let offs = offsets();
-    // For each voxel: the thickness of the narrowest place on the best way to it, and that place.
-    let mut best: Vec<(f64, usize)> = vec![(0.0, start); g.len()];
-    best[start] = (g.thickness(start), start);
-    let mut heap = BinaryHeap::from([Item(-best[start].0, start)]);
+    let mut best = vec![0.0; g.len()];
+    best[start] = g.thickness(start);
+    let mut heap = BinaryHeap::from([Item(-best[start], start)]);
     while let Some(Item(wide, id)) = heap.pop() {
-        let (here, neck) = best[id];
-        if -wide < here {
+        if -wide < best[id] {
             continue;
         }
         for (j, _) in g.neighbours(id, &offs) {
-            let t = g.thickness(j);
-            let next = if t < here { (t, j) } else { (here, neck) };
-            if next.0 > best[j].0 {
+            let next = best[id].min(g.thickness(j));
+            if next > best[j] {
                 best[j] = next;
-                heap.push(Item(-next.0, j));
+                heap.push(Item(-next, j));
             }
         }
     }
-    let (feeder, (thick, at)) = feeders
+    best
+}
+
+/// The voxels from `end` back to `start` on the way that reads at least `least` everywhere and
+/// keeps to the thickest metal: many ways are as wide as the widest, and one that strays beside
+/// it would name a thin place that the feed need not pass.
+fn through(g: &Grid, start: usize, end: usize, least: f64) -> Option<Vec<usize>> {
+    let offs = offsets();
+    let mut cost = vec![(f64::INFINITY, start); g.len()];
+    cost[start].0 = 0.0;
+    let mut heap = BinaryHeap::from([Item(0.0, start)]);
+    while let Some(Item(c, id)) = heap.pop() {
+        if id == end {
+            break;
+        }
+        if c > cost[id].0 {
+            continue;
+        }
+        for (j, step) in g.neighbours(id, &offs) {
+            let t = g.thickness(j);
+            let next = c + step / (t * t);
+            if t >= least && next < cost[j].0 {
+                cost[j] = (next, id);
+                heap.push(Item(next, j));
+            }
+        }
+    }
+    let mut out = vec![end];
+    let mut id = end;
+    while id != start {
+        if cost[id].0.is_infinite() {
+            return None;
+        }
+        id = cost[id].1;
+        out.push(id);
+    }
+    Some(out)
+}
+
+/// The best way from `heart`, a point in the middle of a thick place of `section` mm, to one of
+/// `feeders`. None when no way is found, when the voxels are too coarse to find it, or when it is
+/// only a little thinner than the thick place.
+pub fn way(
+    (g, mesh): (&Grid, &Mesh),
+    (heart, section): (V, f64),
+    feeders: &[Feeder],
+    pull: V,
+) -> Option<Way> {
+    let start = voxel(g, heart)?;
+    let best = widest(g, start);
+    let (feeder, end) = feeders
         .iter()
         .filter_map(|f| {
             // The middle of the section that the feeder stands on.
             let inside = sub(f.at, scale(pull, f.section / 2.0));
-            Some((f.at, best[voxel(g, inside)?]))
+            Some((f.at, voxel(g, inside)?))
         })
-        .max_by(|a, b| a.1.0.total_cmp(&b.1.0))?;
-    // Two voxels across a wall are the least that measure it, to about one voxel.
-    if thick < 2.0 * g.h {
+        .max_by(|a, b| best[a.1].total_cmp(&best[b.1]))?;
+    if best[end] < LEAST * g.h - 1e-9 {
         return None;
     }
-    let narrow = thick + g.h < g.thickness(start);
-    Some(Way {
-        feeder,
-        neck: narrow.then(|| (g.centre(at), thick)),
-    })
+    let on_way = through(g, start, end, best[end])?;
+    let mut neck = (g.centre(end), across(mesh, g.centre(end))?);
+    for pair in on_way.windows(2) {
+        let (p, q) = (g.centre(pair[0]), g.centre(pair[1]));
+        if parted(mesh, p, q) {
+            return None;
+        }
+        let thick = across(mesh, q)?;
+        if thick < neck.1 - 1e-6 {
+            neck = (q, thick);
+        }
+    }
+    let neck = if neck.1 < NARROW * section {
+        Some(neck)
+    } else if neck.1 >= SAME * section {
+        None
+    } else {
+        return None;
+    };
+    Some(Way { feeder, neck })
 }

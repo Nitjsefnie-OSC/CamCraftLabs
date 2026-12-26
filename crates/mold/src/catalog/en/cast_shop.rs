@@ -17,7 +17,7 @@ pub const ENTRIES: Entries = &[
     ("cast_core.what", "the hollow inside needs a sand core of about {cm3} cm3; the metal lifts it with about {lift} g, and {held}"),
     ("cast_core.why", "The metal weighs about {metal} g/cm3 and rammed sand about {sand} g/cm3."),
     // Added to the reason of a T junction: a lug or a rib that stands on a wall.
-    ("cast_junction.lug", "A lug or rib about as thick as its wall can leave a dimple on the other side of the wall. That comes from the part, not from the gating: in one founder's trial bigger feeders hardly helped (video by olfoundryman)."),
+    ("cast_junction.lug", "A lug or rib about as thick as its wall can leave a dimple on the other side of the wall. That comes from the part, not from the gating: on one founder's plate, cast in a metal mold, gates and feeders made for it hardly solved it (video by olfoundryman)."),
     // The way of the liquid metal from a feeder to a thick section. {feeder} and {at} are points.
     ("cast_path.narrow", "From the best place for a feeder, near {feeder}, the way through the metal narrows to about {thick} mm near {at}. That place freezes first and cuts the thick section off, so make the way thicker up to the feeder."),
     ("cast_path.open", "From the place for a feeder near {feeder} the metal never gets thinner on the way, so a feeder there can help if it is near enough."),

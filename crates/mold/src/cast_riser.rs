@@ -55,7 +55,7 @@ pub fn check(
         };
         let grid = Grid::build(mesh, Grid::size_for(mesh, nominal / PER_WALL));
         for h in &without {
-            let way = heart(field, &h.faces).and_then(|p| way(&grid, p, places, pull));
+            let way = heart(field, &h.faces).and_then(|p| way((&grid, mesh), p, places, pull));
             hits.push(unfed_hit(rules, h, way));
         }
     }
@@ -66,14 +66,14 @@ pub fn check(
     }
 }
 
-/// The middle of the thickest section behind `faces`.
-fn heart(field: &Field, faces: &[usize]) -> Option<V> {
+/// The middle of the thickest section behind `faces`, and that section.
+fn heart(field: &Field, faces: &[usize]) -> Option<(V, f64)> {
     let of = |i: &usize| faces.contains(&field.samples[*i].face);
     let i = (0..field.samples.len())
         .filter(of)
         .max_by(|a, b| field.section(*a).total_cmp(&field.section(*b)))?;
-    let s = &field.samples[i];
-    Some(sub(s.p, scale(s.n, field.section(i) / 2.0)))
+    let (s, section) = (&field.samples[i], field.section(i));
+    Some((sub(s.p, scale(s.n, section / 2.0)), section))
 }
 
 /// The heaviest place of the part that an open feeder can stand on.

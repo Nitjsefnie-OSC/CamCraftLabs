@@ -68,7 +68,7 @@
   "cast_junction.kind.t": {"from": "9a7b19a4", "text": "T 字接合"},
   "cast_junction.kind.x": {"from": "b0876b4a", "text": "X 字接合"},
   "cast_junction.limit": {"from": "72a8aa26", "text": "{max} mm 以下（肉厚の {ratio} x）"},
-  "cast_junction.lug": {"from": "77b9ea2b", "text": "壁とほぼ同じ厚さの耳やリブは、壁の反対側にくぼみを残すことがあります。原因は湯口系ではなく部品にあります。ある鋳造家の試みでは、押湯を大きくしてもほとんど効果がありませんでした（olfoundryman の動画）。"},
+  "cast_junction.lug": {"from": "3d6dcd6d", "text": "壁とほぼ同じ厚さの耳やリブは、壁の反対側にくぼみを残すことがあります。原因は湯口系ではなく部品にあります。ある鋳造家が金型で鋳造した板では、そのために設計したゲートと押湯でもほとんど解決しませんでした（olfoundryman の動画）。"},
   "cast_junction.measure": {"from": "024f9423", "text": "円 {d} mm（肉厚 {wall} mm の {ratio} x）"},
   "cast_junction.place": {"from": "09e883a3", "text": "{at} 付近の面 {faces} の内角"},
   "cast_junction.what": {"from": "ee6d2284", "text": "{kind}に {d} mm の円が入ります。これは、そこで交わる最も厚い壁（{wall} mm）の {ratio} x です"},

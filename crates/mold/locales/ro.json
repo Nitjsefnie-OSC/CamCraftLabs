@@ -68,7 +68,7 @@
   "cast_junction.kind.t": {"from": "9a7b19a4", "text": "o îmbinare în T"},
   "cast_junction.kind.x": {"from": "b0876b4a", "text": "o îmbinare în X"},
   "cast_junction.limit": {"from": "72a8aa26", "text": "cel mult {max} mm ({ratio} x peretele)"},
-  "cast_junction.lug": {"from": "77b9ea2b", "text": "O ureche sau o nervură cam la fel de groasă ca peretele ei poate lăsa o adâncitură pe cealaltă parte a peretelui. Aceasta vine de la piesă, nu de la rețeaua de turnare: în încercarea unui turnător, maselotele mai mari aproape că nu au ajutat (video de olfoundryman)."},
+  "cast_junction.lug": {"from": "3d6dcd6d", "text": "O ureche sau o nervură cam la fel de groasă ca peretele ei poate lăsa o adâncitură pe cealaltă parte a peretelui. Aceasta vine de la piesă, nu de la rețeaua de turnare: la placa unui turnător, turnată într-o formă metalică, atacurile și maselotele făcute anume aproape că nu au rezolvat problema (video de olfoundryman)."},
   "cast_junction.measure": {"from": "024f9423", "text": "cerc {d} mm ({ratio} x perete {wall} mm)"},
   "cast_junction.place": {"from": "09e883a3", "text": "colțurile interioare de la fețele {faces} lângă {at}"},
   "cast_junction.what": {"from": "ee6d2284", "text": "{kind} cuprinde un cerc de {d} mm, {ratio} x cel mai gros perete care se întâlnește acolo ({wall} mm)"},

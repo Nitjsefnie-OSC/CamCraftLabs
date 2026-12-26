@@ -68,7 +68,7 @@
   "cast_junction.kind.t": {"from": "9a7b19a4", "text": "ein T-Knoten"},
   "cast_junction.kind.x": {"from": "b0876b4a", "text": "ein X-Knoten"},
   "cast_junction.limit": {"from": "72a8aa26", "text": "höchstens {max} mm ({ratio} x die Wand)"},
-  "cast_junction.lug": {"from": "77b9ea2b", "text": "Eine Lasche oder Rippe, die etwa so dick ist wie ihre Wand, kann auf der anderen Seite der Wand eine Delle hinterlassen. Das kommt vom Bauteil, nicht vom Anschnittsystem: Im Versuch eines Gießers halfen größere Speiser kaum (Video von olfoundryman)."},
+  "cast_junction.lug": {"from": "3d6dcd6d", "text": "Eine Lasche oder Rippe, die etwa so dick ist wie ihre Wand, kann auf der anderen Seite der Wand eine Delle hinterlassen. Das kommt vom Bauteil, nicht vom Anschnittsystem: Bei der Platte eines Gießers, in einer Dauerform gegossen, lösten eigens dafür ausgelegte Anschnitte und Speiser das Problem kaum (Video von olfoundryman)."},
   "cast_junction.measure": {"from": "024f9423", "text": "Kreis {d} mm ({ratio} x Wand {wall} mm)"},
   "cast_junction.place": {"from": "09e883a3", "text": "Innenecken an den Flächen {faces} bei {at}"},
   "cast_junction.what": {"from": "ee6d2284", "text": "{kind} fasst einen Kreis von {d} mm, {ratio} x die dickste Wand, die dort zusammenläuft ({wall} mm)"},

@@ -68,7 +68,7 @@
   "cast_junction.kind.t": {"from": "9a7b19a4", "text": "una unión en T"},
   "cast_junction.kind.x": {"from": "b0876b4a", "text": "una unión en X"},
   "cast_junction.limit": {"from": "72a8aa26", "text": "como máximo {max} mm ({ratio} x la pared)"},
-  "cast_junction.lug": {"from": "77b9ea2b", "text": "Una oreja o un nervio de un espesor parecido al de su pared puede dejar un hundimiento en el otro lado de la pared. Eso se debe a la pieza, no al sistema de colada: en la prueba de un fundidor, unas mazarotas más grandes apenas ayudaron (vídeo de olfoundryman)."},
+  "cast_junction.lug": {"from": "3d6dcd6d", "text": "Una oreja o un nervio de un espesor parecido al de su pared puede dejar un hundimiento en el otro lado de la pared. Eso se debe a la pieza, no al sistema de colada: en la placa de un fundidor, colada en un molde metálico, las entradas y mazarotas diseñadas para ello apenas lo resolvieron (vídeo de olfoundryman)."},
   "cast_junction.measure": {"from": "024f9423", "text": "círculo {d} mm ({ratio} x pared {wall} mm)"},
   "cast_junction.place": {"from": "09e883a3", "text": "esquinas interiores en las caras {faces} cerca de {at}"},
   "cast_junction.what": {"from": "ee6d2284", "text": "{kind} contiene un círculo de {d} mm, {ratio} x la pared más gruesa que se une ahí ({wall} mm)"},

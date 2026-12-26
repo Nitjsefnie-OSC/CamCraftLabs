@@ -68,7 +68,7 @@
   "cast_junction.kind.t": {"from": "9a7b19a4", "text": "T 形交接处"},
   "cast_junction.kind.x": {"from": "b0876b4a", "text": "X 形交接处"},
   "cast_junction.limit": {"from": "72a8aa26", "text": "不超过 {max} mm（{ratio} x 壁厚）"},
-  "cast_junction.lug": {"from": "77b9ea2b", "text": "与所在壁厚度相近的凸耳或筋，可能在壁的另一侧留下凹陷。原因在于零件，而不在于浇注系统：在一位铸造师的试验中，加大冒口几乎没有帮助（olfoundryman 的视频）。"},
+  "cast_junction.lug": {"from": "3d6dcd6d", "text": "与所在壁厚度相近的凸耳或筋，可能在壁的另一侧留下凹陷。原因在于零件，而不在于浇注系统：一位铸造师用金属模具浇注的平板，专门为此设计的浇口和冒口也几乎没有解决问题（olfoundryman 的视频）。"},
   "cast_junction.measure": {"from": "024f9423", "text": "圆 {d} mm（{ratio} x 壁厚 {wall} mm）"},
   "cast_junction.place": {"from": "09e883a3", "text": "面 {faces} 处的内角，位于 {at} 附近"},
   "cast_junction.what": {"from": "ee6d2284", "text": "{kind}可容纳一个 {d} mm 的圆，是在此交汇的最厚壁（{wall} mm）的 {ratio} x"},

@@ -68,7 +68,7 @@
   "cast_junction.kind.t": {"from": "9a7b19a4", "text": "een T-aansluiting"},
   "cast_junction.kind.x": {"from": "b0876b4a", "text": "een X-aansluiting"},
   "cast_junction.limit": {"from": "72a8aa26", "text": "ten hoogste {max} mm ({ratio} x de wand)"},
-  "cast_junction.lug": {"from": "77b9ea2b", "text": "Een oor of rib die ongeveer even dik is als zijn wand kan aan de andere kant van de wand een deuk achterlaten. Dat komt door het werkstuk, niet door het gietsysteem: in de proef van één gieter hielpen grotere voeders nauwelijks (video van olfoundryman)."},
+  "cast_junction.lug": {"from": "3d6dcd6d", "text": "Een oor of rib die ongeveer even dik is als zijn wand kan aan de andere kant van de wand een deuk achterlaten. Dat komt door het werkstuk, niet door het gietsysteem: bij de plaat van één gieter, gegoten in een metalen vorm, losten speciaal daarvoor gemaakte aansnijdingen en voeders het nauwelijks op (video van olfoundryman)."},
   "cast_junction.measure": {"from": "024f9423", "text": "cirkel {d} mm ({ratio} x wand {wall} mm)"},
   "cast_junction.place": {"from": "09e883a3", "text": "binnenhoeken bij vlakken {faces} bij {at}"},
   "cast_junction.what": {"from": "ee6d2284", "text": "{kind} waarin een cirkel van {d} mm past, {ratio} x de dikste wand die daar samenkomt ({wall} mm)"},
