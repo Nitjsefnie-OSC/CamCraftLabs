@@ -55,18 +55,18 @@ En ugyldig oppskrift avvises med en melding som navngir verktøyet. Tykkelse, sk
 
 | Fane | Innstilling | Standard |
 |---|---|---|
-| Geometri | Snittbredde | Brenner: brennerens diameter |
-| Geometri | Korrigering | I datamaskinen (bane med forskyvning); eller i styringen (G41/G42) |
-| Geometri | Retning | Ytterkontur CW, hull CCW; eller omvendt: ytterkontur CCW, hull CW |
-| Høyder | Sikkerhetshøyde (brenner av) | 25 over toppen av emnet |
-| Høyder | Toppen av platen / Bunnen av platen | toppen av modellen / bunnen av modellen |
-| Høyder | Gjennomslagshøyde / Snitthøyde | Styringen (tomt felt) |
-| Passeringer | Lite hull under | 32 |
-| Passeringer | Matehastighet for små hull | 65 % |
-| Passeringer | Overbrenning | 0 |
-| Passeringer | Hold med holdetapper | av |
-| Innkjøring / utkjøring | Innkjøringslengde / Utkjøringslengde | 5 / 3 |
-| Matehastigheter | Matehastighet for snitt / Gjennomslagsforsinkelse | AutoFS (tomt: styringens materialtabell) |
+| Geometry (geometri) | Snittbredde | Brenner: brennerens diameter |
+| Geometry (geometri) | Korrigering | I datamaskinen (bane med forskyvning); eller i styringen (G41/G42) |
+| Geometry (geometri) | Retning | Ytterkontur CW, hull CCW; eller omvendt: ytterkontur CCW, hull CW |
+| Heights (høyder) | Sikkerhetshøyde (brenner av) | 25 over toppen av emnet |
+| Heights (høyder) | Toppen av platen / Bunnen av platen | toppen av modellen / bunnen av modellen |
+| Heights (høyder) | Gjennomslagshøyde / Snitthøyde | Styringen (tomt felt) |
+| Passes (passeringer) | Lite hull under | 32 |
+| Passes (passeringer) | Matehastighet for små hull | 65 % |
+| Passes (passeringer) | Overbrenning | 0 |
+| Passes (passeringer) | Hold med holdetapper | av |
+| Lead in / Lead out (innkjøring / utkjøring) | Innkjøringslengde / Utkjøringslengde | 5 / 3 |
+| Feeds (matehastigheter) | Matehastighet for snitt / Gjennomslagsforsinkelse | AutoFS (tomt: styringens materialtabell) |
 
 **Skjærespalte.** Banen er brennerens senter: hver bevegelse med tent brenner ligger en halv skjærespalte ut fra delen på avfallssiden. **In control** postprosesserer delens ytterkontur med G41/G42 og lar styringen utføre forskyvningen; det krever rette inn- og utkjøringer som er minst like lange som skjærespaltens radius.
 

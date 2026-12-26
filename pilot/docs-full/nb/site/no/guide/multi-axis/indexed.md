@@ -44,7 +44,7 @@ Når en andre oppspenning overtar emnet fra modellen og dreier det med en delinn
 ## Hva som kontrolleres
 
 - Maskinkontrollen ved posting: en tilting på en maskin som ikke oppgir noen tiltende roteringsakse, en vinkel utenfor vandringen til en roteringsakse, og en stilling som maskinens eneste roteringsakse ikke kan nå, blir hver navngitt og blokkerer posten.
-- Verktøykorrigering i styringen følger ikke med på en tiltet 2D-kontur: velg **In computer**.
+- Verktøykorrigering i styringen følger ikke med på en tiltet 2D Contour (kontur): velg **In computer**.
 - Verktøyskaft og holder mot delen og fiksturene langs tiltede bevegelser.
 - Indekseringssvingen: se [Kontroller](@/guide/multi-axis/checks.md).
 
@@ -61,7 +61,7 @@ For en oppspenning til maskinering må du sette sikkerhetshøyden over emnet og 
 På en maskin med et A-bord (for eksempel filen for Tormach microARC 4).
 
 1. Spenn fast blokken på roteringsaksen, og plasser nullpunktsforflytningen på senterlinjen til aksen.
-2. Op 1: 2D-lomme eller planfresing på toppen, uten tilting (A0).
+2. Op 1: 2D Pocket (lomme) eller Face (planfresing) på toppen, uten tilting (A0).
 3. Op 2: kopier den, kryss av for **Tilted plane (3+2)**, A = 90, B = 0, og sett Plane origin (planets origo) til punktet på den flaten.
 4. Op 3: det samme med A = -90.
 5. Kjør hver operasjon, og deretter Post.

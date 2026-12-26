@@ -18,7 +18,7 @@ Muototyöstö ei tunne aihion ääriviivaa. Se olettaa, että kappaleen ulkopuol
 
 Näin käy lähes pystysuorassa viisteessä tai pienessä hellityksessä: tällöin jokainen syvyyskaista kasvaa alle 0.05 mm. Mitattu tapaus: pyöreä viiste, joka kasvaa 0.02 mm jokaista syvyyden mm:ä kohti, jättää 2 mm lastuamissyvyydellä 0.04 mm leveitä kaistaleita. Viimeinen kaista lastuaa oman kaistaleensa 20 mm korkeudelta, Top Z -tasosta Bottom Z -tasoon.
 
-Tällaisen lastuamisen säteittäinen työkalun kosketus on alle 0.05 mm, kuten kevyessä viimeistelylastussa, mutta se ulottuu koko lastuamisessa mukana olevalle kierukkauran pituudelle. Jos työkalusi tai materiaalisi ei kestä sitä, käytä pienempää lastuamissyvyyttä tai lastua viiste omalla työvaiheellaan.
+Tällaisen lastuamisen säteittäinen työkalun kosketus on alle 0.05 mm, kuten kevyellä viimeistelyn työstökerralla, mutta se ulottuu koko lastuamisessa mukana olevalle kierukkauran pituudelle. Jos työkalusi tai materiaalisi ei kestä sitä, käytä pienempää lastuamissyvyyttä tai lastua viiste omalla työvaiheellaan.
 
 ## Muototyöstön antamat huomautukset
 

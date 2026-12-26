@@ -22,10 +22,10 @@ weight = 2
 
 ## Mitä CamCraft tekee
 
-Työkaluun tallennetaan sen halkaisija, kierukkauran pituus, varren halkaisija ja pituus, pitimen halkaisija ja pituus, lastu-urien määrä, särmän materiaali sekä se, lastuaako se keskelle asti. Pidin voi olla myös mallinnettu kappale, hilaverkko tai piirretty profiili, jolloin tarkistukset lukevat tämän muodon pelkän lieriön sijaan.
+Työkaluun tallennetaan sen halkaisija, kierukkauran pituus, varren halkaisija ja pituus, pitimen halkaisija ja pituus, lastu-urien määrä, särmän materiaali sekä se, lastuaako se keskelle asti. Pidin voi olla myös mallinnettu runko, hilaverkko tai piirretty profiili, jolloin tarkistukset lukevat tämän rungon pelkän lieriön sijaan.
 
 - **Porauksen ulottuma tarkistetaan radan luonnin yhteydessä.** Pora ei saa mennä materiaaliin syvemmälle kuin sen käytettävissä oleva lastu-ura, ja sen pitimen on pysyttävä irti aihiosta jokaisen liikkeen koko matkalla. Kumpikin tarkistus hylkää radan ja mainitsee hylkäysviestissä kohteen nimen, ennen kuin rata voi päätyä postprosessorille.
-- **Jyrsinnän ulottumahuomautukset** osoittavat taskun, Adaptive-, Offset- tai 2D-ääriviivatyövaiheen, joka lastuaa syvemmälle kuin työkalun kierukkauran pituus. Huomautus ei yksinään estä postprosessorin ajoa; sen ratkaisevat työkalun varren ja pitimen törmäystarkistukset.
+- **Jyrsinnän ulottumahuomautukset** osoittavat taskun, Adaptive-, Offset- tai 2D Contour -työvaiheen, joka lastuaa syvemmälle kuin työkalun kierukkauran pituus. Huomautus ei yksinään estä postprosessorin ajoa; sen ratkaisevat työkalun varren ja pitimen törmäystarkistukset.
 - **Törmäykset tarkistetaan simuloidusta ohjelmasta.** Simulointi merkitsee liikkeet, joissa työkalun varsi tai pidin kulkee materiaalin läpi, joissa liike vie työkalun kappaleen kiinnitysvälineen läpi ja joissa pikaliike kulkee aihion läpi. Merkityt liikkeet korostetaan näkymässä, eikä merkittyä ohjelmaa ajeta postprosessorin läpi. Liike luetaan sen jokaisen pisteen korkeudella, kaaret ja kierukkaliikkeet mukaan lukien: kierukkamainen vetäytyminen tai kierrejyrsin, joka nousee reiän pohjalta, nimetään siinä kohdassa, jossa sen varsi tai pidin ohittaa seinän seinän yläreunan alapuolella, mutta kaarta, joka laskeutuu seinän ohi vasta päästyään siitä vapaaksi, ei nimetä.
 - **Koneen työkalurajat** (makasiinin hyväksymä työkalun pituus ja halkaisija) tarkistetaan asennettua konetta vasten, kun kone ilmoittaa ne.
 

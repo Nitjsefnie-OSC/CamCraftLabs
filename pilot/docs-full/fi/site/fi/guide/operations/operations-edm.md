@@ -41,7 +41,7 @@ Sodick-postprosessori tukee vain pystysuoraa 2-akselista lastuamista. Se hylkä�
 
 <a id="wire-contour"></a>
 
-## Lankasahauksen ääriviiva
+## Wire Contour
 
 <!-- catalog:examples:start -->
 **Esimerkkitapaukset**
@@ -81,17 +81,17 @@ Lähestyminen / poistumisliike -välilehteä ja syöttöarvojen välilehteä ei 
 
 **Ehto.** Condition-luettelo tarjoaa ehdot, jotka asennettu kone ilmoittaa. Ehto, jota kone ei enää ilmoita, näkyy edelleen muodossa "... (not stated by the machine)", kunnes valitset toisen.
 
-**Työstökerrat ja irrotus.** **Add skim** lisää työstökerran rouhintalastun jälkeen. Valitse kunkin viimeistelyajon ehto, käänteisen suunnan valinta ja järjestys luettelossa. Muuta järjestystä siirto- ja poistopainikkeilla. Viimeistelyajoja ei voi yhdistää kartiokkuuteen, 4-akseliseen työstöön, kiinnityskannaksiin eikä taskun polttamiseen. **Freed piece captured** ilmoittaa, että sieppari, magneetti tai koneen pidätys ottaa irronneen kappaleen kiinni. Vaihtoehtoisesti **Hold with tabs** vaatii, että lukumäärä, leveys, sijainnit profiililla ja **Tab cut-off condition** annetaan erikseen. **Burn out the pocket (no core)** poistaa sisäosan siirrettyinä renkaina; **Wall clearance** on oltava vähintään leikkausuran siirron suuruinen. Puutteellinen irrotussuunnitelma hylätään.
+**Työstökerrat ja irrotus.** **Add skim** lisää työstökerran rouhintaleikkauksen jälkeen. Valitse kunkin viimeistelyajon ehto, käänteisen suunnan valinta ja järjestys luettelossa. Muuta järjestystä siirto- ja poistopainikkeilla. Viimeistelyajoja ei voi yhdistää kartiokkuuteen, 4-akseliseen työstöön, kiinnityskannaksiin eikä taskun polttamiseen. **Freed piece captured** ilmoittaa, että sieppari, magneetti tai koneen pidätys ottaa irronneen kappaleen kiinni. Vaihtoehtoisesti **Hold with tabs** vaatii, että lukumäärä, leveys, sijainnit profiililla ja **Tab cut-off condition** annetaan erikseen. **Burn out the pocket (no core)** poistaa sisäosan siirrettyinä renkaina; **Wall clearance** on oltava vähintään leikkausuran siirron suuruinen. Puutteellinen irrotussuunnitelma hylätään.
 
 **Closing overlap** (suljetut profiilit) jatkaa lastuamista sauman ohi ilmoitetun pituuden verran ennen poistumisliikettä, jotta aloituskohtaan ei jää jälkeä. Viimeistelyajo tekee saman limittymisen. Se hylätään kiinnityskannasten kanssa, avoimessa jaksossa ja negatiivisella pituudella. Avoimessa jaksossa puoli **Centre** lastuaa uran jakson linjaa pitkin: leikkausura polttaa molempia puolia, eikä kumpaakaan puolta säilytetä. Viimeistelyajot toimivat myös avoimissa jaksoissa. Jokainen viimeistelyajo tulee uudelleen sisään tyhjästä tilasta jakson alkupäässä. Käänteinen viimeistelyajo avoimessa jaksossa hylätään, ja viestissä nimetään se.
 
-**Kartiokkuus.** Positiivinen **Taper angle** leventää profiilia ylätasosta alaspäin; negatiivinen kaventaa sitä. Koneen on ilmoitettava suurin kartiokkuus. Nollasta poikkeavan kartiokkuuden asettaminen hylätään Apply-vaiheessa, jos `edm.max_taper_deg` puuttuu, kulma ylittää sen tai U/V-koneessa ei ole ohjaintasoja. U/V-koneet käyttävät ohjaimiensa geometriaa. Kulmasanaa käyttävät ohjaukset tarvitsevat sen sijaan kohdassa `edm.taper_angle` erikseen ilmoitetun positiivisen kulman suunnan ja kulmasäännön sekä kartiokkuuskoodit. CamCraft mallintaa kulmasäännöt `mitre` ja `cone`. Kartiosäännön lähestyminen, joka kohtaa kulman, hylätään; siirrä aloitusreikää. Kulmasanaa käyttävä ohjaus ei voi lastuta erilaisia ylä- ja alaprofiileja.
+**Kartiokkuus.** Positiivinen **Taper angle** leventää profiilia ylätasosta alaspäin; negatiivinen kaventaa sitä. Koneen on ilmoitettava suurin kartiokkuus. Nollasta poikkeavan kartiokkuuden asettaminen hylätään Apply-vaiheessa, jos `edm.max_taper_deg` puuttuu, kulma ylittää sen tai U/V-koneessa ei ole ohjaintasoja. U/V-koneet käyttävät ohjaimiensa geometriaa. Kulmasanaa käyttävät ohjaukset tarvitsevat sen sijaan kohdassa `edm.taper_angle` erikseen ilmoitetun positiivisen kulman suunnan ja nurkkasäännön sekä kartiokkuuskoodit. CamCraft mallintaa nurkkasäännöt `mitre` ja `cone`. Kartiosäännön lähestyminen, joka kohtaa profiilin nurkan, hylätään; siirrä aloitusreikää. Kulmasanaa käyttävä ohjaus ei voi lastuta erilaisia ylä- ja alaprofiileja.
 
 **4-akseliset profiilit.** Valitse yksi yläprofiili ylätasolta ja yksi alaprofiili alatasolta. Valitse paritus kaarenpituuden mukaan tai **By sync points** ja aseta **Twist tolerance**. Synkronointiparit voi kirjoittaa tai kerätä toiminnolla **Pick sync points in the viewport**: napsauta yläprofiilin kärkipistettä ja sitten alaprofiilin kärkipistettä. **Apply** tallentaa parit. Viuhkassa yksi päätepiste voi pysyä paikallaan, kun toinen kulkee tietyn osuuden. Ristikkäinen parien järjestys, identtiset viivapinnan suorat ja moniselitteinen kokonainen kierros yhdessä päätepisteessä hylätään. Erillisiä avoimia jaksoja ei yhdistetä profiiliksi; valitse pinta tai yksi suljettu reunaketju.
 
 Kun kaksi profiilia kiertyvät toisiinsa nähden, suora lanka ei voi asettua niiden väliseen pintaan: se jää siitä irti enintään kiertymätoleranssin verran. **Stand off** määrää, missä. **Only where the surface twists** (oletus) lastuaa jokaisen suoran osuuden mittaan ja pitää langan irti vain kiertymäkohdassa. **The same all round** pitää jokaisen osuuden irti yhtä paljon kuin vaativin kohta tarvitsee. Kiertymä, joka vaatii enemmän kuin toleranssi, hylätään siinä kohdassa, jossa se esiintyy.
 
-**Verify tolerance.** Ennen postprosessointia tehtävä tarkistus lukee mallin fasetit. Lofted-mallin fasetit ulottuvat sen todellisen pinnan ohi enintään sen jännetoleranssin verran, jolla malli fasetoitiin, joten oikein tehty 4-akselinen leikkaus voi näyttää muutaman mikrometrin ylilastuamiselta. Ilmoita kyseinen toleranssi lastuamisen kohdassa **Verify tolerance**: tarkistus sallii silloin leikkausuran ulottua fasetteihin sen verran eikä enempää, ja raportti ilmoittaa syvimmän lukeman, jonka se päästi läpi. 0 (oletus) tarkistaa fasetit sellaisinaan. Ylilastuaminen hylätään aina, ja ilmoituksessa on syvin lukema millä tahansa korkeudella, joten näet, selittääkö mallin toleranssi sen. Arvon on oltava pienempi kuin leikkausuran siirto ja enintään 0.25 mm.
+**Verify tolerance.** Ennen postprosessointia tehtävä tarkistus lukee mallin fasetit. Lofted-mallin fasetit ulottuvat sen todellisen pinnan ohi enintään sen jännetoleranssin verran, jolla malli fasetoitiin, joten oikein tehty 4-akselinen leikkaus voi näyttää muutaman mikrometrin ylileikkaukselta. Ilmoita kyseinen toleranssi lastuamisen kohdassa **Verify tolerance**: tarkistus sallii silloin leikkausuran ulottua fasetteihin sen verran eikä enempää, ja raportti ilmoittaa syvimmän lukeman, jonka se päästi läpi. 0 (oletus) tarkistaa fasetit sellaisinaan. Ylileikkaus hylätään aina, ja ilmoituksessa on syvin lukema millä tahansa korkeudella, joten näet, selittääkö mallin toleranssi sen. Arvon on oltava pienempi kuin leikkausuran siirto ja enintään 0.25 mm.
 
 Lastuaminen, jossa on **Taper angle**, arvioidaan tuontitoiminnon oman jännelupauksen, 0.005 mm, mukaan. Heikennetyllä tarkkuudella tuotu malli ei koskaan väljennä tätä toleranssia: karkea hilaverkko tekee tarkistuksesta tiukemman, ei väljempää. Malli, jonka tarkkuutta CamCraft ei tiedä (projekti, joka on tallennettu ennen kuin CamCraft alkoi tallentaa hilaverkon tarkkuuden), hylätään viestillä, jossa malli nimetään; tuo se uudelleen, jotta tarkistus saa tunnetun tarkkuuden.
 
@@ -111,7 +111,7 @@ Luo pystysuora **Wire Contour** ja valitse kohdassa **Post** **Agie Wire EDM (Ag
 
 Mallinnetulle pistimelle QN2 hyväksyy alla olevat mitatut aihion paksuudet. Matriisi, suora katkaisu, kahden pistimen ryhmä ja DXF-kaaripistin vaativat kukin 20 mm:n aihion. Taulukon mitat ovat millimetreinä.
 
-| Aihion paksuus | Rouhinta | Jälkilastu 1 | Jälkilastu 2 | Jälkilastu 3 |
+| Aihion paksuus | Rouhinta | Viimeistelykerta 1 | Viimeistelykerta 2 | Viimeistelykerta 3 |
 |---:|---:|---:|---:|---:|
 | 15 | 0.245 | 0.155 | 0.140 | 0.134 |
 | 20 | 0.245 | 0.155 | 0.140 | 0.134 |
@@ -136,7 +136,7 @@ Sijoita koko 2 mm:n pujotusreikä aukon sisälle. Tuloliikkeen on saavutettava s
 
 Valitse kohdassa **Geometry** täyskorkeasta jäljelle jäävästä solidista yksi suora X- tai Y-akselin suuntainen särmä, joka ulottuu 20 mm:n aihion vastakkaisille sivuille. Valitse **Left** tai **Right**, jotta leikkausura tulee jätepuolelle, ja poista valinta kohdasta **Start hole stated**. Aseta **Run-out clearance** enintään arvoon 3.6 mm.
 
-Vahvista kohdassa **Passes** **Both pieces clamped through all passes** ja **Stock centered in installed XY travel**. Postprosessori jatkaa lastua kummassakin päässä 4 mm materiaalin ulkopuolelle tyhjään ja sijoittaa erilliset sisäänajo- ja ulosajopisteet 3 mm jätepuolelle päin. Se tarkistaa aihion nurkat ja liikealueen rouhinnan siirrolla ja langan säteellä. Asetus tallentaa valitun puolen ja kaksi materiaalin ulkopuolella olevaa päätepistettä, ja erotusleikkauksen pituus on nolla.
+Vahvista kohdassa **Passes** **Both pieces clamped through all passes** ja **Stock centered in installed XY travel**. Postprosessori jatkaa leikkausta kummassakin päässä 4 mm materiaalin ulkopuolelle tyhjään ja sijoittaa erilliset sisäänajo- ja ulosajopisteet 3 mm jätepuolelle päin. Se tarkistaa aihion nurkat ja liikealueen rouhinnan siirrolla ja langan säteellä. Asetus tallentaa valitun puolen ja kaksi materiaalin ulkopuolella olevaa päätepistettä, ja erotusleikkauksen pituus on nolla.
 
 ### Kaksi pistintä yhdessä työssä
 
@@ -144,21 +144,21 @@ Käytä kahta **Wire Contour**-toimintoa samassa 20 mm:n aihiossa ja asetuksessa
 
 Käytä työn nimeä, jossa on enintään seitsemän isoa kirjainta tai numeroa ja joka alkaa kirjaimella. Työssä on kaksi ISO-objektia, yksi SBR ja yksi SBL. Määritä teknologia ja tarkista ohjauksessa jokaisen työn irrotusjärjestys.
 
-### DXF-ympyrä- tai kilparatapistin
+### DXF-ympyrän tai stadionmuodon muotoinen pistin
 
-Tuo DXF, sijoita se aihion yläpintaan ja valitse kohdassa **Geometry** yksi suljettu ketju pystysuoraa **Punch**-pistintä varten, jonka irtoava kappale pidetään kiinni. Käytä 20 mm:n aihiota ja QN2-työstöehtoa. Ympyrän säteen on oltava 6–15 mm, ja se vaatii vaakasuoran tai pystysuoran säteittäisen tuloliikkeen. Kilparata vaatii kaksi yhtä suurta tangentiaalista puoliympyrää ja kaksi X- tai Y-akselin suuntaista suoraa sivua, joista kumpikin on vähintään 6 mm pitkä. Sijoita reikä vähintään 3 mm:n päähän profiilista ja aja kilparataan sisään suoran sivun kautta niin, että sisäänajon kummallakin puolella on vähintään 3 mm suoraa seinää.
+Tuo DXF, sijoita se aihion yläpintaan ja valitse kohdassa **Geometry** yksi suljettu ketju pystysuoraa **Punch**-pistintä varten, jonka irtoava kappale pidetään kiinni. Käytä 20 mm:n aihiota ja QN2-työstöehtoa. Ympyrän säteen on oltava 6–15 mm, ja se vaatii vaakasuoran tai pystysuoran säteittäisen tuloliikkeen. Stadionmuoto vaatii kaksi yhtä suurta tangentiaalista puoliympyrää ja kaksi X- tai Y-akselin suuntaista suoraa sivua, joista kumpikin on vähintään 6 mm pitkä. Sijoita reikä vähintään 3 mm:n päähän profiilista ja aja stadionmuotoon sisään suoran sivun kautta niin, että sisäänajon kummallakin puolella on vähintään 3 mm suoraa seinää.
 
-Postprosessori edellyttää, että keskipisteet, säteet ja päätepisteet ovat viiden desimaalin ISO-ruudukossa. Se tarkistaa, että rouhintalastu väistää muun piirroksen ja pysyy aihion sisällä. Esikatselu käyttää kaarien ympärille piirrettyä monikulmiota. AgieVisionin ISO-objekti kirjoittaa nimelliset vastapäivään kulkevat `G03`-kaaret, joiden keskipisteet annetaan inkrementaalisilla `I`- ja `J`-arvoilla.
+Postprosessori edellyttää, että keskipisteet, säteet ja päätepisteet ovat viiden desimaalin ISO-ruudukossa. Se tarkistaa, että rouhintaleikkaus väistää muun piirroksen ja pysyy aihion sisällä. Esikatselu käyttää kaarien ympärille piirrettyä monikulmiota. AgieVisionin ISO-objekti kirjoittaa nimelliset vastapäivään kulkevat `G03`-kaaret, joiden keskipisteet annetaan inkrementaalisilla `I`- ja `J`-arvoilla.
 
 ### CCB035-laadun pyytäminen yhdelle pistimelle
 
-Kun teet yhden suljetun monikulmiopistimen 20 mm:n teräkseen Berco Cut 0.25 mm -langalla, lisää rouhintaehto `AGIE_BERCO_RA035` samalla 0.005 mm:n esikatseluraolla ja valitse se kohdassa **Passes**. Työ pyytää laatua **CCB035** arvoilla Ra 0.35 µm, Te 1.50 µm, Tkm 1.00 µm ja nopeusvalinta käytössä. Se avautuu nollalla työstövaiheella. Tällä ehdolla hylätään muut paksuudet, matriisiaukot, avoimet katkaisulastut, pistinryhmät ja DXF-kaaripistimet.
+Kun teet yhden suljetun monikulmiopistimen 20 mm:n teräkseen Berco Cut 0.25 mm -langalla, lisää rouhintaehto `AGIE_BERCO_RA035` samalla 0.005 mm:n esikatseluraolla ja valitse se kohdassa **Passes**. Työ pyytää laatua **CCB035** arvoilla Ra 0.35 µm, Te 1.50 µm, Tkm 1.00 µm ja nopeusvalinta käytössä. Se avautuu nollalla työstövaiheella. Tällä ehdolla hylätään muut paksuudet, matriisiaukot, avoimet katkaisut, pistinryhmät ja DXF-kaaripistimet.
 
 Ennen kuin määrität teknologian, tarkista, että TECCUT näyttää `TYPE:VS` ja esivalitsee `estbca25nsn060b035020`. Tarkista viisi siirtoa tässä järjestyksessä: 0.234, 0.189, 0.154, 0.139 ja 0.129 mm. CamCraft käyttää ensimmäistä siirtoa rouhinnan varmuusetäisyyden tarkistuksiin. Keskeytä, jos teknologia tai siirrot poikkeavat näistä. Ra 0.35 µm on pyydetty pinnan laatu.
 
 ### Cobra Cut D 0.25 mm -langan pyytäminen yhdelle 40 mm:n pistimelle
 
-Kun teet yhden suljetun monikulmiopistimen 40 mm:n teräkseen Cobra Cut D 0.25 mm -langalla, lisää rouhintaehto `AGIE_COBRA_RA030` (laatu **CCD030**, Ra 0.30 µm, 4 työstökertaa) tai `AGIE_COBRA_RA070` (laatu **CCD070**, Ra 0.70 µm, 3 työstökertaa) samalla 0.005 mm:n esikatseluraolla. Sekä kappale että työ asettavat Cobra-langan. Tarkista siirrot tässä järjestyksessä: 0.250, 0.170, 0.145 ja 0.135 mm CCD030-laadulle; 0.245, 0.165 ja 0.140 mm CCD070-laadulle. Näillä ehdoilla hylätään muut paksuudet, matriisiaukot, avoimet katkaisulastut, pistinryhmät ja DXF-kaaripistimet.
+Kun teet yhden suljetun monikulmiopistimen 40 mm:n teräkseen Cobra Cut D 0.25 mm -langalla, lisää rouhintaehto `AGIE_COBRA_RA030` (laatu **CCD030**, Ra 0.30 µm, 4 työstökertaa) tai `AGIE_COBRA_RA070` (laatu **CCD070**, Ra 0.70 µm, 3 työstökertaa) samalla 0.005 mm:n esikatseluraolla. Sekä kappale että työ asettavat Cobra-langan. Tarkista siirrot tässä järjestyksessä: 0.250, 0.170, 0.145 ja 0.135 mm CCD030-laadulle; 0.245, 0.165 ja 0.140 mm CCD070-laadulle. Näillä ehdoilla hylätään muut paksuudet, matriisiaukot, avoimet katkaisut, pistinryhmät ja DXF-kaaripistimet.
 
 ### Classic Cut 2S:n nimellisgeometrian tarkastus
 
@@ -178,7 +178,7 @@ Kun painat **Apply** tai luot toiminnon, työstöehtoa koskevat viestit:
 Kun painat **Generate**, geometriaa ja aloitusreikää koskevat viestit (jokainen alkaa "wire contour:" (langan ääriviiva)):
 
 - "no profile to cut" (ei lastuttavaa profiilia);
-- Avoin profiili, jonka puoleksi on valittu Die tai Punch: käytä tuettuun avoimeen lastuun valintaa Left tai Right. Useat suljetut profiilit vaativat erilliset toiminnot ja aloitukset.
+- Avoin profiili, jonka puoleksi on valittu Die tai Punch: käytä tuettuun avoimeen leikkaukseen valintaa Left tai Right. Useat suljetut profiilit vaativat erilliset toiminnot ja aloitukset.
 - "the profile crosses itself - a wire path cannot cross its own kerf" (profiili leikkaa itsensä; langan rata ei voi ylittää omaa leikkausuraansa);
 - Profiili, jolla ei ole pinta-alaa, tai kaula, ura tai sisänurkka, joka on ahtaampi kuin leikkausura sallii: korjaa profiili tai käytä ohuemman langan työstöehtoa.
 - "no start hole is stated - a closed profile is cut from a threading point (...); the wire cannot be threaded through solid material" (aloitusreikää ei ole ilmoitettu; suljettu profiili lastutaan pujotuspisteestä, eikä lankaa voi pujottaa umpinaisen materiaalin läpi) - rastita **Start hole stated** ja anna X ja Y;
@@ -240,9 +240,9 @@ Uppotyöstön työvaiheeseen voi liittää vain uppotyöstöelektrodin, eikä mi
 |---|---|---|
 | Geometria | Kipinöinnin X / Kipinöinnin Y | 0 / 0 |
 | Geometria | EDM-ehto | (tyhjä) - kirjoita koneen ehdon tunnus |
-| Korkeudet | Lähestymistaso | luonnoksen varmuusetäisyystaso |
+| Korkeudet | Lähestymistaso | luonnoksen varmuustaso |
 | Korkeudet | Työkappaleen yläpinta | mallin yläpinta |
-| Korkeudet | Muotin syvennyksen pohjan perusviiva | mallin alapinta |
+| Korkeudet | Muotin syvennyksen pohjan peruspinta | mallin alapinta |
 | Työstökerrat | Syvyyden lähtökohta | Työkappaleen yläpinta (syvyys alaspäin); tai Muotin syvennyksen pohja (etäisyysvara ylöspäin); tai Elektrodin kärki (alaspäin lähestymistasolta) |
 | Työstökerrat | Syvyys | 5 mm |
 | Työstökerrat | Kierto | Ei mitään (pelkkä pisto); tai Ympyrä, Vektori, Planetaarinen |
@@ -253,11 +253,11 @@ Uppotyöstön työvaiheeseen voi liittää vain uppotyöstöelektrodin, eikä mi
 
 Lähestyminen / Poistumisliike (Lead in / Lead out) -välilehteä ei ole: elektrodi tulee sisään suoraan ylhäältä alas.
 
-**Syvyys.** Syvyys luetaan valitsemastasi perusviivasta: alaspäin työkappaleen yläpinnasta, ylöspäin muotin syvennyksen pohjan perusviivasta (sen yläpuolelle jätettävä etäisyysvara; 0 kipinöi täsmälleen siihen asti) tai alaspäin lähestymistasolta. Valitsitpa minkä tahansa, kipinöinnin pohja ei saa mennä muotin syvennyksen pohjan perusviivan eikä mallin alimman pisteen alapuolelle, ja sen on oltava työkappaleen yläpinnan alapuolella.
+**Syvyys.** Syvyys luetaan valitsemastasi peruspinnasta: alaspäin työkappaleen yläpinnasta, ylöspäin muotin syvennyksen pohjan peruspinnasta (sen yläpuolelle jätettävä etäisyysvara; 0 kipinöi täsmälleen siihen asti) tai alaspäin lähestymistasolta. Valitsitpa minkä tahansa, kipinöinnin pohja ei saa mennä muotin syvennyksen pohjan peruspinnan eikä mallin alimman pisteen alapuolelle, ja sen on oltava työkappaleen yläpinnan alapuolella.
 
 **Orbitointi.** Ympyräorbitointi kiertää kipinöinnin pohjalla kerran orbitointisäteen mukaisen ympyrän; vektoriorbitointi käy ulos ja takaisin annetun määrän tasavälein sijoitettuja suuntia; planetaarinen orbitointi etenee spiraalina ulospäin annetun kierrosmäärän ajan ja ajaa sitten ympyrän. Jokainen palaa keskelle ennen vetäytymistä. Kuvion on oltava koneen luettelema ja säteen sen enimmäisarvon rajoissa.
 
-Luodun radan huomautukset ilmoittavat syvyyden ja perusviivan, kipinöinnin pohjan ja kärjen Z-arvon, kipinävälin ja muotin syvennyksen pohjan perusviivan sekä orbitoinnin kuvion, säteen ja liikkeiden määrän.
+Luodun radan huomautukset ilmoittavat syvyyden ja peruspinnan, kipinöinnin pohjan ja kärjen Z-arvon, kipinävälin ja muotin syvennyksen pohjan peruspinnan sekä orbitoinnin kuvion, säteen ja liikkeiden määrän.
 
 **Rouhinnan ja viimeistelyn mitoitus.** Kohdassa **Electrode pass** valitaan Yksi elektrodi, Rouhinta (alimittainen) tai Viimeistely (mittaan). Rouhinta ja Viimeistely ilmoittavat myös kentät **Finished cavity X/Y**. Ehdon alimitta määrää elektrodin koon. Kokotarkistukseen sisältyy kaksi kertaa kipinävälin ja XY-orbitointisäteen summa. Rouhinnan on pysyttävä valmiin muotin syvennyksen sisällä; viimeistelyn on saavutettava sen koko. Kärjen etäisyys pohjasta on alimitta miinus orbitointisäde. Viimeistelyn vektoriorbitointi tarvitsee neljällä jaollisen suuntien määrän, jotta se ulottuu kaikkiin neljään seinään. Orbitointi, joka kipinöi liikaa tai jättää viimeistelyn vajaaksi, hylätään.
 
@@ -317,8 +317,8 @@ Syvyyttä ja elektrodia koskevat (jokainen alkaa "sinker burn:"):
 
 - "a depth of ... from the ... burns nothing - state a positive depth" (annettu syvyys ei kipinöi mitään – anna positiivinen syvyys);
 - "the servo feed ... must be positive" (servosyötön on oltava positiivinen);
-- "the cavity floor datum (...) stands above the work top (...)" (muotin syvennyksen pohjan perusviiva on työkappaleen yläpinnan yläpuolella);
-- "a depth of ... from the ... reaches Z ..., past the cavity floor datum at Z ..." (syvyys ulottuu muotin syvennyksen pohjan perusviivan ohi) – pienennä kipinöintisyvyyttä tai laske perusviivaa, jos muotin syvennys todella on syvempi;
+- "the cavity floor datum (...) stands above the work top (...)" (muotin syvennyksen pohjan peruspinta on työkappaleen yläpinnan yläpuolella);
+- "a depth of ... from the ... reaches Z ..., past the cavity floor datum at Z ..." (syvyys ulottuu muotin syvennyksen pohjan peruspinnan ohi) – pienennä kipinöintisyvyyttä tai laske peruspintaa, jos muotin syvennys todella on syvempi;
 - "a depth of ... from the ... reaches Z ..., past the model's floor at Z ..." (syvyys ulottuu mallin pohjan ohi);
 - "the burn floor Z ... does not enter the work (its top is Z ...)" (kipinöinnin pohja ei ulotu työkappaleeseen);
 - "the approach plane Z ... must stand above the work top Z ..." (lähestymistason on oltava työkappaleen yläpinnan yläpuolella) – nosta lähestymistasoa Heights-välilehdellä;

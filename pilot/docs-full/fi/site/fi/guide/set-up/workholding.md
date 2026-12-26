@@ -62,7 +62,7 @@ Myös sorvin työkalunpitimen runko arvioidaan asetuksen kappaleen kiinnitystä 
 
 ## Router-jyrsin ja plasma
 
-CamCraftissa ei ole alipainetyöpöydän eikä säleikköpöydän mallia. Router-jyrsimellä työstettävälle tasaiselle levylle [Levytyö](@/guide/check-and-post/machines.md) määrittää levyn, Z-nollan sijainnin (levyn yläpinta tai uhrilevy), sen, kuinka syvälle läpilastuaminen saa ulottua uhrilevyyn, sekä kiinnittimien varmuusetäisyyden. Kappaleen kiinnitysvälineet ovat vältettävää terästä, joten ruuvin tai kiinnittimen voi mallintaa tuotuna tai lisävarusteena olevana kappaleen kiinnitysvälineenä, eikä mikään pidä levyä paikallaan puolestasi.
+CamCraftissa ei ole alipainetyöpöydän eikä säleikköpöydän mallia. Router-jyrsimellä työstettävälle tasaiselle levylle [Levytyö](@/guide/check-and-post/machines.md) määrittää levyn, Z-nollan sijainnin (levyn yläpinta tai uhrilevy), sen, kuinka syvälle läpilastuaminen saa ulottua uhrilevyyn, sekä kiinnittimien varmuuskorkeuden. Kappaleen kiinnitysvälineet ovat vältettävää terästä, joten ruuvin tai kiinnittimen voi mallintaa tuotuna tai lisävarusteena olevana kappaleen kiinnitysvälineenä, eikä mikään pidä levyä paikallaan puolestasi.
 
 ## Toiset asetukset
 

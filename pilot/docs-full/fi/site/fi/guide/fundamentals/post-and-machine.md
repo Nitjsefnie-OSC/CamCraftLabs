@@ -20,7 +20,7 @@ weight = 8
 
 **Työkalun keskipiste (TCP) vai ei.** Koneessa, jossa on kallistuvat akselit, ohjaus voi joko pitää työkalun kärjen ohjelmoidussa pisteessä akselien kallistuessa (TCP, jota kutsutaan myös nimillä RTCP tai TCPM, sanalla kuten G43.4), tai ohjelma voidaan kirjoittaa akseliasemien avulla. Kolmiakselisessa koneessa ei ole kumpaakaan.
 
-**Uuden koneen ensimmäinen ohjelma.** Aja ensin tyhjä lastu ilmassa. Tarkista yksiköt, vertaa nollapisteen siirron ja työkalun pituuden lukuarvoja koneeseen tallennettuihin arvoihin, tarkista karan pyörimissuunta ja se, miten kone käsittelee työkalunvaihdon. Siirry sitten [koeajoon](@/guide/fundamentals/proving-out.md).
+**Uuden koneen ensimmäinen ohjelma.** Tee ensin koeajo ilmassa. Tarkista yksiköt, vertaa nollapisteen siirron ja työkalun pituuden lukuarvoja koneeseen tallennettuihin arvoihin, tarkista karan pyörimissuunta ja se, miten kone käsittelee työkalunvaihdon. Siirry sitten [koeajoon](@/guide/fundamentals/proving-out.md).
 
 ## Mitä CamCraft tekee
 

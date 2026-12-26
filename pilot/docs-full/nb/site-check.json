@@ -6,9 +6,19 @@
    "missing": 0,
    "glossary": {
     "uses": 7417,
-    "ok": 6416,
-    "other_sense": 983,
+    "ok": 6349,
+    "other_sense": 990,
     "violations": [
+     {
+      "page": "developers/ai-agents.md",
+      "hash": "17a8cd6c68de28d7",
+      "term": "air"
+     },
+     {
+      "page": "developers/ai-agents.md",
+      "hash": "fa83a7a88965cbe2",
+      "term": "air"
+     },
      {
       "page": "guide/automate/cli.md",
       "hash": "8a6281f3048d23e4",
@@ -25,14 +35,94 @@
       "term": "turning"
      },
      {
+      "page": "guide/check-and-post/order-of-operations.md",
+      "hash": "750270f01082e01b",
+      "term": "air"
+     },
+     {
+      "page": "guide/check-and-post/posting.md",
+      "hash": "fd3f094c308ecdac",
+      "term": "air"
+     },
+     {
+      "page": "guide/check-and-post/posting.md",
+      "hash": "bbe288d79789a0d0",
+      "term": "air"
+     },
+     {
+      "page": "guide/check-and-post/posting.md",
+      "hash": "1daf1a115cb51996",
+      "term": "air"
+     },
+     {
+      "page": "guide/check-and-post/posting.md",
+      "hash": "ba7520cc2cba5c80",
+      "term": "air"
+     },
+     {
       "page": "guide/check-and-post/posting.md",
       "hash": "df1d5ee2a317cfb9",
+      "term": "air"
+     },
+     {
+      "page": "guide/check-and-post/posting.md",
+      "hash": "df1d5ee2a317cfb9",
+      "term": "cut"
+     },
+     {
+      "page": "guide/fundamentals/post-and-machine.md",
+      "hash": "9ec36dd8534ca5b5",
+      "term": "air"
+     },
+     {
+      "page": "guide/getting-started/_index.md",
+      "hash": "6e3f1fbb2d02eafb",
       "term": "air"
      },
      {
       "page": "guide/getting-started/_index.md",
       "hash": "6e3f1fbb2d02eafb",
       "term": "feed"
+     },
+     {
+      "page": "guide/getting-started/first-4axis-part.md",
+      "hash": "2fa7aa67b84747a9",
+      "term": "air"
+     },
+     {
+      "page": "guide/getting-started/first-4axis-part.md",
+      "hash": "8cf07f0fd409952c",
+      "term": "air"
+     },
+     {
+      "page": "guide/getting-started/first-continuous-4axis-part.md",
+      "hash": "e4a1bad4e51a8235",
+      "term": "air"
+     },
+     {
+      "page": "guide/getting-started/first-continuous-4axis-part.md",
+      "hash": "1e6ec6e7e2e0f668",
+      "term": "air"
+     },
+     {
+      "page": "guide/getting-started/first-continuous-4axis-part.md",
+      "hash": "0283d4fa8675c8f8",
+      "term": "air"
+     },
+     {
+      "page": "guide/getting-started/first-continuous-4axis-part.md",
+      "hash": "9d638fa168a2e7df",
+      "term": "air"
+     },
+     {
+      "page": "guide/getting-started/first-continuous-4axis-part.md",
+      "hash": "6397a1378269e1b2",
+      "term": "air"
+     },
+     {
+      "page": "guide/getting-started/first-router-part.md",
+      "hash": "980b26c1b4458fcb",
+      "term": "air"
      },
      {
       "page": "guide/getting-started/first-router-part.md",
@@ -45,9 +135,19 @@
       "term": "air"
      },
      {
+      "page": "guide/getting-started/first-router-part.md",
+      "hash": "cebc4914d03fcafc",
+      "term": "cut"
+     },
+     {
       "page": "guide/getting-started/first-run.md",
       "hash": "ee5b89d40b1538c0",
       "term": "tool number"
+     },
+     {
+      "page": "guide/getting-started/first-run.md",
+      "hash": "d78639771de9d015",
+      "term": "air"
      },
      {
       "page": "guide/model-to-machine.md",
@@ -60,9 +160,184 @@
       "term": "tool number"
      },
      {
+      "page": "guide/model-to-machine.md",
+      "hash": "7b73304923f3f9f6",
+      "term": "air"
+     },
+     {
+      "page": "guide/model-to-machine.md",
+      "hash": "1a43c6213f1316d0",
+      "term": "air"
+     },
+     {
+      "page": "guide/model-to-machine.md",
+      "hash": "0572774ae1500b2d",
+      "term": "air"
+     },
+     {
+      "page": "guide/model-to-machine.md",
+      "hash": "597da8a370efefc9",
+      "term": "air"
+     },
+     {
+      "page": "guide/multi-axis/_index.md",
+      "hash": "3356ff806ff80681",
+      "term": "air"
+     },
+     {
+      "page": "guide/multi-axis/continuous-4-axis.md",
+      "hash": "443466099c73d76d",
+      "term": "air"
+     },
+     {
+      "page": "guide/multi-axis/continuous-4-axis.md",
+      "hash": "ac79cb5f37df53e4",
+      "term": "air"
+     },
+     {
+      "page": "guide/multi-axis/continuous-4-axis.md",
+      "hash": "e94dd814fe9dd6fb",
+      "term": "air"
+     },
+     {
+      "page": "guide/multi-axis/continuous-4-axis.md",
+      "hash": "b80d8b611b6182ae",
+      "term": "air"
+     },
+     {
+      "page": "guide/multi-axis/operations-multiaxis.md",
+      "hash": "f8289a2e4920f479",
+      "term": "contour"
+     },
+     {
+      "page": "guide/multi-axis/operations-multiaxis.md",
+      "hash": "f8289a2e4920f479",
+      "term": "multi-axis"
+     },
+     {
+      "page": "guide/multi-axis/operations-multiaxis.md",
+      "hash": "646bb1dd6b5c1727",
+      "term": "contour"
+     },
+     {
+      "page": "guide/multi-axis/operations-multiaxis.md",
+      "hash": "646bb1dd6b5c1727",
+      "term": "multi-axis"
+     },
+     {
+      "page": "guide/multi-axis/operations-multiaxis.md",
+      "hash": "baf8463af3a36f88",
+      "term": "rotary"
+     },
+     {
+      "page": "guide/multi-axis/operations-multiaxis.md",
+      "hash": "baf8463af3a36f88",
+      "term": "contour"
+     },
+     {
+      "page": "guide/multi-axis/operations-multiaxis.md",
+      "hash": "b38a02a3cd2370f5",
+      "term": "rotary"
+     },
+     {
+      "page": "guide/multi-axis/operations-multiaxis.md",
+      "hash": "b38a02a3cd2370f5",
+      "term": "contour"
+     },
+     {
+      "page": "guide/multi-axis/operations-multiaxis.md",
+      "hash": "b38a02a3cd2370f5",
+      "term": "offset"
+     },
+     {
+      "page": "guide/multi-axis/operations-multiaxis.md",
+      "hash": "056d9637b3e5d0ab",
+      "term": "rotary"
+     },
+     {
+      "page": "guide/multi-axis/operations-multiaxis.md",
+      "hash": "056d9637b3e5d0ab",
+      "term": "contour"
+     },
+     {
+      "page": "guide/multi-axis/operations-multiaxis.md",
+      "hash": "056d9637b3e5d0ab",
+      "term": "offset"
+     },
+     {
+      "page": "guide/multi-axis/operations-multiaxis.md",
+      "hash": "9233efdb27bb5a26",
+      "term": "rotary"
+     },
+     {
+      "page": "guide/multi-axis/operations-multiaxis.md",
+      "hash": "0a154613a3e48db9",
+      "term": "rotary"
+     },
+     {
+      "page": "guide/multi-axis/operations-multiaxis.md",
+      "hash": "c42ef6990eaf4884",
+      "term": "rotary"
+     },
+     {
+      "page": "guide/multi-axis/operations-multiaxis.md",
+      "hash": "c42ef6990eaf4884",
+      "term": "contour"
+     },
+     {
+      "page": "guide/multi-axis/operations-multiaxis.md",
+      "hash": "c64557b6f04db055",
+      "term": "air"
+     },
+     {
+      "page": "guide/multi-axis/operations-multiaxis.md",
+      "hash": "3bd76f34a127b74b",
+      "term": "air"
+     },
+     {
+      "page": "guide/multi-axis/operations-multiaxis.md",
+      "hash": "19add12cd9c19af8",
+      "term": "helix"
+     },
+     {
+      "page": "guide/multi-axis/operations-multiaxis.md",
+      "hash": "3eb91e85e225b650",
+      "term": "air"
+     },
+     {
+      "page": "guide/multi-axis/operations-multiaxis.md",
+      "hash": "65716263cfed985c",
+      "term": "air"
+     },
+     {
+      "page": "guide/multi-axis/operations-multiaxis.md",
+      "hash": "174c27548d5eca51",
+      "term": "air"
+     },
+     {
+      "page": "guide/multi-axis/operations-multiaxis.md",
+      "hash": "0f859b1308eb6589",
+      "term": "air"
+     },
+     {
+      "page": "guide/multi-axis/operations-multiaxis.md",
+      "hash": "baf43ca403d5ff95",
+      "term": "air"
+     },
+     {
+      "page": "guide/operations/operations-2d.md",
+      "hash": "8f606668f3cf7d76",
+      "term": "air"
+     },
+     {
       "page": "guide/operations/operations-2d.md",
       "hash": "cf89279eb6659d4b",
       "term": "face"
+     },
+     {
+      "page": "guide/operations/operations-2d.md",
+      "hash": "41fca171d8c727fe",
+      "term": "air"
      },
      {
       "page": "guide/operations/operations-3d.md",
@@ -81,8 +356,33 @@
      },
      {
       "page": "guide/operations/operations-turning.md",
+      "hash": "a8bc44d8e7734de6",
+      "term": "part"
+     },
+     {
+      "page": "guide/operations/operations-turning.md",
+      "hash": "a8bc44d8e7734de6",
+      "term": "facing"
+     },
+     {
+      "page": "guide/operations/operations-turning.md",
+      "hash": "896f35fbd46d417b",
+      "term": "part"
+     },
+     {
+      "page": "guide/operations/operations-turning.md",
       "hash": "c66c95d7cfbb422f",
       "term": "bore"
+     },
+     {
+      "page": "guide/reference/glossary.md",
+      "hash": "8790e08bc8ad6e3a",
+      "term": "air"
+     },
+     {
+      "page": "guide/reference/refusals.md",
+      "hash": "8ce6b4efa45e67df",
+      "term": "air"
      },
      {
       "page": "guide/set-up/tools.md",

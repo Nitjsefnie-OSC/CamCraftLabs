@@ -2,14 +2,12 @@
  "commit": "43d50b41e467cb0c9847f048a2b3a0596c67e747",
  "languages": {
   "fi": {
-   "page_errors": [
-    "fi/agie-wire-edm.md: the reference to the section \"Group captured punches\" does not give its translated heading"
-   ],
+   "page_errors": [],
    "missing": 0,
    "glossary": {
     "uses": 545,
-    "ok": 468,
-    "other_sense": 66,
+    "ok": 462,
+    "other_sense": 70,
     "violations": [
      {
       "page": "agie-wire-edm.md",
@@ -65,6 +63,16 @@
       "page": "solidcraft-camcraft-mcp.md",
       "hash": "fe7ba3a7c85d0e28",
       "term": "path"
+     },
+     {
+      "page": "themes.md",
+      "hash": "1d654797e653283c",
+      "term": "boundary"
+     },
+     {
+      "page": "work-origin.md",
+      "hash": "01c660d77a6e4e2a",
+      "term": "axis"
      }
     ]
    }

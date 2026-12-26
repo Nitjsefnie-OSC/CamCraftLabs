@@ -84,7 +84,7 @@ Lataaja hylkää tiedoston ja mainitsee sen nimeltä, kun jokin väri ei ole muo
 | `close_hover` | Kelluvan ikkunan sulkupainikkeen täyttöväri, kun osoitin on sen päällä |
 | `close_ink` | Rasti sulkupainikkeessa, kun osoitin on sen päällä |
 
-Teema ei määritä värejä, joilla on jokin merkitys: simuloinnin arviovärit (puhdas, jäännösmateriaali, ylileikkaus, ei arvioitu), liiketyypit (syöttö, pikaliike, pisto), valinta, rajoituskäyrien roolit sekä sivujen varoitus-, virhe- ja puuttumistekstit. Jokaisella värinäkötilalla (View preferences) on oma kiinteä värisarjansa, ja jokainen sarja on testattu niin, että nämä värit erottuvat toisistaan kyseisellä värinäöllä. Teematiedosto, jossa on tällainen avain, hylätään viestillä "unknown token".
+Teema ei määritä värejä, joilla on jokin merkitys: simuloinnin arviovärit (puhdas, jäännösmateriaali, ylileikkaus, ei arvioitu), liiketyypit (syöttö, pikaliike, pisto), valinta, rajakäyrien roolit sekä sivujen varoitus-, virhe- ja puuttumistekstit. Jokaisella värinäkötilalla (View preferences) on oma kiinteä värisarjansa, ja jokainen sarja on testattu niin, että nämä värit erottuvat toisistaan kyseisellä värinäöllä. Teematiedosto, jossa on tällainen avain, hylätään viestillä "unknown token".
 
 ## Geometria (`geometry`, pisteinä)
 

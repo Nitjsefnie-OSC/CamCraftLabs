@@ -302,8 +302,9 @@ def main(argv=None) -> int:
             raise ValueError('--model must name the translator using nonblank UTF-8 text')
         if a.cmd == 'plan' and a.words <= 0:
             raise ValueError('--words must be a positive integer')
-        if a.cmd == 'plan' and a.rules and (len(a.lang) > 1 or a.rules.split('-')[0] != a.lang[0].split('-')[0]
-                                            or not os.path.exists(os.path.join(jobs.LANG_RULES, a.rules + '.md'))):
+        if a.cmd == 'plan' and a.rules and (
+                len(a.lang) > 1 or jobs.TAGS.get(a.rules, a.rules.split('-')[0]) != a.lang[0].split('-')[0]
+                or not os.path.exists(os.path.join(jobs.LANG_RULES, a.rules + '.md'))):
             raise ValueError('--rules %s: rules.d has no such file for the one --lang' % a.rules)
         src = Source(a.repo, a.ref, a.path, PROJECTS[a.project], getattr(a, 'page', []))
         if src.project.mdbook and getattr(a, 'layout', 'folder') != 'folder':

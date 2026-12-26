@@ -1,6 +1,6 @@
 +++
 title = "Ditt første kontinuerlige 4-aksede program"
-description = "Sett opp, post og kjør ledig kutt med et Rotary Parallel-program på Tormach 770MX og microARC 4, der A-aksen dreier under matingsbevegelsene."
+description = "Sett opp, post og prøvekjør i luft et Rotary Parallel-program på Tormach 770MX og microARC 4, der A-aksen dreier under matingsbevegelsene."
 weight = 7
 +++
 
@@ -12,7 +12,7 @@ weight = 7
 
 Denne veiledningen tar en liten jobb fra start til slutt på en **Tormach 770MX** med roteringsaksebordet **microARC 4**: en Rotary Parallel-passering langs en rundstang. Arbeidet er *kontinuerlig* 4-akset: A-aksen dreier inne i operasjonen, og i noen matingsbevegelser dreier den sammen med X, Y og Z. For *indeksert* arbeid, der A stopper før hvert snitt, se [Din første 4-aksede del](@/guide/getting-started/first-4axis-part.md).
 
-**Kjør dette programmet i ledig kutt før du tar snitt i en stang med det.** Veiledningen går gjennom en kjøring i PathPilot-simulatoren og et ledig kutt uten stang i chucken, og først deretter et snitt. Disse to kjøringene beviser det et kontinuerlig program må bevise først: at styringen leser A-ordene, `G93`-matingene og tilbakegangen til `G94` slik postprosessoren skrev dem.
+**Prøvekjør dette programmet i luft, uten kontakt med materialet, før du tar snitt i en stang med det.** Veiledningen går gjennom en kjøring i PathPilot-simulatoren og en prøvekjøring i luft uten stang i chucken, og først deretter et snitt. Disse to kjøringene beviser det et kontinuerlig program må bevise først: at styringen leser A-ordene, `G93`-matingene og tilbakegangen til `G94` slik postprosessoren skrev dem.
 
 Stangen fortsetter forbi modellen og inn i bakkene på chucken. Rotary Parallel lar derfor endeflaten på modellen på chuck-siden stå: En passering ned den flaten ville blitt et snitt gjennom stangen. Se [Endeflaten på chuck-siden](#the-chuck-side-end-face).
 
@@ -299,7 +299,7 @@ Kontroller disse punktene. For å rapportere et resultat, opprett en ny sak (iss
 - Linje 255, `G93 G1 X-0.0005 Y0 Z0.3399 A8.194 F7.347`, tar omtrent 8 sekunder.
 - Etter programmet står styringen i `G94`.
 
-## På maskinen: enkeltblokk, deretter et ledig kutt
+## På maskinen: enkeltblokk, deretter en prøvekjøring i luft
 
 Simulatoren viser ikke chucken din, verktøylengden din eller retningen bordet ditt dreier. Sett nullpunktsforflytningen med stangen i chucken, som ovenfor. Ta deretter ut stangen, og utfør disse trinnene i rekkefølge.
 
@@ -307,8 +307,8 @@ Simulatoren viser ikke chucken din, verktøylengden din eller retningen bordet d
 2. **Tøm chucken.** Programmet går til X-1.25, og bakkene er på X-2. Forsikre deg om at spennhylsemutteren går klar av chuckhuset og bakkene ved den X-posisjonen med verktøyet på stangens radius.
 3. **Kjenn G30-posisjonen din.** Verktøyskiftet går til den lagrede G30-posisjonen, og A kan dreie der. Hold den lagrede G30 Z øverst i vandringen.
 4. **Kjør starten i enkeltblokk.** Still overstyringene for mating og hurtiggang lavt. Gå trinnvis gjennom linjene til den første `G93`-linjen (linje 255). Se etter at `G53 G0 Z0` løfter Z før `G0 A44.604`, og at hver hurtiggang mellom to passeringer er på Z0.875.
-5. **Kjør hele programmet som ledig kutt.** Hold chucken tom og overstyringene lavt, med en hånd på feed hold (stopp av matingen). Se at A-posisjonen går gjennom 180 nær linje 2686 uten et hopp.
-6. **Ta snitt bare etter et vellykket ledig kutt.** Hvis ett av trinnene ovenfor ikke var som beskrevet, stopp: ikke sett en stang i chucken for dette programmet.
+5. **Prøvekjør hele programmet i luft, uten kontakt med materialet.** Hold chucken tom og overstyringene lavt, med en hånd på feed hold (stopp av matingen). Se at A-posisjonen går gjennom 180 nær linje 2686 uten et hopp.
+6. **Ta snitt bare etter en vellykket prøvekjøring i luft.** Hvis ett av trinnene ovenfor ikke var som beskrevet, stopp: ikke sett en stang i chucken for dette programmet.
 
 Hvis hvert trinn er som beskrevet, leser maskinen din kontinuerlig A, `G93` og `G94` slik postprosessoren skriver dem. Registrer PathPilot-versjonen og resultatet i en ny sak (issue), med CamCraft-versjonen og programmet som ble brukt.
 

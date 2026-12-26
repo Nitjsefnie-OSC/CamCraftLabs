@@ -10,7 +10,7 @@ weight = 7
 
 > Tämä sivu on konekäännös. Yksikään äidinkielinen puhuja ei ole vielä tarkistanut sitä. Jos se poikkeaa englanninkielisestä sivusta, englanninkielinen sivu on oikeassa.
 
-Tämä sivu on **Vesileikkausprofiili** -toiminnon viiteohje. Se on [työvaiheiden](@/guide/operations/_index.md) valintanauhan **Waterjet**-ryhmän ainoa laji. Itse välilehdet ja se, mitä napsautus valitsee, kuvataan tuolla sivulla; hylkäyksen yleinen merkitys selitetään sivulla [Hylkäysviestin tulkinta](@/guide/reference/refusals.md).
+Tämä sivu on **Waterjet Profile** -toiminnon viiteohje. Se on [työvaiheiden](@/guide/operations/_index.md) valintanauhan **Waterjet**-ryhmän ainoa laji. Itse välilehdet ja se, mitä napsautus valitsee, kuvataan tuolla sivulla; hylkäyksen yleinen merkitys selitetään sivulla [Hylkäysviestin tulkinta](@/guide/reference/refusals.md).
 
 Pituudet ovat millimetreinä (mm) (tuumadokumentissa tuumina), syötöt yksikössä mm/min (in/min) ja ajat sekunteina.
 
@@ -24,7 +24,7 @@ Sininen näyttää työvaiheen liikkeet, oranssi katkoviiva lähestymisen ja vet
 
 **Vesileikkauksen postprosessori.** Yleinen ISO-abrasiivivesileikkauksen postprosessori (`waterjet-iso.cps`) palvelee vain vesileikkauskoneita. Se avaa ja sulkee suihkun jokaisen ääriviivan kohdalla, ja se voi lähettää kaaret suorina viivoina ohjaukselle, jossa ei ole G2/G3-toimintoja. Kun postprosessori, josta puuttuvat suihkun koukkufunktiot, kohtaa vesileikkausosion, postprosessorin varoitukset nimeävät sen ("... does not define onJetOn / onJetOff - use a waterjet post").
 
-## Vesileikkausprofiili
+## Waterjet Profile
 
 {{ <icon name="op-waterjet-profile" /> }} ![Ylhäältä kuvattu suihkun liike hukkamateriaalissa olevasta pistokohdasta kaarevaa aloitusliikettä pitkin ja levyn ulkoprofiilin ympäri.](../../../operation-paths.svg#WaterjetProfile)
 
@@ -39,7 +39,7 @@ Sininen näyttää työvaiheen liikkeet, oranssi katkoviiva lähestymisen ja vet
 | Geometria | Suunta | Ulkoreuna CW, reiät CCW; tai käänteinen: ulkoreuna CCW, reiät CW |
 | Geometria | Avoimen osuuden puoli | Keskiviivalla |
 | Geometria | Lähetä kaaret viivoina | pois (viivojen toleranssi 0.01, kun päällä) |
-| Korkeudet | Varmuusetäisyys (suihku pois) / Levyn yläpinta / Levyn alapinta | asetuksesta |
+| Korkeudet | Varmuuskorkeus (suihku pois) / Levyn yläpinta / Levyn alapinta | asetuksesta |
 | Työstökerrat | Pidä kiinnityskannaksilla | pois |
 | Lähestyminen / Poistumisliike | Lähestymis- ja poistumisliikkeen muoto | Kaari |
 | Lähestyminen / Poistumisliike | Lähestymisen pituus / Poistumisliikkeen pituus | 3 / 2 |

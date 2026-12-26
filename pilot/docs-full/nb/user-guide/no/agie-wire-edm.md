@@ -67,7 +67,7 @@ Kjør `cargo run -p camcraft-app --bin camcraft-cli -- script examples/agie/fine
 
 For ett stempel med lukket polygon i 40 mm kaldarbeidsstål kan du bruke Cobra Cut D 0.25 mm-tråd. Legg til en montert maskinbetingelse med rollen **rough**, tråddiameter **0.25 mm** og forhåndsvisningsgap **0.005 mm**, og velg den i betingelsesfeltet for konturoperasjonen Wire Contour. Hver betingelse ber om sitt eget kvalitetsnavn:
 
-| Betingelse | Kvalitet | Forespørsel | Passeringer | Forskyvninger i mm |
+| Betingelse | Kvalitet | Forespørsel | Passes (passeringer) | Forskyvninger i mm |
 |---|---|---|---|---|
 | **AGIE_COBRA_RA030** | **CCD030** | Ra 0.30, Te 1.50, Tkm 1.00, tre alternativer deaktivert | 4 | 0.250, 0.170, 0.145, 0.135 |
 | **AGIE_COBRA_RA070** | **CCD070** | Ra 0.70, Te 1.50, Tkm 1.00, tre alternativer deaktivert | 3 | 0.245, 0.165, 0.140 |

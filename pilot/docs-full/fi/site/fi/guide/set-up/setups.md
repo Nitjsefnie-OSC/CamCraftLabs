@@ -109,7 +109,7 @@ Asetuksen kohdistussäätimillä voi kohdistaa kappaleen pintojen, akselien, kol
 
 Kun nollapisteen siirron akseli on käännetty, WCS-sivu näyttää postprosessorin hylkäysilmoituksen tälle käännölle, jos postprosessori hylkää sen. Sivu ilmoittaa ohjelman olevan peilattu vain, kun postprosessori sallii käännön. Kun yhtään akselia ei ole käännetty, sivulla ei näy kääntöä koskevaa huomautusta.
 
-Tasojyrsintä, muoto, tasku ja 2D Adaptive voivat luoda ratoja poimituista piirteistä kohdistetussa jyrsintäasetuksessa. **3D Pocket**, **3D Adaptive** ja **3D Finish** toimivat siinä myös, mukaan lukien aluesäätimet ja poimitut rajoituskäyrät asetuksen koordinaatistossa. 2D-tyyppien ylimääräiset aluesäätimet, poimintoihin yhdistetty kallistus ja varmistamattomat työvaihetyypit hylätään edelleen viestillä, joka nimeää hylätyn kohteen. Pidä jokainen poiminta siinä asetuksessa, johon se on tarkoitettu; kohdistuksen muuttaminen tekee muutoksen koskemista radoista vanhentuneita.
+Face, Contour, Pocket ja 2D Adaptive voivat luoda ratoja poimituista piirteistä kohdistetussa jyrsintäasetuksessa. **3D Pocket**, **3D Adaptive** ja **3D Finish** toimivat siinä myös, mukaan lukien aluesäätimet ja poimitut rajakäyrät asetuksen koordinaatistossa. 2D-tyyppien ylimääräiset aluesäätimet, poimintoihin yhdistetty kallistus ja varmistamattomat työvaihetyypit hylätään edelleen viestillä, joka nimeää hylätyn kohteen. Pidä jokainen poiminta siinä asetuksessa, johon se on tarkoitettu; kohdistuksen muuttaminen tekee muutoksen koskemista radoista vanhentuneita.
 
 <a id="carrying-stock-to-the-next-setup"></a>
 
@@ -127,13 +127,13 @@ Kun lastuamishistoria on liian suuri luettavaksi tarkasti (pylväiden määrä k
 
 Laatikkoaihio, joka säilyttää lastuamishistoriansa, säilyttää kyljelleen tehtävän neljänneskierroksen yli myös koneistetut seinät ja syvennykset, ei vain pylväiden korkeuksia. Siirto säilyttää työkalun pyyhkäisygeometrian ja lukee erilliset materiaalivälit uusien pylväiden suunnassa, ja myöhemmät lastuamisliikkeet, aihion rajaukset ja lisäkäännöt säilyttävät ne. Kappaleen kiinnitysvälineiden tarkistukset käyttävät näitä välejä, joten kiinnitysväline voi koskettaa viimeisteltyä seinää tai olla syvennyksessä ilman virheellistä törmäystä. Myöhempi kappaleen läpi menevä lastuamisliike havaitaan edelleen.
 
-Tarkistuksen tulos säilyttää ennen kääntöä lastutun ylilastuamisen, vaikka verhopinta peittäisi sen uudessa näkymässä. Se ottaa huomioon päättyvän asetuksen määritellyt viisteet, jäysteenpoistot ja merkinnät ennen kuin se säilyttää ylilastuamiset, myös silloin, kun seuraava asetus alkaa uudesta suorakulmaisesta aihiosta. Määriteltyä viimeistelyä syvemmälle ulottuva lastuamisliike on edelleen ylilastuaminen; myöhempi asetus ei voi poistaa sitä.
+Tarkistuksen tulos säilyttää ennen kääntöä syntyneen ylileikkauksen, vaikka verhopinta peittäisi sen uudessa näkymässä. Se ottaa huomioon päättyvän asetuksen määritellyt viisteet, jäysteenpoistot ja merkinnät ennen kuin se säilyttää ylileikkaukset, myös silloin, kun seuraava asetus alkaa uudesta suorakulmaisesta aihiosta. Määriteltyä viimeistelyä syvemmälle ulottuva lastuamisliike on edelleen ylileikkaus; myöhempi asetus ei voi poistaa sitä.
 
 ## Vain raaka-aihio
 
-Mallista tehty aihio voi olla valukappale tai esiaihio, joka on jo tullessaan kappaleen pinnan alapuolella. Valitse Stock-sivulla **The source model is raw stock only (not judged as the part)**, kun lähdemalli on tämä aihio ja valmis kappale on oma mallinsa. Tällöin postprosessorin ylilastuamistarkistus ei arvioi lähdemallia kappaleena. Lähdemallia koneistava työvaihe arvioi sitä jälleen kappaleena. CamCraft ilmoittaa nimen mainiten, kun merkintä ei enää vastaa malliaan.
+Mallista tehty aihio voi olla valukappale tai esiaihio, joka on jo tullessaan kappaleen pinnan alapuolella. Valitse Stock-sivulla **The source model is raw stock only (not judged as the part)**, kun lähdemalli on tämä aihio ja valmis kappale on oma mallinsa. Tällöin postprosessorin ylileikkaustarkistus ei arvioi lähdemallia kappaleena. Lähdemallia koneistava työvaihe arvioi sitä jälleen kappaleena. CamCraft ilmoittaa nimen mainiten, kun merkintä ei enää vastaa malliaan.
 
-Kun merkintä on päällä, aihio, joka on jo tulokorkeuksillaan kappaleen alapuolella, estää edelleen postprosessorin ajon ylilastuamisena. Jos haluat hyväksyä tämän aihion istunnon ajaksi, kuittaa perityt vajaukset: tällöin postprosessori vertaa saamaansa aihiota ohjelman jälkeensä jättämään aihioon samassa simulointiruudukossa ja ilmoittaa huomautuksena tulokorkeudelleen jäävien solujen määrän, suurimman syvyyden ja sen sijainnin. Uusi tai syvempi vajaus estää edelleen postprosessorin ajon. Kuittaus on käytettävissä MCP:n kautta: `set_raw_stock_only`, jolle annetaan valinta `report_inherited_deficits`. Se on voimassa vain istunnon ajan; projektin avaaminen poistaa sen ja säilyttää merkinnän.
+Kun merkintä on päällä, aihio, joka on jo tulokorkeuksillaan kappaleen alapuolella, estää edelleen postprosessorin ajon ylileikkauksena. Jos haluat hyväksyä tämän aihion istunnon ajaksi, kuittaa perityt vajaukset: tällöin postprosessori vertaa saamaansa aihiota ohjelman jälkeensä jättämään aihioon samassa simulointiruudukossa ja ilmoittaa huomautuksena tulokorkeudelleen jäävien solujen määrän, suurimman syvyyden ja sen sijainnin. Uusi tai syvempi vajaus estää edelleen postprosessorin ajon. Kuittaus on käytettävissä MCP:n kautta: `set_raw_stock_only`, jolle annetaan valinta `report_inherited_deficits`. Se on voimassa vain istunnon ajan; projektin avaaminen poistaa sen ja säilyttää merkinnän.
 
 Kuittauksen soveltamisala on kapea. Se raportoi muuttumattomat vajaukset vain yhdelle pystyasentoiselle asetukselle pylväsaihiomoottorissa. Se ei vapauta niitä näissä tapauksissa:
 
@@ -146,7 +146,7 @@ Lankaohjelma ei koskaan lue huomautusta. Aihiosimulointi hylkää lankalastuamis
 
 Ohjelma, jossa on vain kosketusjärjestelmän mittauksia tai polttimia, ei lastua mitään, joten sen työvaiheet eivät arvioi aihiota. Aihion läpikäynti arvioi tämän ohjelman, ja postprosessori hylkää sen ja nimeää sen, kun läpikäynti ei voi siirtää sen aihiota asetusten välillä.
 
-Tämän soveltamisalan ulkopuolella täysi ylilastuamistarkistus pysyy voimassa.
+Tämän soveltamisalan ulkopuolella täysi ylileikkaustarkistus pysyy voimassa.
 
 ## Ohjattu asetus: uusi asetus
 
