@@ -34,6 +34,8 @@ pub mod manifest;
 pub mod memory;
 pub mod mesh_size;
 pub mod options;
+pub mod overview;
+pub mod page;
 pub mod pick;
 pub mod pour;
 pub mod reply;
@@ -62,8 +64,9 @@ pub const WORK_GRANT: &str = "work-folder-for-step-export";
 /// The most bodies whose faces are named (one `model.faces` call each).
 pub const MAX_NAMED_BODIES: usize = 64;
 /// The shop report the panel's Export report button writes, in the approved folder
-/// (CamCraftLabs#574; SolidCraft 0.60.2 gives a plugin no save dialog and no clipboard).
-pub const REPORT_FILE: &str = "moldability-report.md";
+/// (CamCraftLabs#574, a web page since #1415; SolidCraft 0.60.2 gives a plugin no save dialog and
+/// no clipboard).
+pub const REPORT_FILE: &str = "moldability-report.html";
 
 /// Reads the STEP text SolidCraft exported, up to the size the plugin takes.
 pub fn read_step(step_text: &str) -> Result<Brep, String> {
@@ -90,10 +93,13 @@ pub struct Checked {
     pub reply: Value,
     /// The panel; its steps are only made for a check that the panel shows ([`check_within`]).
     pub panel: Kept,
-    /// The shop report in Markdown, with the faces named as the panel names them.
-    pub report: String,
-    /// The findings' row ids and faces.
+    /// The shop report, with the faces named as the panel names them (page.rs makes the page).
+    pub report: findings::ShopReport,
+    /// The findings' row ids and faces, and the hints'.
     pub rows: Vec<report::Row>,
+    pub hint_rows: Vec<report::Row>,
+    /// The part of a check that the panel shows, for the picture of the page.
+    pub brep: Option<Brep>,
 }
 
 /// Reads the STEP text SolidCraft exported, checks it with `s`, and names the faces from the
@@ -131,15 +137,18 @@ pub fn check_within(
 ) -> Result<Checked, String> {
     let brep = read_step(step_text)?;
     let mut out = check_brep(&brep, s, marks, bodies, model_faces, memory)?;
-    out.panel.steps = steps::make::steps(&steps::make::Checked {
+    let of = steps::make::Checked {
         part: &out.check,
         shown: &out.check,
         settings: s,
         brep: &brep,
         rows: &out.rows,
         bodies: bodies.len(),
-    })?;
+    };
+    out.panel.steps = steps::make::steps(&of)?;
     out.panel.status = out.panel.steps.resting().into();
+    overview::fill(&mut out.panel, &of, &out.hint_rows)?;
+    out.brep = Some(brep);
     Ok(out)
 }
 
@@ -177,15 +186,16 @@ pub fn check_brep(
     if let Some(advice) = &panel.pour.advice {
         reply["pour"] = serde_json::json!(advice);
     }
-    panel.hints = hints::hint_rows(&check, &hint_rows);
     let names: Vec<Vec<String>> = rows.iter().map(|r| r.faces.clone()).collect();
-    let report = mold::shop::report(&check, &names).to_markdown();
+    let report = mold::shop::report(&check, &names);
     Ok(Checked {
         check,
         reply,
         panel,
         report,
         rows,
+        hint_rows,
+        brep: None,
     })
 }
 

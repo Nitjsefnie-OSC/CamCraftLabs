@@ -140,6 +140,16 @@ fn a_fix_button_takes_the_row_of_its_event_else_the_row_clicked_last() {
         rated::row(&bare, Some("1|0.2".into())).as_deref(),
         Some("1|0.2")
     );
+    // A row that names no finding is not taken (review of CamCraftLabs#1418).
+    for row in ["none0", "none1000", "checks", "more", "m3"] {
+        let event = json!({"panel": "machinability", "event": "press", "row": row});
+        let taken = rated::row(&event, Some("1|0.2".into()));
+        assert_eq!(taken.as_deref(), Some("1|0.2"), "{row}");
+        assert_eq!(rated::row(&event, None), None, "{row}");
+    }
+    // A wrong row of a script is not hidden.
+    let wrong = rated::row(&json!({"row": "x"}), Some("1|0.2".into()));
+    assert_eq!(wrong.as_deref(), Some("x"));
     assert_eq!(rated::row(&json!({"row": ""}), None), None);
     assert_eq!(rated::row(&bare, None), None);
 }

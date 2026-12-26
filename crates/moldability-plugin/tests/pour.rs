@@ -1,5 +1,4 @@
-//! The advice for the pour in the tab All (CamCraftLabs#1406, part B): one line for each step under
-//! the hints, a click that opens and closes one, and one line for any other process.
+//! The advice of the tab Pour (CamCraftLabs#1406, part B): one line for each step, a click that opens and closes one, and one line for any other process.
 //! Provenance: our own tests.
 
 use moldability_plugin::Checked;
@@ -26,7 +25,7 @@ fn checked(process: &str, material: &str) -> Checked {
 }
 
 #[test]
-fn the_steps_stand_under_the_hints_and_a_click_opens_one() {
+fn each_step_has_a_line_and_a_click_opens_one() {
     for (process, material) in [
         ("gravity-sand", "aluminium-a356"),
         ("gravity-permanent", "aluminium-a356"),
@@ -129,5 +128,14 @@ fn only_a_row_of_the_advice_names_a_step() {
     assert_eq!(step("pour|3|1"), Some(3));
     for other in ["3|0.4|1", "pour", "pour|x", NONE_ROW] {
         assert_eq!(step(other), None, "{other}");
+    }
+}
+
+#[test]
+fn without_a_check_the_tab_says_which_processes_it_is_for() {
+    use moldability_plugin::kept::{failed_cells, first_cells};
+    for cells in [first_cells(&[]), failed_cells("No.", "Do this.")] {
+        let rows = table(&cells, "pour");
+        assert!(rows[&0].1.starts_with("Only for casting"), "{rows:?}");
     }
 }

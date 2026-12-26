@@ -36,7 +36,7 @@ parts, with the results: [moldability-moldcraft.md](moldability-moldcraft.md).
   (`src/steps/open.rs`: no wall was measured, no wall limit for the material, no strain limit for
   snap-fit arms, or snap-fit arms, show faces or a texture that the process has no check for), the
   answer is "Not ready: not everything is checked". Without a check of the
-  design as it is now it is "Not checked yet". Three tabs follow:
+  design as it is now it is "Not checked yet". Four tabs follow:
   - **Fix**: one step at a time, a step for each rule that stops the part or makes it costly: what,
     why, where in plain words (`src/steps/places.rs`), the measured value and the limit, and what
     the button does, taken from the fix's own plan. **Fix this** runs it; **Back** and **Next**
@@ -45,18 +45,41 @@ parts, with the results: [moldability-moldcraft.md](moldability-moldcraft.md).
     are selected. A step whose fix can change another one comes before it (`PAIRS` in
     `src/steps/make.rs`: the wall, then the draft, then the corners). After a fix the status counts
     places: "Fixed. Places to consider: 3 → 1".
-  - **All**: **Fix draft**, **Round corners** and **Export report**, the score and the details, the
-    findings, the hints and the advice for the pour. A click on any row of a finding (entry `show`)
-    selects and frames its faces.
+  - **All** (CamCraftLabs#1415): **Fix draft**, **Round corners**, **Export report** and **Show
+    all**, then a table of four columns with one line for each kind of problem or tip: **Problem**,
+    **Where**, **How bad** ("Must fix", "Costly", "Note" or "Tip") and **Fix** ("One click", "By
+    hand", "No fix needed", or "After step 1" when another step can change it). The steps of the tab
+    **Fix** come first, in their order. A click on a line (entry `show`) selects and frames its
+    faces, and the table under it, **Details of the chosen row**, lists its findings with their
+    places and fixes, then the score and the rest of the check. A click on a row there selects that
+    finding's faces. When the list has more than three rows and the details more than six, the
+    details show the first five and "Click here to see all 23 rows.": SolidCraft gives the list only
+    the room that the details leave, so long details would squeeze it to three rows. A click on that
+    row opens them; a click on another line makes them short again. **Show all** (entry `show-all`)
+    lists every finding and tip. A column has about 17 characters in a panel about 700 points wide
+    (a Chinese, Japanese or Korean character counts as two), and a longer text goes on in the next
+    row; in a narrower panel SolidCraft cuts the cells, and the details still have everything whole.
   - **Make mold**: the button, what it does, and what is missing for it.
+  - **Pour** (CamCraftLabs#1406): the advice for a first pour, described below.
 
   The panel of the last check is kept in the approved folder (`moldability-panel.json`,
   `src/kept.rs`), so the step buttons draw it again without a new check.
 - **Export report** (entry `export-report`, a job; CamCraftLabs#574) checks again with the saved
-  settings and writes a short Markdown report to send to a shop, `moldability-report.md`, in the
-  approved folder: the part, the settings, the rating, and each finding with its faces and fix.
-  SolidCraft 0.60.2 gives a plugin no save dialog, no clipboard and no PDF writer, so the report
-  is Markdown in that folder. `mold check --format report` prints the same report.
+  settings and writes a report to send to a shop, `moldability-report.html`, in the approved folder.
+  It is one web page (CamCraftLabs#1415): the answer on top, a picture of the part with the place of
+  step 1 in blue, the steps in order with why and where, then each finding with its faces and fix,
+  the tips for the mold, the settings and the version. Any web browser opens it, on a phone too, in
+  light and dark, and it prints on plain paper. It has no script and loads nothing from the net, and
+  the names of the part and of its faces are only text in it. The picture is taken from the usual
+  corner, or from the other corner or from below when only that shows the place of step 1; when none
+  shows it, the line under the picture says only "The part". It is left out for a part whose picture
+  would have more than 10,000 triangles (many round faces), because the page would be too large for
+  a phone. Pictures of a report: [wide, dark](images/report-moldability-1000-dark.png), [on a
+  phone](images/report-moldability-390-light.png), [on paper](images/report-moldability-paper.png).
+  SolidCraft 0.60.2 gives a plugin no save dialog, no clipboard and no PDF
+  writer, so the report is a file in that folder; a browser can save it as a PDF. Before
+  CamCraftLabs#1415 it was Markdown, `moldability-report.md`; `mold check --format report` still
+  prints that form.
 - **Fix draft** and **Round corners** (entries `fix-draft` and `fix-corners`, jobs; a tool call may
   give `finding`) change a design of one body, each in one undo step: `solid.draft` as the check
   offers it, or one `solid.fillet` of the sharp inside edges and one more of the sharp outside
@@ -65,15 +88,16 @@ parts, with the results: [moldability-moldcraft.md](moldability-moldcraft.md).
   is deleted when a targeted finding is still there or a new one appears
   ([decisions/565-moldability-fix.md](decisions/565-moldability-fix.md)). A fix that is kept
   records the changed design as the checked one, so the panel is not out of date after it.
-- Below the findings in the tab **All**, the **Hints** table (bind `/hints`, CamCraftLabs#571)
-  lists the gate, weld-line and vent hints of the check (`mold check`'s hints, see [mold.md](mold.md)): each with
-  its severity, what, where, the advice, and its rule and source. Its rows are numbered on from the
-  findings, so a click on a hint selects its faces through the same `show` entry. The details
+- The last lines of the table in the tab **All** are the tips (CamCraftLabs#571): the gate, weld-line
+  and vent hints of the check (`mold check`'s hints, see [mold.md](mold.md)). The details have each with
+  its severity, what, where, the advice, and its rule and source. Their rows are numbered on from the
+  findings, so a click on a tip selects its faces through the same `show` entry. The details
   count the hints, and the `check` reply has them under `hints` (with `source`). The panel takes
   the suggested gate, or the gate points of the dialog (`gate_at`); show and load faces are options
   of the command-line tool and MCP.
-- Under the hints, the table **Before you pour** (bind `/pour`, CamCraftLabs#1406) has the advice for
-  a first pour in a sand mold or a metal mold (see [mold.md](mold.md)), the safety lines first. A
+- The last tab, **Pour**, has the table **Before you pour** (bind `/pour`, CamCraftLabs#1406): the advice for
+  a first pour in a sand mold or a metal mold (see [mold.md](mold.md)), the safety lines first. It has a tab of
+  its own because a long table under the list of the tab **All** would leave that list three rows. A
   click on a line (`show` with a row id `pour|<step>|<row>`) opens its reason and sources, a second
   click closes it; one step is open at a time and no face is selected. The `check` reply has the
   steps under `pour`, with the whole address of each source. Any other process has one line that

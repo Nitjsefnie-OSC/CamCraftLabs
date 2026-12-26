@@ -14,8 +14,8 @@ use findings::Severity;
 use std::collections::BTreeMap;
 use std::fmt::Write;
 
-const W: f64 = 640.0;
-const H: f64 = 440.0;
+pub(crate) const W: f64 = 640.0;
+pub(crate) const H: f64 = 440.0;
 const MARGIN: f64 = 28.0;
 
 /// Where the viewer stands.

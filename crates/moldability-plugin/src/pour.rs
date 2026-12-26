@@ -1,6 +1,6 @@
-//! The table under the findings and the hints of the tab All (CamCraftLabs#1406, part B): the advice
-//! of the `mold` crate for a first pour in sand or in a metal mold, one line for each step, the
-//! safety lines first. A click on a line opens its reason and sources, a second click closes it.
+//! The table of the tab Pour, the last one (CamCraftLabs#1406, part B): the advice of the `mold`
+//! crate for a first pour in sand or in a metal mold, one line for each step, the safety lines
+//! first. A click on a line opens its reason and sources, a second click closes it.
 //! Provenance: our own layout against SolidCraft's panel widgets (Apache-2.0), v0.60.2.
 
 use crate::report::NONE_ROW;
