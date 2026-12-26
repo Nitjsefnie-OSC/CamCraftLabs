@@ -300,7 +300,10 @@ fn the_answer_is_the_first_row_and_the_score_is_in_the_tab_all() {
     .model;
     let saved = Saved {
         model: m.clone(),
-        view: View::default(),
+        view: View {
+            more: true,
+            ..View::default()
+        },
         chosen: None,
         status: "The design has changed since this rating: press Check part.".into(),
     };

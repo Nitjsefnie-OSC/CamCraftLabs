@@ -254,6 +254,10 @@ fn show(params: &Value) -> Result<Value, PluginError> {
         status(t("status.stale"))?;
         return Ok(json!({ "selected": null, "stale": true }));
     }
+    // The row that opens folded details names no faces (CamCraftLabs#1415).
+    if row == plugin_panel::overview::MORE_ROW {
+        return step::more();
+    }
     // The row names the body by its place in the list without the fixture bodies (the jaws of
     // Show jaws, CamCraftLabs#1250), so the click looks it up in that list too.
     let args = crate::select_params(row, &machinability::jaws::parts(&bodies()?));
@@ -279,6 +283,7 @@ fn show(params: &Value) -> Result<Value, PluginError> {
     let mut reply = json!({ "selected": selected });
     if let Some(mut panel) = kept {
         if let Some(line) = line {
+            panel.more &= panel.chosen == Some(line);
             (panel.chosen, panel.all) = (Some(line), false);
             reply["line"] = json!(line + 1);
         }

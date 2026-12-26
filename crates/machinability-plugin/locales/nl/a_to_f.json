@@ -35,6 +35,7 @@
   "corner.together": "{reason} (samen met de andere hoeken)",
   "corner.wall": "de wand is {width} mm breed en een afronding van R{radius} vereist {need} mm; R{max} of minder past",
   "corner.wall_two": "de wand is {width} mm breed en de 2 afrondingen van R{radius} aan de uiteinden vereisen {need} mm; R{max} of minder past",
+  "details.more": "Klik hier om alle {n} rijen te zien.",
   "entry.changed.text": "Start vanzelf na elke ontwerpwijziging en markeert de beoordeling in het paneel als verouderd; wijzigt niets.",
   "entry.changed.title": "Is de Machinability-beoordeling actueel?",
   "entry.fix-all.text": "Alleen paneel: rondt elke scherpe binnenhoek van het ontwerp af.",

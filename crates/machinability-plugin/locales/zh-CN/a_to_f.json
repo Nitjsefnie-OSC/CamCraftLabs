@@ -35,6 +35,7 @@
   "corner.together": "{reason}（与其他拐角一起）",
   "corner.wall": "其侧壁宽 {width} mm，而 R{radius} 的圆角需要 {need} mm；R{max} 或更小可放下",
   "corner.wall_two": "其侧壁宽 {width} mm，而两端的 2 个 R{radius} 圆角需要 {need} mm；R{max} 或更小可放下",
+  "details.more": "点击此处查看全部 {n} 行。",
   "entry.changed.text": "每次设计更改后自动运行，并将面板中的评级标记为过期；它不做任何更改。",
   "entry.changed.title": "Machinability 评级是否为最新？",
   "entry.fix-all.text": "仅限面板：将设计中的每个内部尖角倒圆角。",

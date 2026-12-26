@@ -8,7 +8,8 @@ use moldability_plugin::overview::{chosen, title};
 use moldability_plugin::report::NONE_ROW;
 use moldability_plugin::{Checked, check, options, select_params};
 use plugin_panel::Cell;
-use plugin_panel::overview::CELL;
+use plugin_panel::overview::{CELL, MORE_ROW};
+use plugin_panel::width::of;
 use serde_json::json;
 use std::collections::BTreeSet;
 
@@ -39,6 +40,7 @@ fn listed(cells: &[(String, Cell)]) -> BTreeSet<usize> {
 fn choose(p: &Kept, line: usize) -> Kept {
     Kept {
         chosen: Some(line),
+        more: true,
         ..p.clone()
     }
 }
@@ -77,10 +79,7 @@ fn the_lines_are_the_steps_in_order_then_notes_and_tips() {
     assert_eq!(title(&names, "MOLD-WALL"), steps[0].title);
     for (path, cell) in &p.cells() {
         if let (true, Cell::Text(t)) = (path.starts_with("/overview/"), cell) {
-            assert!(
-                path.ends_with("/id") || t.chars().count() <= CELL,
-                "{path}: {t}"
-            );
+            assert!(path.ends_with("/id") || of(t) <= CELL, "{path}: {t}");
         }
     }
 }
@@ -88,7 +87,11 @@ fn the_lines_are_the_steps_in_order_then_notes_and_tips() {
 #[test]
 fn the_details_follow_the_chosen_line() {
     let c = checked("wall");
-    let p = &c.panel;
+    let whole = Kept {
+        more: true,
+        ..c.panel.clone()
+    };
+    let p = &whole;
     let first = details(&p.cells());
     assert!(first.iter().all(|(id, _)| id == NONE_ROW), "none is chosen");
     assert_eq!(first[0].1, "Click a row to see its places and its fix.");
@@ -147,4 +150,24 @@ fn a_part_with_nothing_to_fix_says_so() {
     };
     assert_eq!(text("problem"), Some(Cell::Text("Nothing to fix".into())));
     assert_eq!(text("id"), Some(Cell::Text(NONE_ROW.into())));
+}
+
+#[test]
+fn long_details_are_folded_under_a_long_table() {
+    let p = checked("wall").panel;
+    for k in 0..p.overview.len() {
+        let whole = details(&choose(&p, k).cells());
+        let short = details(
+            &Kept {
+                more: false,
+                ..choose(&p, k)
+            }
+            .cells(),
+        );
+        assert!(whole.iter().all(|(id, _)| id != MORE_ROW));
+        assert_eq!(short.len(), 6);
+        assert_eq!(whole[..5], short[..5]);
+        let text = format!("Click here to see all {} rows.", whole.len());
+        assert_eq!(short[5], (MORE_ROW.to_string(), text));
+    }
 }

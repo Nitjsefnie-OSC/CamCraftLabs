@@ -8,6 +8,7 @@ use crate::Checked;
 use crate::steps::{Step, Steps};
 use crate::text::{language, severity, t, tf, tn};
 use findings::Severity;
+use machinability::partpicture::{self, Captions};
 use plugin_panel::page::{self, Block, Page, Part, Picture};
 use plugin_panel::page_list::{Words, all, face_list, sections};
 
@@ -49,7 +50,7 @@ pub fn page(c: &Checked) -> Page {
             "page.title",
             &[("tool", &report.tool), ("part", &report.part)],
         ),
-        answer: steps.top(),
+        answer: answer(steps.top(), steps),
         open: steps.open.clone(),
         verdict: report.verdict.clone(),
         picture: picture(c, steps),
@@ -59,7 +60,8 @@ pub fn page(c: &Checked) -> Page {
     }
 }
 
-/// The part, with the faces of the first step in blue; none when the check has no STEP part.
+/// The part, with the faces of the first step in blue when a view shows them; none when the check
+/// has no STEP part.
 fn picture(c: &Checked, steps: &Steps) -> Option<Picture> {
     let first = steps.list.first().map(|s| s.rule_id.as_str());
     let found = c.check.report.findings.iter();
@@ -72,26 +74,43 @@ fn picture(c: &Checked, steps: &Steps) -> Option<Picture> {
         })
         .flat_map(|(_, m)| m.faces.iter().copied())
         .collect();
-    let caption = if faces.is_empty() {
-        t("page.picture")
-    } else {
-        t("page.picture.step")
+    let captions = Captions {
+        part: t("page.picture"),
+        step: t("page.picture.step"),
+        below: t("page.picture.below"),
     };
-    let svg = machinability::partpicture::svg(c.brep.as_ref()?, &faces, caption)?;
+    let (svg, caption) = partpicture::svg(c.brep.as_ref()?, &faces, &captions)?;
     Some(Picture {
         svg,
         caption: caption.into(),
     })
 }
 
+/// The answer and the counts on top; a panel says there which tab has the reasons, and a page has
+/// them right under it.
+fn answer(top: [String; 2], steps: &Steps) -> [String; 2] {
+    let [word, counts] = top;
+    if steps.list.is_empty() && !steps.open.is_empty() {
+        return [word, t("page.open").into()];
+    }
+    [word, counts]
+}
+
 fn what_next(c: &Checked, steps: &Steps) -> Part {
-    // Without steps the page says what the tab Fix says; what is open stands in the answer.
-    let said = if steps.list.is_empty() {
-        let lines = steps.lines().into_iter().map(|(_, line)| line);
-        lines.filter(|line| !steps.open.contains(line)).collect()
-    } else {
-        Vec::new()
-    };
+    let mut said = Vec::new();
+    // Without steps the page says what the tab Fix says, but a page has no tabs. What is open
+    // stands in the answer.
+    if steps.list.is_empty() {
+        if steps.open.is_empty() {
+            said.push(tf("step.clean", &[("material", &steps.material)]));
+        }
+        if steps.notes > 0 {
+            said.push(tf("page.clean.notes", &[("n", &steps.notes)]));
+        }
+        if steps.tips > 0 {
+            said.push(tf("page.clean.tips", &[("n", &steps.tips)]));
+        }
+    }
     let blocks = steps.list.iter().enumerate();
     Part {
         title: t("page.steps").into(),

@@ -7,7 +7,8 @@ use machinability::Settings;
 use machinability_plugin::list::{self, Saved, View};
 use machinability_plugin::report::{Cell, screen};
 use machinability_plugin::{Rated, rate};
-use plugin_panel::overview::CELL;
+use plugin_panel::overview::{CELL, MORE_ROW};
+use plugin_panel::width::of;
 
 fn rated(name: &str) -> Rated {
     let path = format!(
@@ -23,12 +24,15 @@ fn rated(name: &str) -> Rated {
     rate(&text, &s, &["Body1".into()], &[]).expect("rate")
 }
 
-/// The panel after a click on `row`, or before any click.
+/// The panel after a click on `row`, or before any click, with its details open.
 fn after(m: &list::Model, row: Option<&str>) -> Vec<(String, Cell)> {
     let view = row.map(|r| list::clicked(m, &View::default(), r));
     screen(&Saved {
         model: m.clone(),
-        view: view.unwrap_or_default(),
+        view: View {
+            more: true,
+            ..view.unwrap_or_default()
+        },
         chosen: row.map(String::from),
         status: "Rated.".into(),
     })
@@ -65,7 +69,7 @@ fn the_lines_are_the_steps_in_order_then_the_notes() {
         }
         for key in ["/problem", "/where", "/bad", "/fix"] {
             for t in texts(&after(&m, None), "/overview/", key) {
-                assert!(t.chars().count() <= CELL, "{name}{key}: {t}");
+                assert!(of(&t) <= CELL, "{name}{key}: {t}");
             }
         }
     }
@@ -125,4 +129,43 @@ fn a_part_with_nothing_to_fix_says_so() {
     }
     let rows = texts(&cells, "/findings/", "/text");
     assert!(rows.iter().any(|t| t.starts_with("Score 100")), "{rows:?}");
+}
+
+#[test]
+fn long_details_are_folded_under_a_long_table() {
+    let m = rated("machinability_demo").model;
+    let line = &m.overview[0].id;
+    let view = list::clicked(&m, &View::default(), line);
+    let draw = |view: &View| {
+        screen(&Saved {
+            model: m.clone(),
+            view: view.clone(),
+            chosen: Some(line.clone()),
+            status: "Rated.".into(),
+        })
+    };
+    let ids = |view: &View| texts(&draw(view), "/findings/", "/id");
+    let short = ids(&view);
+    assert_eq!((short.len(), short[5].as_str()), (6, MORE_ROW));
+    // A click on the last row opens them, with nothing left out and the same line chosen.
+    let open = list::clicked(&m, &view, MORE_ROW);
+    assert_eq!((open.more, &open.only), (true, &view.only));
+    let whole = ids(&open);
+    let last = texts(&draw(&view), "/findings/", "/text");
+    assert_eq!(
+        last[5],
+        format!("Click here to see all {} rows.", whole.len())
+    );
+    assert_eq!(whole[..5], short[..5]);
+    assert!(!whole.contains(&MORE_ROW.to_string()));
+    // They stay open for the same line and are short again for another one.
+    assert!(list::clicked(&m, &open, line).more);
+    assert!(!list::clicked(&m, &open, &m.overview[1].id).more);
+    // Each sentence row of the details leaves the row of the fix buttons alone.
+    let event = |id: &String| serde_json::json!({"event": "press", "row": id});
+    let sentences = whole.iter().filter(|id| list::is_info_row(id));
+    for id in sentences.chain([&short[5]]) {
+        let row = machinability_plugin::rated::row(&event(id), Some(line.clone()));
+        assert_eq!(row.as_ref(), Some(line), "{id}");
+    }
 }

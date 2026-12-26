@@ -35,6 +35,7 @@
   "corner.together": "{reason} (junto con las demás esquinas)",
   "corner.wall": "su pared tiene {width} mm de ancho y un redondeo de R{radius} necesita {need} mm; cabe R{max} o menos",
   "corner.wall_two": "su pared tiene {width} mm de ancho y los 2 redondeos de R{radius} en sus extremos necesitan {need} mm; cabe R{max} o menos",
+  "details.more": "Haga clic aquí para ver las {n} filas.",
   "entry.changed.text": "Se ejecuta solo tras cada cambio del diseño y marca como desactualizada la valoración del panel; no cambia nada.",
   "entry.changed.title": "¿Está actualizada la valoración de mecanizabilidad?",
   "entry.fix-all.text": "Solo en el panel: añade un redondeo en cada esquina viva interior del diseño.",

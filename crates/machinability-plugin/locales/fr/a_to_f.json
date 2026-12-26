@@ -35,6 +35,7 @@
   "corner.together": "{reason} (avec les autres coins)",
   "corner.wall": "sa paroi est large de {width} mm et un congé de raccordement de R{radius} exige {need} mm ; R{max} ou moins peut s'ajuster",
   "corner.wall_two": "sa paroi est large de {width} mm et les 2 congés de raccordement de R{radius} à ses extrémités exigent {need} mm ; R{max} ou moins peut s'ajuster",
+  "details.more": "Cliquez ici pour voir les {n} lignes.",
   "entry.changed.text": "S'exécute seule après chaque changement de conception et marque l'évaluation du panneau comme périmée ; elle ne modifie rien.",
   "entry.changed.title": "L'évaluation Machinability est-elle à jour ?",
   "entry.fix-all.text": "Panneau seulement : arrondit chaque coin intérieur vif de la conception.",

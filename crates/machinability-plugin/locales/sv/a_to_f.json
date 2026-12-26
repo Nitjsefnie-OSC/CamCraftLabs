@@ -35,6 +35,7 @@
   "corner.together": "{reason} (tillsammans med de andra hörnen)",
   "corner.wall": "dess vägg är {width} mm bred och en avrundning med R{radius} kräver {need} mm; R{max} eller mindre får plats",
   "corner.wall_two": "dess vägg är {width} mm bred och de 2 avrundningarna med R{radius} vid dess ändar kräver {need} mm; R{max} eller mindre får plats",
+  "details.more": "Klicka här för att se alla {n} rader.",
   "entry.changed.text": "Körs av sig själv efter varje konstruktionsändring och markerar panelens bedömning som inaktuell; den ändrar ingenting.",
   "entry.changed.title": "Är bearbetbarhetsbedömningen aktuell?",
   "entry.fix-all.text": "Endast panelen: avrundar alla skarpa innerhörn i konstruktionen.",

@@ -35,6 +35,7 @@
   "corner.together": "{reason} (다른 코너들과 함께)",
   "corner.wall": "벽의 폭이 {width} mm이고 R{radius} 필렛에는 {need} mm가 필요함; R{max} 이하이면 들어감",
   "corner.wall_two": "벽의 폭이 {width} mm이고 양 끝의 R{radius} 필렛 2개에는 {need} mm가 필요함; R{max} 이하이면 들어감",
+  "details.more": "클릭하면 {n}개 행이 모두 보입니다.",
   "entry.changed.text": "설계가 변경될 때마다 자동으로 실행되어 패널의 평가를 오래된 것으로 표시합니다. 아무것도 변경하지 않습니다.",
   "entry.changed.title": "가공성 평가가 최신입니까?",
   "entry.fix-all.text": "패널 전용: 설계의 모든 날카로운 내부 코너를 둥글게 깎습니다.",

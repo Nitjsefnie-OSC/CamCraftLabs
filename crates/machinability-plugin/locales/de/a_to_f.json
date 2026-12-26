@@ -35,6 +35,7 @@
   "corner.together": "{reason} (zusammen mit den anderen Ecken)",
   "corner.wall": "ihre Wand ist {width} mm breit, und eine Verrundung R{radius} braucht {need} mm; R{max} oder weniger passt",
   "corner.wall_two": "ihre Wand ist {width} mm breit, und die 2 Verrundungen R{radius} an ihren Enden brauchen {need} mm; R{max} oder weniger passt",
+  "details.more": "Hier klicken, um alle {n} Zeilen zu sehen.",
   "entry.changed.text": "Läuft nach jeder Änderung der Konstruktion von selbst und markiert die Bewertung im Bereich als veraltet; ändert nichts.",
   "entry.changed.title": "Ist die Bewertung der Zerspanbarkeit aktuell?",
   "entry.fix-all.text": "Nur im Bereich: verrundet jede scharfe Innenecke der Konstruktion.",

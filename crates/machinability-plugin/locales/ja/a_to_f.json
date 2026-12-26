@@ -35,6 +35,7 @@
   "corner.together": "{reason}（他のコーナーと合わせた場合）",
   "corner.wall": "壁の幅が{width} mmで、R{radius}のフィレットには{need} mm必要です。R{max}以下なら収まります",
   "corner.wall_two": "壁の幅が{width} mmで、両端の2つのR{radius}フィレットには{need} mm必要です。R{max}以下なら収まります",
+  "details.more": "クリックすると全 {n} 行を表示します。",
   "entry.changed.text": "設計変更のたびに自動で実行し、パネルの評価を古いものとして表示します。何も変更しません。",
   "entry.changed.title": "Machinability評価は最新ですか？",
   "entry.fix-all.text": "パネル専用：設計の鋭利な内側コーナーをすべて丸めます。",

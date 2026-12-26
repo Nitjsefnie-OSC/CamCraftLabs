@@ -52,9 +52,13 @@ parts, with the results: [moldability-moldcraft.md](moldability-moldcraft.md).
     **Fix** come first, in their order. A click on a line (entry `show`) selects and frames its
     faces, and the table under it, **Details of the chosen row**, lists its findings with their
     places and fixes, then the score and the rest of the check. A click on a row there selects that
-    finding's faces. **Show all** (entry `show-all`) lists every finding and tip. A column has about
-    17 characters in a panel about 700 points wide, and a longer text goes on in the next row; in a
-    narrower panel SolidCraft cuts the cells, and the details still have everything whole.
+    finding's faces. When the list has more than three rows and the details more than six, the
+    details show the first five and "Click here to see all 23 rows.": SolidCraft gives the list only
+    the room that the details leave, so long details would squeeze it to three rows. A click on that
+    row opens them; a click on another line makes them short again. **Show all** (entry `show-all`)
+    lists every finding and tip. A column has about 17 characters in a panel about 700 points wide
+    (a Chinese, Japanese or Korean character counts as two), and a longer text goes on in the next
+    row; in a narrower panel SolidCraft cuts the cells, and the details still have everything whole.
   - **Make mold**: the button, what it does, and what is missing for it.
 
   The panel of the last check is kept in the approved folder (`moldability-panel.json`,
@@ -65,10 +69,13 @@ parts, with the results: [moldability-moldcraft.md](moldability-moldcraft.md).
   step 1 in blue, the steps in order with why and where, then each finding with its faces and fix,
   the tips for the mold, the settings and the version. Any web browser opens it, on a phone too, in
   light and dark, and it prints on plain paper. It has no script and loads nothing from the net, and
-  the names of the part and of its faces are only text in it. The picture is left out for a part
-  with very many faces. Pictures of a report: [wide, dark](images/report-moldability-1000-dark.png),
-  [on a phone](images/report-moldability-390-light.png),
-  [on paper](images/report-moldability-paper.png). SolidCraft 0.60.2 gives a plugin no save dialog, no clipboard and no PDF
+  the names of the part and of its faces are only text in it. The picture is taken from the usual
+  corner, or from the other corner or from below when only that shows the place of step 1; when none
+  shows it, the line under the picture says only "The part". It is left out for a part whose picture
+  would have more than 10,000 triangles (many round faces), because the page would be too large for
+  a phone. Pictures of a report: [wide, dark](images/report-moldability-1000-dark.png), [on a
+  phone](images/report-moldability-390-light.png), [on paper](images/report-moldability-paper.png).
+  SolidCraft 0.60.2 gives a plugin no save dialog, no clipboard and no PDF
   writer, so the report is a file in that folder; a browser can save it as a PDF. Before
   CamCraftLabs#1415 it was Markdown, `moldability-report.md`; `mold check --format report` still
   prints that form.

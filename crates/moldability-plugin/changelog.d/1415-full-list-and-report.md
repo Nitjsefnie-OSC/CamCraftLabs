@@ -3,3 +3,5 @@
 - **Export report** now writes one web page, `moldability-report.html`, in place of the Markdown file `moldability-report.md`. The answer is on top, then a picture with the place of step 1 in blue, the steps in order with why and where, everything that was found, the tips for the mold, the settings and the version. It reads well on a phone and on paper, in light and dark, has no script and loads nothing from the net. All that the report had is still in it.
 - A texture face that the part does not have is now an error that names the face, for injection and for rotational molding. Before, the check ran as if the texture were not there.
 - For sand and plaster casting the corners now come after the wall and the draft in the tab **Fix**, as for the other processes, so a fix does not undo the one before it.
+- When the table in the tab **All** is long, the details under it show five rows and "Click here to see all … rows.", so that the table keeps its room.
+- In Chinese, Japanese and Korean the rows of the panel are now broken where the panel ends: a character of these scripts counts as two.

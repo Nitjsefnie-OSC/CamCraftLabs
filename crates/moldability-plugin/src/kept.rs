@@ -34,6 +34,9 @@ pub struct Kept {
     pub chosen: Option<usize>,
     #[serde(default)]
     pub all: bool,
+    /// The details are whole, not folded (`plugin_panel::overview::folded`).
+    #[serde(default)]
+    pub more: bool,
     /// What the tab Make mold says.
     pub mold: Vec<String>,
     /// Why **Make mold** made none, when that is too long for the status rows.

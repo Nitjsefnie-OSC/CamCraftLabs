@@ -96,3 +96,31 @@ fn a_name_with_markup_is_text() {
     assert!(out.contains(&format!("Machinability report: {}", esc(bad))));
     assert!(out.contains(&format!("Faces: {}", esc(bad))));
 }
+
+/// The texts of a page that the plugin writes, without the findings' own.
+fn said(p: &plugin_panel::page::Page) -> Vec<String> {
+    let parts = p.parts.iter();
+    let lines = parts.flat_map(|x| x.said.iter().chain(x.blocks.iter().flat_map(|b| &b.lines)));
+    lines.chain(&p.answer).chain(&p.open).cloned().collect()
+}
+
+#[test]
+fn a_page_names_no_tab() {
+    for name in ["clean", "slot_plate", "drafted_rib", "machinability_demo"] {
+        let mut r = rated(name);
+        let tab = |r: &Rated| said(&page(r)).into_iter().find(|t| t.contains("tab "));
+        assert_eq!(tab(&r), None, "{name}");
+        // The same part when something could not be checked.
+        let steps = r.model.steps.as_mut().expect("steps");
+        steps.list.clear();
+        steps.notes = 1;
+        steps.open = vec!["Not checked: the speed.".into()];
+        assert_eq!(tab(&r), None, "{name}");
+        let p = page(&r);
+        assert_eq!(p.answer[1], "Here is why:");
+        assert_eq!(
+            p.parts[0].said,
+            ["Good to know: notes in the list below (1)."]
+        );
+    }
+}

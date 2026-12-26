@@ -56,6 +56,7 @@ const A_TO_O: Entries = &[
     ("corner.together", "{reason} (together with the other corners)"),
     ("corner.wall", "its wall is {width} mm wide and a fillet of R{radius} needs {need} mm; R{max} or less fits"),
     ("corner.wall_two", "its wall is {width} mm wide and the 2 fillets of R{radius} at its ends need {need} mm; R{max} or less fits"),
+    ("details.more", "Click here to see all {n} rows."),
     // Each command: its name in the menu (`.title`) and what it does (`.text`, an agent reads it too).
     ("entry.changed.text", "Runs by itself after each design change and marks the panel's rating as out of date; it changes nothing."),
     ("entry.changed.title", "Is the machinability rating current?"),

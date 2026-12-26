@@ -7,6 +7,7 @@ use plugin_panel::text::Entries;
 pub const ENTRIES: Entries = &[
     // The saved report, one web page.
     ("page.all", "Everything that was found"),
+    ("page.clean.notes", "Good to know: notes in the list below ({n})."),
     ("page.faces", "Faces: {faces}"),
     ("page.faces.more", "{faces} and {n} more"),
     ("page.faces.none", "Faces: not named"),
@@ -14,7 +15,9 @@ pub const ENTRIES: Entries = &[
     ("page.fix.none", "Fix: none offered"),
     ("page.fix.not_safe", "No safe fix: {why}"),
     ("page.made", "Made with the SolidCraft plugin {plugin} {version}."),
+    ("page.open", "Here is why:"),
     ("page.picture", "The part"),
+    ("page.picture.below", "The part from below. The place of step 1 is blue."),
     ("page.picture.step", "The part. The place of step 1 is blue."),
     ("page.settings", "Settings"),
     ("page.source", "Source: {source}."),

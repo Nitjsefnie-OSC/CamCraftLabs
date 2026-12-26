@@ -1,7 +1,8 @@
 //! The tab All (CamCraftLabs#1415): a table of four columns with one line for each rule, the steps
 //! of the tab Fix first and in their order, then the notes and the tips (the hints of the check),
 //! and under it the details of the chosen line: its findings with their faces and fixes, then the
-//! score and the rest of the check. **Show all** lists the findings of every line.
+//! score and the rest of the check. **Show all** lists the findings of every line. Under a long
+//! table the details are folded until a click opens them.
 //! Provenance: our own wording and layout, after the machinability plugin's.
 
 use crate::hints;
@@ -12,7 +13,7 @@ use crate::steps::{Steps, places, whys};
 use crate::text::{severity, t, tf, tn};
 use findings::{Finding, Severity};
 use mold::check::Mark;
-use plugin_panel::overview::{Line, rows as line_rows};
+use plugin_panel::overview::{Line, MORE_ROW, folded, lines_of, rows as line_rows};
 use plugin_panel::steps::waits_for;
 use plugin_panel::{Cell, WIDTH, list_rows, wrap};
 use serde::{Deserialize, Serialize};
@@ -187,6 +188,11 @@ pub fn cells(k: &Kept) -> Vec<(String, Cell)> {
     // A score that says "ready" never stands without what was not checked.
     let details = k.steps.open.iter().chain(&k.details);
     rows.extend(details.flat_map(|text| info(text)));
+    if let Some(keep) = folded(rows.len(), lines_of(&out)).filter(|_| !every && !k.more) {
+        let text = tf("details.more", &[("n", &rows.len())]);
+        rows.truncate(keep);
+        rows.push((MORE_ROW.into(), text));
+    }
     out.extend(list_rows(DETAILS, &rows));
     out
 }

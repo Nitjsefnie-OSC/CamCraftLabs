@@ -131,7 +131,11 @@ fn a_part_with_no_problem_says_so_and_its_row_selects_nothing() {
     )
     .expect("check");
     assert_eq!(c.reply["finding_count"], 0);
-    let rows = table(&c.cells(), "findings");
+    let whole = moldability_plugin::kept::Kept {
+        more: true,
+        ..c.panel.clone()
+    };
+    let rows = table(&whole.cells(), "findings");
     // Before a click the details name no finding and no tip.
     assert!(rows.values().all(|(id, _)| id == NONE_ROW));
     assert!(rows[&0].1.starts_with("No problems found"));

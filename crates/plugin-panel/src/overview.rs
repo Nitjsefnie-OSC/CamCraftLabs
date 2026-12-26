@@ -4,16 +4,38 @@
 //! Provenance: our own layout against SolidCraft's panel widgets (Apache-2.0), v0.60.2.
 
 use crate::Cell;
-use crate::rows::wrap;
+use crate::rows::broken;
 use serde::{Deserialize, Serialize};
 
-/// The most characters of one cell. SolidCraft gives every column the same width and cuts what
+/// The most columns (width.rs) of one cell. SolidCraft gives every column the same width and cuts what
 /// does not fit; four columns have about 17 characters each in a panel of about 700 points.
 pub const CELL: usize = 17;
 /// The table of the lines.
 pub const BIND: &str = "overview";
 /// The keys of the columns, in order.
 pub const KEYS: [&str; 4] = ["problem", "where", "bad", "fix"];
+
+/// The row id of the last row of details that are folded: a click on it opens them.
+pub const MORE_ROW: &str = "more";
+/// The rows of the table that SolidCraft always shows: it gives a table with another one under it
+/// what that one leaves, at least four rows with the heading (`ui-egui` `panel_runtime/plugin.rs`
+/// `above`, v0.60.2).
+const ALWAYS: usize = 3;
+/// The rows of folded details, the one that opens them too.
+const FOLDED: usize = 6;
+
+/// How many of the `details` rows are drawn under a table of `lines` rows when the rest is folded
+/// behind a row [`MORE_ROW`]; none when all are drawn. Long details would leave the table only the
+/// few rows that it always has (review of CamCraftLabs#1418), so they stay short until the user
+/// opens them.
+pub fn folded(details: usize, lines: usize) -> Option<usize> {
+    (details > FOLDED && lines > ALWAYS).then_some(FOLDED - 1)
+}
+
+/// The rows of the table that has these `cells` ([`rows`]).
+pub fn lines_of(cells: &[(String, Cell)]) -> usize {
+    cells.len() / (KEYS.len() + 1)
+}
 
 /// One line: the row id that a click gives back, and the four texts in the order of [`KEYS`].
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -28,7 +50,7 @@ pub fn rows(lines: &[Line]) -> Vec<(String, Cell)> {
     let mut out = Vec::new();
     let mut k = 0;
     for line in lines {
-        let texts = line.cells.each_ref().map(|t| wrap(t, CELL));
+        let texts = line.cells.each_ref().map(|t| broken(t, CELL, true));
         let high = texts.iter().map(Vec::len).max().unwrap_or_default();
         for row in 0..high {
             out.push((format!("/{BIND}/{k}/id"), Cell::Text(line.id.clone())));

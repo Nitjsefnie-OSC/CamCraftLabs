@@ -103,3 +103,72 @@ fn a_name_with_markup_is_text() {
     assert!(out.contains(&format!("Moldability report: {}", esc(bad))));
     assert!(out.contains(&format!("Faces: {}", esc(bad))));
 }
+
+/// The texts of a page that the plugin writes, without the findings' own.
+fn said(p: &plugin_panel::page::Page) -> Vec<String> {
+    let parts = p.parts.iter();
+    let lines = parts.flat_map(|x| x.said.iter().chain(x.blocks.iter().flat_map(|b| &b.lines)));
+    lines.chain(&p.answer).chain(&p.open).cloned().collect()
+}
+
+#[test]
+fn a_page_names_no_tab() {
+    for name in ["wall", "boss", "undercut", "clean"] {
+        let mut c = checked(name);
+        let tab = |c: &Checked| said(&page(c)).into_iter().find(|t| t.contains("tab "));
+        assert_eq!(tab(&c), None, "{name}");
+        // The same part without steps, and when something could not be checked.
+        c.panel.steps.list.clear();
+        (c.panel.steps.notes, c.panel.steps.tips) = (1, 2);
+        let after = page(&c).parts[0].said.clone();
+        assert_eq!(tab(&c), None, "{name}");
+        assert_eq!(
+            after[after.len() - 2..],
+            [
+                "Good to know: notes in the list below (1).",
+                "Tips for the mold are below (2)."
+            ]
+        );
+        c.panel.steps.open = vec!["Not checked: the flow.".into()];
+        assert_eq!(tab(&c), None, "{name}");
+        assert_eq!(page(&c).answer[1], "Here is why:");
+    }
+}
+
+/// The steps' blue, as the picture has it: the darkest shade of a grey face is lighter than it.
+fn has_blue(svg: &str) -> bool {
+    let fills = svg.split("fill=\"#").skip(1).filter_map(|s| s.get(..6));
+    let part = |c: &str, k: usize| u8::from_str_radix(&c[k..k + 2], 16).expect("hex");
+    let mut colours = fills.map(|c| (part(c, 0), part(c, 4)));
+    colours.any(|(red, blue)| u32::from(blue) > 2 * u32::from(red))
+}
+
+/// The seven parts of the review of CamCraftLabs#1418 whose first step no usual view shows, and
+/// some whose first step it does.
+#[test]
+fn the_picture_says_blue_only_when_it_is() {
+    let dir = format!("{}/../../data/mold/test-parts", env!("CARGO_MANIFEST_DIR"));
+    let s = options::settings(&json!({})).expect("settings");
+    for name in [
+        "hinge_sharp",
+        "hinge_short",
+        "snap_root_ok",
+        "snap_root_sharp",
+        "snap_root_sink",
+        "snap_root_thick",
+        "snap_root_tight",
+    ] {
+        let path = format!("{dir}/{name}.step");
+        let text = std::fs::read_to_string(&path).unwrap_or_else(|e| panic!("{path}: {e}"));
+        let c = check(&text, &s, &["Body1".into()], &[]).expect("check");
+        let p = page(&c).picture.expect("a picture");
+        println!("{name}: {}", p.caption);
+        assert!(p.caption.contains("blue"), "{name}: a view shows it");
+        assert!(has_blue(&p.svg), "{name}");
+        assert!(p.svg.contains(&esc(&p.caption)), "the label is the caption");
+    }
+    for name in ["wall", "boss", "undercut", "clean"] {
+        let p = page(&checked(name)).picture.expect("a picture");
+        assert_eq!(has_blue(&p.svg), p.caption.contains("blue"), "{name}");
+    }
+}

@@ -35,6 +35,7 @@
   "corner.together": "{reason} (împreună cu celelalte colțuri)",
   "corner.wall": "peretele lui are {width} mm lățime, iar o racordare R{radius} necesită {need} mm; R{max} sau mai puțin încape",
   "corner.wall_two": "peretele lui are {width} mm lățime, iar cele 2 racordări R{radius} de la capete necesită {need} mm; R{max} sau mai puțin încape",
+  "details.more": "Clic aici pentru toate rândurile ({n}).",
   "entry.changed.text": "Rulează singură după fiecare modificare a proiectului și marchează calificativul din panou ca neactualizat; nu schimbă nimic.",
   "entry.changed.title": "Calificativul de prelucrabilitate este actual?",
   "entry.fix-all.text": "Numai din panou: racordează fiecare colț interior ascuțit al proiectului.",

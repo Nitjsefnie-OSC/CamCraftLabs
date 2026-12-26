@@ -78,6 +78,17 @@ pub(super) fn show_all() -> Result<Value, PluginError> {
     Ok(json!({"shown": "all", "lines": panel.overview.len()}))
 }
 
+/// A click on the row that opens the folded details (`plugin_panel::overview::folded`).
+pub(super) fn more() -> Result<Value, PluginError> {
+    let mut panel = match current()? {
+        Ok(panel) => panel,
+        Err(line) => return refuse(line),
+    };
+    panel.more = true;
+    draw_kept(&panel, &token()?, fingerprint())?;
+    Ok(json!({"selected": null, "more": true}))
+}
+
 /// The button `entry` that moves through the steps.
 pub(super) fn press(entry: &str) -> Result<Value, PluginError> {
     let mut panel = match current()? {

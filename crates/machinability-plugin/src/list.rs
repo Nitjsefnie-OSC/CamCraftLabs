@@ -11,6 +11,7 @@ use crate::panel::{self, WIDTH, severity_id, short_place, wrap};
 use crate::report::Cell;
 use crate::text::{severity, t, tf, tn};
 use machinability::Analysis;
+use plugin_panel::overview::MORE_ROW;
 use serde::{Deserialize, Serialize};
 
 /// The rule the panel's fix buttons can round (CamCraftLabs#264).
@@ -105,6 +106,9 @@ pub struct View {
     /// Every rule with its problems (**Show all**, CamCraftLabs#1415).
     #[serde(default)]
     pub all: bool,
+    /// The details are whole, not folded (`plugin_panel::overview::folded`).
+    #[serde(default)]
+    pub more: bool,
 }
 
 /// The work-folder file that keeps the list of the design `document_id`: one file per open design,
@@ -340,18 +344,30 @@ pub fn clicked(m: &Model, view: &View, row: &str) -> View {
         _ if row == CHECKS_ROW => View {
             only: None,
             open: (view.open.as_deref() != Some(row)).then(|| row.to_string()),
-            all: view.all,
+            ..view.clone()
         },
-        Some((Kind::Rule, _)) => View {
-            only: find(m, row).map(|(r, _)| r.rule_id.clone()),
-            open: None,
-            all: false,
+        _ if row == MORE_ROW => View {
+            more: true,
+            ..view.clone()
         },
-        Some((Kind::Problem, _)) => View {
-            only: view.only.clone(),
-            open: (view.open.as_deref() != Some(row)).then(|| row.to_string()),
-            all: view.all,
-        },
+        Some((Kind::Rule, _)) => {
+            let only = find(m, row).map(|(r, _)| r.rule_id.clone());
+            View {
+                more: view.more && only == view.only,
+                only,
+                open: None,
+                all: false,
+            }
+        }
+        Some((Kind::Problem, _)) => {
+            let open = view.open.as_deref() != Some(row);
+            View {
+                open: open.then(|| row.to_string()),
+                // The places that open would stand behind the fold.
+                more: open,
+                ..view.clone()
+            }
+        }
         _ => view.clone(),
     }
 }
