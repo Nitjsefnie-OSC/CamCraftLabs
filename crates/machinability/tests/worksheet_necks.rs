@@ -250,3 +250,18 @@ fn a_point_before_a_wall_stops_the_thick_end_mill() {
     }
     assert!(wrong.is_empty(), "{} of 9: {wrong:?}", wrong.len());
 }
+
+/// Temporary (CamCraftLabs#1431): which rows the old rule stops.
+#[test]
+fn zz_old_rule() {
+    let mut out = String::new();
+    for i in 0..19 {
+        let x = 20.0 + 0.5 * f64::from(i);
+        let b = tooth(x, 10.0, 9.0);
+        machinability::walls::OLD_1431.set(true);
+        let old = page(&b).0;
+        machinability::walls::OLD_1431.set(false);
+        out += &format!("ROW x {x} old {old} new {}\n", page(&b).0);
+    }
+    std::io::Write::write_all(&mut std::io::stderr(), out.as_bytes()).expect("stderr");
+}

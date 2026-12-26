@@ -9,6 +9,11 @@ use crate::settings::Settings;
 use crate::text::{f1, f2, face_near, tr};
 use std::collections::BTreeMap;
 
+thread_local! {
+    /// Temporary (CamCraftLabs#1431): measure as before.
+    pub static OLD_1431: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
 /// At most this many samples of a face are probed.
 const PROBES: usize = 150;
 
@@ -258,6 +263,9 @@ pub fn pocket_floors(brep: &Brep, mesh: &Mesh, acc: &Access, s: &Settings) -> Ve
 /// into it (CamCraftLabs#1431). Only for walls that stand on `floor`: the real gaps between those are
 /// measured by `worksheet::necks`.
 fn room(brep: &Brep, floor: usize, d: V, width: f64, walls: [usize; 2]) -> f64 {
+    if OLD_1431.get() {
+        return width;
+    }
     let stands = |w: usize| {
         let both = |faces: &[usize]| faces.contains(&w) && faces.contains(&floor);
         brep.edges.iter().any(|e| both(&e.faces))
