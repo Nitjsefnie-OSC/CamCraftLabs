@@ -1,0 +1,1 @@
+- Wall steps (MOLD-WALL-UNIFORM) near each other, or on arms of unequal height, give one row for each step instead of a row per arm; a row names walls that one of its arms has, measured squarely to the flat side and not along a slanted ray; its range goes up to the highest arm that it counts; and an arm at exactly the limit gives no second row (CamCraftLabs#1352).
