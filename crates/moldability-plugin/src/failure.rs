@@ -25,14 +25,10 @@ pub fn plain(f: &Failure) -> Plain {
             tf("failure.permission", &[("reason", r)]),
             "failure.permission.todo",
         ),
-        Failure::CommandFailed { command, reason }
-            if command == "file.export_step" || command == "file.export" =>
-        {
-            (
-                tf("failure.export", &[("reason", reason)]),
-                "failure.export.todo",
-            )
-        }
+        Failure::CommandFailed { command, reason } if command == "file.export_step" => (
+            tf("failure.export", &[("reason", reason)]),
+            "failure.export.todo",
+        ),
         Failure::CommandFailed { command, reason } => (
             tf(
                 "failure.command",
@@ -49,12 +45,6 @@ pub fn plain(f: &Failure) -> Plain {
         Failure::Cancelled => (t("failure.cancelled").into(), "failure.cancelled.todo"),
         // The plugin's own refusals, known by their text in the user's language.
         Failure::Unsupported(r) if r == t("error.no_body") => (r.clone(), "failure.no_body.todo"),
-        Failure::Unsupported(r) if is_filled(t("error.check.moved"), r) => {
-            (r.clone(), "failure.check_moved.todo")
-        }
-        Failure::Unsupported(r) if is_filled(t("error.check.copy"), r) => {
-            (r.clone(), "failure.check_copy.todo")
-        }
         Failure::Unsupported(r)
             if is_filled(t("error.too_large"), r) || is_filled(t("error.memory"), r) =>
         {

@@ -1,7 +1,9 @@
 {
   "entry": "check",
-  "description": "The bottle in a component moved 100 mm in X: the STEP export is in the component's own coordinates, so the check is refused instead of reading the part in the wrong place (CamCraftLabs#1382).",
-  "design": "bottle-moved.sc",
+  "description": "The open box in a component that is turned and moved: the same findings as in its place (CamCraftLabs#1382).",
+  "design": "draft-moved.sc",
   "params": {},
-  "expect": {"error": "unsupported", "message": "the part `Bottle` is in a component that is moved or turned: SolidCraft exports the part in the component's own coordinates, so the check would read it in the wrong place, and the design was not checked"}
+  "expect": {
+    "reply": {"result": {"finding_count": 3, "rules": {"MOLD-DRAFT": 2, "MOLD-CORNER": 1}}}
+  }
 }

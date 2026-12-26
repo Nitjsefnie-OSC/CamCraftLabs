@@ -1,5 +1,5 @@
 //! Whether SolidCraft's mesh of a body is where its listed faces and edges are (CamCraftLabs#1321),
-//! and where the design's bodies are placed, for the `check` entry (CamCraftLabs#1382).
+//! and which bodies are copies (CamCraftLabs#1382).
 //! Provenance: our own geometry; the placements are those of SolidCraft's documented command
 //! `component.list` (its schema).
 
@@ -68,36 +68,6 @@ pub fn owning(list: &Value, name: &str) -> Option<u64> {
         }
     }
     None
-}
-
-/// What `component.list` says of a body's place in the design, for the `check` entry
-/// (CamCraftLabs#1382): the STEP export holds a part in its component's own coordinates, so a
-/// part whose component is moved or turned is not read where the part is, and a copy has no
-/// place of its own in the export.
-#[derive(Debug, PartialEq, Eq)]
-pub enum Place {
-    /// The body is in the design itself, or in a component that is not moved or turned.
-    InPlace,
-    /// The body's component, or one that holds it, is moved or turned, or has a move pending.
-    Moved,
-    /// The name is not a component's own body name: a copy, which has no place of its own.
-    Copy,
-}
-
-/// The place of the body `name` in `list` (`component.list` with `compact` and `bodies`). A body
-/// under its own name is at the first placement of its component, as `in_moved_component` reads
-/// it; a name the list does not own is a copy.
-pub fn place(list: &Value, name: &str) -> Place {
-    match owning(list, name) {
-        None => Place::Copy,
-        Some(component) => {
-            if unmoved(list, component, true) {
-                Place::InPlace
-            } else {
-                Place::Moved
-            }
-        }
-    }
 }
 
 /// True when one of the bodies is in a moved or turned component: its faces are in the coordinates of

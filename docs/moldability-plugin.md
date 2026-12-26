@@ -29,6 +29,10 @@ parts, with the results: [moldability-moldcraft.md](moldability-moldcraft.md).
 - The plugin exports the design to STEP in the approved folder, reads it with the web page's STEP
   reader, runs `mold::check`, names each finding's faces from SolidCraft's `model.faces` and draws
   the **Moldability** panel.
+- The export names the bodies of the part, so SolidCraft writes each one where it stands in the
+  design. A part in a moved or turned component is checked, fixed and given a mold there, and each
+  copy of a component is checked where it stands (the fixes and Make mold take a design with one
+  body). Up to 0.3.10 such a part was read where it was before the move (CamCraftLabs#1382).
 - **The panel** (CamCraftLabs#1386) has **Check part** (checks with the saved settings) and
   **Settings** (entry `settings`, opens the dialog again) at the top. Under them stand one answer
   ("Ready to make", "Can be made, but costly" or "Can't be made yet"), how many kinds of problems
@@ -131,7 +135,7 @@ group; Moldability needs only its memory approved, and no folder: with just the 
 `tray971_low`: 12 findings, cannot be made as designed). A part Moldability refuses comes back
 as a normal reply (`checked: false`, `error`, `what_to_do`).
 
-Limits that a caller must know:
+Limits of `check-part` that a caller must know:
 
 - **A part in a moved or turned component is refused** (`checked: false`). SolidCraft gives its
   mesh in the component's own coordinates and its faces in those of the design. Up to 0.3.9 the two
@@ -143,17 +147,14 @@ Limits that a caller must know:
   a component that is placed more than once, the first placement counts for a body under its own name
   (`Block`), so a copy at another place does not refuse it. The refusal names a moved component only
   when the component is moved or turned; a mesh that does not fit its faces for another reason has
-  its own text (CamCraftLabs#1382). `check` refuses the same part (CamCraftLabs#1382): the STEP file
-  is in the component's own coordinates too, so its points would be where the part was before the
-  move, and the design is not checked.
+  its own text (CamCraftLabs#1382). `check` reads such a part where it stands, so it can be checked in
+  Moldability itself, as the refusal says.
 - **A copy is not checked** (CamCraftLabs#1382). SolidCraft has no mesh under a copy's name
   (`Block (Part:2)`), and the failed call ended the caller's run, as in 0.3.9. Now `check-part`
   asks the component list which bodies are the components' own and never asks for a copy: with
   `bodies` naming a copy, the reply is a normal refusal that says to ask for the part under its own
   name; without `bodies`, the copies are left out, the rest is checked, and the reply names the
-  copies left out under `bodies_left_out`. `check` refuses a design with a copy: it reads the design
-  as one part, and the export holds the part in its component's own coordinates, where a copy has
-  no place of its own.
+  copies left out under `bodies_left_out`. `check` checks each copy where it stands.
 - **Some parts still end the caller's run**: those that need more fuel than the entry has, or whose
   mesh is over SolidCraft's limit although the estimate was under it
   ([measured parts](https://github.com/mkinney/CamCraftLabs/issues/1228#issuecomment-8056098888)).

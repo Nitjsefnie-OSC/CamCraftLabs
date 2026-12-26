@@ -13,7 +13,7 @@ use crate::kept::{self, Kept};
 use crate::options;
 use crate::stale;
 use crate::text::{t, tf};
-use crate::{hinge, in_place, pick, steps};
+use crate::{hinge, pick, steps};
 use craft::plugin::types::{Datum, FieldFailure, PluginError, Value as WitValue};
 use craft::plugin::{commands, control, design_state, files, forms, log, user_storage};
 use machinability_plugin::rated;
@@ -216,26 +216,6 @@ fn run_check(params: &Value) -> Result<crate::Checked, PluginError> {
     let bodies = parts()?;
     if bodies.is_empty() {
         return Err(PluginError::Unsupported(t("error.no_body").into()));
-    }
-    // The STEP export holds a part in its component's own coordinates: a part in a moved or
-    // turned component, or a copy, is refused before the export (CamCraftLabs#1382).
-    let list = run("component.list", &json!({"compact": true, "bodies": true}))?;
-    for body in &bodies {
-        match in_place::place(&list, body) {
-            in_place::Place::InPlace => {}
-            in_place::Place::Moved => {
-                return Err(PluginError::Unsupported(tf(
-                    "error.check.moved",
-                    &[("body", body)],
-                )));
-            }
-            in_place::Place::Copy => {
-                return Err(PluginError::Unsupported(tf(
-                    "error.check.copy",
-                    &[("body", body)],
-                )));
-            }
-        }
     }
     let (token, shape) = (token()?, fingerprint());
     control::progress(0.1, t("progress.exporting"));

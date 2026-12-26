@@ -13,17 +13,17 @@ pub(super) fn parts() -> Result<Vec<String>, PluginError> {
     Ok(jaws::parts(&bodies()?))
 }
 
-/// The part as STEP text, by way of the approved folder: the part bodies only when the design holds
-/// fixture bodies, the whole design otherwise.
+/// The part as STEP text, by way of the approved folder. The bodies are named, always: SolidCraft then
+/// writes each one where it stands in the design, a part in a moved or turned component and a copy
+/// too. Without names it writes the components of a design as an assembly, with each part in its
+/// component's own coordinates, and the check read a moved part at its old place
+/// (CamCraftLabs#1382). The fixture bodies are left out by the same list.
 pub(super) fn export() -> Result<String, PluginError> {
-    let all = bodies()?;
-    let parts = jaws::parts(&all);
     let path = format!("grant:{}", crate::manifest::step_file());
-    if parts.len() < all.len() {
-        run("file.export", &json!({ "bodies": parts, "path": path }))?;
-    } else {
-        run("file.export_step", &json!({ "path": path }))?;
-    }
+    run(
+        "file.export_step",
+        &json!({ "bodies": parts()?, "path": path }),
+    )?;
     Ok(step_text(files::read_file(
         crate::WORK_GRANT,
         crate::STEP_FILE,

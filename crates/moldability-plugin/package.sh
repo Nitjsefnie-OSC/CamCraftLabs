@@ -70,4 +70,12 @@ done
 for design in half-pipe-in-component half-pipe-turned half-pipe-copy-turned half-pipe-first-turned; do
   solidcraft-cli run "$root/data/mold/check-part/scripts/$design.json" --save "$out/tests/$design.sc" --quiet
 done
+# For check, the fixes and Make mold (CamCraftLabs#1382): two of the parts above in a component that
+# is turned and moved, and one in a component turned on its side.
+for part in draft boss; do
+  solidcraft-cli run "$root/data/mold/check-part/scripts/in-moved-component.json" \
+    --in "$out/tests/$part.sc" --save "$out/tests/$part-moved.sc" --quiet
+done
+solidcraft-cli run "$root/data/mold/check-part/scripts/on-its-side.json" \
+  --in "$out/tests/draft.sc" --save "$out/tests/draft-on-its-side.sc" --quiet
 echo "built $out"

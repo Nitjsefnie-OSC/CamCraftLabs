@@ -23,11 +23,9 @@ of safe tooling or a manufactured part. A normal panel refusal instead returns
 `schema: 1`, `checked: false`, `error` and `what_to_do` strings, with no rating.
 Host failures return a command error, not a schema reply.
 
-`check` refuses a design whose part is in a component that is moved or turned, and a
-design that holds a copy of a component (CamCraftLabs#1382). The STEP export holds a
-part in its component's own coordinates, so the findings would name places the part is
-not in, and a copy has no place of its own there. In the panel the refusal is the
-normal one above; called as a command, it is a command error.
+`check` reads each body where it stands in the design, also in a component that is moved or
+turned, and each copy of a component (CamCraftLabs#1382). Up to 0.3.10 the findings of a part in a
+moved component were at its place before the move.
 
 Each finding has:
 

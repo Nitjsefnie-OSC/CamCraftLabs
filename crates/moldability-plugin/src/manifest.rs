@@ -23,14 +23,12 @@ pub const MIN_HOST_VERSION: &str = "0.60.2";
 /// `docs/plugins.md`, "View commands"). `file.export_step` is in the `file` command group, the
 /// only group asked for. `model.edges` reads the direction of a picked edge (CamCraftLabs#570).
 /// **Make mold** (CamCraftLabs#576) runs the commands of `mold make`'s script
-/// (`mold::make_script::COMMANDS` but `solid.draft`, which is above). `file.export` rates a
-/// design whose fixture bodies (CamCraftLabs#1085) are left out of the check and Make mold.
+/// (`mold::make_script::COMMANDS` but `solid.draft`, which is above).
 /// `model.mesh` is read by `check-part`, which writes no STEP file, and so is `component.list`:
 /// whether the component of a part is moved or turned (CamCraftLabs#1321).
-pub const COMMANDS: [&str; 19] = [
+pub const COMMANDS: [&str; 18] = [
     "inspect.measure",
     "file.export_step",
-    "file.export",
     "model.faces",
     "model.edges",
     "model.mesh",

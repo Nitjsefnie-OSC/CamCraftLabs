@@ -1,7 +1,9 @@
 {
   "entry": "check",
-  "description": "A design with a copy: the check reads the design as one part and the export holds the part in its component's own coordinates, so it is refused (CamCraftLabs#1382).",
+  "description": "Half a pipe placed twice, the second turned over: both are checked where they stand (CamCraftLabs#1382).",
   "design": "half-pipe-copy-turned.sc",
   "params": {},
-  "expect": {"error": "unsupported", "message": "the part `Pipe (Part:2)` is a copy of another part: the check reads the design as one part in the component's own coordinates, and a copy has no place of its own there, so the design was not checked"}
+  "expect": {
+    "reply": {"result": {"finding_count": 6, "rules": {"MOLD-RIB": 4, "MOLD-DRAFT": 2}}}
+  }
 }
