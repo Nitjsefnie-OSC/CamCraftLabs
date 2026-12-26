@@ -7,8 +7,7 @@ use moldability_plugin::text::{CATALOGS, language, t};
 #[test]
 fn german_covers_every_text() {
     let german = CATALOGS
-        .others
-        .iter()
+        .languages()
         .find(|(tag, _)| *tag == "de")
         .unwrap()
         .1;

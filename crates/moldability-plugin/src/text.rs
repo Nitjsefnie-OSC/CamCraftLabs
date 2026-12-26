@@ -18,7 +18,7 @@ mod locales {
 
 pub const CATALOGS: Catalogs = Catalogs {
     english: locales::ENGLISH,
-    others: locales::LOCALES,
+    others: locales::OTHERS,
 };
 
 /// The languages of locales/, as (tag, the language's own name).

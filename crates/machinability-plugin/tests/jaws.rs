@@ -139,7 +139,7 @@ fn the_button_draws_soft_jaws_when_the_ways_name_them() {
     let blanks = "blanks that the shop still has to mill to the shape of the part;";
     assert!(line.contains(blanks), "{line}");
     // The panel shows the whole line, in every language.
-    for (tag, _) in CATALOGS.others.iter().chain(&[("en", CATALOGS.english)]) {
+    for tag in CATALOGS.others.iter().map(|(tag, _)| *tag).chain(["en"]) {
         let line = with_language(tag, || status(&jaws));
         let rows = rows_of(&line, STATUS_ROWS + 1).len();
         assert!(rows <= STATUS_ROWS, "{tag}: {rows} rows: {line}");
