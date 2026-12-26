@@ -235,7 +235,7 @@ Appen kontrollerer dokumentet før den kjører en postprosessor. Den avviser ogs
 | `post engine:` / skriptfeil / tolkningsfeil | Rett den navngitte kildelinjen, inndataoppføringen, alternativet eller maskindataene. |
 | `post output line limit exceeded` / grense for løkker eller rekursjon | Fjern ukontrollert ekspansjon eller rekursjon. Ikke bruk ufullstendige utdata. |
 
-Postprosessorer kan også avvise på grunn av grenser som er spesifikke for styringen: turtall, sikker retur, sikkerhetsavstand, matehastighet i faste sykluser, støtte for gjengetapping eller EDM-betingelse. Bruk den navngitte opplysningen til å rette maskinen eller bearbeidingen. Behold avvisningen så lenge styringens virkemåte ikke er bekreftet.
+Postprosessorer kan også avvise på grunn av grenser som er spesifikke for styringen: turtall, sikker retur, sikkerhetshøyde, matehastighet i faste sykluser, støtte for gjengetapping eller EDM-betingelse. Bruk den navngitte opplysningen til å rette maskinen eller bearbeidingen. Behold avvisningen så lenge styringens virkemåte ikke er bekreftet.
 
 ## Kjøre en postprosessor alene
 

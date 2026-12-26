@@ -6,3 +6,7 @@ Georgian, a part of the machine: *ჩარხის კვანძი*. *დ�
 Georgian, solid as an adjective (no opening): *მთლიანი მასალა*. *სხეული* is a body of the model.
 Georgian, three-axis operation of a machine: *მუშაობა*. *ოპერაცია* is a machining step.
 Georgian, names of operations and labels of the app stay in English, also Stock, Origin, Face, Slot, Drill and Chamfer as names.
+Georgian, clearance height, plane and radius: *უსაფრთხო სიმაღლე*, *უსაფრთხო სიბრტყე*, *უსაფრთხო რადიუსი*, also where the English says only "clearance 25 above the stock top". *ღრეჩო* is only a real gap between two things.
+Georgian, a tool holder: *საჭერი*. *სამაგრი* holds the part. A milling cutter: *ფრეზა*. *საჭრისი* is a lathe tool.
+Georgian, the work origin: *სამუშაო კოორდინატთა სათავე*. *ნამზადის სათავე* is the origin of the stock.
+Georgian, the clamp clearance of a sheet job is a height (how high the clamps stand above the sheet): *უსაფრთხო სიმაღლე მომჭერებისთვის*.

@@ -13,7 +13,7 @@ weight = 2
 
 Почните од [увоза модела и припремка](@/guide/getting-started/first-run.md#a-first-toolpath). Прочитајте [Јединице и координате](@/guide/reference/units-and-coordinates.md) пре увоза модела чија датотека не наводи своју јединицу.
 
-[Подешавања](@/guide/set-up/setups.md) објашњава како припремак, машина и постпроцесор припадају сваком подешавању. Поставите његову [нулту тачку обратка](@/guide/set-up/setups.md#work-offset), а затим задајте [стезни прибор](@/guide/set-up/workholding.md) и [алате](@/guide/set-up/tools.md). За друго подешавање прочитајте како да [пренесете припремак даље](@/guide/set-up/setups.md#carrying-stock-to-the-next-setup).
+[Стезања](@/guide/set-up/setups.md) објашњава како припремак, машина и постпроцесор припадају сваком стезању. Поставите његову [нулту тачку обратка](@/guide/set-up/setups.md#work-offset), а затим задајте [стезни прибор](@/guide/set-up/workholding.md) и [алате](@/guide/set-up/tools.md). За друго стезање прочитајте како да [пренесете припремак даље](@/guide/set-up/setups.md#carrying-stock-to-the-next-setup).
 
 ---
 

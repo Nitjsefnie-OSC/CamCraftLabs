@@ -5,4 +5,11 @@ Finnish, the lead-in and lead-out moves: not *nousu*, which is the lead of a thr
 Finnish, a work datum is the work zero: *työkappaleen nollapiste*. A datum face: *peruspinta*. *Perusviiva* is a line.
 Finnish, a cutting boundary: *raja*. *Rajoitus* is a restriction. The radial infeed of a roughing level is not *syöttö*, the feed.
 Finnish, a component of a design or a tool assembly: *komponentti*. *Kone-elin* is a machine element such as a bearing or a screw.
-Finnish, a cut: not *lastu*, which is the chip. A peck of a cycle: *pistoaskel*. *Yleispistoporaus* is the name of one control cycle.
+Finnish, a cut: *lastuaminen*, never *lastu*, which is the chip. A pass: *työstökerta*. A cut of the wire (EDM): *leikkaus*.
+Finnish, pecking: *pistoporaus*; one peck: *pistoaskel*. *Yleispistoporaus* is the name of one control cycle.
+Finnish, clearance height, plane and radius: *varmuuskorkeus*, *varmuustaso*, *varmuussäde*, also where the English says only "clearance 25 above the stock top". *Varmuusetäisyys* is only a real gap between two things.
+Finnish, an air cut as a proving run: *koeajo ilmassa*. A tool that feeds through air: *ilmassa lastuamatta*. Not *tyhjä lastu*.
+Finnish, the part that is cut: *kappale*, not *koneenosa*. The body of a tool or a holder: *runko*.
+Finnish, regenerate: *generoida uudelleen*. *Luoda uudelleen* makes a new operation. A gouge: *ylileikkaus*.
+Finnish, names of operations and labels of the app stay in English; a Finnish word may follow in brackets.
+Finnish, the clamp clearance of a sheet job is a height (how high the clamps stand above the sheet): *kiinnittimien varmuuskorkeus*.

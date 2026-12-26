@@ -67,7 +67,7 @@
 - [استكشاف الأخطاء وإصلاحها](ar/guide/reference/troubleshooting.md)
 - [الوحدات والإحداثيات](ar/guide/reference/units-and-coordinates.md)
 - [استكشاف أخطاء Windows وإصلاحها](ar/guide/reference/windows-troubleshooting.md)
-- [إعداد الشغلة](ar/guide/set-up/_index.md)
+- [إعداد المهمة](ar/guide/set-up/_index.md)
 - [إعدادات الشغلة](ar/guide/set-up/setups.md)
 - [الأدوات ومكتبات الأدوات](ar/guide/set-up/tools.md)
 - [تثبيت الشغلة وتجهيزات التثبيت](ar/guide/set-up/workholding.md)

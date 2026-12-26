@@ -119,7 +119,7 @@ Testdeler er verdifulle: ekte former finner ekte feil. Hvis du konstruerer deler
    - turtallsområde for spindelen, verktøyveksler eller manuelt verktøyskift, kjølevæske, touch-probe;
    - hvilke nullpunktsforflytninger du bruker (G54...);
    - et kort program som man vet at styringen godtar, og som du har skrevet for hånd eller hentet fra håndboken til styringen.
-3. **Det første snittet er et ledig kutt.** Kjør hvert nye program i luften over delen, uten kontakt med den (eller i simulatoren til styringen), før du tar snitt i metall eller tre, og rapporter hva styringen gjorde - alarmer, linjen den stoppet på, alt uventet.
+3. **Den første kjøringen er en prøvekjøring i luft.** Kjør hvert nye program i luften over delen, uten kontakt med den (eller i simulatoren til styringen), før du tar snitt i metall eller tre, og rapporter hva styringen gjorde - alarmer, linjen den stoppet på, alt uventet.
 
 ## Rent rom: hva vi kan og ikke kan bruke
 
@@ -162,7 +162,7 @@ Alle her bruker sin egen tid, og hver eneste bit hjelper: en kommentar, en test 
 
 **Datamaskinen min er liten eller treg.** Arbeid med én sak om gangen i ett worktree, installer sccache, og fjern worktrees etter at PR-ene deres er slått sammen. Testing og rapportering hjelper like mye som kode.
 
-**Jeg har en CNC-maskin, men ikke noe utviklingsmiljø.** Eiere av CNC-maskiner er noen av de mest nyttige hjelperne: ekte styringer fanger opp det tester ikke kan. Se «Jeg har en CNC-maskin» ovenfor, og si hva du har på Discord; vi sender små programmer som skal kontrolleres (alltid med ledig kutt eller tørrkjøring først).
+**Jeg har en CNC-maskin, men ikke noe utviklingsmiljø.** Eiere av CNC-maskiner er noen av de mest nyttige hjelperne: ekte styringer fanger opp det tester ikke kan. Se «Jeg har en CNC-maskin» ovenfor, og si hva du har på Discord; vi sender små programmer som skal kontrolleres (alltid med prøvekjøring i luft, uten kontakt med materialet, eller tørrkjøring først).
 
 **Jeg er overveldet. Hvor begynner jeg i det hele tatt?** Si hei på Discord og fortell oss hva du har og hva du liker. Noen vil vise deg til én liten ting. Alle bidragsytere her begynte med én liten sak.
 

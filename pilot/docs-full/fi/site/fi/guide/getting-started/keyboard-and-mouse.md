@@ -114,12 +114,12 @@ Näkymäalueella tehdyt poiminnat lisätään avoimen työvaiheen geometriaan Fa
 | Lisää pinta, kärkipiste tai reuna poimintoihin | Ctrl+napsautus tai Shift+napsautus | Cmd+napsautus tai Shift+napsautus |
 | Lisää yksi reuna tai poista se, jos se on jo poimittu (Edge-tila) | Ctrl+napsautus tai Shift+napsautus | Cmd+napsautus tai Shift+napsautus |
 | Poimi koko se pinnan reunasilmukka, johon reuna kuuluu (Edge-tila) | Kaksoisnapsauta reunaa | Kaksoisnapsauta reunaa |
-| Poimi yksi hilaverkon segmentti koko ketjun sijaan (Edge-tila, rajoituskäyrät) | Alt+napsautus | Option+napsautus |
+| Poimi yksi hilaverkon segmentti koko ketjun sijaan (Edge-tila, rajakäyrät) | Alt+napsautus | Option+napsautus |
 | Poista reuna poiminnoista | Ctrl+napsautus tai Shift+napsautus poimittuun reunaan | Cmd+napsautus tai Shift+napsautus poimittuun reunaan |
 
 Nämä ovat SolidCraftin valintaeleet.
 
-Rajoituskäyrässä Ctrl tai Shift (macOS:ssä Cmd tai Shift) vaihtaa poiminnan päälle tai pois, reunan kaksoisnapsautus sulkee poiminnat niiden pinnan reunasilmukan ympäri, ja Alt ottaa yhden segmentin. Näppäimet ovat samat kuin edellä. Pinnan kaksoisnapsautus ottaa tangentiaaliset pinnat. Jo poimitun pinnan tai kärkipisteen napsauttaminen Ctrl-, Cmd- tai Shift-näppäin painettuna poistaa sen poiminnoista, samoin kuin reunan kohdalla.
+Rajakäyrässä Ctrl tai Shift (macOS:ssä Cmd tai Shift) vaihtaa poiminnan päälle tai pois, reunan kaksoisnapsautus sulkee poiminnat niiden pinnan reunasilmukan ympäri, ja Alt ottaa yhden segmentin. Näppäimet ovat samat kuin edellä. Pinnan kaksoisnapsautus ottaa tangentiaaliset pinnat. Jo poimitun pinnan tai kärkipisteen napsauttaminen Ctrl-, Cmd- tai Shift-näppäin painettuna poistaa sen poiminnoista, samoin kuin reunan kohdalla.
 
 macOS:ssä poiminnan muunninnäppäin on Cmd (alustan komentonäppäin), joten Control jää vapaaksi toissijaisen napsautuksen merkitykseen.
 

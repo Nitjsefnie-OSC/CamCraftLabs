@@ -10,11 +10,11 @@ weight = 7
 
 > Tämä sivu on konekäännös. Yksikään äidinkielinen puhuja ei ole vielä tarkistanut sitä. Jos se poikkeaa englanninkielisestä sivusta, englanninkielinen sivu on oikeassa.
 
-Tämä opas vie yhden pienen työn alusta loppuun **Tormach 770MX** -koneella, jossa on **microARC 4** -kiertopöytä (kiertoakseli): Rotary Parallel -työstökerta pyöreää tankoa pitkin. Työ on *jatkuvaa* 4-akselista työstöä: A-akseli kääntyy työvaiheen aikana, ja joissakin syöttöliikkeissä se kääntyy yhtä aikaa X:n, Y:n ja Z:n kanssa. *Indeksoidusta* työstöstä, jossa A pysähtyy ennen jokaista lastua, kerrotaan kohdassa [Ensimmäinen 4-akselinen kappaleesi](@/guide/getting-started/first-4axis-part.md).
+Tämä opas vie yhden pienen työn alusta loppuun **Tormach 770MX** -koneella, jossa on **microARC 4** -kiertopöytä (kiertoakseli): Rotary Parallel -työstökerta pyöreää tankoa pitkin. Työ on *jatkuvaa* 4-akselista työstöä: A-akseli kääntyy työvaiheen aikana, ja joissakin syöttöliikkeissä se kääntyy yhtä aikaa X:n, Y:n ja Z:n kanssa. *Indeksoidusta* työstöstä, jossa A pysähtyy ennen jokaista lastuamista, kerrotaan kohdassa [Ensimmäinen 4-akselinen kappaleesi](@/guide/getting-started/first-4axis-part.md).
 
 **Aja tämä ohjelma ilmassa ennen kuin lastuat sillä tankoa.** Opas käy läpi ajon PathPilot-simulaattorissa ja ilma-ajon ilman tankoa istukassa, ja vasta sitten lastuamisen. Nämä kaksi ajoa osoittavat sen, mikä jatkuvan ohjelman on osoitettava ensin: että ohjaus lukee A-sanat, `G93`-syötöt ja paluun tilaan `G94` niin kuin postprosessori ne kirjoitti.
 
-Tanko jatkuu mallin ohi istukan leukoihin. Siksi Rotary Parallel jättää mallin istukan puoleisen päätypinnan työstämättä: työstökerta alas sitä pintaa pitkin olisi tangon läpi menevä lastu. Katso [Istukan puoleinen päätypinta](#the-chuck-side-end-face).
+Tanko jatkuu mallin ohi istukan leukoihin. Siksi Rotary Parallel jättää mallin istukan puoleisen päätypinnan työstämättä: työstökerta alas sitä pintaa pitkin lastuaisi tangon poikki. Katso [Istukan puoleinen päätypinta](#the-chuck-side-end-face).
 
 Postprosessorin `tormach.cps` jatkuva tulostus kirjoitettiin neljän PathPilot-simulaattorissa tehdyn testiliikkeen perusteella. Yhtään kokonaista ohjelmaa ei ole vielä ajettu simulaattorissa eikä koneella.
 
@@ -114,7 +114,7 @@ Napsauta {{ <icon name="act-generate" /> }} **Generate**.
 
 Seuraavat kohdat selittävät luvut:
 
-- **Varmuusetäisyys on säde.** Rotary Parallel tulkitsee arvon **Clearance Z** etäisyydeksi tangon akselista. 0.875 in on 1/2 in tangon ulkopinnan ulkopuolella. Työkalu siirtyy tälle säteelle ennen kuin A kääntyy kahden työstökerran välillä.
+- **Varmuuskorkeus on tässä säde.** Rotary Parallel tulkitsee arvon **Clearance Z** etäisyydeksi tangon akselista. 0.875 in on 1/2 in tangon ulkopinnan ulkopuolella. Työkalu siirtyy tälle säteelle ennen kuin A kääntyy kahden työstökerran välillä.
 - **Ylä- ja alaraja pitävät mukana koko tangon.** **Bottom Z** on alin piste, jossa työkalu koskettaa tankoa sen ollessa paikallaan vaakasuorassa. Arvolla -0.375 työstökerrat kiertävät koko tangon ympäri. Akselin yläpuolella oleva Bottom Z rajaa lastuamisen tangon yläkaarelle.
 - **Toleranssi ja sivuttaissiirto ovat karkeita.** Ne pitävät ohjelman lyhyenä (2871 riviä) ensimmäistä ajoa varten. Ne eivät tuota hyvää pintaa.
 
@@ -132,7 +132,7 @@ Napsauta {{ <icon name="act-show-paths" /> }} **Paths** ja katso työstörataa. 
 
 ![Ohjelman jokainen liike auki levitettynä: syötöllä ajettavat työstökerrat, jotka kulkevat tankoa pitkin yhdessä A-kulmassa, kääntävät A-akselia vapaan päätypinnan yli ja palaavat toisessa kulmassa, sekä pikaliikkeet istukan puoleisessa päässä.](../../../guide-pictures/first-continuous-4axis-paths.svg)
 
-Syöttöliikkeet muodostavat työstökerrat tankoa pitkin. Yksi työstökerta kulkee tankoa pitkin yhdessä A-kulmassa. Vapaassa päässä se jatkaa mallin pään ohi, kääntää A-akselia päätypinnan yli ja palaa toisessa kulmassa. Istukan puoleisessa päässä työkalu pysähtyy kohtaan X-1.25, siirtyy ulos varmuusetäisyyden säteelle, kääntää siellä A-akselia pikaliikkeillä pienin askelin ja palaa takaisin sisään.
+Syöttöliikkeet muodostavat työstökerrat tankoa pitkin. Yksi työstökerta kulkee tankoa pitkin yhdessä A-kulmassa. Vapaassa päässä se jatkaa mallin pään ohi, kääntää A-akselia päätypinnan yli ja palaa toisessa kulmassa. Istukan puoleisessa päässä työkalu pysähtyy kohtaan X-1.25, siirtyy ulos varmuussäteelle, kääntää siellä A-akselia pikaliikkeillä pienin askelin ja palaa takaisin sisään.
 
 **Vapaa päätypinta.** Vapaassa päässä työstökerrat jatkuvat 1/16 in (työkalun säteen verran) mallin ohi, ja siellä työkalu laskeutuu päätypintaa pitkin A-akselin keskilinjalle: ohjelmassa on syöttöliikkeitä kohdassa X0.0625, joissa Z on alle 0. Tässä työkalu liikkuu tyhjässä, koska aihio päättyy kohtaan X0.
 
@@ -159,9 +159,9 @@ CamCraft tuntee vain määrittämäsi aihion. Tee aihiosta yhtä pitkä kuin leu
 Kun ajat postprosessorin, CamCraft tekee myös nämä tarkistukset:
 
 - **Konetarkistus.** Jos konetiedosto ilmoittaa A-akselin liikealueen, jokaisen A-kulman on oltava tällä liikealueella. Mukana toimitettu tiedosto ja tämä esimerkki eivät ilmoita A-akselin liikealuetta, joten tämä tarkistus ei anna A-akselille asentorajaa.
-- **Säteittäinen tarkistus.** Kun työvaihe luodaan, terä tarkistetaan mallia vasten sen varalta, että se lastuaisi malliin (ylilastuaminen).
+- **Säteittäinen tarkistus.** Kun työvaihe luodaan, terä tarkistetaan mallia vasten sen varalta, että se lastuaisi malliin (ylileikkaus).
 
-Aihion näyttö voi näyttää materiaalin poistumisen kappaleen kääntyessä. Aihion arviointi ei arvioi kiertoakseliohjelmaa. Kuva, joka on saatu toiminnolla {{ <icon name="act-simulate" /> }} **Simulate**, ei ole ylilastuamisen tarkistus. **Deviate** ja postprosessorin tulos ilmoittavat, että aihiota ei arvioitu. Postprosessorin tulos alkaa näin:
+Aihion näyttö voi näyttää materiaalin poistumisen kappaleen kääntyessä. Aihion arviointi ei arvioi kiertoakseliohjelmaa. Kuva, joka on saatu toiminnolla {{ <icon name="act-simulate" /> }} **Simulate**, ei ole ylileikkaustarkistus. **Deviate** ja postprosessorin tulos ilmoittavat, että aihiota ei arvioitu. Postprosessorin tulos alkaa näin:
 
 ```text
 stock sim did not judge this program: Journal: a rotary program turns the part under a posed tool
@@ -316,10 +316,10 @@ Jos jokainen vaihe sujuu kuvatulla tavalla, koneesi lukee jatkuvan A:n sekä koo
 
 Ohjelma jättää istukan puoleisen otsapinnan koneistamatta, joten se ei lastua tankoa poikki. Yhtään kokonaista jatkuvaa ohjelmaa ei ole vielä lastuttu koneella. Seuraavat asiat jäävät sinun vastuullesi:
 
-- Projektin aihion täytyy olla istukassa oleva tanko: halkaisija 3/4 in, 2 in ulkona leuoista, vapaa pää kohdassa G54 X0. Jos tanko on pidempi tai paksumpi, muuta aihio ja luo radat uudelleen.
-- Työstökerta poistaa tangon säteeltä 0.035 in yhdellä lastulla. Työstökerta, joka alkaa kohdasta X-1.25, alkaa sisäänpistolla tangon pintakerrokseen.
+- Projektin aihion täytyy olla istukassa oleva tanko: halkaisija 3/4 in, 2 in ulkona leuoista, vapaa pää kohdassa G54 X0. Jos tanko on pidempi tai paksumpi, muuta aihio ja generoi radat uudelleen.
+- Työstökerta poistaa tangon säteeltä 0.035 in yhdellä lastuamisella. Työstökerta, joka alkaa kohdasta X-1.25, alkaa sisäänpistolla tangon pintakerrokseen.
 - Nopeus ja syöttöarvot ovat esimerkin lukuja. Ne eivät ole suositus.
-- Aja ensimmäinen lastu pienillä korjaussäätimien arvoilla, käsi syötön pysäytyksen (feed hold) päällä.
+- Aja ensimmäinen lastuaminen pienillä korjaussäätimien arvoilla, käsi syötön pysäytyksen (feed hold) päällä.
 
 ---
 

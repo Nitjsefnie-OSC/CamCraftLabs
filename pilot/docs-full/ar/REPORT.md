@@ -16,14 +16,48 @@
 4. Pages with a warning word in English got a second read by another fresh Opus reader that saw only the final text and the English; its findings were applied the same way and are counted apart.
 5. `build` and `check`. For each glossary violation that `check` reported, a fresh Opus agent either put in a glossary word that fits, or kept the text with a reason (another sense declared, or an inflection that the check does not see). Then `build` and `check` again.
 
-Third meaning read: no. Rule: when read 2 makes more than 1 class A correction in 100 warning segments, the pages with a warning word get a third read by another fresh Opus reader. Read 2: 13 class A in 5138 warning segments (0.25 in 100).
+The run made no third meaning read; it came later, see "Read 3". Rule of the run: when read 2 makes more than 1 class A correction in 100 warning segments, the pages with a warning word get a third read by another fresh Opus reader. Read 2: 13 class A in 5138 warning segments (0.25 in 100).
 
 ## Numbers
 
 | Part | Segments planned | Accepted | Still refused (open) | Read 1: A / B (applied) | Read 2: A / B (applied) | Read 3: A / B (applied) | Glossary flags: fixed / kept |
 |---|---:|---:|---:|---|---|---|---|
-| docs/user-guide | 530 | 530 | 0 | 3 / 3 (6) | 4 / 1 (5) | not run | 0 / 21 |
-| site/content | 4751 | 4722 | 29 | 48 / 83 (130) | 9 / 29 (37) | not run | 10 / 362 |
+| docs/user-guide | 530 | 530 | 0 | 3 / 3 (6) | 4 / 1 (5) | see "Read 3" | 0 / 21 |
+| site/content | 4751 | 4722 | 29 | 48 / 83 (130) | 9 / 29 (37) | see "Read 3" | 10 / 362 |
+
+## Read 3
+
+A third meaning read (2026-12-26) by fresh Claude Opus readers that had no part in the earlier steps: 6 subagents of the agent that ran
+the read, in 24 parts.
+
+- **What was read:** a script listed each segment whose English has a warning, a prohibition, an order of steps, an axis, a direction, a
+  side, a sign, a unit or a limit. That is 3973 of the 5252 segments with words. A reader had the English beside each one and had to
+  name its critical words; a script checked that no segment was left out (2 of 8964 of the named words are not in the text as written).
+- **Search:** each fault that came back was searched for in all segments, also those that were not listed.
+- **Last read:** other fresh readers read the segments that this work had changed most (331), beside the English.
+
+| | A | B | Applied |
+|---|---:|---:|---:|
+| Read 3, named by the readers | 2 | 82 | 84 |
+| Same faults in other segments, found by the search | 23 | 233 | 256 |
+| Last read | 0 | 4 | 4 |
+
+Class A: a person could do something wrong at the machine by it. Class B: other. Two small steps came after the search and are not in the
+table: the clamp clearance of a sheet job; and 4 segments after the last read, cells with height fields (Clearance Z, Top Z, Bottom Z), whose names now
+stand in English as in the app. All corrections went through `plan` and `apply`; none was refused.
+
+- **A, dry run:** "always air-cut or dry-run first" said a trial run, which can be a test cut in material. Now *تشغيل جاف*.
+- **A, remap:** the condition for turning off "Write G43 H after M6" said *إعادة التعيين*, which reads as a reset. A reader could turn
+  the length word off with no tool length active. Now it names the remap itself.
+- **A, in the search:** clearance as a level (18), stock to leave as the raw stock or a tolerance (3), a pivot point (2).
+- **B:** names of the app in Arabic only; the finish allowance mixed with stock to leave; a job as the workpiece; a plunge as flood coolant.
+
+The word decisions are in `tools/docs-i18n/rules.d/ar.md`, and `scripts/site/test_docs_reports.py` has the clearance rule as a test.
+
+**Limits.** The readers were not tested with planted faults. The 1279 segments that the script did not list were searched for the
+returning faults, not read. The clearance words were corrected in a step of their own. This is not a native review.
+
+**Open.** The glossary row *stock to leave* gives *سماح التشطيب*, from a book. The app has a separate value Finish allowance, so the pages say *المادة المتروكة* and the check still flags them. The row is not changed: a native reader decides.
 
 ## Glossary flags kept, with the reason
 
@@ -413,8 +447,11 @@ Third meaning read: no. Rule: when read 2 makes more than 1 class A correction i
 
 ## Check
 
-- `docs/user-guide`: 0 page errors, 0 segments missing; glossary: 561 uses, 489 ok, 50 other sense, 22 violations.
-- `site/content`: 0 page errors, 0 segments missing; glossary: 7045 uses, 6150 ok, 550 other sense, 345 violations.
+- `docs/user-guide`: 0 page errors, 0 segments missing; glossary: 561 uses, 484 ok, 55 other sense, 22 violations.
+- `site/content`: 0 page errors, 0 segments missing; glossary: 7045 uses, 5874 ok, 785 other sense, 386 violations.
+
+These are the numbers after the corrections of 2026-12-26. The list of flags above is from the run. The flags that came with
+the corrections were not judged one by one; part of them are names of the app that now stand in English.
 
 ## Time and tokens
 

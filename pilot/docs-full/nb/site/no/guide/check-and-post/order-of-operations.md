@@ -62,7 +62,7 @@ Et gjennomgående hull kan munne ut i fri luft under delen. Når boret har gått
 
 ### Simuleringen som kontroll
 
-Gå trinnvis gjennom **Simulate** i programrekkefølge før posting, og bruk **Deviate** for å se hvor det står igjen materiale, eller hvor programmet har tatt snitt inn i delen. En feil rekkefølge viser seg ofte der først: et verktøy i ledig kutt, et finkutt som møter en tykk skulder, et bor som går inn i uskåret emne.
+Gå trinnvis gjennom **Simulate** i programrekkefølge før posting, og bruk **Deviate** for å se hvor det står igjen materiale, eller hvor programmet har tatt snitt inn i delen. En feil rekkefølge viser seg ofte der først: et verktøy som går i luft, et finkutt som møter en tykk skulder, et bor som går inn i uskåret emne.
 
 ## Et gjennomarbeidet eksempel
 

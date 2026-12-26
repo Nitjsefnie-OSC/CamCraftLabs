@@ -6,8 +6,8 @@
    "missing": 0,
    "glossary": {
     "uses": 7045,
-    "ok": 6150,
-    "other_sense": 550,
+    "ok": 5874,
+    "other_sense": 785,
     "violations": [
      {
       "page": "_index.md",
@@ -333,6 +333,11 @@
       "page": "guide/check-and-post/machines.md",
       "hash": "5733c83bbaa4728d",
       "term": "tool"
+     },
+     {
+      "page": "guide/check-and-post/machines.md",
+      "hash": "59b94d04b638a0a0",
+      "term": "coolant"
      },
      {
       "page": "guide/check-and-post/machines.md",
@@ -760,6 +765,16 @@
       "term": "feed"
      },
      {
+      "page": "guide/multi-axis/continuous-4-axis.md",
+      "hash": "e94dd814fe9dd6fb",
+      "term": "stock to leave"
+     },
+     {
+      "page": "guide/multi-axis/continuous-4-axis.md",
+      "hash": "b80d8b611b6182ae",
+      "term": "stock to leave"
+     },
+     {
       "page": "guide/multi-axis/indexed.md",
       "hash": "62d13a39f2f37367",
       "term": "feature"
@@ -796,6 +811,11 @@
      },
      {
       "page": "guide/multi-axis/operations-multiaxis.md",
+      "hash": "efe2b953b665363c",
+      "term": "clearance"
+     },
+     {
+      "page": "guide/multi-axis/operations-multiaxis.md",
       "hash": "b76171a456eaa2ba",
       "term": "flank"
      },
@@ -811,8 +831,23 @@
      },
      {
       "page": "guide/multi-axis/operations-multiaxis.md",
+      "hash": "4fad6fa557cb80e0",
+      "term": "stock to leave"
+     },
+     {
+      "page": "guide/multi-axis/operations-multiaxis.md",
+      "hash": "19a3cd4206b262a6",
+      "term": "stock to leave"
+     },
+     {
+      "page": "guide/multi-axis/operations-multiaxis.md",
       "hash": "d51fb27163c2827a",
       "term": "chain"
+     },
+     {
+      "page": "guide/multi-axis/operations-multiaxis.md",
+      "hash": "b552f6baf40723e2",
+      "term": "stock to leave"
      },
      {
       "page": "guide/multi-axis/operations-multiaxis.md",
@@ -838,6 +873,16 @@
       "page": "guide/multi-axis/operations-multiaxis.md",
       "hash": "f18626c6f9acf9bf",
       "term": "feature"
+     },
+     {
+      "page": "guide/multi-axis/operations-multiaxis.md",
+      "hash": "64a15f48719928af",
+      "term": "stock to leave"
+     },
+     {
+      "page": "guide/multi-axis/operations-multiaxis.md",
+      "hash": "b88f85ff83eafcd6",
+      "term": "stock to leave"
      },
      {
       "page": "guide/multi-axis/operations-multiaxis.md",
@@ -886,6 +931,26 @@
      },
      {
       "page": "guide/multi-axis/operations-multiaxis.md",
+      "hash": "cc140053f71804bd",
+      "term": "stock to leave"
+     },
+     {
+      "page": "guide/multi-axis/operations-multiaxis.md",
+      "hash": "42a350d7ea0a95aa",
+      "term": "stock to leave"
+     },
+     {
+      "page": "guide/multi-axis/operations-multiaxis.md",
+      "hash": "16b0cd29df2e089a",
+      "term": "stock to leave"
+     },
+     {
+      "page": "guide/multi-axis/operations-multiaxis.md",
+      "hash": "e2525274ecc70619",
+      "term": "stock to leave"
+     },
+     {
+      "page": "guide/multi-axis/operations-multiaxis.md",
       "hash": "0b62cc762c88f4b7",
       "term": "wall"
      },
@@ -893,6 +958,11 @@
       "page": "guide/multi-axis/operations-multiaxis.md",
       "hash": "c557a57a99a3b009",
       "term": "part"
+     },
+     {
+      "page": "guide/multi-axis/operations-multiaxis.md",
+      "hash": "fb82f9fe27e24ab7",
+      "term": "stock to leave"
      },
      {
       "page": "guide/multi-axis/operations-multiaxis.md",
@@ -923,6 +993,11 @@
       "page": "guide/multi-axis/simultaneous-5-axis.md",
       "hash": "9bcdafae32b08022",
       "term": "joint"
+     },
+     {
+      "page": "guide/operations/_index.md",
+      "hash": "70744e7305158fd6",
+      "term": "stock to leave"
      },
      {
       "page": "guide/operations/_index.md",
@@ -966,6 +1041,11 @@
      },
      {
       "page": "guide/operations/operations-2d.md",
+      "hash": "c65bfb27ff80baa9",
+      "term": "stock"
+     },
+     {
+      "page": "guide/operations/operations-2d.md",
       "hash": "9c0b61be518a7a86",
       "term": "wall"
      },
@@ -976,8 +1056,18 @@
      },
      {
       "page": "guide/operations/operations-2d.md",
+      "hash": "43bf9d5678a96d1f",
+      "term": "stock to leave"
+     },
+     {
+      "page": "guide/operations/operations-2d.md",
       "hash": "41fca171d8c727fe",
       "term": "tool"
+     },
+     {
+      "page": "guide/operations/operations-2d.md",
+      "hash": "ebaae1fef03f6bf4",
+      "term": "stock to leave"
      },
      {
       "page": "guide/operations/operations-2d.md",
@@ -1006,6 +1096,11 @@
      },
      {
       "page": "guide/operations/operations-2d.md",
+      "hash": "26da1fef6bfa1c85",
+      "term": "stock to leave"
+     },
+     {
+      "page": "guide/operations/operations-2d.md",
       "hash": "6a1e2882052e2b99",
       "term": "dimension"
      },
@@ -1018,6 +1113,11 @@
       "page": "guide/operations/operations-2d.md",
       "hash": "1e59fc76fcfd2ee6",
       "term": "material"
+     },
+     {
+      "page": "guide/operations/operations-2d.md",
+      "hash": "007beef5fdfbf0cb",
+      "term": "stock to leave"
      },
      {
       "page": "guide/operations/operations-2d.md",
@@ -1120,6 +1220,16 @@
       "term": "through"
      },
      {
+      "page": "guide/operations/operations-2d.md",
+      "hash": "6827f453031da546",
+      "term": "stock to leave"
+     },
+     {
+      "page": "guide/operations/operations-2d.md",
+      "hash": "fd7933ddaaad1f07",
+      "term": "stock to leave"
+     },
+     {
       "page": "guide/operations/operations-3d.md",
       "hash": "9e149e04038ba048",
       "term": "chain"
@@ -1138,6 +1248,16 @@
       "page": "guide/operations/operations-3d.md",
       "hash": "718381da37e1f5ff",
       "term": "shell"
+     },
+     {
+      "page": "guide/operations/operations-3d.md",
+      "hash": "d5a3c854d7cb1ad4",
+      "term": "stock to leave"
+     },
+     {
+      "page": "guide/operations/operations-3d.md",
+      "hash": "bdc18f8436103800",
+      "term": "stock to leave"
      },
      {
       "page": "guide/operations/operations-3d.md",
@@ -1236,6 +1356,46 @@
      },
      {
       "page": "guide/operations/operations-turning.md",
+      "hash": "5e0c664ecd958491",
+      "term": "stock to leave"
+     },
+     {
+      "page": "guide/operations/operations-turning.md",
+      "hash": "a8bc44d8e7734de6",
+      "term": "clearance"
+     },
+     {
+      "page": "guide/operations/operations-turning.md",
+      "hash": "a8bc44d8e7734de6",
+      "term": "part"
+     },
+     {
+      "page": "guide/operations/operations-turning.md",
+      "hash": "a8bc44d8e7734de6",
+      "term": "facing"
+     },
+     {
+      "page": "guide/operations/operations-turning.md",
+      "hash": "a8bc44d8e7734de6",
+      "term": "plane"
+     },
+     {
+      "page": "guide/operations/operations-turning.md",
+      "hash": "896f35fbd46d417b",
+      "term": "clearance"
+     },
+     {
+      "page": "guide/operations/operations-turning.md",
+      "hash": "896f35fbd46d417b",
+      "term": "part"
+     },
+     {
+      "page": "guide/operations/operations-turning.md",
+      "hash": "480bc88d36c2a633",
+      "term": "stock to leave"
+     },
+     {
+      "page": "guide/operations/operations-turning.md",
       "hash": "ae7c7221fe0f164d",
       "term": "finishing"
      },
@@ -1252,7 +1412,22 @@
      {
       "page": "guide/operations/operations-turning.md",
       "hash": "33cf44bf810836a8",
+      "term": "stock to leave"
+     },
+     {
+      "page": "guide/operations/operations-turning.md",
+      "hash": "33cf44bf810836a8",
       "term": "stepdown"
+     },
+     {
+      "page": "guide/operations/operations-turning.md",
+      "hash": "c495255aad64987f",
+      "term": "clearance"
+     },
+     {
+      "page": "guide/operations/operations-turning.md",
+      "hash": "c495255aad64987f",
+      "term": "plane"
      },
      {
       "page": "guide/operations/operations-turning.md",
@@ -1278,6 +1453,11 @@
       "page": "guide/operations/operations-turning.md",
       "hash": "8a369e2fc0e0922e",
       "term": "roughing"
+     },
+     {
+      "page": "guide/operations/operations-turning.md",
+      "hash": "577cfd081e416190",
+      "term": "stock to leave"
      },
      {
       "page": "guide/operations/operations-waterjet.md",
@@ -1308,6 +1488,11 @@
       "page": "guide/reference/glossary.md",
       "hash": "739a28d1ceb1acbf",
       "term": "toolpath"
+     },
+     {
+      "page": "guide/reference/glossary.md",
+      "hash": "3c59815d79c4d900",
+      "term": "stock to leave"
      },
      {
       "page": "guide/reference/glossary.md",
@@ -1422,12 +1607,32 @@
      {
       "page": "guide/reference/troubleshooting.md",
       "hash": "3bbdeefbcfb3ca27",
+      "term": "stock to leave"
+     },
+     {
+      "page": "guide/reference/troubleshooting.md",
+      "hash": "3bbdeefbcfb3ca27",
       "term": "toolpath"
+     },
+     {
+      "page": "guide/reference/troubleshooting.md",
+      "hash": "e10aa8f817bd6bc7",
+      "term": "stock to leave"
      },
      {
       "page": "guide/reference/troubleshooting.md",
       "hash": "96851b95f1cc5800",
       "term": "facing"
+     },
+     {
+      "page": "guide/reference/troubleshooting.md",
+      "hash": "1ee5a7fcd8a4e861",
+      "term": "stock to leave"
+     },
+     {
+      "page": "guide/reference/troubleshooting.md",
+      "hash": "9c9a20070cce2e17",
+      "term": "stock to leave"
      },
      {
       "page": "guide/reference/troubleshooting.md",

@@ -7,3 +7,7 @@ Arabic, a square corner: *زاوية قائمة*. *عمودي* reads as vertical
 Arabic, the orbit of an electrode: *حركة مدارية*. *تدوير* says that the electrode spins.
 Arabic, the view on the screen: *نافذة العرض*. *مسقط* is a projection on a drawing. The Drill operation: *عملية ثقب (Drill)*. *مثقاب* is the tool.
 Arabic, names of operations and labels of the app stay in English, also Contour, Pocket, Face and Offset in a name.
+Arabic, clearance as a level: *ارتفاع الخلوص*, *مستوى الخلوص*, *نصف قطر الخلوص*, also where the English says only "clearance 25 above the stock top". *الخلوص* alone is only a real gap between two things.
+Arabic, stock to leave: *المادة المتروكة*. *سماح التشطيب* is another value of the app, Finish allowance. *سماحية* is a tolerance.
+Arabic, a job: *مهمة*. *الشغلة* is the workpiece. A pivot point: *نقطة الارتكاز*. A plunge: *غطس*. *غمر* is flood coolant.
+Arabic, the clamp clearance of a sheet job is a height (how high the clamps stand above the sheet): *ارتفاع الخلوص للمرابط*.

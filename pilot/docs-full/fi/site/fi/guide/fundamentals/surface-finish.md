@@ -16,7 +16,7 @@ weight = 6
 
 **Viimeistelyn työvara.** Jätä viimeistelyn työstökertaa varten pieni, tasainen kerros ja lastua se kevyellä, vakiona pysyvällä kuormalla. Jos kerros on liian pieni, viimeistelytyökalu hankaa epätasaisen rouhinnan jäljessä; jos liian suuri, työkalu taipuu.
 
-**Mallin toleranssi ja työstöradan toleranssi.** Mallilla on mittatoleranssit (mitä piirros sallii). Työstöradalla on oma toleranssinsa: suurin virhe, joka syntyy, kun käyriä approksimoidaan lyhyillä liikkeillä. Pidä työstöradan toleranssi selvästi koneenosan toleranssin sisällä, esimerkiksi murto-osana siitä. Tiukempi arvo tekee ohjelmista suurempia ja koneen liikkeestä hitaampaa.
+**Mallin toleranssi ja työstöradan toleranssi.** Mallilla on mittatoleranssit (mitä piirros sallii). Työstöradalla on oma toleranssinsa: suurin virhe, joka syntyy, kun käyriä approksimoidaan lyhyillä liikkeillä. Pidä työstöradan toleranssi selvästi kappaleen toleranssin sisällä, esimerkiksi murto-osana siitä. Tiukempi arvo tekee ohjelmista suurempia ja koneen liikkeestä hitaampaa.
 
 **Toleranssin pitäminen asetuksesta toiseen.** Jokainen uudelleenkiinnitys lisää paikoitusvirhettä. Piirteet, joiden keskinäisen suhteen on oltava tarkka, kannattaa lastuta samassa asetuksessa tai paikoittaa yhteisestä peruselementistä, kuten väljennetystä reiästä tai koneistetusta pinnasta.
 

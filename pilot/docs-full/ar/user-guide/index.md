@@ -8,7 +8,7 @@
 
 - [المعالجة اللاحقة لمهمة Agie Classic Cut 2S](ar/agie-wire-edm.md)
 - [اختبار المعالج اللاحق لماكينة Brother HS-70A](ar/brother-hs70a-first-test.md)
-- [كنتور 2D على نموذج كامل](ar/contour-whole-model.md)
+- [2D Contour على نموذج كامل](ar/contour-whole-model.md)
 - [الاختبار في Milling Machine Simulator 2](ar/milling-machine-simulator-2.md)
 - [عملية Probe: أين يحفظ كل معالج لاحق النتيجة](ar/probe.md)
 - [تشغيل SolidCraft وCamCraft بوكيل خارجي واحد](ar/solidcraft-camcraft-mcp.md)

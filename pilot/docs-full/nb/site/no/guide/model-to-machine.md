@@ -178,7 +178,7 @@ Disse maskinfilene og postprosessorene leveres med CamCraft. En maskinfil er et 
 1. **Finn styringen din.** Se på oppstartsskjermen eller typeskiltet til styringen for å finne merke og modell: for eksempel Siemens 840D sl, Fanuc 0i-MF, PathPilot, Mach4, grblHAL eller Sodick LN2W. Maskinmerket er ikke nok: én fresemodell av typen router kan leveres med forskjellige styringer.
 2. **Bruk et eksakt treff.** Hvis CamCraft har en postprosessor for den styringen, bruker du den. Bruk den tilhørende maskinfilen når det finnes en.
 3. **Ellers velger du den nærmeste dialekten.** De fleste fresemaskiner med Fanuc-stil leser Fanuc-postprosessoren. LinuxCNC og PathPilot er nære slektninger. Siemens og Heidenhain har egne postprosessorer.
-4. **Kjør ledig kutt først.** Første gang du prøver en postprosessor, kjører du ledig kutt (spindel av, Z hevet). Noter hver linje som styringen avviser eller advarer om.
+4. **Prøvekjør i luft først.** Første gang du prøver en postprosessor, prøvekjører du i luft, uten kontakt med materialet (spindel av, Z hevet). Noter hver linje som styringen avviser eller advarer om.
 5. **Passer fortsatt ingen?** Spør på [CamCraft Discord](https://discord.gg/bBWjkAgX5) eller opprett en sak. Oppgi styringsmodellen og meldingene fra den. Beskriv hva styringen vil ha. Ikke send programmer som er laget med annen CAM-programvare.
 
 <a id="at-the-machine"></a>
@@ -192,7 +192,7 @@ Programmet er skrevet. Tre ting skjer ved styringen før du skjærer i metall.
    - **Nullpunktsforflytningen** (`G54` og de andre) angir hvor delens nullpunkt er. Finn det med en kantsøker eller en touch-probe.
    - **Verktøylengdene** tas opp ved berøring, eller måles med en verktøymåler, og lagres i styringens verktøytabell under hvert verktøynummer.
    - Oppsettsarket fra CamCraft angir hvilket nullpunkt og hvilke verktøy programmet forventer. Se [Oppsettsark](@/guide/set-up/setups.md#setup-sheets).
-3. **Prøvekjør det.** Kjør et **ledig kutt** over delen (en tørrkjøring). Kjør deretter i **enkeltblokk** med **matingsoverstyringen** skrudd ned for de første bevegelsene, og hold en hånd nær matestoppen. Kontroller den første nedstikkingen og hvert verktøyskift før du lar programmet gå. Se [Prøvekjøring](@/guide/fundamentals/proving-out.md).
+3. **Prøvekjør det.** Kjør en **prøvekjøring i luft** over delen, uten kontakt med materialet (en tørrkjøring). Kjør deretter i **enkeltblokk** med **matingsoverstyringen** skrudd ned for de første bevegelsene, og hold en hånd nær matestoppen. Kontroller den første nedstikkingen og hvert verktøyskift før du lar programmet gå. Se [Prøvekjøring](@/guide/fundamentals/proving-out.md).
 
 ## Slik kan du hjelpe CamCraft med å støtte maskinen din
 
@@ -204,7 +204,7 @@ De fleste nye maskiner og postprosessorer kommer fra eiere som forteller oss hva
 - **Produsentens håndbøker:** programmerings- eller bruksanvisninger og lister over G-, M- og T-koder fra produsenten av maskinen eller styringen, som PDF eller lenke.
 - **Hva styringen din godtar**, med dine egne ord. For eksempel: «den gir alarm på G21», «den vil ha Z0 før gjenging», «buer trenger R, ikke I/J».
 - **Nøyaktige alarmmeldinger**, og linjen som utløste hver av dem.
-- **Resultater fra ledig kutt og tørrkjøring** av CamCraft-programmer som vi sender deg.
+- **Resultater fra prøvekjøring i luft og tørrkjøring** av CamCraft-programmer som vi sender deg.
 - **Tallene for maskinen din:** vandringer, turtallsområde for spindelen, størrelsen på verktøyveksleren, oppsettet av roteringsaksene, føringshøyder.
 
 **Ikke del:**
@@ -235,7 +235,7 @@ Disse begrepene finnes også i [ordlisten](@/guide/reference/glossary.md).
 | **Verktøyforskyvning** (`H`, `D`) | Den målte lengden og radiusen til et verktøy, lagret i styringen under verktøynummeret. |
 | **Plass- eller verktøynummer** | Nummeret `T` som programmet kaller. Det må stemme med verktøyet som er satt inn på den plassen i maskinen. |
 | **Enkeltblokk** | Styringen kjører én linje og venter deretter. Det er den trygge måten å gå trinnvis gjennom et nytt program på. |
-| **Tørrkjøring eller ledig kutt** | Å kjøre programmet uten å skjære, for å finne alarmer og feil bevegelser på en trygg måte. |
+| **Tørrkjøring eller prøvekjøring i luft** | Å kjøre programmet uten å skjære, for å finne alarmer og feil bevegelser på en trygg måte. |
 
 ---
 

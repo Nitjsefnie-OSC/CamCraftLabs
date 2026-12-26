@@ -58,12 +58,12 @@ Virheellinen resepti hylätään, ja ilmoituksessa mainitaan työkalun nimi. Pak
 | Geometria | Leikkausuran leveys | Poltin: polttimen halkaisija |
 | Geometria | Korjaus | Tietokoneessa (siirretty rata, siirto laskettu valmiiksi); tai ohjauksessa (G41/G42) |
 | Geometria | Suunta | Ulkoreuna CW, reiät CCW; tai käänteinen: ulkoreuna CCW, reiät CW |
-| Korkeudet | Varmuusetäisyys (poltin sammutettu) | 25 aihion yläpinnan yläpuolella |
+| Korkeudet | Varmuuskorkeus (poltin sammutettu) | 25 aihion yläpinnan yläpuolella |
 | Korkeudet | Levyn yläpinta / Levyn alapinta | mallin yläpinta / mallin alapinta |
 | Korkeudet | Pistokorkeus / Lastuamiskorkeus | Ohjain (tyhjä) |
 | Työstökerrat | Pienen reiän raja | 32 |
 | Työstökerrat | Pienen reiän syöttö | 65 % |
-| Työstökerrat | Ylilastuaminen | 0 |
+| Työstökerrat | Ylileikkaus | 0 |
 | Työstökerrat | Pidä kiinnityskannaksilla | pois |
 | Lähestyminen / Poistumisliike | Lähestymisen pituus / Poistumisliikkeen pituus | 5 / 3 |
 | Syötöt | Lastuamissyöttö / Pistoviive | AutoFS (tyhjä: ohjaimen materiaalitaulukko) |
@@ -107,7 +107,7 @@ Säännöt vaativat tietokoneen laskeman leikkausuran siirron, eivät G41/G42-ko
 
 Nämä kaksi varoitusta eivät pysäytä postprosessoria. Verify luetteloi kummankin havaintona, jonka laji on `plasma_kerf_crossing` tai `plasma_tip_up` ja jossa on `blocks_post: false`. Sama teksti on työvaiheen varoituksissa. Lue ne ennen postprosessointia: puhdas tarkistustulos ei tarkoita, ettei plasmavaroituksia ole.
 
-**Yleiset hylkäykset:** "plasma profile: no contour to cut" (ei leikattavaa ääriviivaa); "picked contour ... crosses itself - a cut path cannot cross its own kerf" (valittu ääriviiva risteää itsensä kanssa; lastuamisrata ei voi ylittää omaa leikkausuraansa); "picked contour ... has no area (a zero-length or collinear ring) - there is nothing to cut around" (valitulla ääriviivalla ei ole pinta-alaa; ei ole mitään, minkä ympäri leikata); "control compensation (G41/G42) needs a straight lead-in of at least the kerf radius (... mm) - the control builds the offset over it; the lead-in is ... mm" (ohjauksen korjaus vaatii suoran muotoon ajon, joka on vähintään leikkausuran säteen mittainen; ohjaus muodostaa siirron sen matkalla); "the clearance plane (...) must stand above the cut plane (...)" (varmuusetäisyyden tason on oltava lastuamistason yläpuolella); "plasma profile: the plate's bottom (...) stands above its top (...)" (levyn alapinta on sen yläpinnan yläpuolella).
+**Yleiset hylkäykset:** "plasma profile: no contour to cut" (ei leikattavaa ääriviivaa); "picked contour ... crosses itself - a cut path cannot cross its own kerf" (valittu ääriviiva risteää itsensä kanssa; lastuamisrata ei voi ylittää omaa leikkausuraansa); "picked contour ... has no area (a zero-length or collinear ring) - there is nothing to cut around" (valitulla ääriviivalla ei ole pinta-alaa; ei ole mitään, minkä ympäri leikata); "control compensation (G41/G42) needs a straight lead-in of at least the kerf radius (... mm) - the control builds the offset over it; the lead-in is ... mm" (ohjauksen korjaus vaatii suoran muotoon ajon, joka on vähintään leikkausuran säteen mittainen; ohjaus muodostaa siirron sen matkalla); "the clearance plane (...) must stand above the cut plane (...)" (varmuustason on oltava lastuamistason yläpuolella); "plasma profile: the plate's bottom (...) stands above its top (...)" (levyn alapinta on sen yläpinnan yläpuolella).
 
 ## Center Punch
 

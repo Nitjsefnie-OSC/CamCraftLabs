@@ -10,7 +10,7 @@ weight = 7
 
 > Denne siden er maskinoversatt. Ingen med språket som morsmål har kontrollert den ennå. Hvis den avviker fra den engelske siden, er det den engelske siden som gjelder.
 
-Denne siden er referansen for **Vannstråleprofil**, den eneste typen i gruppen **Waterjet** på båndet for [operasjoner](@/guide/operations/_index.md). For selve fanene og hva et klikk velger, se den siden; for hva en avvisning betyr generelt, se [Lese en avvisning](@/guide/reference/refusals.md).
+Denne siden er referansen for **Waterjet Profile (vannskjæringsprofil)**, den eneste typen i gruppen **Waterjet** på båndet for [operasjoner](@/guide/operations/_index.md). For selve fanene og hva et klikk velger, se den siden; for hva en avvisning betyr generelt, se [Lese en avvisning](@/guide/reference/refusals.md).
 
 Lengder er i mm (tommer i et tommedokument), matehastigheter i mm/min (in/min), tider i sekunder.
 
@@ -24,7 +24,7 @@ Blått viser bevegelsen i operasjonen; stiplet oransje viser tilkjøring og retu
 
 **En postprosessor for vannskjæring.** Den generiske ISO-postprosessoren for abrasiv vannskjæring (`waterjet-iso.cps`) betjener bare vannskjæremaskiner. Den åpner og lukker strålen for hver kontur, og den kan sende buer som rette linjer til en styring uten G2/G3. Når en postprosessor uten strålekrokene møter en vannskjæringsseksjon, navngir postprosessoradvarslene den ("... does not define onJetOn / onJetOff - use a waterjet post").
 
-## Vannstråleprofil
+## Waterjet Profile (vannskjæringsprofil)
 
 {{ <icon name="op-waterjet-profile" /> }} ![Toppvisning av strålens bevegelse fra et gjennomslagspunkt i avfallet, langs en bueformet innkjøring og rundt den ytre profilen på platen.](../../../operation-paths.svg#WaterjetProfile)
 
@@ -34,17 +34,17 @@ Blått viser bevegelsen i operasjonen; stiplet oransje viser tilkjøring og retu
 
 | Fane | Innstilling | Standard |
 |---|---|---|
-| Geometri | Snittbredde | Dyse: dysens diameter |
-| Geometri | Korrigering | I datamaskinen (bane med forskyvning); eller i styringen (G41/G42) |
-| Geometri | Retning | Ytterkontur CW, hull CCW; eller omvendt: ytterkontur CCW, hull CW |
-| Geometri | Side for åpne strekk | På senterlinjen |
-| Geometri | Send buer som linjer | av (linjetoleranse 0.01 når på) |
-| Høyder | Sikkerhetshøyde (stråle av) / Platens topp / Platens bunn | fra oppspenningen |
-| Passeringer | Hold med holdetapper | av |
-| Innkjøring / utkjøring | Form på inn-/utkjøring | Bue |
-| Innkjøring / utkjøring | Innkjøringslengde / Utkjøringslengde | 3 / 2 |
-| Matehastigheter | Matehastighet for snitt | 100 |
-| Matehastigheter | Tid for gjennomslag / forsinkelse for slipemiddel | 1 / 0 |
+| Geometry (geometri) | Snittbredde | Dyse: dysens diameter |
+| Geometry (geometri) | Korrigering | I datamaskinen (bane med forskyvning); eller i styringen (G41/G42) |
+| Geometry (geometri) | Retning | Ytterkontur CW, hull CCW; eller omvendt: ytterkontur CCW, hull CW |
+| Geometry (geometri) | Side for åpne strekk | På senterlinjen |
+| Geometry (geometri) | Send buer som linjer | av (linjetoleranse 0.01 når på) |
+| Heights (høyder) | Sikkerhetshøyde (stråle av) / Platens topp / Platens bunn | fra oppspenningen |
+| Passes (passeringer) | Hold med holdetapper | av |
+| Lead in / Lead out (innkjøring / utkjøring) | Form på inn-/utkjøring | Bue |
+| Lead in / Lead out (innkjøring / utkjøring) | Innkjøringslengde / Utkjøringslengde | 3 / 2 |
+| Feeds (matehastigheter) | Matehastighet for snitt | 100 |
+| Feeds (matehastigheter) | Tid for gjennomslag / forsinkelse for slipemiddel | 1 / 0 |
 
 **Snittfuge.** Banen er strålens sentrum: hver skjærebevegelse ligger en halv snittbredde ut fra delen på avfallssiden. Det lages ett gjennomgående snitt med banen i høyde med platens topp; det er ingen dybdetrinn.
 

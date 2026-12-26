@@ -17,20 +17,20 @@ En operasjon er ett bearbeidingstrinn: et verktøy, et område som skal bearbeid
 
 | Gruppe | Operasjoner |
 |---|---|
-| 2D-fresing | Planfresing, Kontur, Lomme, Not, Virvelfresing av not, Undersnitt i not, Sporing, Adaptiv, Forskyvning, Gravering, V-utskjæring, Fas, Sirkulær, Gjenge |
-| 3D-fresing | 3D-lomme, 3D-finbearbeiding, Avgrading |
-| Hullbearbeiding | Bor, Utboring, Touch-probe |
-| Fleraksebearbeiding | 5-akset kontur, 5-akset parallell, Swarf, Av. Swarf, Roteringsakse-kontur, Roteringsakse-parallell, Roteringsakse-forskyvning, Roteringsakse-flow, Roteringsakse-guidet, Flerakset grovbearbeiding, 5-akset flow, Flerakset kontur, Flerakset avgrading |
-| Dreiing | Plandreiing, Profil grov, Profil fin, Spor grov, Spor fin, Avstikking, Gjengedreiing, Fas, Konisk, Flergangs, Form, Utboring |
-| Plasma | Plasmaprofil, Kjørnemerking |
-| Trådgnisting (EDM) | Trådkontur |
-| Senkgnisting (EDM) | Senkgnisting, Sidegnisting |
-| Vannjet | Vannstråleprofil |
-| Laser | Laserprofil |
+| 2D-fresing | Face (planfresing), Contour (kontur), Pocket (lomme), Slot (not), Trochoidal slot (virvelfresing av not), Slot Undercut (undersnitt i not), Trace (sporing), Adaptive (adaptiv), Offset (forskyvning), Engrave (gravering), V-Carve (V-utskjæring), Chamfer (fas), Circular (sirkulær), Thread (gjenge) |
+| 3D-fresing | 3D Pocket (lomme), 3D Finish (finbearbeiding), Deburr (avgrading) |
+| Hullbearbeiding | Drill (boring), Bore (utboring), Probe (touch-probe) |
+| Fleraksebearbeiding | 5-Axis Contour (femakset kontur), 5-Axis Parallel (femakset parallell), Swarf, Adv. Swarf (avansert Swarf), Rotary Contour (roteringsakse-kontur), Rotary Parallel (roteringsakse-parallell), Rotary Offset (roteringsakse-forskyvning), Rotary Flow (roteringsakse-flyt), Rotary Guided (roteringsakse-styrt), Multi-Axis Rough (flerakset grovfresing), 5-Axis Flow (femakset flyt), Multi-Axis Contour (flerakset kontur), Multi-Axis Deburr (flerakset avgrading) |
+| Dreiing | Facing (plandreiing), Profile Rough (profilgrovdreiing), Profile Finish (profilfinkutt), Groove Rough (sporgrovdreiing), Groove Finish (sporfinkutt), Part (avstikking), Threading (gjengedreiing), Chamfer (avfasing), Taper (konisk dreiing), Multi-Pass (flere passeringer), Form (formdreiing), Bore (utboring) |
+| Plasma | Plasma Profile (plasmaprofil), Center Punch (kjørnemerking) |
+| Trådgnisting (EDM) | Wire Contour (trådkontur) |
+| Senkgnisting (EDM) | Sinker Burn (senkgnisting), Side Burn (sidegnisting) |
+| Vannjet | Waterjet Profile (vannskjæringsprofil) |
+| Laser | Laser Profile (laserprofil) |
 
 Hver type 3D-fresing har sin egen del, med innstillinger, standardverdier og vanlige avvisninger, i [Operasjoner for 3D-fresing](@/guide/operations/operations-3d.md).
 
-Noen typer har flere strategier. 3D-typene omfatter adaptiv grovbearbeiding per nivå, waterline, parallell, scallop, radial, spiral, morph, flow, pencil og finbearbeiding av bratte og slake områder. Bor omfatter sykluser for sentrering, vanlig hullboring, trinnvis boring, dyphullsboring, gjengetapping og utboring (boring), og **Detect holes** finner hullene i modellen for deg. Operasjoner for fresing kan også indekseres (3+2) til et tiltet plan på en maskin som kan tilte.
+Noen typer har flere strategier. 3D-typene omfatter adaptiv grovbearbeiding per nivå, waterline, parallell, scallop, radial, spiral, morph, flow, pencil og finbearbeiding av bratte og slake områder. Drill (boring) omfatter sykluser for sentrering, vanlig hullboring, trinnvis boring, dyphullsboring, gjengetapping og utboring, og **Detect holes** finner hullene i modellen for deg. Operasjoner for fresing kan også indekseres (3+2) til et tiltet plan på en maskin som kan tilte.
 
 Hver type 2D-fresing og hulloperasjon har sin egen del, med innstillinger, standardverdier og vanlige avvisninger, i [Operasjoner for 2D-fresing](@/guide/operations/operations-2d.md).
 
@@ -38,11 +38,11 @@ Hver type 2D-fresing og hulloperasjon har sin egen del, med innstillinger, stand
 
 ## Innstillingsfanene
 
-Siden til en operasjon grupperer innstillingene i faner. En type viser bare fanene den har innstillinger for. 2D-kontur er unntaket: siden er én kolonne med sammenleggbare grupper og et statusfelt øverst (se [2D-kontur](@/guide/operations/operations-2d.md#2d-contour)).
+Siden til en operasjon grupperer innstillingene i faner. En type viser bare fanene den har innstillinger for. 2D Contour (kontur) er unntaket: siden er én kolonne med sammenleggbare grupper og et statusfelt øverst (se [2D Contour](@/guide/operations/operations-2d.md#2d-contour)).
 
 Fanene er:
 
-- **Geometry:** verktøyet og hva som skal skjæres. Velg flater, kanter eller sløyfer i visningsvinduet, og angi deretter inneslutning, forskyvning, forlengelse og ekstra eller åpne begrensninger der typen har et område. Når **Source** er satt til Selection, vises knappen **Align WCS (3-2-1)** bare for typer som tar valg av nullpunkt (en plan flate, en rett kantkjede og en verteks eller boring). Roteringsakse-flow, Roteringsakse-guidet, Flerakset kontur, Trådkontur, Senkgnisting og Sidegnisting tar ingen slike valg, så de viser ingen knapp.
+- **Geometry:** verktøyet og hva som skal skjæres. Velg flater, kanter eller sløyfer i visningsvinduet, og angi deretter inneslutning, forskyvning, forlengelse og ekstra eller åpne begrensninger der typen har et område. Når **Source** er satt til Selection, vises knappen **Align WCS (3-2-1)** bare for typer som tar valg av nullpunkt (en plan flate, en rett kantkjede og en verteks eller boring). Rotary Flow (roteringsakse-flyt), Rotary Guided (roteringsakse-styrt), Multi-Axis Contour (flerakset kontur), Wire Contour (trådkontur), Sinker Burn (senkgnisting) og Sinker Side Burn (sidegnisting) tar ingen slike valg, så de viser ingen knapp.
 - **Heights:** sikkerhetshøyde, returhøyde, topphøyde og bunnhøyde, og hvor hver av dem måles fra.
 - **Passes:** kuttbredde, kuttdybde, arbeidsmonn og typens egne strategiinnstillinger.
 - **Lead in / Lead out:** hvordan verktøyet går inn i, flytter seg mellom nivåer og forlater snittet, og overgangene mellom snittene.

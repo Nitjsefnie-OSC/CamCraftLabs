@@ -41,14 +41,14 @@ Lisätietoja: [Asetukset](@/guide/set-up/setups.md).
 
 1. Tuo STEP-malli ja määritä aihio kuten edellä.
 2. Lisää **Pocket** **2D**-välilehdeltä. Poimi **Geometry**-sivulla näkymäalueelta taskun pohjapinta tai sen silmukka (napsautus poimii koko pinnan).
-3. Aseta **Heights**-sivulla **Bottom Z** taskun pohjan tasolle ja aseta **Stepdown** kohdassa **Levels**. Aseta **Passes**-sivulla **Stepover** ja **Stock to leave** niin, että rouhinta jättää materiaalia viimeistelylastua varten.
-4. Napsauta **Generate**. Lisää samalle geometrialle viimeistelylastua varten toinen **Pocket** tai **Contour**, jossa **Stock to leave** on nolla, ja lisää samalla tavalla **Contour** ulkopuolen ympäri. Jos viimeistelet seinän yhdellä työkalulla, voit myös toisen työvaiheen lisäämisen sijaan kytkeä ääriviivatyövaiheessa **2D Contour** päälle asetuksen **Finish in this operation** (**Passes** -> **Finish allowance**, **Finishing passes** ja **Spring passes**). Pidä rouhinta ja viimeistely erillisinä työvaiheina aina, kun tarvitset eri työkalun, erilaisen sisäänajotavan tai erillisen **Pocket**-viimeistelylastun.
+3. Aseta **Heights**-sivulla **Bottom Z** taskun pohjan tasolle ja aseta **Stepdown** kohdassa **Levels**. Aseta **Passes**-sivulla **Stepover** ja **Stock to leave** niin, että rouhinta jättää materiaalia viimeistelyn työstökertaa varten.
+4. Napsauta **Generate**. Lisää samalle geometrialle viimeistelyn työstökertaa varten toinen **Pocket** tai **Contour**, jossa **Stock to leave** on nolla, ja lisää samalla tavalla **Contour** ulkopuolen ympäri. Jos viimeistelet seinän yhdellä työkalulla, voit myös toisen työvaiheen lisäämisen sijaan kytkeä ääriviivatyövaiheessa **2D Contour** päälle asetuksen **Finish in this operation** (**Passes** -> **Finish allowance**, **Finishing passes** ja **Spring passes**). Pidä rouhinta ja viimeistely erillisinä työvaiheina aina, kun tarvitset eri työkalun, erilaisen sisäänajotavan tai erillisen viimeistelyn **Pocket**-työvaiheella.
 5. **Simulate** ja **Deviate**; painikkeet **Frame gouge** ja **Frame rest** siirtävät näkymän pahimpiin kohtiin.
 
 ## Reikäkuvion poraaminen ja kierteittäminen
 
 1. Lisää **Drill** **Drill**-välilehdeltä. Etsi mallin reiät napsauttamalla **Detect holes** tai poimi reiät itse: napsauta Geometry-välilehdellä **Pick holes**, lisää sitten reikä napsauttamalla näkymässä sen seinää tai pyöreää reunaa ja poista reikä napsauttamalla sitä, kun se on jo luettelossa. Jokainen poiminta on yksi kumoamisaskel. Napsautukset toimivat oletusarvoisessa Models-valintatilassa, eikä kaksoisnapsautuksen toinen napsautus poista ensimmäisellä napsautuksella lisättyä reikää. Kun olet valmis, napsauta **Stop picking holes**. Bore-työvaiheessa (väljennys) ja Thread-työvaiheessa (kierre) on sama painike; MCP:n kautta `add_picked_hole` ja `remove_picked_hole` tekevät saman.
-2. Valitse työkierto (**Cycle**): spot (keskiöporaus), drill (poraus), peck (yleispistoporaus), deep (syväporaus) tai tap (kierteitys). Yleispistoporausta varten aseta **Peck depth**.
+2. Valitse työkierto (**Cycle**): spot (keskiöporaus), drill (poraus), peck (pistoporaus), deep (syväporaus) tai tap (kierteitys). Pistoporausta varten aseta **Peck depth**.
 3. Lisää yksi työvaihe kutakin työkalua kohti: ensin NC-pora, sitten pora ja sitten kierretappi (tai **Thread**-työvaihe **2D**-välilehdellä kierrejyrsintää varten).
 4. **Generate** kukin, **Simulate** ja **Post**. Jäykkä kierteitys vaatii koneen, jonka ilmoitetaan tukevan sitä; kone, jolta tuki puuttuu, hylätään, ja ilmoituksessa kone mainitaan nimeltä.
 
@@ -63,7 +63,7 @@ Lisätietoja: [Asetukset](@/guide/set-up/setups.md).
 1. Lisää **Adaptive** **2D**-välilehdellä tai 3D-rouhintastrategia kohdassa **3D Pocket** ja aseta **Stock to leave** kohdassa **Passes** viimeistelyä varten.
 2. Lisää **3D Finish** ja valitse strategia (yhdensuuntainen, tasaharjanne, vesiraja, kynä ja muita). Käytä pallopääjyrsintä.
 3. Käytä jäännöskoneistuksessa rouhintatyövaiheen asetusta **Rest roughing**, jotta se työstää sitä, mitä aiempi työvaihe jätti.
-4. **Generate** kukin, **Simulate**, **Deviate**: etsi ensin ylilastuamiset ja sitten jäännösmateriaali.
+4. **Generate** kukin, **Simulate**, **Deviate**: etsi ensin ylileikkaukset ja sitten jäännösmateriaali.
 
 ## Sorvaa yksinkertainen kappale sorvissa
 
@@ -83,7 +83,7 @@ Plasmaleikkauksen työpöydällä: napsauta konetilan painiketta ja valitse **Pl
 ## Työn postprosessointi uudelleen toiselle koneelle
 
 1. Avaa asetuksen **Machine**-sivu ja **Load machine (.mch)**, tai valitse toinen kone, ja valitse sitten sen postprosessori **Post**-sivulla.
-2. Luo vanhentuneet työvaiheet uudelleen (**Regenerate all stale** tai **Generate** kunkin kohdalla).
+2. Generoi vanhentuneet työvaiheet uudelleen (**Regenerate all stale** tai **Generate** kunkin kohdalla).
 3. **Post**. Lue, mitä hylätään: koneen raja-arvosta johtuva hylkäys nimeää akselin tai asetusarvon sekä raja-arvon. Korjaa asetus, älä raja-arvoa.
 
 ## Työkalukirjaston käyttö
