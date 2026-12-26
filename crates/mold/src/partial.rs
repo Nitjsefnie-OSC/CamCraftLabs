@@ -356,6 +356,12 @@ pub(crate) fn add_partial(
                         groups.push(others);
                     }
                 }
+                // A step that stands at one place can be the largest of a group with a step at more
+                // places. Only its own samples are failed steps: the others get a row of their own.
+                Some((row, others)) if !row.repeat.steps.is_empty() && !others.is_empty() => {
+                    rest.extend(row.repeat.steps);
+                    groups.push(others);
+                }
                 _ => rest.extend(group),
             }
         }

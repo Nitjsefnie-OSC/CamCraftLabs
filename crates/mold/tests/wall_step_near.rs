@@ -37,6 +37,34 @@ fn two_steps_near_each_other_are_one_row_each() {
     }
 }
 
+/// A lower step at two places keeps its row where the largest step of the group is the upper one of a
+/// single arm, and the lower step of that arm is named too.
+#[test]
+fn a_step_at_two_places_keeps_its_row_beside_a_larger_one() {
+    let part = Arms {
+        wall: 2.3,
+        width: 13.6,
+        long: 18.0,
+        start: 25.0,
+    };
+    for slope in [1.02, 1.3] {
+        let arm = |[low, high]: [f64; 2]| {
+            let up = 5.0 + slope * low + 2.5;
+            vec![(5.0, slope * low, low), (up, slope * high, high)]
+        };
+        let rows = part.rows(&[[0.40, 0.20], [0.45, 0.50], [0.30, 0.40]].map(arm));
+        let row = rows.iter().find(|r| r.0.contains("places"));
+        let (what, on) = row.unwrap_or_else(|| panic!("{slope}: {rows:#?}"));
+        assert!(what.contains("from 2.75 to 2.30 mm"), "{slope}: {rows:#?}");
+        assert!(what.contains("of 0.40 to 0.45 mm is found at 2 places"));
+        assert_eq!(on, &BTreeSet::from([0, 1]), "{slope}: {what}");
+        for (walls, k) in [("from 3.25 to 2.75 mm", 1), ("from 3.00 to 2.60 mm", 2)] {
+            let there = rows.iter().any(|r| r.0.contains(walls) && r.1.contains(&k));
+            assert!(there, "{slope}, {walls}: {rows:#?}");
+        }
+    }
+}
+
 /// Item 2: a row with places shows walls that an arm has.
 #[test]
 fn a_row_with_places_shows_walls_of_an_arm() {
@@ -225,6 +253,26 @@ fn sweep() {
         let arms: Vec<_> = (0..n).map(&mut arm).collect();
         parts.push((1 + usize::from(two), format!("random {k}"), part, arms));
     }
+    // Two ramps that are about as long as they are high, with a short flat between them.
+    for k in 0..400 {
+        let n = random.from(3.0, 6.999) as usize;
+        let part = Arms {
+            wall: random.from(1.8, 3.2),
+            width: random.from(8.0, 14.0),
+            long: 18.0,
+            start: random.from(20.0, 30.0),
+        };
+        let (slope, flat) = (random.from(1.02, 1.6), random.from(2.0, 4.0));
+        let tolerance = 0.1 + 0.1 * part.wall;
+        let mut arm = |_| {
+            let mut h = || random.from(0.6 * tolerance, 1.8 * tolerance);
+            let (low, high) = (h(), h());
+            let up = 5.0 + slope * low + flat;
+            vec![(5.0, slope * low, low), (up, slope * high, high)]
+        };
+        let arms: Vec<_> = (0..n).map(&mut arm).collect();
+        parts.push((3, format!("random steep {k}"), part, arms));
+    }
     // Every eighth part to a thread, so that each has parts of all kinds.
     let lines: Vec<Vec<([usize; 6], Vec<Row>)>> = std::thread::scope(|s| {
         let parts = &parts;
@@ -236,7 +284,7 @@ fn sweep() {
         let done = jobs.into_iter().map(|j| j.join().expect("the lines"));
         done.collect()
     });
-    let mut sums = [[0; 6]; 3];
+    let mut sums = [[0; 6]; 4];
     for (i, (kind, name, part, arms)) in parts.iter().enumerate() {
         let (of, rows) = &lines[i % 8][i / 8];
         println!("{name} {of:?}");
@@ -249,7 +297,8 @@ fn sweep() {
         }
     }
     println!("[rows, odd walls with places, odd walls, unmarked, wrongly marked, not named]");
-    for (kind, sum) in ["near", "one ramp", "two ramps"].iter().zip(sums) {
+    let kinds = ["near", "one ramp", "two ramps", "two steep ramps"];
+    for (kind, sum) in kinds.iter().zip(sums) {
         println!("SUM {kind}: {sum:?}");
         assert_eq!(sum[1..3], [0, 0], "{kind}: walls that no arm has");
     }
