@@ -13,7 +13,7 @@
 //! `cast` (the CAST-* part checks), `cast_feed` (the feed system's sizes), `cast_make` (the
 //! mold), `cast_junction` (hot spots where walls meet, CamCraftLabs#646, on the cuts of
 //! `section`), `cast_riser`, `cast_path` and `cast_core` (feeders, the way of the feed and
-//! floating cores, CamCraftLabs#1406) and `cast_findings` (the feed and melt checks of the mold); the same mold cast in
+//! floating cores, found by `cast_space` on `cast_columns`, CamCraftLabs#1406) and `cast_findings` (the feed and melt checks of the mold); the same mold cast in
 //! epoxy (`epoxy`) and the silicone molds of resin and pewter casting (`silicone`,
 //! `silicone_findings`, `silicone_script`, `silicone_vents`) are CamCraftLabs#236; the page and
 //! its pictures (CamCraftLabs#237) in `page`, `picture` and `render_cli`; the gate, weld-line
@@ -44,6 +44,7 @@ mod boss_height;
 pub mod bosses;
 pub mod cards;
 pub mod cast;
+mod cast_columns;
 pub mod cast_core;
 pub mod cast_feed;
 pub mod cast_findings;
@@ -54,6 +55,7 @@ pub mod cast_notes;
 pub mod cast_part;
 mod cast_path;
 mod cast_riser;
+mod cast_space;
 pub mod catalog;
 pub mod check;
 pub mod checks;

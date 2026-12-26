@@ -5,12 +5,13 @@ use findings::catalog::Entries;
 
 #[rustfmt::skip]
 pub const ENTRIES: Entries = &[
-    // A sand core: a body of sand that forms a hollow in the casting. {held} is one of the three
+    // A sand core: a body of sand that forms a hollow in the casting. {held} is one of the four
     // cast_core.held texts and ends the sentence. {lift} is a weight in grams.
     ("cast_core.feeder", "Its free end lies below a feeder, where the metal stays liquid longest."),
     ("cast_core.held.both", "it is held at {n} openings"),
     ("cast_core.held.none", "it has no opening that could hold it or let the sand out"),
     ("cast_core.held.one", "it is held at one end only"),
+    ("cast_core.held.same", "it is held at {n} openings, all on the same side"),
     ("cast_core.limit", "held at both ends, or supported at the free end"),
     ("cast_core.measure", "lift about {lift} g"),
     ("cast_core.what", "the hollow inside needs a sand core of about {cm3} cm3; the metal lifts it with about {lift} g, and {held}"),
