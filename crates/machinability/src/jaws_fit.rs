@@ -115,11 +115,7 @@ pub(crate) fn soft_jaws(
     let minus = reach(brep, scale(y, -1.0)).unwrap_or_default();
     let gap = plus + minus;
     // Each jaw presses on the faces of its side that reach its plane, not on those that lie behind
-    // it. The grip is the stretch the two sides reach over the faces that lie opposite each other:
-    // the review of #1366 found that the full stretches of the two sides together over-report the
-    // grip when each side is tall at a different place, and a face with no face opposite it — a lug
-    // tall at another place along the jaws — does not count. A side that leans or is round counts
-    // with its whole face, because the shop mills the block to it.
+    // it. The grip is what both jaws touch at the same places along them (`soft_contact`).
     let touched = |a: V, far: f64| -> Vec<&Face> {
         let listed = brep.faces.iter();
         listed
@@ -134,18 +130,25 @@ pub(crate) fn soft_jaws(
         // The two sides do not lie opposite each other: the jaws would turn the part.
         return Err(Refusal::NoOutline);
     }
-    let held = soft_contact::shared_up(&one, &other, x, z);
-    let (bottom, grip) = level(brep, z, held, sizes);
-    enough(grip, s)?;
+    let jaws = soft_contact::Reach {
+        ceiling: lowest(brep, z) + sizes.jaw_h,
+        wide: sizes.jaw_w,
+        min: s.min_grip,
+    };
+    let held = soft_contact::shared(&one, &other, [x, y, z], &jaws).map_err(|grip| {
+        let min = s.min_grip;
+        Refusal::LowGrip { grip, min }
+    })?;
+    // The top of the jaws is level with the top of what they hold, as in `level`.
+    let bottom = held.top - sizes.jaw_h;
     let mut faces: Vec<usize> = one.iter().chain(&other).map(|f| f.id).collect();
     faces.sort_unstable();
     faces.dedup();
-    let middle = (across[0] + across[1]) / 2.0;
     let hw = sizes.jaw_w / 2.0;
     let t = sizes.jaw_t;
     let fixed = Solid::blank([-hw, 0.0, 0.0], [hw, t, sizes.jaw_h]);
     let movable = Solid::blank([-hw, -gap - t, 0.0], [hw, -gap, sizes.jaw_h]);
-    let origin = add(add(scale(x, middle), scale(y, plus)), scale(z, bottom));
+    let origin = add(add(scale(x, held.middle), scale(y, plus)), scale(z, bottom));
     Ok(Jaws {
         kind: JawType::Soft,
         frame: Frame { origin, x, y, z },
@@ -153,8 +156,8 @@ pub(crate) fn soft_jaws(
         movable,
         side: setup.side.clone(),
         faces,
-        grip_height: grip,
-        grip_length: sizes.jaw_w.min(across[1] - across[0]),
+        grip_height: held.height,
+        grip_length: held.length,
     })
 }
 
