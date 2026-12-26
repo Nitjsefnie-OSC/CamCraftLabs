@@ -4,7 +4,7 @@
 
 use super::{
     LIKE_MOST, LIKE_SHARE, LIKE_SLOPE, NEAR, PARALLEL, Part, RULE, Region, drafted, foot_ring,
-    near, on, pair, plate_rim, rises, solid, taper, wheel, with_nominal,
+    near, on, pair, plate_rim, solid, taper, wheel, with_nominal,
 };
 use crate::rules::Rules;
 use crate::sample::dist;
@@ -212,17 +212,12 @@ fn regions_by(p: &Part, common: &Common, by: By, all: Vec<(usize, f64)>) -> Vec<
                         && !plate_rim::is_rim_height(p, &region, pairs)
                 }
             };
-            // A region is a wall by a taper only when the taper leads up to it from a thinner wall
-            // (CamCraftLabs#1183): the slope of a low rim on one face of a plate leads to no wall
-            // (CamCraftLabs#1322), and its column is no wall by it.
+            // The slope of a low rim on one face of a plate leads to no wall (CamCraftLabs#1322).
+            // Only the height of such a rim is asked for: a turned thick end with a small chamfer
+            // or a rounded edge is a wall by its taper (review of CamCraftLabs#1405).
             let led = region.len() >= 2
                 && taper::led_to_the_end(p, &region, pairs)
-                && rises::rises_to(
-                    p,
-                    &region,
-                    region.iter().map(|r| r.1).fold(f64::MAX, f64::min),
-                    pairs,
-                );
+                && !plate_rim::is_rim_height(p, &region, pairs);
             (main || led).then_some(of_it)
         })
         .filter_map(|g| Region::of(g.iter().map(|&k| measures[k]).collect()))

@@ -117,6 +117,65 @@ fn a_thick_end_with_a_fillet_or_a_round_keeps_its_finding() {
     });
 }
 
+/// Turned ends with a small chamfer at the foot of the step, or with the top edge over the step
+/// rounded in two straight pieces: pulled along x they lost their finding, or a part of its range,
+/// while a taper had to lead up to the region from a thinner wall.
+#[test]
+fn a_turned_end_with_a_small_chamfer_or_a_coarse_round_keeps_its_finding() {
+    let ends: [(&str, &[[f64; 2]], &str); 3] = [
+        (
+            "chamfer 0.3 mm",
+            &[
+                [4.0, 0.0],
+                [44.0, 0.0],
+                [44.0, 3.5],
+                [41.0, 3.5],
+                [41.0, 2.3],
+                [40.7, 2.0],
+                [4.0, 2.0],
+            ],
+            "2.00 to 3.50 mm",
+        ),
+        (
+            "round 0.45 mm",
+            &[
+                [4.0, 0.0],
+                [44.0, 0.0],
+                [44.0, 3.5],
+                [41.45, 3.5],
+                [41.1318, 3.3682],
+                [41.0, 3.05],
+                [41.0, 2.0],
+                [4.0, 2.0],
+            ],
+            "2.00 to 3.50 mm",
+        ),
+        (
+            "round 0.6 mm",
+            &[
+                [4.0, 0.0],
+                [44.0, 0.0],
+                [44.0, 5.0],
+                [40.1, 5.0],
+                [39.6757, 4.8243],
+                [39.5, 4.4],
+                [39.5, 3.0],
+                [4.0, 3.0],
+            ],
+            "3.00 to 5.00 mm",
+        ),
+    ];
+    std::thread::scope(|s| {
+        for (name, outline, want) in ends {
+            s.spawn(move || {
+                let found = findings(outline, true, X);
+                assert_eq!(found.len(), 1, "{name}: {found:?}");
+                assert!(found[0].contains(want), "{name}: {found:?}");
+            });
+        }
+    });
+}
+
 /// Every case on its line, for a comparison of two commits:
 /// `cargo test --release -p mold --test wall_var_thick_end -- --ignored --nocapture`.
 #[test]

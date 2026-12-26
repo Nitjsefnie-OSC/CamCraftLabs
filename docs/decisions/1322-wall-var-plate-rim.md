@@ -31,9 +31,9 @@ the new `wall_var/plate_rim.rs`:
   chord of its skin through the sample, or one of the two ways across the band of the skin, along
   its nearest edge and square to it (`Skins::across_widths`), where the least chord is cut short by
   the end of the part near the sample and the top of a rim along a long part ends with the part --
-  and a rim of that width, whose top is a skin of the measure, is left out as a lip on the plate. A
-  region is a wall by a taper only when the taper leads up to it from a thinner wall
-  (`rises::rises_to`, CamCraftLabs#1183): the slope of a low rim leads to no wall.
+  and a rim of that width, whose top is a skin of the measure, is left out as a lip on the plate. The
+  same question is asked of a region that a taper leads to: the height of a low rim is no wall by
+  the slope of the rim either.
 
 **A thick end or a low rim** (reviews of CamCraftLabs#1405). By its numbers alone a thick end is a low
 rim: an end 2.85 mm long on a plate of 2 mm, 1 mm higher than the plate, is 1.43 times as wide as the
@@ -52,15 +52,12 @@ to 5 degrees, a fillet of 0 to 1 mm, a round of 0 or 0.3 mm, straight and turned
 result of `main`, 1104 of them a finding; of the 1008 runs of low rims of the issue 789 had a finding and
 none has one now; the 2352 runs of wheels, uneven rims and cups are the same as on `main`.
 
-**Stored parts.** All `*.brep.json` parts of `data` and `crates`, pulls x, y and z, pp and abs, at 1 mm:
-no finding is lost and none is new. Two parts change, at pulls x and y only, to the result that
-`main` gives at pull z:
+**A small chamfer or a coarse round on a turned end** (triage of CamCraftLabs#1405) keeps its finding
+too. 468 runs (six sizes, chamfers and rounds of 0.1 to 0.3 of the height of the step, rounds in 2, 3
+or 8 pieces, straight and turned, two pulls) all give the result of `main`, 337 of them a finding.
 
-- `medallion`: `2.95 to 6.00 mm` to `2.95 to 5.60 mm`. 6.00 mm is the height of the 3 mm wide and 2 mm
-  high rim with the plate, the height of a low rim; 5.60 mm is the raised center.
-- `turned-diagonal`: `10.00 to 20.00 mm` to `12.00 to 20.00 mm`. 10 mm is the thickness of the block
-  beside a pocket 8 mm deep, lower than it is thick; 12 mm is the floor. The same block without the
-  corner reliefs keeps `10.00 to 20.00 mm`, as on `main`.
+**Stored parts.** All `*.brep.json` parts of `data` and `crates`, pulls x, y and z, pp and abs, at 1 mm
+(1326 runs, by the same triage): every result is that of `main`.
 
 **Why.** The issue measured the sweep of CamCraftLabs#1252: a plate of 1.5, 2 or 2.5 mm with a rim
 1.2 to 1.7 times as wide as the plate is thick, sloped to a tip 0.8 times as wide, gave on 336 runs
@@ -85,6 +82,9 @@ keep their findings, and so does the short thick end of a plate (CamCraftLabs#10
 whose width is left out, and the pairing of `is_rim_height` fails on it.
 
 **Dropped.**
+- A region is a wall by a taper only when the taper leads up to it from a thinner wall
+  (`rises::rises_to`): turned thick ends with a small chamfer or a coarse round, pulled along x, lost
+  their finding or a part of its range.
 - A half turn of ways, asked for both orders of the two skins: the way up to the top of the rim was
   not tried in 4 or 6 of the 24 poses of a part, and those poses kept the finding.
 - Any narrowing at all as the sign of a rim: half a degree of draft on the step of a thick end took
@@ -107,14 +107,12 @@ whose width is left out, and the pairing of `is_rim_height` fails on it.
 - A share of the nominal on the way down: the way down of a measure high on a tall rim is twice the
   nominal wall, and a cap would keep its width.
 
-**Known limits.** A short solid rod of two diameters, sampled high on its thick section, can still
-lose its finding: the chord of a face as wide as the measure slants to a little less than the
-measure, and the short part passes the low test. The 60 mm rod of the tests keeps its finding — the
-way down reaches the bottom far below the part. A rim whose top slopes more than about 41 degrees is
+**Known limits.** CamCraftLabs#1436 has the first two. A turned thick end with a 45 degree chamfer of
+0.6 of the height of its step or more loses its finding: such a side leans in as a low rim does. A
+low rib with upright sides keeps its finding, as on `main` (see below). A rim whose top slopes more than about 41 degrees is
 not left out and keeps its finding. So does a low rim or a rib whose sides lean in by less than 0.6 of
 their height (31 degrees) around its middle: a rib 2.55 mm wide and 1.02 mm high with straight sides, on a plate of
-1.5 mm, gives 1.50 to 2.52 mm. A thick end with a fillet of more than about 1.2 times the height of its step can
-still be taken for a low rim: such a fillet slopes as a rim does. A band that
+1.5 mm, gives 1.50 to 2.52 mm. A band that
 slopes evenly from its foot to its top, also at 20 degrees, keeps its finding for the same parts as
 before: the width is measured between parallel skins, so the rule sees a rim only by the straight
 part at its foot. A rim whose top is less than two thirds as wide as the measure across it is
