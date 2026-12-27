@@ -15,6 +15,14 @@ only narrow place is a neck of 4 mm now gets the 1/8 in end mill when it is 9 mm
 page stops when it is 15 mm deep, because the 1/8 in end mill would have to cut deeper than
 four times its size and the 1/4 in one does not go through the neck.
 
+A round inside corner is no neck. The two walls of a corner of less than 60 degrees count as facing
+each other, and they are nearest where the round of the corner starts: `2 R cos(angle / 2)` apart,
+which is less than the `2 R` that an end mill has there. So `necks::least` counts two walls that run
+into one round without a bend as at least `2 R` apart, when that round closes the corner between
+them. In all other cases the distance itself counts: for an opening in the corner, for a round that
+is flatter or wider than the slot it ends, and for a corner whose round is not a cylinder along the
+tool. The share of the end mills (`worksheet/places.rs`) uses the same measurement.
+
 **Why.** The page took the median width of the floor (`Floor::width`), and the probes on a floor
 can all miss a short neck between two rooms: the median is then the width of a room. A part with
 no other narrow place chose the 1/4 in end mill only and gave it the whole pocket; that end mill
@@ -24,12 +32,16 @@ walls round a floor for the share of the end mills (`worksheet/places.rs`), but 
 end mills themselves saw no neck. The wall measurement does not depend on where the probes fall,
 as the tests of CamCraftLabs#1417 showed for the share; the tests here show the same for the
 choice: a block 80 x 50 x 20 with a two-room pocket, the neck 4 mm wide and 2 and 8 mm long at
-nine places each, was wrong at all 18 places of both depths before this change. On the 221 stored
-`.brep.json` parts the page of every machinability part is unchanged; `boss_pair_near` now stops
+nine places each, was wrong at all 18 places of both depths before this change. Without the rule for
+round corners, a triangle with R3.75 in its corners stopped at 15 mm deep, though the 1/4 in end mill
+has a radius of 3.175 mm (found in the review; `tests/worksheet_corners.rs`). On the 221 stored
+`.brep.json` parts the page of every machinability part is unchanged, and the rule for round corners
+changes none of the 221; `boss_pair_near` now stops
 at its real 3 mm between the bosses, which no end mill of the list gets into, and `boss_pair_far`
 gives its pocket with the 5 mm neck to the 1/8 in end mill instead of the 1/4 in.
 
-**Dropped.** Using the narrowest probe (`Floor::least`) instead of the median width: the probes
+**Dropped.** Leaving out each pair of walls that ends on one round: a slot with a flat round at its
+end would then lose its real width. Using the narrowest probe (`Floor::least`) instead of the median width: the probes
 can all miss the neck, which is the fault this issue is about; the wall measurement is the one
 that cannot miss it. Replacing the median width with the neck alone: the floor's own width is a
 narrow place in its own right, a slot is narrow everywhere, so both stay. Computing each neck

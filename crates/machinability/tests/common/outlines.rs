@@ -1,7 +1,7 @@
 //! Parts with any outline, built in the tests of the Make it page (CamCraftLabs#1412).
 #![allow(dead_code)]
 
-use crate::shapes::{P, Shape, band, closed};
+use crate::shapes::{P, Shape, Z, band, closed, down, up};
 use machinability::brep::Brep;
 use machinability::geom::V;
 
@@ -50,7 +50,7 @@ pub fn to(a: P, b: P) -> P {
 }
 
 /// The points and the sides of the outline `corners`, which runs to the left. A corner with a radius
-/// gets that round; it must be square.
+/// gets that round, whatever its angle; its points are 7.5 degrees apart or a little less.
 pub fn outline(corners: &[(P, f64)]) -> (Vec<P>, Vec<Side>) {
     let n = corners.len();
     let mut line: Vec<P> = Vec::new();
@@ -59,12 +59,25 @@ pub fn outline(corners: &[(P, f64)]) -> (Vec<P>, Vec<Side>) {
         let (before, after) = (corners[(i + n - 1) % n].0, corners[(i + 1) % n].0);
         let (u, v) = (to(*p, before), to(*p, after));
         let arc: Vec<P> = if *r > 0.0 {
-            let middle = [0, 1].map(|k| p[k] + (u[k] + v[k]) * r);
+            // Half the angle between the two sides, and how far the round goes round.
+            let half = 0.5 * (u[0] * v[0] + u[1] * v[1]).clamp(-1.0, 1.0).acos();
+            let round = std::f64::consts::PI - 2.0 * half;
+            // The round starts and ends this far from the corner.
+            let long = r / half.tan();
+            let both = [u[0] + v[0], u[1] + v[1]];
+            let reach = r / half.sin() / both[0].hypot(both[1]);
+            let middle = [0, 1].map(|k| p[k] + both[k] * reach);
+            let steps = (round.to_degrees() / 7.5 - 1e-6).ceil() as usize;
             let at = |i: usize| {
-                let (s, c) = (i as f64 * 7.5).to_radians().sin_cos();
-                [0, 1].map(|k| middle[k] - r * (v[k] * c + u[k] * s))
+                let turned = round * i as f64 / steps as f64;
+                let (from, to) = ((round - turned).sin(), turned.sin());
+                [0, 1].map(|k| {
+                    let (start, end) = (p[k] + u[k] * long, p[k] + v[k] * long);
+                    let out = (start - middle[k]) * from + (end - middle[k]) * to;
+                    middle[k] + out / round.sin()
+                })
             };
-            let arc: Vec<P> = (0..=12).map(at).collect();
+            let arc: Vec<P> = (0..=steps).map(at).collect();
             let left = turn(before, *p, after) > 0.0;
             sides.push((
                 arc.clone(),
@@ -96,7 +109,7 @@ pub fn outline(corners: &[(P, f64)]) -> (Vec<P>, Vec<Side>) {
 }
 
 /// A part with the outline `corners`, which runs to the left, `h` thick. A corner with a radius
-/// gets that round; it must be square. `lie` turns each point.
+/// gets that round. `lie` turns each point.
 pub fn prism(corners: &[(P, f64)], h: f64, lie: fn(V) -> V) -> Brep {
     let (line, sides) = outline(corners);
     let mut s = Shape::default();
@@ -132,4 +145,50 @@ pub fn prism(corners: &[(P, f64)], h: f64, lie: fn(V) -> V) -> Brep {
 
 pub fn sharp(points: &[P]) -> Vec<(P, f64)> {
     points.iter().map(|p| (*p, 0.0)).collect()
+}
+
+/// A block 80 x 50 x 20 with one pocket `deep` deep, and nothing else cut into it.
+pub fn alone(pocket: &[(P, f64)], deep: f64) -> Brep {
+    let block = [[0.0, 0.0], [80.0, 0.0], [80.0, 50.0], [0.0, 50.0]];
+    let mut s = Shape::default();
+    let under = down(&block, 0.0);
+    s.plane([0.0, 0.0, -1.0], vec![under]);
+    let outer = [
+        (vec![[0.0, 0.0], [80.0, 0.0]], [0.0, -1.0, 0.0]),
+        (vec![[80.0, 0.0], [80.0, 50.0]], [1.0, 0.0, 0.0]),
+        (vec![[80.0, 50.0], [0.0, 50.0]], [0.0, 1.0, 0.0]),
+        (vec![[0.0, 50.0], [0.0, 0.0]], [-1.0, 0.0, 0.0]),
+    ];
+    for (line, n) in outer {
+        s.plane(n, band(&line, &line, 0.0, 20.0));
+    }
+    let (line, sides) = outline(pocket);
+    // The top runs round the block, goes over to the pocket, and round it the other way.
+    let hole = line[..1].iter().chain(line.iter().rev());
+    let ring = block.iter().chain(&block[..1]).chain(hole);
+    let top = ears(&ring.copied().collect::<Vec<P>>());
+    let floor = ears(&line).into_iter().map(|t| up(&t, 20.0 - deep));
+    s.plane(Z, floor.collect());
+    let mut rounds = vec![None];
+    for (points, round) in sides {
+        let back: Vec<P> = points.iter().rev().copied().collect();
+        let quads = band(&back, &back, 20.0 - deep, 20.0);
+        if let Some(round) = round {
+            s.round(round.r, quads);
+        } else {
+            let d = to(points[0], points[1]);
+            s.plane([-d[1], d[0], 0.0], quads);
+        }
+        rounds.push(round);
+    }
+    s.plane(Z, top.into_iter().map(|t| up(&t, 20.0)).collect());
+    let mut b = s.done();
+    // The underside and the four outer sides come first.
+    for (f, round) in b.faces.iter_mut().skip(5).zip(rounds) {
+        if let Some(Round { middle, left, .. }) = round {
+            f.origin = Some([middle[0], middle[1], 0.0]);
+            f.concave = Some(left);
+        }
+    }
+    b
 }

@@ -11,7 +11,7 @@ mod shapes;
 use machinability::Settings;
 use machinability::brep::Brep;
 use machinability::worksheet::{Answers, make, words};
-use outlines::{Round, ears, outline, to};
+use outlines::{Round, alone, ears, outline, to};
 use shapes::{P, Shape, Z, band, down, up};
 
 const STRONG: &str = "1/4 in (6.3 mm) end mill";
@@ -60,52 +60,6 @@ fn rooms(deep: f64, at: P, long: f64, wide: f64) -> Brep {
 /// place there is (CamCraftLabs#1420).
 fn rooms_alone(deep: f64, at: P, long: f64, wide: f64) -> Brep {
     alone(&two_rooms(at, long, wide), deep)
-}
-
-/// A block 80 x 50 x 20 with one pocket `deep` deep, and nothing else cut into it.
-fn alone(pocket: &[(P, f64)], deep: f64) -> Brep {
-    let block = [[0.0, 0.0], [80.0, 0.0], [80.0, 50.0], [0.0, 50.0]];
-    let mut s = Shape::default();
-    let under = down(&block, 0.0);
-    s.plane([0.0, 0.0, -1.0], vec![under]);
-    let outer = [
-        (vec![[0.0, 0.0], [80.0, 0.0]], [0.0, -1.0, 0.0]),
-        (vec![[80.0, 0.0], [80.0, 50.0]], [1.0, 0.0, 0.0]),
-        (vec![[80.0, 50.0], [0.0, 50.0]], [0.0, 1.0, 0.0]),
-        (vec![[0.0, 50.0], [0.0, 0.0]], [-1.0, 0.0, 0.0]),
-    ];
-    for (line, n) in outer {
-        s.plane(n, band(&line, &line, 0.0, 20.0));
-    }
-    let (line, sides) = outline(pocket);
-    // The top runs round the block, goes over to the pocket, and round it the other way.
-    let hole = line[..1].iter().chain(line.iter().rev());
-    let ring = block.iter().chain(&block[..1]).chain(hole);
-    let top = ears(&ring.copied().collect::<Vec<P>>());
-    let floor = ears(&line).into_iter().map(|t| up(&t, 20.0 - deep));
-    s.plane(Z, floor.collect());
-    let mut rounds = vec![None];
-    for (points, round) in sides {
-        let back: Vec<P> = points.iter().rev().copied().collect();
-        let quads = band(&back, &back, 20.0 - deep, 20.0);
-        if let Some(round) = round {
-            s.round(round.r, quads);
-        } else {
-            let d = to(points[0], points[1]);
-            s.plane([-d[1], d[0], 0.0], quads);
-        }
-        rounds.push(round);
-    }
-    s.plane(Z, top.into_iter().map(|t| up(&t, 20.0)).collect());
-    let mut b = s.done();
-    // The underside and the four outer sides come first.
-    for (f, round) in b.faces.iter_mut().skip(5).zip(rounds) {
-        if let Some(Round { middle, left, .. }) = round {
-            f.origin = Some([middle[0], middle[1], 0.0]);
-            f.concave = Some(left);
-        }
-    }
-    b
 }
 
 /// A block 80 x 50 x 20 with a pocket `deep` deep, and a slot 4 x 25, 3 deep, beside it.
