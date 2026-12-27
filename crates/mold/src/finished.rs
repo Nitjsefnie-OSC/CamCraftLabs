@@ -7,7 +7,7 @@
 use crate::air_columns::open_share;
 use crate::air_mesh::WELD_MM;
 use crate::catalog::{f2, faces_near, t, tr};
-use crate::finished_gap::{Gap, gap};
+use crate::finished_gap::{Gap, filled, gap};
 use crate::hit::{HitSpec, hit};
 use crate::make_checks::{inside, tris};
 use crate::mesh::volume;
@@ -196,19 +196,15 @@ fn insert(body: &Body, master: (&Body, &Mesh), silicone: &[Body]) -> Result<Inse
         first(&mesh).is_some_and(|p| inside(&part, p))
             || first(master.1).is_some_and(|p| inside(&own, p))
     };
-    let filled = || {
-        let pieces: Vec<_> = silicone.iter().map(|s| tris(&s.brep)).collect();
-        let way = sub(nearest.to, nearest.from);
-        [0.25, 0.5, 0.75].iter().any(|k| {
-            let p = add(nearest.from, scale(way, *k));
-            pieces.iter().any(|s| inside(s, p))
-        })
+    let covered = || {
+        let mut pieces = silicone.iter().map(|s| tris(&s.brep));
+        pieces.any(|s| filled(&nearest, &mesh, &s))
     };
     let cover = if nearest.mm <= TOUCH_MM {
         Cover::Touches
     } else if within() {
         Cover::Within
-    } else if silicone.is_empty() || filled() {
+    } else if silicone.is_empty() || covered() {
         Cover::Silicone
     } else {
         Cover::NoSilicone

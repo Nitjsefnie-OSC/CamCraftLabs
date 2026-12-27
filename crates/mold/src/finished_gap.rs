@@ -3,6 +3,7 @@
 //! Provenance: our own geometry. Two triangles that do not cross are nearest at a corner of one of
 //! them or on a side of each; the nearest points of two segments are the textbook construction.
 
+use crate::make_checks::inside;
 use crate::topo::closest_on_triangle;
 use machinability::geom::{Mesh, Tri, V, add, cross, dot, len, scale, sub};
 use serde::Serialize;
@@ -116,6 +117,50 @@ pub fn gap(from: &Mesh, to: &Mesh, keep: impl Fn(&Tri, &Tri, V) -> bool) -> Opti
         });
     }
     best
+}
+
+/// The line of [`filled`] is moved this far off the edges of its face, mm.
+const ASIDE_MM: f64 = 1e-4;
+/// Less silicone than this on the line is the rounding of the files, mm.
+const THIN_MM: f64 = 1e-3;
+
+/// How far along `a`-`b` (0 to 1) the line goes through the triangle, its edges included.
+fn cut(a: V, b: V, t: &[V; 3]) -> Option<f64> {
+    let n = cross(sub(t[1], t[0]), sub(t[2], t[0]));
+    let (da, db) = (dot(sub(a, t[0]), n), dot(sub(b, t[0]), n));
+    if da * db > 0.0 || da == db {
+        return None;
+    }
+    let k = da / (da - db);
+    let p = add(a, scale(sub(b, a), k));
+    // A cut too many does no harm, one too few hides a wall: so a little outside counts too.
+    let holds = |i: usize| {
+        let side = sub(t[(i + 1) % 3], t[i]);
+        dot(cross(side, sub(p, t[i])), n) >= -1e-6 * len(side) * len(n)
+    };
+    (0..3).all(holds).then_some(k)
+}
+
+/// True when some of the way of `g`, from the mesh `from`, lies in the closed `body`. Each piece of
+/// the way between two walls of the body is asked, so a thin skin counts wherever it lies.
+pub fn filled(g: &Gap, from: &Mesh, body: &[[V; 3]]) -> bool {
+    // The nearest point is often on an edge, and the way then runs in a wall of a pocket of the
+    // same width. A little toward the middle of its own triangle it is in front of the face.
+    let far = |t: &Tri| len(sub(closest_on_triangle(g.from, t.a, t.b, t.c), g.from));
+    let own = from.tris.iter().filter(|t| t.face == g.from_face);
+    let aside = own.min_by(|s, t| far(s).total_cmp(&far(t))).map(|t| {
+        let way = sub(scale(add(t.a, add(t.b, t.c)), 1.0 / 3.0), g.from);
+        scale(way, ASIDE_MM / len(way).max(ASIDE_MM))
+    });
+    let aside = aside.unwrap_or_default();
+    let (a, b) = (add(g.from, aside), add(g.to, aside));
+    let mut cuts: Vec<f64> = body.iter().filter_map(|t| cut(a, b, t)).collect();
+    cuts.extend([0.0, 1.0]);
+    cuts.sort_by(f64::total_cmp);
+    cuts.windows(2).any(|w| {
+        let middle = add(a, scale(sub(b, a), (w[0] + w[1]) / 2.0));
+        (w[1] - w[0]) * g.mm > THIN_MM && inside(body, middle)
+    })
 }
 
 #[cfg(test)]

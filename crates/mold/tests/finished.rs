@@ -208,6 +208,41 @@ fn how_near_an_insert_comes_to_the_part() {
     assert_eq!(one(Vec::new(), plate(2.0)), (Cover::Silicone, 4.0, 0));
 }
 
+#[test]
+fn a_thin_cover_counts_wherever_it_lies() {
+    // The insert ends at x = 6 and the part starts at 10. The room between them is empty, but for
+    // the silicone from `lo` to `hi`.
+    let plate = || a_box([4.0, 20.0, 20.0], [2.0, 15.0, 5.0]);
+    let cover = |silicone: Vec<Brep>| {
+        let f = look(silicone, vec![plate()]);
+        near(f.inserts[0].nearest.mm, 4.0);
+        let cover = f.inserts[0].cover;
+        assert_eq!(
+            f.report.findings.len(),
+            usize::from(cover != Cover::Silicone)
+        );
+        cover
+    };
+    // The room is wider than the insert, then just as wide: the way runs along its corner.
+    for [y, z, y2, z2] in [[14.0, 4.0, 36.0, 26.0], [15.0, 5.0, 35.0, 25.0]] {
+        let room = |from: f64, to: f64| ([from, y, z], [to, y2, z2]);
+        for (lo, hi) in [(9.5, 10.0), (9.99, 10.0), (6.0, 6.5), (7.4, 7.6)] {
+            let mut cuts = vec![CAVITY, room(2.0, lo)];
+            if hi < 10.0 {
+                cuts.push(room(hi, 10.0));
+            }
+            let silicone = vec![cut_box(BLOCK, &cuts)];
+            assert_eq!(cover(silicone), Cover::Silicone, "{y}: {lo} to {hi}");
+        }
+        let bare = vec![cut_box(BLOCK, &[CAVITY, room(2.0, 10.0)])];
+        assert_eq!(cover(bare), Cover::NoSilicone, "{y}");
+    }
+    // A second piece in the room, just as wide as the insert: the way runs along its outer corner.
+    let bare = cut_box(BLOCK, &[CAVITY, ([2.0, 14.0, 4.0], [10.0, 36.0, 26.0])]);
+    let flush = a_box([4.0, 20.0, 20.0], [6.0, 15.0, 5.0]);
+    assert_eq!(cover(vec![bare, flush]), Cover::Silicone);
+}
+
 /// The finding of a master of this size, for a part of 30 x 25 x 22 mm.
 fn scale(size: P, pct: f64) -> Option<String> {
     let mold = Mold {
