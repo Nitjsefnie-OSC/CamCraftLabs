@@ -114,10 +114,12 @@
 @media (max-width: 48rem) {
   .labs-bar { gap: 0.4rem 0.5rem; padding: 0.45rem 0.6rem; }
 }
-/* A phone at 150 %: the button and the longest name still stand side by side. */
+/* A phone at 150 %: the button and the longest name still stand side by side, in a wide font too. */
 @media (max-width: 20rem) {
   .labs-bar { padding: 0.45rem 0.3rem; }
+  .labs-bar .labs-menu, .labs-here { font-size: 13px; }
   .labs-menu { padding: 0.2rem 0.4rem; }
+  .labs-menu, .labs-pick { column-gap: 0.3rem; }
 }
 .labs-menu svg { fill: none; stroke: currentColor; stroke-width: 2; }
 .labs-menu[aria-expanded="true"] svg { transform: rotate(180deg); }

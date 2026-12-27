@@ -260,7 +260,7 @@ class TopBarUnitTests(unittest.TestCase):
         for name in ("topbar.css", "tool_pages.css"):
             css = (HERE / name).read_text(encoding="utf-8")
             for block in re.findall(r"@media[^{]*width[^{]*\{(.*?)\n\}", css, re.S):
-                self.assertNotRegex(block, r"labs-(tools|pick|fold|here|group)", name)
+                self.assertNotRegex(block, r"labs-(tools|fold|group)|display:", name)
         self.assertIn("node scripts/site/topbar-test.mjs target/site", (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8"))
 
     def test_build_script_adds_the_bar_before_the_versions_and_checks_it(self):
