@@ -26,7 +26,11 @@ gets this finding as well. Add `M30` to it, or read past the finding.
 - A program that ends only in a branch (`IF [#1 EQ 1] THEN M30`), or with an M code from a parameter
   (`M#1`): the checker does not know whether it ends there, and says nothing.
 - A file that holds only O-word subroutines, or whose last block is a `GOTO`: it needs no end code.
-- A program number written as `:1000`: the programs of such a file are read as one.
+- A program number written as `:1000`, or a program with a name (`<PART>`): the programs of such a file
+  are read as one.
+
+A FANUC program whose last block closes a loop that never ends (`WHILE [1 EQ 1] DO1` ... `END1`) gets the
+finding, although it does not reach the end of the file.
 
 ## Compare with rs274
 
@@ -40,4 +44,5 @@ These are our own programs: each `cut-*` has no end, each `end-*` has one. It ne
 
 At the end of a program with no end, `rs274` prints its message again and again and never stops. The
 runner `lane/nc-sim-rs274.sh` therefore keeps the first message only (`lane/rs274-end.awk`) and then
-stops `rs274` (`lane/rs274-programs.sh`). Each program gets 300 seconds at most.
+stops `rs274` (`lane/rs274-programs.sh`). A program that takes more than 300
+seconds fails the run.

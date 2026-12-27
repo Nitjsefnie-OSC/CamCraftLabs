@@ -15,12 +15,12 @@ summary: "Post checker: a program with no M2, M30 or M99 is an error on LinuxCNC
 
 **Warning on Haas and PathPilot.** No stored fact says that they refuse a program with no end code. The finding is an own rule, as for a feed move with the spindle stopped: never an error, and it says that it has no control fact. The result of LinuxCNC is not used for PathPilot.
 
-**Not reported when it is not certain.** An end code in a branch, an M word with an expression, a last block that jumps, and a file of O-word subroutines only.
+**Not reported when it is not certain.** An end code in a branch, an M word with an expression, a last block that jumps, and a file of O-word subroutines only. An M between brackets, in a name or inside a longer word (`DPRNT[DIAM#100[43]]`, `#<m30>`, `PRM[3201]`) is no M word, so it does not hide the finding.
 
 **Dropped.** Blocks after the M30 or after the second `%`, which never run: subprograms stand there. An own-rule warning for a missing `%` where no fact asks for it.
 
 **Tests of fragments.** Most older tests check a part of a program, which has no end. Their helper `tests/fragment` leaves out this finding; no assertion changed.
 
-**The rs274 runner.** `rs274` repeats its message at the end of such a file for ever, so one cut-off program stopped the whole comparison. The runner now ends its output at the first message and stops `rs274` there; a program gets 300 seconds at most.
+**The rs274 runner.** `rs274` repeats its message at the end of such a file for ever, so one cut-off program stopped the whole comparison. The runner now ends its output at the first message and stops `rs274` there; a program that takes more than 300 seconds fails the run.
 
 **Cost to change.** One module, and one rule file for each of three controls. The report has one more category: at fold-in, an addition.
