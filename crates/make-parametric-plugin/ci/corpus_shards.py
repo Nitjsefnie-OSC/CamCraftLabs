@@ -49,17 +49,23 @@ def designs(config, repo):
 def units(config, names):
     """What there is to run, as [design, piece, pieces]; a design in one piece has 1 of 1."""
     pieces = config.get("in_pieces", {})
-    return [[name, k + 1, n] for name in names
-            for n in [pieces.get(name, {}).get("pieces", 1)] for k in range(n)]
+    return [[name, k + 1, n] for name in names for n in [len(pieces.get(name, [0]))] for k in range(n)]
 
 
 def deal(found, count, seconds):
-    """The units `found` in `count` parts, each in the order of `found`. `seconds` are of one piece."""
+    """The units `found` in `count` parts, each in the order of `found`. `seconds` has one number for a
+    design, or a list with one for each piece."""
+    def cost(unit):
+        known = seconds.get(unit[0], DEFAULT)
+        if isinstance(known, list):
+            return known[unit[1] - 1] if len(known) == unit[2] else max(known)
+        return known
+
     parts, total = [[] for _ in range(count)], [0.0] * count
-    for unit in sorted(found, key=lambda u: (-seconds.get(u[0], DEFAULT), u)):
+    for unit in sorted(found, key=lambda u: (-cost(u), u)):
         k = total.index(min(total))
         parts[k].append(unit)
-        total[k] += seconds.get(unit[0], DEFAULT)
+        total[k] += cost(unit)
     return [[u for u in found if u in part] for part in parts]
 
 
@@ -76,15 +82,13 @@ def mine(found, shard):
     return deal(found, shard[1], load(SECONDS)["seconds"])[shard[0] - 1]
 
 
-def share(groups, unit, most, size):
-    """The groups whose parameter this unit changes: all of them, or for a piece every `pieces`-th
-    chunk of `size` of the first `most`."""
-    _, k, n = unit
-    if n == 1:
+def share(groups, unit, sizes):
+    """The groups whose parameter this unit changes: all of them, or for a piece as many as `sizes` has
+    for it. The groups go to the pieces in turn, so that slow neighbours are not in one piece."""
+    if unit[2] == 1:
         return groups
-    planned = groups[:most]
-    chunks = [planned[i:i + size] for i in range(0, len(planned), size)]
-    return [g for chunk in chunks[k - 1::n] for g in chunk]
+    turns = [k for turn in range(max(sizes)) for k, size in enumerate(sizes, 1) if turn < size]
+    return [g for g, k in zip(groups, turns) if k == unit[1]]
 
 
 def unit_of(row):
@@ -122,11 +126,11 @@ def joined(rows, plan):
     if rows[0]["ticked"] and "button_ok" not in rows[0]:
         return {**rows[0], "result": "fail"}, [f"{name}: the ticked groups were not applied"]
     tried = Counter(g for r in rows for g in r["tried"])
-    planned = good[:plan["groups"]]
+    planned = good[:sum(plan)]
     why = [f"{name}: parameter of group {g}: changed {tried[g]} times" for g in planned if tried[g] != 1]
-    if len(planned) != plan["groups"] or set(tried) - set(planned):
-        why.append(f"{name}: {len(planned)} groups to change, not {plan['groups']}, or others were changed")
-    out = {k: v for k, v in rows[0].items() if k not in ("piece", "good", "tried")}
+    if len(planned) != sum(plan) or set(tried) - set(planned):
+        why.append(f"{name}: {len(planned)} groups to change, not {sum(plan)}, or others were changed")
+    out = {k: v for k, v in rows[0].items() if k not in ("piece", "sizes", "good", "tried")}
     for key in ("failures", "limits", "moves"):  # What each piece found before its share is listed once.
         out[key] = [x for i, r in enumerate(rows) for x in r[key]
                     if not any(x in earlier[key] for earlier in rows[:i])]

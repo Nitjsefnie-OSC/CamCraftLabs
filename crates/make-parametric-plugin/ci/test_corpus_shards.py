@@ -16,8 +16,8 @@ import corpus_shards as shards  # noqa: E402
 CI = os.path.join(HERE, "..", "..", "..", ".github", "workflows", "ci.yml")
 NAMES = [f"d{k}.sc" for k in range(9)]
 SECONDS = {"d3.sc": 900, "d1.sc": 500, "d7.sc": 400}
-# d3 has 7 groups; its 3 pieces change the first 5, in chunks of 2.
-CONFIG = {"expected_count": 9, "in_pieces": {"d3.sc": {"pieces": 3, "groups": 5}},
+# d3 has 7 groups; its 3 pieces change the first 5.
+CONFIG = {"expected_count": 9, "in_pieces": {"d3.sc": [2, 2, 1]},
           "expected": [{"design": "d3.sc", "result": "incomplete", "because": "groups not run"}]}
 GOOD = [f"g{k}" for k in range(7)]
 
@@ -25,7 +25,7 @@ GOOD = [f"g{k}" for k in range(7)]
 def row(unit):
     out = {"design": unit[0], "result": "nothing", "failures": [], "limits": [], "moves": []}
     if unit[2] > 1:
-        tried = shards.share(GOOD, unit, 5, 2)
+        tried = shards.share(GOOD, unit, [2, 2, 1])
         out.update(piece=unit[1:], good=GOOD, tried=tried, inputs=9, groups=8, ticked=8, applied=7, returns=len(tried),
                    refused=0, not_run=8 - len(tried), changed={"ok": len(tried), "fail": 0},
                    seconds=10.0 * unit[1], result="incomplete")
@@ -67,11 +67,17 @@ class Deal(unittest.TestCase):
                 shards.parse(text)
 
     def test_the_pieces_share_the_groups_and_a_whole_design_has_all(self):
-        for pieces in range(2, 7):
-            for most in (1, 5, 7, 9):
-                got = [g for k in range(pieces) for g in shards.share(GOOD, ["d", k + 1, pieces], most, 2)]
-                self.assertEqual(sorted(got), GOOD[:most])
-        self.assertEqual(shards.share(GOOD, ["d", 1, 1], None, 2), GOOD)
+        for sizes in ([1, 1], [2, 2, 1], [1, 4, 2], [3, 0, 1], [5, 6], [1] * 9):
+            got = [shards.share(GOOD, ["d", k + 1, len(sizes)], sizes) for k in range(len(sizes))]
+            self.assertEqual(sorted(g for part in got for g in part), GOOD[:sum(sizes)])
+            if sum(sizes) <= len(GOOD):
+                self.assertEqual([len(part) for part in got], sizes)
+        self.assertEqual(shards.share(GOOD, ["d", 1, 1], None), GOOD)
+
+    def test_the_seconds_may_be_of_each_piece(self):
+        parts = shards.deal(self.found, 3, {**SECONDS, "d3.sc": [900, 900, 600]})
+        self.assertEqual([sum(u[0] == "d3.sc" for u in part) for part in parts], [1, 1, 1])
+        self.assertEqual(sum(len(p) for p in shards.deal(self.found, 3, {"d3.sc": [900]})), len(self.found))
 
 
 class Whole(unittest.TestCase):
@@ -106,12 +112,12 @@ class Whole(unittest.TestCase):
         self.assertTrue(self.found(lambda r: self.piece(r, 1).pop("button_ok")))
 
     def test_fewer_groups_than_the_config_wants_are_found(self):
-        more = {**CONFIG, "in_pieces": {"d3.sc": {"pieces": 3, "groups": 8}}}
+        more = {**CONFIG, "in_pieces": {"d3.sc": [3, 3, 2]}}
         self.assertIn("7 groups to change, not 8", "".join(self.found(lambda r: None, more)))
 
     def test_other_pieces_than_the_config_has_are_found(self):
         self.assertIn("the list of units is not the config's",
-                      self.found(lambda r: None, {**CONFIG, "in_pieces": {"d3.sc": {"pieces": 2, "groups": 5}}}))
+                      self.found(lambda r: None, {**CONFIG, "in_pieces": {"d3.sc": [3, 2]}}))
 
     def test_a_failure_in_one_piece_fails_the_whole(self):
         failure = {"parameter": "p", "inputs": [], "step": "change", "why": "does not return"}

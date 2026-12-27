@@ -289,7 +289,7 @@ def check(run, source, row):
     row["failures"] += [{**where(g), "step": "apply", "why": w} for g, w in a["bad"]]
     row["limits"] += [{**where(g), "step": "apply", "why": w} for g, w in a["limits"]]
     row["not_run"] = len(groups[MAX_APPLY:]) + len(a["untried"])
-    todo = corpus_shards.share(a["good"], corpus_shards.unit_of(row), row.get("most"), AT_ONCE)
+    todo = corpus_shards.share(a["good"], corpus_shards.unit_of(row), row.get("sizes"))
     row["not_run"] += len(a["good"]) - len(todo)
     row["seconds_before_changes"] = round(time.monotonic() - run.start, 1)
     mine, hand = {}, {}
@@ -366,7 +366,7 @@ def main(argv):
             run = Runner(sc, installed, approval, os.path.join(scratch, f"design-{k}"),
                          config["seconds_per_run"], until)
             return timed(run, name, os.path.join(repo, name), None if whole else {
-                "piece": piece, "most": config["in_pieces"][name]["groups"]})
+                "piece": piece, "sizes": config["in_pieces"][name]})
 
     rows, listed, large = [], [], threading.Lock()
     used = corpus_memory.guard()
