@@ -113,6 +113,7 @@
   "error.intent.remove": "`{field}`은(는) 의도 필드가 아닙니다. {fields} 또는 {all}을(를) 입력하세요",
   "error.intent.stock": "stock_x, stock_y 및 stock_z를 함께 입력하세요(remove \"stock\"은 이를 제거합니다)",
   "error.intent.unreadable": "설계의 의도를 읽을 수 없습니다({reason}). set-intent로 다시 설정하거나 remove \"all\"로 삭제하세요",
+  "error.jaws.apart": "소프트 조가 최소 {min} mm에 걸쳐 서로 마주 보고 파트를 누르지 못하므로, 파트가 조 사이에서 돌 수 있습니다",
   "error.jaws.badsetup": "계획에 {setup} 면의 셋업이 없습니다",
   "error.jaws.badsetup_text": "셋업은 그 면의 이름을 단어로 지정해야 합니다",
   "error.jaws.badtype": "조는 plain, step, v 또는 soft여야 합니다",

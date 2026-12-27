@@ -12,7 +12,7 @@
 //! - A hex 2 mm tall: the jaws would touch too little of the height: the refusal `LowGrip`.
 //! - A tapered plate with a wall along one side: the grip is what both jaws touch, the edge of the
 //!   plate, and not the height of the wall.
-//! - `sheet_holes_bad`: its two sides share no length along the jaws: the refusal `NoOutline`.
+//! - `sheet_holes_bad`: its two sides share no length along the jaws: the refusal `Apart`.
 //! - Lugs on the two sides, at one place or at different places: `soft_jaws_lugs.rs`.
 
 #[path = "common/shapes.rs"]
@@ -247,6 +247,6 @@ fn the_soft_jaws_refuse_sides_that_share_no_length() {
     // One jaw would touch 0 to 40 mm along the jaws, the other -3 to -1.5 mm.
     match jaws::place(&b, (p, later), JawType::Soft, &s, &sizes()) {
         Ok(j) => panic!("jaws that turn the part: {:?}, {}", j.faces, j.grip_length),
-        Err(e) => assert_eq!(e, Refusal::NoOutline),
+        Err(e) => assert_eq!(e, Refusal::Apart { min: s.min_grip }),
     }
 }

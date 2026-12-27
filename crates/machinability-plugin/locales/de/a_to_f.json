@@ -113,6 +113,7 @@
   "error.intent.remove": "`{field}` ist kein Feld der Absicht; geben Sie {fields} oder {all} an",
   "error.intent.stock": "geben Sie stock_x, stock_y und stock_z zusammen an (remove \"stock\" nimmt das Rohteil heraus)",
   "error.intent.unreadable": "die Absicht der Konstruktion ist nicht lesbar ({reason}); legen Sie sie mit set-intent neu fest oder entfernen Sie sie mit remove \"all\"",
+  "error.jaws.apart": "die weichen Backen würden nicht über mindestens {min} mm einander gegenüber auf das Teil drücken, also könnte es sich zwischen ihnen drehen",
   "error.jaws.badsetup": "der Plan hat keine Aufspannung auf der Seite {setup}",
   "error.jaws.badsetup_text": "die Aufspannung muss mit ihrer Seite benannt werden, als Wort",
   "error.jaws.badtype": "die Backen müssen plain, step, v oder soft sein",

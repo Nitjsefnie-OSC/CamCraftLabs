@@ -136,6 +136,7 @@ const A_TO_O: Entries = &[
     ("error.intent.remove", "`{field}` is not an intent field; give {fields} or {all}"),
     ("error.intent.stock", "give stock_x, stock_y and stock_z together (remove \"stock\" takes it out)"),
     ("error.intent.unreadable", "the design's intent does not read ({reason}); set it again with set-intent, or remove it with remove \"all\""),
+    ("error.jaws.apart", "the soft jaws would not press on the part opposite each other over at least {min} mm, so it could turn between them"),
     ("error.jaws.badsetup", "the plan has no setup on the side {setup}"),
     ("error.jaws.badsetup_text", "the setup must be named by its side, as a word"),
     ("error.jaws.badtype", "the jaws must be plain, step, v or soft"),

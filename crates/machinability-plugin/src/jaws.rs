@@ -124,6 +124,7 @@ fn refusal(r: Refusal, sizes: &Sizes) -> String {
         Refusal::NoPair => t("error.jaws.nopair").to_string(),
         Refusal::NoRound => t("error.jaws.noround").to_string(),
         Refusal::NoOutline => t("error.jaws.nooutline").to_string(),
+        Refusal::Apart { min } => tf("error.jaws.apart", &[("min", &format_mm(min))]),
         Refusal::NarrowStep { gap } => tf(
             "error.jaws.narrowstep",
             &[

@@ -113,6 +113,7 @@
   "error.intent.remove": "`{field}` n'est pas un champ d'intention ; indiquez {fields} ou {all}",
   "error.intent.stock": "indiquez stock_x, stock_y et stock_z ensemble (remove \"stock\" retire le brut)",
   "error.intent.unreadable": "l'intention de la conception est illisible ({reason}) ; redéfinissez-la avec set-intent, ou supprimez-la avec remove \"all\"",
+  "error.jaws.apart": "les mors doux n'appuieraient pas sur la pièce l'un en face de l'autre sur au moins {min} mm, elle pourrait donc tourner entre eux",
   "error.jaws.badsetup": "le plan n'a aucun posage sur le côté {setup}",
   "error.jaws.badsetup_text": "le posage doit être nommé par son côté, comme un mot",
   "error.jaws.badtype": "les mors doivent être plain, step, v ou soft",

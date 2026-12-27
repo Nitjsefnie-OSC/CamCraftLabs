@@ -113,6 +113,7 @@
   "error.intent.remove": "`{field}` は加工意図の項目ではありません。{fields} または {all} を指定してください",
   "error.intent.stock": "stock_x、stock_y、stock_z はまとめて指定してください（素材の指定を外すには remove \"stock\"）",
   "error.intent.unreadable": "設計の加工意図を読み取れません（{reason}）。set-intent で設定し直すか、remove \"all\" で削除してください",
+  "error.jaws.apart": "生爪が部品を {min} mm 以上にわたって向かい合って押さえられないため、部品が爪の間で回るおそれがあります",
   "error.jaws.badsetup": "計画に {setup} 側の段取りがありません",
   "error.jaws.badsetup_text": "段取りは側名で呼ぶ必要があります、単語で",
   "error.jaws.badtype": "ジョーは plain、step、v または soft でなければなりません",

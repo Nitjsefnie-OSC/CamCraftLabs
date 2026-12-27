@@ -113,6 +113,7 @@
   "error.intent.remove": "`{field}` 不是加工意图字段；请给出 {fields} 或 {all}",
   "error.intent.stock": "请同时给出 stock_x、stock_y 和 stock_z（用 remove \"stock\" 可去掉毛坯）",
   "error.intent.unreadable": "无法读取设计的加工意图（{reason}）；请用 set-intent 重新设定，或用 remove \"all\" 删除",
+  "error.jaws.apart": "两块软钳口无法在至少 {min} mm 的长度上相对地压住零件，零件可能会在它们之间转动",
   "error.jaws.badsetup": "方案在 {setup} 侧没有装夹",
   "error.jaws.badsetup_text": "装夹必须以其侧命名，用一个词",
   "error.jaws.badtype": "钳口必须为 plain、step、v 或 soft",

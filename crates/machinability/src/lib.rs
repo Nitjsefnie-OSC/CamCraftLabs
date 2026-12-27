@@ -109,6 +109,8 @@ pub mod slotfix;
 pub mod small;
 mod small_setup;
 mod soft_contact;
+mod soft_places;
+mod soft_tips;
 pub mod specs;
 pub mod squarefit;
 pub mod stock;

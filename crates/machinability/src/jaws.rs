@@ -122,6 +122,10 @@ pub enum Refusal {
     /// leave, of at least the grip's area; there are none, or the closest pair gave way (as in
     /// holdgeo::facts, no soft jaws are offered on a boss).
     NoOutline,
+    /// The two soft jaws would not press on the part opposite each other over at least the `min` of
+    /// the settings, and neither presses half way between two places of the other: the part could
+    /// turn between them (CamCraftLabs#1440).
+    Apart { min: f64 },
     /// Step jaws hold a part no narrower than twice the step's depth: the lower faces would meet.
     NarrowStep { gap: f64 },
     /// The jaws would touch only `grip` of the part's height, less than the `min` of the settings.
@@ -146,7 +150,9 @@ pub struct Jaws {
     /// the stock for the V jaws.
     pub faces: Vec<usize>,
     /// How much of these faces the jaws touch: along the tool (mm) and along the jaws (mm). For soft
-    /// jaws, gaps between the places that they touch do not count in the length.
+    /// jaws, gaps between the places that they touch do not count in the length; where one jaw
+    /// touches one tip half way between two of the other, it is the length of the one that touches
+    /// less.
     pub grip_height: f64,
     pub grip_length: f64,
 }

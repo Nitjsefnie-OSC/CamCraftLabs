@@ -113,6 +113,7 @@
   "error.intent.remove": "`{field}` är inte ett fält i bearbetningsavsikten; ange {fields} eller {all}",
   "error.intent.stock": "ange stock_x, stock_y och stock_z tillsammans (remove \"stock\" tar bort det)",
   "error.intent.unreadable": "konstruktionens bearbetningsavsikt kan inte läsas ({reason}); ange den igen med set-intent, eller ta bort den med remove \"all\"",
+  "error.jaws.apart": "de mjuka backarna skulle inte trycka på detaljen mitt emot varandra över minst {min} mm, så den kan vridas mellan dem",
   "error.jaws.badsetup": "planen har ingen uppspänning på sidan {setup}",
   "error.jaws.badsetup_text": "uppspänningen måste namnges efter sin sida, som ett ord",
   "error.jaws.badtype": "backarna måste vara plain, step, v eller soft",

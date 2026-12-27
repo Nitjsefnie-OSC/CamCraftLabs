@@ -117,6 +117,7 @@
   "error.intent.remove": "`{field}` не поле намерения; укажите {fields} или {all}",
   "error.intent.stock": "укажите stock_x, stock_y и stock_z вместе (remove \"stock\" убирает их)",
   "error.intent.unreadable": "намерение проекта не читается ({reason}); задайте его снова через set-intent или уберите через remove \"all\"",
+  "error.jaws.apart": "мягкие губки не прижимали бы деталь друг напротив друга на длине не менее {min} mm, поэтому она могла бы повернуться между ними",
   "error.jaws.badsetup": "в плане нет установки на стороне {setup}",
   "error.jaws.badsetup_text": "установку нужно назвать по её стороне, словом",
   "error.jaws.badtype": "губки должны быть plain, step, v или soft",

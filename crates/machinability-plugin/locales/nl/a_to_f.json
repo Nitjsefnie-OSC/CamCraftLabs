@@ -113,6 +113,7 @@
   "error.intent.remove": "`{field}` is geen intentieveld; geef {fields} of {all}",
   "error.intent.stock": "geef stock_x, stock_y en stock_z samen op (remove \"stock\" haalt ze weg)",
   "error.intent.unreadable": "de intentie van het ontwerp is niet leesbaar ({reason}); stel deze opnieuw in met set-intent, of verwijder deze met remove \"all\"",
+  "error.jaws.apart": "de zachte bekken zouden niet over minstens {min} mm tegenover elkaar op het onderdeel drukken, dus het zou ertussen kunnen draaien",
   "error.jaws.badsetup": "het plan heeft geen opspanning aan de zijde {setup}",
   "error.jaws.badsetup_text": "de opspanning moet naar zijn zijde worden genoemd, als een woord",
   "error.jaws.badtype": "de bekken moeten plain, step, v of soft zijn",
