@@ -1,7 +1,7 @@
 //! Codes whose block must have, or must not have, certain words or codes: the splines G5 and G5.1,
-//! the added tool length offset G43.2, the wait on an input M66, and FANUC cycles that a group 01
-//! code cancels. Each rule cites its control's fact; the block format is that of RS-274/NGC (NIST
-//! IR 6556). Our own code (CamCraftLabs#663).
+//! the added tool length offset G43.2, the wait on an input M66, the lead K of a thread G33 or G33.1,
+//! and FANUC cycles that a group 01 code cancels. Each rule cites its control's fact; the block format
+//! is that of RS-274/NGC (NIST IR 6556). Our own code (CamCraftLabs#663).
 
 use camcraft_nclint::token::{Block, Code, parse_code};
 use serde::{Deserialize, Serialize};
@@ -17,6 +17,8 @@ use crate::state::{Effects, State, g, value};
 pub enum WordForm {
     /// Each of these words.
     All(String),
+    /// Each of these words, also in each later block that moves in the mode of the code.
+    AllEachMove(String),
     /// At least one of these words.
     Any(String),
     /// None of these words.
@@ -117,6 +119,26 @@ pub(crate) fn check(cx: &mut Ctx<'_>, b: &Block, fx: &Effects) {
     cx.state.note_spline(b, fx);
 }
 
+/// Checks a block that moves in `mode` with no code of its own against each rule that holds for
+/// every move of the mode.
+pub(crate) fn check_later_move(cx: &mut Ctx<'_>, b: &Block, mode: Code) {
+    let hits: Vec<(&Rule, String)> = cx
+        .rules()
+        .filter_map(|(r, codes)| match r {
+            Rule::BlockWords { form, .. }
+                if matches!(form, WordForm::AllEachMove(_)) && codes.contains(&mode) =>
+            {
+                Some((r, fault(form, b, &cx.state)?))
+            }
+            _ => None,
+        })
+        .collect();
+    for (r, fault) in hits {
+        let msg = format!("move in {}{} {fault}", mode.0, fmt_num(mode.1));
+        cx.emit(r, "block-words", b.line, msg);
+    }
+}
+
 /// What is wrong with the words of `b`, if anything. A word with no known value is never a fault
 /// of its value.
 fn fault(form: &WordForm, b: &Block, s: &State) -> Option<String> {
@@ -125,7 +147,7 @@ fn fault(form: &WordForm, b: &Block, s: &State) -> Option<String> {
     let zero = |l: char| value(b, l) == Some(0.0);
     let not_zero = |l: char| value(b, l).is_some_and(|v| v != 0.0);
     match form {
-        WordForm::All(set) => {
+        WordForm::All(set) | WordForm::AllEachMove(set) => {
             let m = missing(set);
             (!m.is_empty()).then(|| format!("with no {} word", list(&m, "and")))
         }

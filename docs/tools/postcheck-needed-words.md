@@ -1,0 +1,47 @@
+# Post checker: words that a code needs in its block
+
+A rigid tap with no lead, or an M61 with no tool number, stops the control in the middle of a job.
+`camcraft-postcheck` finds this before the program runs. CamCraftLabs#663; the decision is in
+[663-needed-words.md](../decisions/663-needed-words.md).
+
+| Reported | LinuxCNC (Documentation 2.9.7) | PathPilot (Tormach pages) |
+|---|---|---|
+| G33 (thread) or G33.1 (rigid tap) with no K, the lead | error, pp. 946 and 948 | warning, Programming - 15L, pp. 10 and 11 |
+| G33 or G33.1 with no axis word | error, pp. 947 and 948 | warning, Programming - 15L, pp. 10 and 11 |
+| M61 with no Q | error, p. 982 | error, Programming - 1100MX, p. 21 |
+| M61 with a negative Q | error, p. 982 | error, Programming - 1100MX, p. 21 |
+| G52 with no axis word | error, p. 954 | reported as a code that the control does not have |
+| G53 with no axis word | warning, p. 954 | warning, Post Processor Guidelines, p. 4 |
+
+**The K does not carry over.** G33 and G33.1 stay on for the next blocks, but their K does not:
+
+```
+G33 Z-10 K1.5
+Z-20            <- error: move in G33 with no K word
+Z-20 K1.5       <- correct
+```
+
+**Why some are warnings.** The PathPilot words of G33 and G33.1 are on the page of the lathe, and this
+checker reads mill programs. A G53 with no axis word is against the page, but `rs274` takes it and does
+nothing.
+
+Haas and FANUC: not covered.
+
+## What it does not see
+
+- A K of 0: `rs274` takes it.
+- An M61 with a fraction (`M61 Q1.5`): no fact refuses it, and `rs274` takes it.
+- A value from an expression (`M61 Q#1`): the word is there, and its value is not known.
+- A block after a call, or in an O-word branch or loop: the motion mode is not known there, and the report lists the line.
+- Whether the speed times the lead is more than the axis can do.
+
+## Compare with rs274
+
+```sh
+cd harness/postcheck-rs274/needed-words
+sh ../run.sh . list.txt out/needed-words-1 linuxcnc -
+```
+
+These are our own programs: `faults.ngc` has faults that both report, `clean.ngc` has none, and
+`warn-g53.ngc` has the G53 that only this checker reports. It needs Docker; the `postcheck_lane` job of
+CI runs it.

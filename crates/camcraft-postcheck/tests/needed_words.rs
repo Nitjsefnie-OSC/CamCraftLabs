@@ -37,13 +37,40 @@ fn a_threading_move_needs_its_lead_and_an_axis() {
             );
             assert_eq!(
                 found(control, &format!("{code} K1")),
-                one(severity, &format!("{code} with no X, Y or Z word")),
+                one(severity, &format!("{code} with no axis word")),
                 "{control}"
             );
-            for good in ["Z-5 K1", "X1 Z-5 K1", "Z[#1] K#2", "X1 K1"] {
+            for good in [
+                "Z-5 K1",
+                "X1 Z-5 K1",
+                "Z[#1] K#2",
+                "X1 K1",
+                "A9 K1",
+                "Z-5 K1\nM8\nX1 K2",
+            ] {
                 assert_eq!(found(control, &format!("{code} {good}")), [], "{control}");
             }
         }
+    }
+}
+
+#[test]
+fn each_later_block_of_a_thread_needs_its_own_lead() {
+    for (control, severity) in [(LINUXCNC, Severity::Error), (PATHPILOT, Severity::Warning)] {
+        for code in ["G33", "G33.1"] {
+            assert_eq!(
+                found(control, &format!("{code} Z-5 K1\nZ-6 K1\nZ-7")),
+                one(severity, &format!("move in {code} with no K word")),
+                "{control}"
+            );
+            // No move of the thread: another mode, or a code that takes the axis words itself.
+            for other in ["G0 Z5", "G1 Z5", "G92 Z5", "G10 L2 P1 Z0", "G28 Z5", "S900"] {
+                let body = format!("{code} Z-5 K1\n{other}");
+                assert_eq!(found(control, &body), [], "{control} {body}");
+            }
+        }
+        // After a call the mode is not known.
+        assert_eq!(found(control, "G33 Z-5 K1\nM98 P5\nZ-6"), []);
     }
 }
 
@@ -70,7 +97,7 @@ fn g53_and_g52_need_an_axis_word() {
         for bare in ["G53", "G0 G53", "G53 G1"] {
             assert_eq!(
                 found(control, bare),
-                one(Severity::Error, "G53 with no axis word"),
+                one(Severity::Warning, "G53 with no axis word"),
                 "{control} {bare}"
             );
         }
@@ -116,6 +143,8 @@ fn the_harness_programs_have_their_findings() {
         eprintln!("skipped: no harness programs");
         return;
     };
-    assert_eq!(faults, (8..=15).collect::<Vec<usize>>());
+    assert_eq!(faults, [8, 9, 10, 11, 12, 13, 14, 16, 18]);
     assert_eq!(lines("clean.ngc"), Some(Vec::new()));
+    // A G53 with no axis word: rs274 takes it, and the page asks for the word.
+    assert_eq!(lines("warn-g53.ngc"), Some(vec![8, 9]));
 }

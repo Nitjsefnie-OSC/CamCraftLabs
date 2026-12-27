@@ -1,4 +1,5 @@
 # Our own programs: the words that G33, G33.1, M61, G52 and G53 need.
+# warn-*: a warning here, and no error in rs274.
 clean.ngc
 faults.ngc
-modal.ngc
+warn-g53.ngc

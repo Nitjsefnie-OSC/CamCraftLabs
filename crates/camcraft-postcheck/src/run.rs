@@ -301,6 +301,9 @@ impl<'a> Ctx<'a> {
         if is_sync(mode) {
             self.report.checked.feed_moves += 1;
             crate::travel::sync_feed_max(self, b.line, mode);
+            if fx.motion_code.is_none() {
+                crate::block_words::check_later_move(self, b, mode);
+            }
         }
         if feed_move || is_sync(mode) {
             self.spindle(b, mode);
