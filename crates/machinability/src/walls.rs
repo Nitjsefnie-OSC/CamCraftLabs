@@ -137,7 +137,7 @@ pub struct Floor {
     /// Depth over width of the median probe.
     pub ratio: f64,
     pub width: f64,
-    /// The narrowest probe.
+    /// The narrowest probe; one over a round inside corner counts at least twice its radius.
     pub least: f64,
     pub depth: f64,
     pub at: V,
@@ -234,7 +234,10 @@ pub fn pocket_floors(brep: &Brep, mesh: &Mesh, acc: &Access, s: &Settings) -> Ve
             probes.extend(probe.map(|(r, w, h, walls)| (r, w, h, p, walls)));
         }
         probes.sort_by(|a, b| a.0.total_cmp(&b.0));
-        let least = probes.iter().map(|p| p.1).fold(f64::MAX, f64::min);
+        let least = probes
+            .iter()
+            .map(|p| room(brep, f.id, *d, p.1, p.4))
+            .fold(f64::MAX, f64::min);
         if let Some(&(ratio, width, depth, at, walls)) = probes.get(probes.len() / 2) {
             out.push(Floor {
                 face: f.id,
@@ -248,6 +251,28 @@ pub fn pocket_floors(brep: &Brep, mesh: &Mesh, acc: &Access, s: &Settings) -> Ve
         }
     }
     out
+}
+
+/// How thick a tool the probe of width `width` between `walls` has room for. A chord over a round
+/// inside corner is narrower than the pocket, but a tool as thick as the corner is round still gets
+/// into it (CamCraftLabs#1431). Only for walls that stand on `floor`: the real gaps between those are
+/// measured by `worksheet::necks`.
+fn room(brep: &Brep, floor: usize, d: V, width: f64, walls: [usize; 2]) -> f64 {
+    let stands = |w: usize| {
+        let both = |faces: &[usize]| faces.contains(&w) && faces.contains(&floor);
+        brep.edges.iter().any(|e| both(&e.faces))
+    };
+    if !walls.iter().all(|w| stands(*w)) {
+        return width;
+    }
+    let corner = |w: &usize| {
+        let f = brep.faces.get(*w)?;
+        let along = f.axis.is_some_and(|a| dot(unit(a), d).abs() > 0.9999);
+        let round = f.kind == "cylinder" && f.concave == Some(true) && along;
+        f.radius.filter(|_| round)
+    };
+    let smallest = walls.iter().filter_map(corner).reduce(f64::min);
+    smallest.map_or(width, |r| width.max(2.0 * r))
 }
 
 /// The probe at floor point `p` of a floor reached along `d`: of the two directions across the
