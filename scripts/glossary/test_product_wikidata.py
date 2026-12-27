@@ -60,12 +60,18 @@ class ProductWikidata(unittest.TestCase):
             for c in cells:
                 where = '%s %s %s' % (lang, c['term'], c['native_term'])
                 rows = had.get(c['term'], [])
-                self.assertNotIn('books', {r['origin'] for r in rows}, where + ': a book filled this term')
+                # a manual or book row may fill the term too (CamCraftLabs#1430 reads fr-manuals.tsv);
+                # the label must then rank below every other row, never above it
+                label = dict(c, origin='wikidata')
+                for r in rows:
+                    if r['origin'] != 'agent':  # the label replaces the agent word on purpose; it never replaces a source
+                        self.assertLess(tb.order(r), tb.order(label), where + ': a ' + r['origin'] + ' row ranks below the label')
                 if rows:
                     self.assertEqual(c['native_term'], rows[0]['native_term'], where)
                     self.assertIn(SAME, c['note'], where)
-                    self.assertIn(rows[0]['note'], c['note'], where + ': the agent note is lost in --best')
-                    self.assertEqual(rows[0]['confidence'] == 'agent-doubt', 'the agent was not sure' in c['note'], where)
+                    if rows[0]['origin'] == 'agent':  # only then does --best show the label in the agent's place
+                        self.assertIn(rows[0]['note'], c['note'], where + ': the agent note is lost in --best')
+                        self.assertEqual(rows[0]['confidence'] == 'agent-doubt', 'the agent was not sure' in c['note'], where)
                 else:
                     self.assertIn(ONLY, c['note'], where)
 

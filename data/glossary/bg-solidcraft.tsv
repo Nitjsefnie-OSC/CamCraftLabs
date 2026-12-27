@@ -13,7 +13,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 30	construction	helper geometry not used to build the part (construction line, plane, axis)	bg	конструктивна	SolidCraft assets/locales/bg.json@cd69142937 ui.construction	app UI string	CAD sense; not shop-reviewed
 31	pitch	distance between neighbouring thread crests or teeth	bg	стъпка	SolidCraft assets/locales/bg.json@cd69142937 Pitch	app UI string	CAD sense; not shop-reviewed
 35	draft	small taper given to walls so a moulded or cast part releases from the mould	bg	наклон	SolidCraft assets/locales/bg.json@cd69142937 ui.heading_draft	app UI string	CAD sense; not shop-reviewed
-46	spline	smooth curve through control points; also a toothed shaft	bg	сплайн	SolidCraft assets/locales/bg.json@cd69142937 ui.spline	app UI string	CAD sense; not shop-reviewed
+46	spline	smooth curve through control points (CAD); in machining, a toothed shaft that carries gears or clutches: the two senses have different words in most languages	bg	сплайн	SolidCraft assets/locales/bg.json@cd69142937 ui.spline	app UI string	CAD sense; not shop-reviewed
 51	boss	raised cylindrical or block feature standing off a face, often for a screw or pin	bg	издатина	SolidCraft assets/locales/bg.json@cd69142937 cmd.plastic_boss	app UI string	CAD sense; not shop-reviewed
 57	shell	feature that hollows a solid, leaving walls of a set thickness	bg	кухина	SolidCraft assets/locales/bg.json@cd69142937 ui.shell	app UI string	CAD sense; not shop-reviewed; x-check 2026-12-19: кухина is a hollow/cavity, not the shell feature; suggested: черупка
 58	flange	bent edge of a sheet metal part, or a rim on a shaft or pipe	bg	фланец	SolidCraft assets/locales/bg.json@cd69142937 cmd.sheet_flange	app UI string	CAD sense; not shop-reviewed

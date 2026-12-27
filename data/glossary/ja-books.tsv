@@ -49,7 +49,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 44	pocket	closed recess cut down into a face; also the operation that clears it	ja	ポケット	SIEMENS-SHOPMILL-TM-JA PDF p. 70	high	confirms catalog
 44	pocket	closed recess cut down into a face; also the operation that clears it	ja	ポケット	FANUC-B-63944JA-1 PDF p. 87	high	confirms catalog
 45	roll	rolling the tool around a corner; also roll rotation of the view or a ball	ja	ロール	TW-DEJ-2002 p. 15	low	confirms catalog spelling; sense: mill roll only
-46	spline	smooth curve through control points; also a toothed shaft	ja	スプライン	TW-DEJ-2002 p. 73	high	confirms catalog; sense: toothed shaft
+46	spline	smooth curve through control points (CAD); in machining, a toothed shaft that carries gears or clutches: the two senses have different words in most languages	ja	スプライン	TW-DEJ-2002 p. 73	high	confirms catalog; sense: toothed shaft
 47	taper	conical shape or spindle/holder cone; in wire EDM, the tilt of the wire	ja	テーパ	TW-DEJ-2002 p. 73	high	confirms catalog; テーパゲージ p. 77
 48	rapid	fastest non-cutting move (G0)	ja	早送り	FANUC-B-63944JA-2 PDF p. 56	high	G-code cycle table
 48	rapid	fastest non-cutting move (G0)	ja	早送り	SIEMENS-SHOPTURN-JA PDF p. 253	high	
@@ -180,8 +180,8 @@ rank	term	meaning	language	native_term	source	confidence	note
 167	limits	maximum travel of the machine axes	ja	ストロークリミット	FANUC-B-63944JA PDF p. 232	medium	stored stroke limit
 168	bend	curved fold in sheet metal	ja	曲げ	TW-DEJ-2002 p. 23	high	confirms catalog
 169	toolpath	the computed path the tool centre or tip follows	ja	工具経路	FANUC-B-63944JA PDF p. 89	high	differs from catalog: ツールパス
-171	rotary	rotary axis or table that turns the work	ja	回転テーブル	TW-DEJ-2002 p. 5	high	
-171	rotary	rotary axis or table that turns the work	ja	回転軸	FANUC-B-63944JA PDF p. 121	high	
+171	rotary	table that turns the work about an axis	ja	回転テーブル	TW-DEJ-2002 p. 5	high	
+171	rotary	an axis (A, B or C) that turns the work or the tool; the table that carries the work is a rotary table	ja	回転軸	FANUC-B-63944JA PDF p. 121	high	
 172	assembly	design made of several placed parts	ja	組立	TW-DEJ-2002 p. 13	high	differs from catalog: アセンブリ; also: アッセンブリ p. 27
 173	op	short for operation	ja	加工ステップ	SIEMENS-SHOPTURN-JA PDF p. 175	medium	as rank 90
 174	exit	how the tool leaves the material	ja	後退	SIEMENS-SHOPTURN-JA PDF p. 660	medium	

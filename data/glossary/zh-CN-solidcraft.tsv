@@ -21,7 +21,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 39	bore	to enlarge a hole precisely with a single-point tool, or such a hole	zh-CN	内孔	SolidCraft assets/locales/zh.json@080669c39 shaft_spline.pick_bore	medium	catalog varies; also: 镗孔 (1) / 内径 (1); differs from CamCraft: 镗孔
 43	travel	how far an axis can move	zh-CN	行程	SolidCraft assets/locales/zh.json@080669c39 help.joint.limits	high	
 44	pocket	closed recess cut down into a face; also the operation that clears it	zh-CN	凹槽	SolidCraft assets/locales/zh.json@080669c39 sheet.dxf_profile.role.pockets	medium	catalog varies; also: 型腔 (1); differs from CamCraft: 型腔
-46	spline	smooth curve through control points; also a toothed shaft	zh-CN	样条	SolidCraft assets/locales/zh.json@080669c39 ui.spline	high	
+46	spline	smooth curve through control points (CAD); in machining, a toothed shaft that carries gears or clutches: the two senses have different words in most languages	zh-CN	样条	SolidCraft assets/locales/zh.json@080669c39 ui.spline	high	
 47	taper	conical shape or spindle/holder cone; in wire EDM, the tilt of the wire	zh-CN	锥度	SolidCraft assets/locales/zh.json@080669c39 help.solid.cone	medium	one message; catalog varies; also: 锥角 (2) / 圆锥 (2) / 渐缩 (1) / 锥化 (1)
 50	square	at 90 degrees; to make square	zh-CN	垂直	SolidCraft assets/locales/zh.json@080669c39 cmd.construct.plane.square_to_line	medium	catalog varies; also: 直角 (1); differs from CamCraft: 方正
 51	boss	raised cylindrical or block feature standing off a face, often for a screw or pin	zh-CN	凸台	SolidCraft assets/locales/zh.json@080669c39 cmd.plastic_boss	high	

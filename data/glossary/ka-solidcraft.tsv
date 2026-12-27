@@ -17,7 +17,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 31	pitch	distance between neighbouring thread crests or teeth	ka	ბიჯი	SolidCraft assets/locales/ka.json@cd69142937 Pitch	app UI string	CAD sense; not shop-reviewed; catalog varies; also: საწყისი
 35	draft	small taper given to walls so a moulded or cast part releases from the mould	ka	დახრა	SolidCraft assets/locales/ka.json@cd69142937 ui.heading_draft	app UI string	CAD sense; not shop-reviewed
 39	bore	to enlarge a hole precisely with a single-point tool, or such a hole	ka	ნახვრეტი	SolidCraft assets/locales/ka.json@cd69142937 parts.dimension.bore	app UI string	CAD sense; not shop-reviewed
-46	spline	smooth curve through control points; also a toothed shaft	ka	სპლაინი	SolidCraft assets/locales/ka.json@cd69142937 ui.spline	app UI string	CAD sense; not shop-reviewed
+46	spline	smooth curve through control points (CAD); in machining, a toothed shaft that carries gears or clutches: the two senses have different words in most languages	ka	სპლაინი	SolidCraft assets/locales/ka.json@cd69142937 ui.spline	app UI string	CAD sense; not shop-reviewed
 51	boss	raised cylindrical or block feature standing off a face, often for a screw or pin	ka	დგარი	SolidCraft assets/locales/ka.json@cd69142937 BOSS	app UI string	CAD sense; not shop-reviewed
 53	mate	constraint between two parts in an assembly	ka	შეუღლება	SolidCraft assets/locales/ka.json@cd69142937 constrain.rule_mate	app UI string	CAD sense; not shop-reviewed
 57	shell	feature that hollows a solid, leaving walls of a set thickness	ka	გარსი	SolidCraft assets/locales/ka.json@cd69142937 ui.heading_shell	app UI string	CAD sense; not shop-reviewed

@@ -53,6 +53,7 @@ the attribution lines, which need a check before the file is published elsewhere
 | `<lang>-review.tsv` | a native speaker's review of the terms (ro, nl): the term shown, the verdict, the reviewer's term, a status and the reviewer's full note. `<lang>-reader.tsv`: words of readers who are no native readers, always `low` ([how both get here](../../docs/glossary-page.md#got-suggestions)) |
 | `zh-CN-camcraft.tsv` | the same for CamCraft's `assets/i18n/zh-CN.toml` |
 | `<lang>-books.tsv` | the book pass: native terms read in technical dictionaries, native shop books, machine manuals and the EU Machinery Regulation, one row per native term and source, with the page; same columns as `<lang>.tsv` |
+| `<lang>-manuals.tsv` | native terms read in the control and machine manuals of the local knowledge base (so far only fr: the 15 French manuals of CamCraftLabs#1001); same columns as `<lang>.tsv`, `source` is the manual id and the printed page, and the manuals are `manual` rows of `book-sources.tsv`; the export reads it as a book (CamCraftLabs#1430) |
 | `<lang>-vendor.tsv` | a machine maker's own translation of its manual, aligned with the English edition by section, figure and table (pl, it: the 2025 Haas NGC mill and lathe manuals); same columns as `<lang>-books.tsv`, the note starts with the section (`§ 7.1.43`); always `low`, read after the books and before Wikidata |
 | `<lang>-vendor-2.tsv` | pass 4: the HEIDENHAIN TNC 640, SINUMERIK 840D sl/828D and Hypertherm Powermax SYNC manuals in the makers' own translations, aligned with the English edition by section, Q parameter or contents entry (see *Pass 4* below); same columns; `high` where two independent sources agree, `medium` for one, `low` for a nearby sense |
 | `rejected-senses-vendor-2.tsv` | pass-4 readings that are not offered, because the page uses the word in another sense: term, language, word, edition and page, actual sense. A record of the page, not a ban on the word; no script exports it |
@@ -393,7 +394,6 @@ The counts are a guide: a term is counted in every string that contains the word
   multilingual dictionaries and the Machinery Regulation only), ja has dictionaries and control
   manuals only, ro has seven school and university books. Their `no source found` cells need a
   native book or a native reviewer.
-- **CAM and CAD software words** (tab, link, stepover, rest machining, waterline, loft, dogbone,
-  ...) are rare in books in any language; most of the `no source found` cells are these.
+- **CAM and CAD software words** (tab, link, stepover, rest machining, waterline, loft, dogbone, ...) are rare in books in any language; most of the `no source found` cells are these.
 - Terms ranked 301 and below (pass 4 filled the ones its manuals use).
 - No native speaker has reviewed the sense of the `app UI string` rows; only Romanian and, for 9 terms, Dutch have a review.

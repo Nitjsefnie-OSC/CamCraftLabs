@@ -58,12 +58,12 @@ rank	term	meaning	language	native_term	source	confidence	note
 39	bore	to enlarge a hole precisely with a single-point tool, or such a hole	es	mandrinado	ES-GONZALEZ-2015 p. 9	high	also ES-SALUENA-2000 p. 14, ES-GERLING-1984 p. 95
 39	bore	to enlarge a hole precisely with a single-point tool, or such a hole	es	mandrinar	EUROTRANS-WKE4-1987 p. 166	high	entry 8216 boring
 39	bore	to enlarge a hole precisely with a single-point tool, or such a hole	es	mandrilado	ES-SALUENA-2000 p. 197	low	variant spelling on one page
-41	index	to rotate the work to a fixed angle	es	cabezal divisor	ES-GERLING-1984 p. 165	medium	sense: indexing head (división); also ES-KRAR-2002 PDF p. 6
+41	index	to rotate the work to a fixed angle and lock it	es	cabezal divisor	ES-GERLING-1984 p. 165	medium	sense: indexing head (división); also ES-KRAR-2002 PDF p. 6
 43	travel	how far an axis can move	es	recorrido	ES-KRAR-2002 p. 112	high	recorrido de la mesa; also HAAS-ES-MILL-2023 p. 182 (límite del recorrido)
 43	travel	how far an axis can move	es	carrera	ES-GERLING-1984 p. 156	high	carrera de la mesa; also ES-ALONSO-ND PDF p. 220
 44	pocket	closed recess cut down into a face; also the operation that clears it	es	cajera	ES-GERLING-1984 p. 109	low	a cylindrical recess (cajera cilíndrica)
 44	pocket	closed recess cut down into a face; also the operation that clears it	es	vaciado	ES-ALONSO-ND PDF p. 17	low	sense: recess cut-out
-46	spline	smooth curve through control points; also a toothed shaft	es	eje estriado	EUROTRANS-WKE4-1987 p. 137	high	sense: splined shaft; also fresado de estrías p. 169
+46	spline	smooth curve through control points (CAD); in machining, a toothed shaft that carries gears or clutches: the two senses have different words in most languages	es	eje estriado	EUROTRANS-WKE4-1987 p. 137	high	sense: splined shaft; also fresado de estrías p. 169
 47	taper	conical shape or spindle/holder cone; in wire EDM, the tilt of the wire	es	conicidad	ES-KRAR-2002 p. 86	high	also ES-SALUENA-2000 p. 93, ES-ALONSO-ND PDF p. 100; confirms termbase
 47	taper	conical shape or spindle/holder cone; in wire EDM, the tilt of the wire	es	cono Morse	ES-GERLING-1984 p. 112	medium	sense: spindle/holder taper
 48	rapid	fastest non-cutting move (G0)	es	avance rápido	HAAS-ES-MILL-2023 p. 23	medium	
@@ -192,7 +192,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 168	bend	curved fold in sheet metal	es	plegado	ES-SALUENA-2000 p. 38	medium	sheet bending
 168	bend	curved fold in sheet metal	es	doblado	ES-GIESECKE-2012 PDF p. 12	medium	líneas de doblado
 169	toolpath	the computed path the tool centre or tip follows	es	trayectoria de la herramienta	ES-KRAR-2002 p. 590	high	also ES-NORTON-2011 p. 859
-171	rotary	rotary axis or table that turns the work	es	mesa giratoria	ES-KRAR-2002 p. 451	high	also ES-ALONSO-ND PDF p. 177, HAAS-ES-MILL-2023 p. 6
+171	rotary	table that turns the work about an axis	es	mesa giratoria	ES-KRAR-2002 p. 451	high	also ES-ALONSO-ND PDF p. 177, HAAS-ES-MILL-2023 p. 6
 172	assembly	design made of several placed parts	es	ensamble	ES-ICONTEC-2012 PDF p. 16	high	also ES-GIESECKE-2012 PDF p. 13, ES-MARTEL-2009 p. 246
 172	assembly	design made of several placed parts	es	conjunto	ES-APUNTES-1998 p. 73	medium	dibujo de conjunto
 174	exit	how the tool leaves the material	es	salida de la herramienta	ES-RUBIO-2011 p. 25	low	exit length of the tool

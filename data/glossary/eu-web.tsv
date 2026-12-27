@@ -47,7 +47,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 43	travel	how far an axis can move	eu	ibiltarte	EU-EHU-T17-ND p. 8	medium	
 44	pocket	closed recess cut down into a face; also the operation that clears it	eu	hutsune	EU-EHU-T10-ND p. 10	medium	
 44	pocket	closed recess cut down into a face; also the operation that clears it	eu	hutsune	EU-EKAIA-CAM-2021 p. 386	low	sense: milled recess used as a reference; the figures show a notch open to the side, not clearly a closed pocket
-46	spline	smooth curve through control points; also a toothed shaft	eu	ardatz ildokatu	EU-ZTH-ND entry en/spline	medium	sense: second sense: toothed shaft
+46	spline	smooth curve through control points (CAD); in machining, a toothed shaft that carries gears or clutches: the two senses have different words in most languages	eu	ardatz ildokatu	EU-ZTH-ND entry en/spline	medium	sense: second sense: toothed shaft
 47	taper	conical shape or spindle/holder cone; in wire EDM, the tilt of the wire	eu	konikotasun	EU-ELHUYAR-2002 p. 77	low	sense: taper ratio; change of diameter per unit of length, not the conical shape; covers only the cone of a spindle or holder, not a tapered wall or the amount of taper
 47	taper	conical shape or spindle/holder cone; in wire EDM, the tilt of the wire	eu	kono	EU-ELHUYAR-2002 p. 48	low	sense: first sense: Morse taper of the spindle or holder; covers only the cone of a spindle or holder, not a tapered wall or the amount of taper
 49	flute	helical groove on a cutter that forms a cutting edge and carries chips out	eu	ildaska	EU-ZTH-ND entry en/flute	low	sense: fine groove in any surface (Spanish estría, synonym groove); mechanical technology label, but no cutter, edge or chip is named
