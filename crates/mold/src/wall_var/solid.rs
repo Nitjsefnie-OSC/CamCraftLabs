@@ -155,8 +155,8 @@ fn fills(p: &Part, i: usize, t: f64) -> bool {
     p.field.ball[i] >= FILLS * t && ball_fits(p.mesh, s.p, s.n, FILLS * t)
 }
 
-/// True when the measure `t` at sample `i` is the height, along the pull, of an end of the part at least
-/// as wide as the ball that fills it (`rim::is_wide_end`), and that ball fits on the skin that the
+/// True when the measure `t` at sample `i` is the height, along the pull, of an end of the part wider
+/// than the ball that fills it (`rim::is_wide_end`), and that ball fits on the skin that the
 /// sample stands for: slid from it by at most HALF_DIAGONAL spacings (CamCraftLabs#1099).
 fn fills_the_end(p: &Part, i: usize, t: f64, pairs: &taper::Pairs) -> bool {
     let s = &p.field.samples[i];

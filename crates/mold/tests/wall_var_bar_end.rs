@@ -43,7 +43,6 @@ fn a_narrow_tapered_edge_on_a_strip_is_found_at_every_spacing() {
 fn a_short_thick_end_on_a_bar_is_found_at_wide_spacings() {
     // The bar and the end in mm, the length of the end as a share of its thickness, the spacing.
     for (t, high, share, spacing, range) in [
-        (1.25, 1.625, 0.9, 1.0, "(1.25 to 1.63 mm"),
         (1.25, 1.625, 1.0, 1.0, "(1.25 to 1.63 mm"),
         (1.25, 1.625, 1.0, 2.0, "(1.25 to 1.63 mm"),
         (1.75, 2.275, 0.95, 2.0, "(1.75 to 2.28 mm"),

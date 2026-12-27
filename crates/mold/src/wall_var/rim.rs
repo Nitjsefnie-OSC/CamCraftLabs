@@ -174,8 +174,8 @@ pub(super) fn at_the_end(p: &Part, skins: &Skins, skin: usize, (at, n): (V, V), 
         .is_some_and(|(w, d, ends)| stands_out(p.mesh, (at, n, d), ends, t.min(w)))
 }
 
-/// True when the measure at sample `i` (thickness `t`) is the height of an end of the part that is at
-/// least `least` wide: both skins are that wide there, and past one end of the narrower one the part
+/// True when the measure at sample `i` (thickness `t`) is the height of an end of the part that is
+/// wider than `least`: both skins are wider there, and past one end of the narrower one the part
 /// ends over the whole height. Beside a low rib in the middle of a plate the plate goes on under it
 /// (CamCraftLabs#1099).
 pub(super) fn is_wide_end(p: &Part, i: usize, t: f64, least: f64, pairs: &Pairs) -> bool {
@@ -190,7 +190,7 @@ pub(super) fn is_wide_end(p: &Part, i: usize, t: f64, least: f64, pairs: &Pairs)
     };
     let ((w, d, ends), at, n) = if a.0.0 <= b.0.0 { a } else { b };
     // `stands_out` looks a quarter of the depth it gets under the skin: just over the skin across.
-    w >= least && stands_out(p.mesh, (at, n, d), ends, 4.0 * (1.0 - LIKE_SHARE) * t)
+    w > least + SAME_LENGTH && stands_out(p.mesh, (at, n, d), ends, 4.0 * (1.0 - LIKE_SHARE) * t)
 }
 
 /// True when the part ends past one end of the chord `lo..hi` of a face through `at` along `d`
