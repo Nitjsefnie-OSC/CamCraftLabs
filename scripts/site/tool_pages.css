@@ -27,7 +27,6 @@ html[data-labs-tool] .labs-open .labs-tools.labs-folded {
   position: absolute; z-index: 20; top: 100%; left: 0; right: 0; padding: 0.6rem; max-height: 75vh; overflow-y: auto;
   background: var(--labs-card); border-bottom: 1px solid var(--labs-border); box-shadow: 0 6px 12px #0004;
 }
-/* pdf2sc makes its drawing as high as the window (9rem less); the height of the bar, from topbar.js, comes off that. */
-@media (min-width: 62rem) {
-  html[data-labs-tool] main.working #view { height: calc(100vh - 9rem - var(--labs-bar-height, 6rem)); }
-}
+/* pdf2sc chooses the height of its drawing itself. Here it is no higher than the room below the place where it begins,
+   which topbar.js measures; where that is too little for a drawing, the page scrolls. */
+html[data-labs-tool] main.working #view { max-height: var(--labs-view-room, 46vh); min-height: min(14rem, 40vh); }

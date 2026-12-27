@@ -23,6 +23,10 @@ live: [site-deploy.md](../site-deploy.md), "Pages of other repositories".
 The page gets the shared top bar and `labs-tool.css`
 (scripts/site/tool_pages.css), which gives the bar its colours there. Where
 the links fold up, the menu opens over the page and does not move it.
+While a drawing is open (`main.working`), the page's `#view` ends in the window:
+topbar.js measures where it begins, so a new page may have more or less above
+it. Where less than 40 % of the window is left, the page scrolls instead.
+scripts/site/drawing-room.mjs, a part of tool-pages-test.mjs, checks this.
 Nothing else of the page is changed.
 
 To look at one on your own machine, with a page file that you downloaded:

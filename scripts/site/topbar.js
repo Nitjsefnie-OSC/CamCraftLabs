@@ -76,8 +76,57 @@
       list.classList.toggle("labs-folded", fold);
       bar.classList.toggle("labs-fold", fold);
     }
-    // For a page that makes its work area as high as the window (tool_pages.css).
-    root.style.setProperty("--labs-bar-height", `${Math.ceil(bar.getBoundingClientRect().height)}px`);
+  }
+
+  // The drawing of a page from another repository (#view) ends in the window: tool_pages.css makes it no higher than
+  // --labs-view-room, the room below the place where it begins. That place is measured, so nothing here depends on what
+  // the page has above it. With less room than LEAST the page has to scroll, and the drawing gets no value.
+  const LEAST = 0.4; // of the window's height
+  const SLACK = 0.1; // so much may stay free, so that a line that comes and goes above does not resize the drawing
+  const EDGE = 8; // px below the drawing, for its focus outline
+  function followView(view) {
+    let size = "";
+    let room = 0; // 0: no value
+    const pressed = new Set(); // the pointers that are down on the drawing
+    let asked = false;
+    // Where it begins with the page scrolled to its top, also while it sticks to the edge of the window.
+    function begin() {
+      const stuck = [];
+      for (let e = view; e !== document.body; e = e.parentElement) {
+        if (getComputedStyle(e).position === "sticky") stuck.push([e, e.style.position]);
+      }
+      for (const [e] of stuck) e.style.position = "static";
+      const top = view.getBoundingClientRect().top + window.scrollY;
+      for (const [e, own] of stuck) e.style.position = own;
+      return top;
+    }
+    function measure() {
+      asked = false;
+      const height = root.clientHeight;
+      const now = view.getClientRects().length ? `${window.innerWidth} ${height}` : "";
+      if (pressed.size && now === size) return; // measured when the last pointer is up
+      const free = now ? Math.floor(height - begin() - EDGE) : 0;
+      const next = free >= LEAST * height ? free : 0;
+      const fits = room > 0 && room <= next && next - room <= SLACK * height;
+      if (now === size && (fits || next === room)) return;
+      size = now;
+      room = next;
+      if (room) view.style.setProperty("--labs-view-room", `${room}px`);
+      else view.style.removeProperty("--labs-view-room");
+    }
+    // In the next frame, not in the observer: the new height changes the sizes that it observes.
+    const ask = () => {
+      if (!asked) requestAnimationFrame(measure);
+      asked = true;
+    };
+    // What changes above the drawing changes the size of something that holds both.
+    const seen = new ResizeObserver(ask);
+    for (let e = view.parentElement; e && e !== root; e = e.parentElement) seen.observe(e);
+    window.addEventListener("resize", ask);
+    view.addEventListener("pointerdown", (e) => pressed.add(e.pointerId));
+    for (const end of ["pointerup", "pointercancel"]) {
+      window.addEventListener(end, (e) => pressed.delete(e.pointerId) && ask(), true);
+    }
   }
 
   function wire() {
@@ -114,4 +163,11 @@
     reading.observe(document, { childList: true, subtree: true });
     document.addEventListener("DOMContentLoaded", start);
   } else start();
+
+  function drawing() {
+    const view = "labsTool" in root.dataset && document.getElementById("view");
+    if (view) followView(view);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", drawing);
+  else drawing();
 })();
