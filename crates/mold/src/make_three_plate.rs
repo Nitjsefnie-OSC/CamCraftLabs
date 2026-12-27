@@ -242,7 +242,7 @@ pub fn make(b: Base) -> Result<Made, String> {
         drop_foot: 2.0 * foot,
     };
     let flow = segs.first().map_or(0.0, Seg::len);
-    notes.extend(words(&b, &three, &drop, &st, flow));
+    notes.extend(words(&three, &drop, &st, flow));
 
     // MOLD-CLAMP: the melt on the runner plane and the melt in the cavities push on different
     // planes of one stack, so the clamp holds the larger of the two areas, not their sum.
@@ -268,9 +268,14 @@ pub fn make(b: Base) -> Result<Made, String> {
         flow: Some(Flow {
             gate: three.gate_place.at,
             wall_mm: b.wall,
+            measured: b.s.check.measured_ratio,
         }),
     };
     let fitted = fit::check(&tris, &job, &b.t)?;
+    // Without the ways inside the part, the weld lines come from straight lines from the gate.
+    if fitted.melt.is_none() {
+        notes.extend(crate::make_three_parts::weld_notes(&b, &three));
+    }
     if n != 1
         && let Some(why) = fit::refusal(&fitted)
     {

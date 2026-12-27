@@ -136,6 +136,7 @@
   "field.hinge_faces": {"from": "a8c3dee3", "text": "Plat vlak van de dunne brug, één voor elk scharnier"},
   "field.machine": {"from": "8dd1def5", "text": "Spuitgietmachine (Matrijs maken bemeet de matrijs hierop)"},
   "field.material": {"from": "ea41873f", "text": "Materiaal (een kunststof voor spuitgieten, HDPE of LDPE voor rotatiegieten, een metaal dat het gietproces verwerkt, rubber voor rubber)"},
+  "field.measured_ratio": {"from": "55ca1b41", "text": "Vloeilengte gedeeld door de wand die uw eigen proefshot haalde, voor Matrijs maken (0 = niet gemeten)"},
   "field.parting": {"from": "dd9b7097", "text": "Hoogte van het deelvlak langs de lossingsrichting (-1 = laagste punt van het werkstuk, of de bovenkant van een afgeronde onderrand)"},
   "field.process": {"from": "0a3d6d1a", "text": "Proces"},
   "field.pull": {"from": "44fd298c", "text": "Lossingsrichting (de richting waarin de bewegende helft het werkstuk verlaat)"},

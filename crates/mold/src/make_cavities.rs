@@ -309,18 +309,7 @@ pub fn make(b: Base) -> Result<Made, String> {
         .map(|c| c.shape.shadow_z())
         .sum();
     // MOLD-FLOW for the cavity whose gate gives the longer path.
-    let reach = |g: V| {
-        part_tris
-            .iter()
-            .flatten()
-            .map(|q| machinability::geom::len(sub(*q, g)))
-            .fold(0.0, f64::max)
-    };
-    let flow_gate = if reach(at_plus) > reach(at_minus) {
-        at_plus
-    } else {
-        at_minus
-    };
+    let flow_gate = crate::melt::farther(&part_tris, b.wall, at_minus, at_plus);
     let job = Job {
         process: b.s.process.clone(),
         material: b.check.material.clone(),
@@ -335,6 +324,7 @@ pub fn make(b: Base) -> Result<Made, String> {
         flow: Some(Flow {
             gate: flow_gate,
             wall_mm: b.wall,
+            measured: b.s.check.measured_ratio,
         }),
     };
     let fitted = fit::check(&part_tris, &job, &b.t)?;

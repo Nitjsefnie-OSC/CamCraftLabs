@@ -241,7 +241,7 @@ Two lanes are opt-in:
 
     mold make part.brep.json --machine morgan-g100t --out part.mold.json [--part-out part.part.json]
               [--part-body NAME] [--material pp] [--pull +z] [--parting Z] [--shrink PCT] [--add-draft] [--format text|json] [--cavities 1|2|4]
-              [--gate edge|fan|tab|tunnel|pin]
+              [--gate edge|fan|tab|tunnel|pin] [--measured-ratio N]
     solidcraft-cli run part.mold.json --in part.step --out part.halves.step
 
 `--machine` is required: there is no default machine until the owner chooses one. The part body name is read from the STEP file next to the `.brep.json` (`MANIFOLD_SOLID_BREP`), or given with `--part-body`. `--part-out` writes a second script that only scales the part, so the scaled part can be compared with the void of the halves. The command first runs `mold check` and prints its findings plus the `MOLD-SHOT`, `MOLD-CLAMP`, `MOLD-FLOW` and `MOLD-SIZE` findings of the feed and block it made.
@@ -268,6 +268,22 @@ The last command splits the block at the parting plane into the two halves. A th
 
 The gate types are CamCraftLabs#577 ([decisions/577-gate-types.md](decisions/577-gate-types.md)). The runner keeps the edge gate's length; a gate that reaches farther from the part moves the sprue with it. The plan names the type (`gate_type`) and its sizes (`gate_sizes`), the script's note names any type but the edge gate, and the edge gate's script is unchanged. A fan, tab or tunnel gate whose cuts would reach into the part away from the gate is refused. A gravity or silicone mold takes no `--gate`.
 
+### Will it fill: the way of the melt (CamCraftLabs#1471)
+
+`MOLD-FLOW` compares the flow length over the wall with a limit. The way runs inside the part, from the gate round holes and corners to the place that is reached last. Where the wall changes, length over wall is added up piece by piece (M. Hansen, [Plastics Molding: The Path of Least Resistance](https://www.medicaldesignbriefs.com/component/content/article/21092), Medical Design Briefs, December 2014), so a thin wall on the way costs more. The decision is in [decisions/1471-melt-path.md](decisions/1471-melt-path.md).
+
+**This is geometry and no flow simulation.** It knows no pressure and no cooling. A fill test decides.
+
+- The finding gives the length of the way, its ratio, and up to three places that fill last, with their positions.
+- Where the melt parts round a hole, a `MOLD-GATE` note gives the line behind it where the fronts meet. Only holes that go through the part along the pull are looked at, and a hole smaller than a cell is not seen.
+- The error: on bodies worked out by hand (a plate, a U, a slit, a ring, a step in thickness, a ribbed plate; as they stand and turned) length and ratio are within 3 %. The cells are a quarter to a half of the wall, larger in a big part with thin walls.
+- The wall at the root of a rib or boss is the largest ball that fits there.
+- When the mesh is open, a wall is thinner than the cells, the part has more than one body, or the gate is not on the part, the straight line from the gate to the farthest point is used, as before. It can pass through the air. A note says so, with the reason.
+
+`--measured-ratio N` is your own limit. Shoot a test part on your machine with your plastic, measure how far the melt came, and divide that by the wall: 90 mm in a 1.5 mm wall is 60. `MOLD-FLOW` and the choice of the gate then use this number in place of the production limit of `materials.json`, and call it measured. It holds for that machine, plastic, temperature and about that wall. Only an injection mold takes it.
+
+`mold check --machine` has no gate, so it has no `MOLD-FLOW`.
+
 ### Where the gate goes (CamCraftLabs#578)
 
     mold make ... [--gate-at -x|+x|-y|+y|X,Y] [--cosmetic F1,F2]
@@ -275,12 +291,12 @@ The gate types are CamCraftLabs#577 ([decisions/577-gate-types.md](decisions/577
 The edge gate sits on the parting line, at one of the four sides of the part. The candidates are the middle of each side's outermost edge and points a sixth of that edge apart. Each is measured: the wall the melt enters there (the thinner of the part's height and depth just inside the gate), the straight flow path to the farthest point of the part over the nominal wall, and the face it opens into. The choice, in this order:
 
 1. No gate on a face named by `--cosmetic` (faces as `mold check` numbers them).
-2. A candidate within the material's flow ratio (`materials.json`, as MOLD-FLOW) before one above it.
+2. A candidate within the material's flow ratio (`materials.json`, or `--measured-ratio`) before one above it. This ranking uses the straight line; MOLD-FLOW then follows the melt from the chosen gate.
 3. The thickest wall, within 5 % of the thickest candidate: gate into the thick section and fill thick to thin (Menges 5.7.1; Jones pp. 355-364).
 4. An end of the part's long axis, when one side is more than 5 % longer: the melt fills one way along the length (Rees and Catoen pp. 46-47; Jones).
 5. The shortest longest flow path (Dangel pp. 92-100), then -X, +X, -Y, +Y.
 
-`--gate` is the gate type of CamCraftLabs#577; `--gate-at` is the place. `--gate-at` names a side (its best candidate) or a point on the outermost edge of a side at the parting plane (within 1 mm of that edge; a point on a curved or set-back part of the outline is refused). The mold layout (sprue, runner, well, vents, dowels) is drawn the same way for each side, turned by 90 degree steps; the cavity vent goes on the side across from the gate. The plan's `gate_place` holds the chosen place, the reason, the next two candidates with their numbers, and the weld-line risks: a hole in the part's section at mid-wall splits the melt, and the fronts meet behind it, on the far side from the gate, out to the part's edge. Both the choice and each weld-line risk are MOLD-GATE notes among the findings, so the panel and the page list them. The weld line is an estimate from straight flow paths, not a fill simulation; a hole smaller than the section grid (a fortieth of the part's smaller size, 0.25-2 mm) is not seen. The hole test marks a grid point off the part that has part material on all four axis rays, so a notch closed on all four rays (the inner corner of an S- or spiral-shaped outline) can be marked as a hole. Only the four outermost sides are candidates: a thick section set back from the outline gets the nearest side. Silicone and gravity molds keep their own gates.
+`--gate` is the gate type of CamCraftLabs#577; `--gate-at` is the place. `--gate-at` names a side (its best candidate) or a point on the outermost edge of a side at the parting plane (within 1 mm of that edge; a point on a curved or set-back part of the outline is refused). The mold layout (sprue, runner, well, vents, dowels) is drawn the same way for each side, turned by 90 degree steps; the cavity vent goes on the side across from the gate. The plan's `gate_place` holds the chosen place, the reason, the next two candidates with their numbers, and the weld-line risks: a hole in the part's section at mid-wall splits the melt, and the fronts meet behind it, on the far side from the gate, out to the part's edge. Both the choice and each weld-line risk are MOLD-GATE notes among the findings, so the panel and the page list them. The weld line follows the way of the melt inside the part. When that way is not known it is an estimate from straight flow paths, and the note says which. Neither is a fill simulation. In the estimate, a hole smaller than the section grid (a fortieth of the part's smaller size, 0.25-2 mm) is not seen. Its hole test marks a grid point off the part that has part material on all four axis rays, so a notch closed on all four rays (the inner corner of an S- or spiral-shaped outline) can be marked as a hole. Only the four outermost sides are candidates: a thick section set back from the outline gets the nearest side. Silicone and gravity molds keep their own gates.
 
 ## Pin gate and three-plate mold
 
@@ -299,7 +315,7 @@ From the nozzle up, the mold is a sprue plate (seat and sprue), a floating plate
 | Vents | on each side of a cavity that has no other cavity behind it, and at each runner's end | MOLD-VENT |
 | Floating plate | under the cavity 1.5 x the part depth, and 10 mm of steel over the sprue's well | MOLD-BLOCK |
 
-**Where the gate goes.** On a flat face of the part that faces the floating plate (-Z, at or below the parting plane), where the longest flow path is shortest, not on a `--cosmetic` face and not into a section thinner than the wall when another place is free. `--gate-at X,Y` names the point (a side is refused). The part must be at least 0.55 mm thick there. With several cavities the gate is at the same place under each. The plan's `three_plate.gate_place` says where and why; the notes name the weld-line risks behind holes.
+**Where the gate goes.** On a flat face of the part that faces the floating plate (-Z, at or below the parting plane), where the longest flow path is shortest, not on a `--cosmetic` face and not into a section thinner than the wall when another place is free. `--gate-at X,Y` names the point (a side is refused). The part must be at least 0.55 mm thick there. With several cavities the gate is at the same place under each. The plan's `three_plate.gate_place` says where and why; a `MOLD-GATE` note among the findings names each weld-line risk behind a hole (a note of the plan, from straight lines, when the way inside the part is not known).
 
 **Cavities.** Two lie side by side along the part's shorter size, four in two rows, with the sprue in the middle of the gates.
 

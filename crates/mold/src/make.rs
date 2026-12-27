@@ -145,7 +145,9 @@ pub fn make_with(file: &str, brep: &Brep, s: &MakeSettings, run: &Runner) -> Res
         parting: p,
         depth: gd,
         wall,
-        flow_limit: known(mat, "flow_ratio").and_then(|v| v.max.or(v.min)),
+        flow_limit: (s.check.measured_ratio)
+            .or_else(|| known(mat, "flow_ratio").and_then(|v| v.max.or(v.min))),
+        measured: s.check.measured_ratio.is_some(),
         cosmetic: &s.cosmetic_faces,
         choice: s.gate_at.as_ref(),
     })?;
@@ -319,9 +321,8 @@ pub fn make_with(file: &str, brep: &Brep, s: &MakeSettings, run: &Runner) -> Res
     let part = std::path::Path::new(file)
         .file_name()
         .map_or_else(|| file.to_string(), |n| n.to_string_lossy().into_owned());
-    let gate_found = crate::gate_weld::findings(&rules, &gp)?;
     let (bmin, bmax) = fr.world_box(bmin, bmax);
-    let plan = Plan {
+    let mut plan = Plan {
         part,
         part_body: s.part_body.clone(),
         process: s.process.clone(),
@@ -364,6 +365,7 @@ pub fn make_with(file: &str, brep: &Brep, s: &MakeSettings, run: &Runner) -> Res
         flow: Some(Flow {
             gate: at_gate,
             wall_mm: wall,
+            measured: s.check.measured_ratio,
         }),
     };
     let tables = Tables {
@@ -374,9 +376,13 @@ pub fn make_with(file: &str, brep: &Brep, s: &MakeSettings, run: &Runner) -> Res
     };
     let fitted = fit::check(&part_tris, &job, &tables)?;
     let mut all = check.report.findings.clone();
-    all.extend(gate_found);
+    if let Some(g) = &mut plan.gate_place {
+        if let Some(m) = &fitted.melt {
+            crate::gate_weld::take_lines(g, &m.weld_lines);
+        }
+        all.extend(crate::gate_weld::findings(&tables.rules, g)?);
+    }
     all.extend(fitted.findings);
-    let mut plan = plan;
     plan.notes.extend(fitted.notes);
     // The epoxy's limits (CamCraftLabs#236), read against the same rows as the fit.
     if let Some((id, _)) = &epoxy {

@@ -126,13 +126,7 @@ pub(crate) fn vent(
 }
 
 /// The notes of the three-plate mold.
-pub(crate) fn words(
-    b: &Base,
-    three: &ThreePlate,
-    drop: &Drop,
-    st: &Stack,
-    flow: f64,
-) -> Vec<String> {
+pub(crate) fn words(three: &ThreePlate, drop: &Drop, st: &Stack, flow: f64) -> Vec<String> {
     let at = three.gate_place.at;
     let gate_z = three.gates.first().map_or(0.0, |g| g[2]);
     let mut out = vec![
@@ -160,20 +154,6 @@ pub(crate) fn words(
         t("make.three_plate.vents").into(),
         t("make.three_plate.clamp").into(),
     ];
-    let holes = crate::gate_weld::weld_lines(
-        &crate::make_checks::tris(b.brep),
-        at[2] + three.gate_place.thickness_mm.min(b.wall) / 2.0,
-        at,
-        b.wall,
-    );
-    for h in holes {
-        out.push(tr!(
-            "make.weld",
-            d = f1(h.hole_mm),
-            x = f1(h.hole[0]),
-            y = f1(h.hole[1])
-        ));
-    }
     if 2.0 * st.r_foot < st.d {
         out.push(tr!(
             "make.sprue_foot.runner",
@@ -182,4 +162,24 @@ pub(crate) fn words(
         ));
     }
     out
+}
+
+/// The weld-line risks behind holes, from straight lines from the gate.
+pub(crate) fn weld_notes(b: &Base, three: &ThreePlate) -> Vec<String> {
+    let at = three.gate_place.at;
+    let holes = crate::gate_weld::weld_lines(
+        &crate::make_checks::tris(b.brep),
+        at[2] + three.gate_place.thickness_mm.min(b.wall) / 2.0,
+        at,
+        b.wall,
+    );
+    let note = |h: &crate::gate_place::WeldLine| {
+        tr!(
+            "make.weld",
+            d = f1(h.hole_mm),
+            x = f1(h.hole[0]),
+            y = f1(h.hole[1])
+        )
+    };
+    holes.iter().map(note).collect()
 }

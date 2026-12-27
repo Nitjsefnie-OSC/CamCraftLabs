@@ -68,6 +68,7 @@ fn each_refusal_of_the_fit_names_what_is_wrong() {
         j.flow = Some(Flow {
             gate: [0.0, 0.0, 0.0],
             wall_mm: 0.0,
+            measured: None,
         })
     });
     assert_eq!(wall, "mold fit: the wall is a number above zero");

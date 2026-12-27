@@ -123,6 +123,12 @@ pub fn check_schema() -> Result<Value, String> {
         mold,
         json!({"type": "string", "default": "edge", "oneOf": choices(&GATES)}),
     );
+    add(
+        p,
+        ("measured_ratio", "field.measured_ratio"),
+        mold,
+        json!({"type": "number", "default": 0, "minimum": 0}),
+    );
     let hinge = Some("section.hinge");
     add(p, ("gate_at", "field.gate_at"), hinge, text());
     add(

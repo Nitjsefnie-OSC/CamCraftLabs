@@ -141,6 +141,7 @@ pub fn weld_lines(tris: &[Tri], h: f64, gate: V, wall: f64) -> Vec<WeldLine> {
             hole_mm: 2.0 * r,
             from,
             to: along(t),
+            inside: false,
         });
     }
     out
@@ -167,7 +168,12 @@ pub fn reason(
     if by_user {
         why.push(tr!("gate.reason.by_user", t = wall, max = f2(tmax)));
     } else if c.thickness_mm < tmax - (0.05 * tmax).max(0.01) {
-        why.push(tr!("gate.reason.thicker_too_far", t = wall, max = f2(tmax)));
+        let id = if i.measured {
+            "gate.reason.measured_too_far"
+        } else {
+            "gate.reason.thicker_too_far"
+        };
+        why.push(tr!(id, t = wall, max = f2(tmax)));
     } else if tmax - tmin > (0.05 * tmax).max(0.01) {
         why.push(tr!("gate.reason.thickest", t = wall, min = f2(tmin)));
     } else {
@@ -183,10 +189,15 @@ pub fn reason(
         t = f2(i.wall)
     );
     why.push(match i.flow_limit {
-        Some(l) if c.flow_ratio > l => {
-            tr!("gate.reason.flow.over", flow = flow, max = l)
+        Some(l) => {
+            let id = match (i.measured, c.flow_ratio > l) {
+                (true, true) => "gate.reason.flow.measured.over",
+                (true, false) => "gate.reason.flow.measured.within",
+                (false, true) => "gate.reason.flow.over",
+                (false, false) => "gate.reason.flow.within",
+            };
+            tr!(id, flow = flow, max = l)
         }
-        Some(l) => tr!("gate.reason.flow.within", flow = flow, max = l),
         None => tr!("gate.reason.flow.no_limit", flow = flow),
     });
     let skipped = all.iter().filter(|x| x.cosmetic).count();
@@ -226,15 +237,45 @@ pub fn findings(rules: &Rules, g: &GatePlace) -> Result<Vec<Finding>, String> {
     ));
     f.why.limit = g.flow_limit.map(|l| format!("{l}:1"));
     let mut out = vec![f];
+    // The machine fit lists the lines that the ways inside the part give (`fit_flow`).
+    let straight: Vec<WeldLine> = g.weld_lines.iter().filter(|w| !w.inside).cloned().collect();
+    out.extend(line_findings(rules, &straight)?);
+    Ok(out)
+}
+
+/// Takes the weld lines that the ways inside the part give, in place of those of the straight lines.
+pub fn take_lines(g: &mut GatePlace, lines: &[WeldLine]) {
+    let words = |n: usize| match n {
+        0 => String::new(),
+        n => format!("; {}", tr!("gate.reason.splits", n = n)),
+    };
+    if let Some(r) = g.reason.strip_suffix(&words(g.weld_lines.len())) {
+        g.reason = format!("{r}{}", words(lines.len()));
+    }
+    g.weld_lines = lines.to_vec();
+}
+
+/// One note for each weld-line risk.
+pub fn line_findings(rules: &Rules, lines: &[WeldLine]) -> Result<Vec<Finding>, String> {
+    let rule = rules
+        .rules
+        .get("MOLD-GATE")
+        .ok_or_else(|| t("gate.no_rule"))?;
+    let mut out = Vec::new();
     let xy = |p: P| format!("({:.1}, {:.1})", p[0], p[1]);
-    for w in &g.weld_lines {
+    for w in lines {
+        let id = if w.inside {
+            "gate.weld.inside"
+        } else {
+            "gate.weld.what"
+        };
         let mut f = crate::fit::sourced(
             rules,
             "MOLD-GATE",
             rule,
             Severity::Note,
             tr!(
-                "gate.weld.what",
+                id,
                 hole = xy(w.hole),
                 d = f1(w.hole_mm),
                 from = xy(w.from),

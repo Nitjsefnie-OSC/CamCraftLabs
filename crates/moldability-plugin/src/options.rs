@@ -20,13 +20,14 @@ pub const PANEL: &str = "moldability";
 
 /// The dialog fields, in the order SolidCraft draws them (it draws optional fields in the order
 /// of their keys, and this crate's JSON keeps keys sorted): cosmetic_faces, flow_leaders, gate,
-/// gate_at, hardness, hinge, hinge_faces, machine, material, parting, process, pull, pull_pick,
+/// gate_at, hardness, hinge, hinge_faces, machine, material, measured_ratio, parting, process, pull, pull_pick,
 /// pull_xyz, shutoff_faces, side_actions, snap_arms, texture_depth, texture_faces, threads.
-pub const FIELDS: [&str; 20] = [
+pub const FIELDS: [&str; 21] = [
     "process",
     "material",
     "machine",
     "gate",
+    "measured_ratio",
     "gate_at",
     "hinge",
     "hinge_faces",
@@ -179,6 +180,8 @@ pub fn settings(params: &Value) -> Result<Settings, String> {
         }
         s.hardness = Some(mold::rubber::valid_hardness(h)?);
     }
+    // The ratio of the user's own test shot (CamCraftLabs#1471): 0 is "not measured".
+    s.measured_ratio = number(params, "measured_ratio")?.filter(|r| *r != 0.0);
     if let Some(t) = text(params, "snap_arms") {
         s.snap_arms = mold::settings::parse_snap_arms(t)?;
     }
