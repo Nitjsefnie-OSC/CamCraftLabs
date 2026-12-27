@@ -3,7 +3,7 @@
 Provenance: our own code. It renders the committed pages of the two translation pilots
 (pilot/docs-i18n/pages, pilot/scbook; made by tools/docs-i18n) into static HTML. Nothing is translated here.
 
-    python3 -I scripts/site/docs_site.py OUT --commit SHA [--gh FILE]
+    python3 -I scripts/site/docs_site.py OUT --commit SHA [--gh FILE] [--behind COUNT]
 
 writes OUT/docs/:
     /docs/                              the index: the projects, the languages, what this is
@@ -16,7 +16,8 @@ writes OUT/docs/:
 
 docs_full.py puts the full CamCraft guide on top of /docs/ after it, and sends the old addresses of its pages there.
 
-FILE: the issues of this repository (fetch_gh.py), for the open reports of /docs/review/.
+FILE: the issues of this repository (fetch_gh.py), for the open reports of /docs/review/. COUNT: the file of
+tools/docs-i18n/behind.py, for the pages whose English page has changed (docs_behind.py).
 
 Each page starts with the work-in-progress banner in its language and English with a link to the
 official page, has a language switch and "Report a wrong translation", and ends with "Suggest a change" (both links
@@ -34,6 +35,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))  # `python3 -I` drops the script folder from the path
 
+import docs_behind as db  # noqa: E402
 import docs_lib as dl  # noqa: E402
 import docs_md  # noqa: E402
 import docs_report as dr  # noqa: E402
@@ -74,7 +76,7 @@ font-size:1.1rem;font-weight:600;text-decoration:none}
 .docs :is(.docs-guide,.docs-project) :is(h2,h3) a{display:inline-block;min-width:44px;padding:.7rem 0;color:var(--labs-text,#1b1b1b)}
 :is(.docs-guide,.docs-project) h2{margin:1rem 0 0}.docs-project h3{margin:.4rem 0 0}
 @media (max-width:40rem){body{padding:0 .6rem;margin-top:.6rem}h1{font-size:1.5rem}.docs pre{font-size:12px}}
-""" + dr.CSS + suggest.CSS
+""" + dr.CSS + suggest.CSS + db.CSS
 
 
 HEADINGS = {"camcraft": "The CamCraft user guide: pilot pages", "solidcraft": "The SolidCraft book"}
@@ -99,11 +101,12 @@ def crumbs(p: dl.Project, lang: str = "") -> list[tuple[str, str]]:
     return out + ([(f"{SITE}/{p.name}/{lang}/", dl.LANGS[lang])] if lang else [])
 
 
-def translated(pg: dl.Page, parsed: dict, pages: dict, commit: str, links: dr.Links) -> str:
+def translated(pg: dl.Page, parsed: dict, pages: dict, commit: str, links: dr.Links, late: str) -> str:
+    """LATE: the notice that the English page has changed, or nothing."""
     paras, _, foot = parsed[id(pg)]
     p, here = pg.project, pg.site
     article = links.put(dl.render(pg, links.text, pages, here)[0])
-    html = "\n".join([dl.banner_html(paras, [pg.lang], here), dl.unofficial([p], commit, len(here.split("/"))),
+    html = "\n".join([dl.banner_html(paras, [pg.lang], here) + late, dl.unofficial([p], commit, len(here.split("/"))),
                       nav(here, crumbs(p, pg.lang), []), dr.switch(pg, pages, here),
                       f"<article>\n{article}\n</article>", footer(foot, here)])
     return dl.shell(pg.lang, f"{pg.title} ({p.title}, {pg.lang}, unofficial translation)", p.official(pg.path),
@@ -180,7 +183,7 @@ def joint_banner(projects, banners: dict) -> tuple[list[str], list[str]]:
     return paras + [dl.BANNER_EN.format(url=first.home).replace(f"<{first.home}>", links)], langs
 
 
-def docs_index(projects, pages: dict, banners: dict, sources: dict, commit: str) -> str:
+def docs_index(projects, pages: dict, banners: dict, sources: dict, commit: str, behind: db.Behind) -> str:
     """SOURCES: project -> a footer line of its pages (it names the commit of the English pages)."""
     here = SITE
     paras, langs = joint_banner(projects, banners)
@@ -200,6 +203,7 @@ def docs_index(projects, pages: dict, banners: dict, sources: dict, commit: str)
         src = re.search(r"commit=([0-9a-f]{7,40})", sources.get(p.name, ""))
         out.append(f'<section class="docs-project">\n<h2 id="{p.name}"><a href="{p.name}/">{HEADINGS[p.name]}</a></h2>')
         out.append('<p class="docs-review">Unofficial and machine translated. No native speaker has reviewed it.</p>')
+        out += [behind.about("book")] if p is dl.SOLIDCRAFT else []
         source = (f"<p>Pages of <code>{escape(p.root)}</code> in the {escape(p.title)} repository"
                    + (f", at commit <code>{src.group(1)[:10]}</code>" if src else "")
                    + f'. The pilot folder: <a href="{dl.LABS}/tree/main/{escape(p.pages)}">{escape(p.pages)}</a>.'
@@ -207,8 +211,9 @@ def docs_index(projects, pages: dict, banners: dict, sources: dict, commit: str)
         for lang in (lang for lang in dl.LANGS if any(pg.lang == lang for pg in mine)):
             items = "".join(f'<li><a href="{escape(dl.relative(pg.site + "/", here))}">{escape(pg.title)}</a></li>'
                             for pg in mine if pg.lang == lang)
+            n = behind.amount([(p.root, pg.path, src.group(1)) for pg in mine if pg.lang == lang]) if src else ""
             out.append(f'<h3 lang="{lang}"><a href="{p.name}/{lang}/">{escape(dl.LANGS[lang])}</a> '
-                       f'<span lang="en">({lang})</span></h3>\n<ul class="docs-pages" lang="{lang}">{items}</ul>')
+                       f'<span lang="en">({lang})</span>{db.note(n)}</h3>\n<ul class="docs-pages" lang="{lang}">{items}</ul>')
         out.append(f"{source}\n</section>")
     html = "\n".join([dl.banner_html(paras[-1:], [], here), *out, dl.unofficial(list(projects), commit, 1), *about,
                       dl.others_html(list(zip(langs, paras)), here),
@@ -225,8 +230,11 @@ def review_page(projects, states: dict, banners: dict, known: bool, commit: str)
     return dl.shell("en", "Translated docs: the state for reviewers", "", here, html)
 
 
-def build(out: Path, commit: str, root: Path = dl.ROOT, projects=dl.PROJECTS, gh: Path | None = None) -> list[str]:
-    """Write OUT/docs/. Returns the site folders written. GH: the file of fetch_gh.py, for the open reports."""
+def build(out: Path, commit: str, root: Path = dl.ROOT, projects=dl.PROJECTS, gh: Path | None = None,
+          count: Path | None = None) -> list[str]:
+    """Write OUT/docs/. Returns the site folders written. GH: the file of fetch_gh.py, for the open reports. COUNT: the
+    file of tools/docs-i18n/behind.py."""
+    behind = db.Behind.read(count)
     pages = dl.collect(root, projects)
     by_key = {(pg.project.name, pg.lang, pg.path): pg for pg in pages}
     langs_of = {p.name: sorted({pg.lang for pg in pages if pg.project is p}) for p in projects}
@@ -249,7 +257,8 @@ def build(out: Path, commit: str, root: Path = dl.ROOT, projects=dl.PROJECTS, gh
               for lang in langs_of[p.name]}
     for pg in pages:
         links = dr.Links(pg, parsed[id(pg)][1], memory[pg.project.name, pg.lang])
-        dl.write(out, pg.site, rv.mark(translated(pg, parsed, by_key, commit, links), rv.complete(links.segments)))
+        late = behind.notice(pg, commits[pg.project.name])
+        dl.write(out, pg.site, rv.mark(translated(pg, parsed, by_key, commit, links, late), rv.complete(links.segments)))
         written.append(pg.site)
         state = states[pg.project.name, pg.lang]
         state.pages += 1
@@ -268,7 +277,7 @@ def build(out: Path, commit: str, root: Path = dl.ROOT, projects=dl.PROJECTS, gh
             written.append(f"{SITE}/{p.name}/licence")
     dl.write(out, dr.REVIEW, review_page(projects, states, banners, gh is not None, commit))
     written.append(dr.REVIEW)
-    dl.write(out, SITE, docs_index(projects, by_key, banners, sources, commit))
+    dl.write(out, SITE, docs_index(projects, by_key, banners, sources, commit, behind))
     (out / SITE / "docs.css").write_text(CSS, encoding="utf-8")
     (out / SITE / dl.LANG_SCRIPT).write_text((HERE / dl.LANG_SCRIPT).read_text(encoding="utf-8"), encoding="utf-8")
     return [SITE, *written]
@@ -276,18 +285,18 @@ def build(out: Path, commit: str, root: Path = dl.ROOT, projects=dl.PROJECTS, gh
 
 def main(argv: list[str]) -> int:
     args = list(argv)
-    given = {"--commit": "", "--gh": ""}
+    given = {"--commit": "", "--gh": "", "--behind": ""}
     for name in given:
         if name in args:
             i = args.index(name)
             given[name] = args[i + 1] if i + 1 < len(args) else ""
             del args[i:i + 2]
-    commit, gh = given.values()
+    commit, gh, count = given.values()
     if len(args) != 1 or not re.fullmatch(r"[0-9a-f]{7,40}", commit):
         print(__doc__, file=sys.stderr)
         return 2
     try:
-        done = build(Path(args[0]), commit, gh=Path(gh) if gh else None)
+        done = build(Path(args[0]), commit, gh=Path(gh) if gh else None, count=Path(count) if count else None)
     except (dl.DocsError, OSError, UnicodeDecodeError) as e:
         print(f"docs_site: {e}", file=sys.stderr)
         return 1

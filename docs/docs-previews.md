@@ -33,8 +33,8 @@ large links (at least 44 px); below them the full "Unofficial" notice and the wa
 sends nothing. Without scripts the pages are complete, in the order of `LANGS`.
 
 Languages: zh-CN, de, fr. The sources are the committed pages: `pilot/docs-i18n/pages` (8 pages) and `pilot/scbook`
-(4 pages), made by [tools/docs-i18n](../tools/docs-i18n/README.md). The site build translates nothing and reads no
-other repository.
+(4 pages), made by [tools/docs-i18n](../tools/docs-i18n/README.md). The site build translates nothing. It
+reads the English pages from the public repositories of CamCraft and SolidCraft, only to compare them (CamCraftLabs#1491).
 
 ## Build
 
@@ -55,8 +55,9 @@ python3 -I -m unittest discover -s scripts/site -p 'test_docs_*.py'
 | `scripts/site/docs_start.py`, `docs-lang.js` | the guide on top of `/docs/`, and `/docs/guide/`; the languages of the reader's browser first |
 | `scripts/site/docs_moved.py` | the old addresses of the CamCraft pilot |
 | `scripts/site/docs_reviewed.py` | the line "not natively reviewed": the check of it, and the mark of a page that needs none |
+| `scripts/site/docs_behind.py` | the notice that the English page has changed, and the numbers of each language, from the count of [behind.py](../tools/docs-i18n/README.md#after-a-camcraft-release-refresh-the-pages); alone it checks both on the built site |
 | `scripts/site/docs_check.py` | checks the output |
-| `scripts/site/docs-phone-test.mjs` | opens pages of the built site in headless Chrome at 360 px with scripts off: no sideways scrolling, the switch and the report links in view and large enough to tap, no flag in a copied text. With `docs-start-look.mjs`: the home page, `/docs/` and `/docs/guide/` at 360 and 1200 px in light and dark (on the phone links of 44 px; contrast 7:1 on the docs pages), the languages of four browsers first, and the old addresses. CI keeps its pictures (`docs-phone-screenshots`) |
+| `scripts/site/docs-phone-test.mjs` | opens pages of the built site in headless Chrome at 360 px with scripts off: no sideways scrolling, the switch and the report links in view and large enough to tap, no flag in a copied text. With `docs-start-look.mjs`: the home page, `/docs/` and `/docs/guide/` at 360 and 1200 px in light and dark (on the phone links of 44 px; contrast 7:1 on the docs pages), the languages of four browsers first, and the old addresses. With `docs-behind-look.mjs`: a page with the notice that its English page has changed, in the same sizes and colours. CI keeps its pictures (`docs-phone-screenshots`) |
 
 ## What each page has
 
@@ -66,6 +67,10 @@ python3 -I -m unittest discover -s scripts/site -p 'test_docs_*.py'
   memory (`memory/<lang>/*.jsonl`): so the warning cannot get lost and leave only the link.
 - Under it (on the start pages below the languages), in English: unofficial, a machine translation, not reviewed, the English page is right; for SolidCraft
   "not affiliated with Tangency Labs", the licence (MIT OR Apache-2.0) and a link to the licences and notices.
+- When its English page has changed since: one line under the banner, in the page's language, with a link to the English text
+  that was compared (CamCraftLabs#1491). A page whose changed text is a safety warning has a stronger line. `/docs/` and
+  `/docs/guide/` have for each language how many pages are behind and the date of the English text. When GitHub does not
+  answer during the build, both come from the last known count, with its date.
 - A language switch: the same page in each language that has it, and the official English page.
 - Beside the machine translation notice "Report a wrong translation", and a flag (⚑) after each text. They are plain
   links to an issue form of Labs with the page and the language (a flag: also the segment) filled in, so they need no
