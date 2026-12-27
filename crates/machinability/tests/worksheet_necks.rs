@@ -1,5 +1,6 @@
-//! Narrow places in a pocket on the Make it page (CamCraftLabs#1412): a neck between two rooms, and a
-//! tooth that ends close to a corner or a wall.
+//! Narrow places in a pocket on the Make it page (CamCraftLabs#1412, CamCraftLabs#1420): a neck
+//! between two rooms, a tooth that ends close to a corner or a wall, and the end mills the page
+//! takes when the neck is the only narrow place of the part.
 //! Provenance: our own tests, on parts built here; the widths are worked out by hand.
 
 #[path = "common/outlines.rs"]
@@ -10,7 +11,7 @@ mod shapes;
 use machinability::Settings;
 use machinability::brep::Brep;
 use machinability::worksheet::{Answers, make, words};
-use outlines::{Round, ears, outline, to};
+use outlines::{Round, alone, ears, outline, to};
 use shapes::{P, Shape, Z, band, down, up};
 
 const STRONG: &str = "1/4 in (6.3 mm) end mill";
@@ -29,12 +30,12 @@ fn steps(b: &Brep) -> String {
     text
 }
 
-/// A pocket of two rooms, `deep` deep. The neck between them has its middle at `at` and is `long` and
-/// `wide`.
-fn rooms(deep: f64, at: P, long: f64, wide: f64) -> Brep {
+/// The outline of a pocket of two rooms. The neck between them has its middle at `at` and is
+/// `long` and `wide`.
+fn two_rooms(at: P, long: f64, wide: f64) -> Vec<(P, f64)> {
     let (x0, x1) = (at[0] - long / 2.0, at[0] + long / 2.0);
     let (y0, y1) = (at[1] - wide / 2.0, at[1] + wide / 2.0);
-    let pocket = [
+    vec![
         ([6.0, 8.0], 4.0),
         ([x0, 8.0], 4.0),
         ([x0, y0], 0.0),
@@ -47,8 +48,18 @@ fn rooms(deep: f64, at: P, long: f64, wide: f64) -> Brep {
         ([x0, y1], 0.0),
         ([x0, 42.0], 4.0),
         ([6.0, 42.0], 4.0),
-    ];
-    beside_a_slot(&pocket, deep)
+    ]
+}
+
+/// A pocket of two rooms, `deep` deep, beside a slot.
+fn rooms(deep: f64, at: P, long: f64, wide: f64) -> Brep {
+    beside_a_slot(&two_rooms(at, long, wide), deep)
+}
+
+/// A pocket of two rooms, `deep` deep, and no other place of the part: the neck is the only narrow
+/// place there is (CamCraftLabs#1420).
+fn rooms_alone(deep: f64, at: P, long: f64, wide: f64) -> Brep {
+    alone(&two_rooms(at, long, wide), deep)
 }
 
 /// A block 80 x 50 x 20 with a pocket `deep` deep, and a slot 4 x 25, 3 deep, beside it.
@@ -249,4 +260,44 @@ fn a_point_before_a_wall_stops_the_thick_end_mill() {
         }
     }
     assert!(wrong.is_empty(), "{} of 9: {wrong:?}", wrong.len());
+}
+
+/// With no other narrow place in the part, the neck alone decides the end mills: the pocket of
+/// 9 mm goes to the 1/8 in end mill, wherever the neck is and however short (CamCraftLabs#1420).
+#[test]
+fn a_neck_alone_gives_the_pocket_to_the_small_end_mill() {
+    let mut wrong = Vec::new();
+    for long in [2.0, 8.0] {
+        for x in [26.0, 28.0, 31.0] {
+            for y in [21.0, 25.0, 28.0] {
+                let (ready, text) = page(&rooms_alone(9.0, [x, y], long, 4.0));
+                if !ready
+                    || !text.contains("in layers, down to 9 mm")
+                    || text.contains(&format!("Cut the pocket or step with the {STRONG}"))
+                {
+                    wrong.push((long, x, y));
+                }
+            }
+        }
+    }
+    assert!(wrong.is_empty(), "{} of 18: {wrong:?}", wrong.len());
+}
+
+/// At 15 mm deep the 1/8 in end mill would have to cut deeper than four times its size, and the
+/// 1/4 in one does not go through the neck: the page stops at every place and length
+/// (CamCraftLabs#1420).
+#[test]
+fn a_deep_pocket_with_a_neck_alone_stops_the_page() {
+    let mut wrong = Vec::new();
+    for long in [2.0, 8.0] {
+        for x in [26.0, 28.0, 31.0] {
+            for y in [21.0, 25.0, 28.0] {
+                let (ready, text) = page(&rooms_alone(15.0, [x, y], long, 4.0));
+                if ready || !text.contains("would have to cut 15 mm deep") {
+                    wrong.push((long, x, y));
+                }
+            }
+        }
+    }
+    assert!(wrong.is_empty(), "{} of 18: {wrong:?}", wrong.len());
 }

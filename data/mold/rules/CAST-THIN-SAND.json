@@ -1,0 +1,28 @@
+{
+  "severity": "note",
+  "title": "Thin sand between two metal faces",
+  "why": "Sand that is thinner than the metal on both sides of it gets hot right through. Its steam and gas can then go into the metal and leave holes in the casting.",
+  "numbers": "One founder's practice is to vent such sand with a thin wire. No second source and no size were found, so this is advice and takes no points. What counts as thin is our own choice: the sand is under 0.9 of the metal on each side, and the gap is at least twice as wide and twice as deep as it is thick. A gap under 1 mm is not reported.",
+  "processes": [
+    "gravity-sand"
+  ],
+  "source": "olfoundryman, foundry video (one founder's practice), https://youtu.be/NXtTfJ-FG70?t=527",
+  "source_checked": true,
+  "pages": [
+    "at 8:47, subtitles read 2026-12-26"
+  ],
+  "limits": {
+    "sand_of_metal": 0.9
+  },
+  "seeded_by": "cast_sand.rs",
+  "suggestions": [
+    {
+      "fix": "Make the gap wider than the metal beside it, or make that metal thinner.",
+      "trade_off": "It changes the part."
+    },
+    {
+      "fix": "If the gap is too narrow for sand to stand in it, leave it out of the casting and cut it afterwards.",
+      "trade_off": "More metal to pour, and one more machining step."
+    }
+  ]
+}

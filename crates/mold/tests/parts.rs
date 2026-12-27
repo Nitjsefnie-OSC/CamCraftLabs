@@ -38,10 +38,11 @@ fn the_parts_fire_every_rule_of_the_table() {
     fired.extend(floor.report.findings.iter().map(|f| f.rule_id.clone()));
     // The plastic part check (CamCraftLabs#232) and the casting part check (CamCraftLabs#235).
     // A rule with `seeded_by` has its case in that test file instead: MOLD-HINGE, MOLD-GUSSET and
-    // MOLD-BOSS-GAP, whose SolidCraft scripts are not made yet, and MOLD-THREAD, which needs a mark.
+    // MOLD-BOSS-GAP, whose SolidCraft scripts are not made yet, MOLD-THREAD, which needs a mark,
+    // and CAST-THIN-SAND, whose parts are boxes with cuts.
     let r = mold::rules::rules().expect("rules");
     let mut seeded = BTreeSet::new();
-    for (id, rule) in r.part_check() {
+    for (id, rule) in &r.rules {
         if let Some(file) = &rule.seeded_by {
             let path = format!("{}/tests/{file}", env!("CARGO_MANIFEST_DIR"));
             let test = std::fs::read_to_string(&path).expect(&path);

@@ -1,7 +1,9 @@
 //! The narrowest place on a floor of the Make it page (CamCraftLabs#1412): the sides of the floor that
 //! have a wall are measured against each other. Probes on the floor can all miss a short neck between
 //! two rooms; its walls cannot be missed. An outward corner is measured in each direction between its
-//! two walls, because there neither wall has to face the other side.
+//! two walls, because there neither wall has to face the other side. The two walls of a round inside
+//! corner are nearest to each other where the round starts; a tool as thick as the round gets in
+//! there, so that is no neck (CamCraftLabs#1420). A line that goes through metal is no neck either.
 //! Provenance: our own geometry on the triangles of the floor, with rays for its walls.
 
 use super::route::ALIGN;
@@ -29,6 +31,8 @@ struct Side {
     /// Square to the piece, from the wall to the floor.
     into: V,
     flat: bool,
+    /// The wall is a round inside corner: its middle, at the level of the floor.
+    middle: Option<V>,
     /// It is a side of the floor itself, and not of its neighbour at the same level.
     own: bool,
 }
@@ -73,26 +77,33 @@ pub fn least(brep: &Brep, mesh: &Mesh, floor: usize, d: V) -> f64 {
     let faces = brep.faces.iter().filter(same);
     let sides = faces.flat_map(|f| sides(brep, mesh, f, d, f.id == floor));
     let sides: Vec<Side> = sides.collect();
+    let open = |p: V, q: V| open(mesh, d, p, q);
     let mut out = f64::MAX;
     for (i, a) in sides.iter().enumerate() {
         for b in sides.iter().skip(i + 1).filter(|b| a.own || b.own) {
-            out = between(a, b).map_or(out, |wide| wide.min(out));
+            if let Some(wide) = between(a, b, out, &open) {
+                out = out.min(corner(a, b, &sides).map_or(wide, |round| round.max(wide)));
+            }
         }
     }
     let points = points(&sides);
     for (i, p) in points.iter().enumerate() {
         for q in points.iter().skip(i + 1).filter(|q| p.own || q.own) {
             let way = sub(q.at, p.at);
-            if len(way) > SAME && p.faces(unit(way)) && q.faces(unit(scale(way, -1.0))) {
-                out = out.min(len(way));
+            let nearer = len(way) > SAME && len(way) < out;
+            let facing = nearer && p.faces(unit(way)) && q.faces(unit(scale(way, -1.0)));
+            if facing && open(p.at, q.at) {
+                out = len(way);
             }
         }
         for s in sides.iter().filter(|s| p.own || s.own) {
-            let way = sub(near(p.at, s), p.at);
+            let to = near(p.at, s);
+            let way = sub(to, p.at);
             // Straight on to the wall.
             let square = dot(unit(way), s.into) < SQUARE - 1.0;
-            if len(way) > SAME && square && p.faces(unit(way)) {
-                out = out.min(len(way));
+            let nearer = len(way) > SAME && len(way) < out;
+            if nearer && square && p.faces(unit(way)) && open(p.at, inner(to, s)) {
+                out = len(way);
             }
         }
     }
@@ -144,38 +155,103 @@ fn sides(brep: &Brep, mesh: &Mesh, f: &Face, d: V, own: bool) -> Vec<Side> {
             let from = add(foot, add(scale(into, SAME), scale(d, OVER)));
             let (gap, tri) = mesh.hit(from, scale(into, -1.0))?;
             let wall = mesh.tris.get(tri)?;
-            (gap <= FOOT).then_some(wall.face)
+            // The back of a side is no wall: the ray started in another body that lies on this one.
+            (gap <= FOOT && dot(wall.n, into) > 0.0).then_some(wall.face)
         })?;
-        let flat = brep.faces.get(wall).is_some_and(|w| w.kind == "plane");
+        let wall = brep.faces.get(wall)?;
         Some(Side {
             a,
             b,
             into,
-            flat,
+            flat: wall.kind == "plane",
+            middle: middle(wall, d, a),
             own,
         })
     };
     free.filter_map(side).collect()
 }
 
-/// How far apart two sides are whose walls face each other with the floor between them.
-fn between(a: &Side, b: &Side) -> Option<f64> {
+/// How far apart two sides are whose walls face each other with no metal between them, when that is
+/// less than `most`.
+fn between(a: &Side, b: &Side, most: f64, open: &impl Fn(V, V) -> bool) -> Option<f64> {
     let facing = if a.flat && b.flat { FLAT } else { ROUND };
     if dot(a.into, b.into) > facing {
         return None;
     }
-    // Two pieces that do not cross are nearest to each other at an end of one of them.
-    let ways = [
-        sub(near(a.a, b), a.a),
-        sub(near(a.b, b), a.b),
-        sub(b.a, near(b.a, a)),
-        sub(b.b, near(b.b, a)),
-    ];
-    let way = ways
-        .into_iter()
-        .min_by(|x, y| len(*x).total_cmp(&len(*y)))?;
-    // The two sides of a rib look away from each other.
-    (dot(way, a.into) > SAME && dot(way, b.into) < -SAME).then(|| len(way))
+    // Two pieces that do not cross are nearest to each other at an end of one of them. Where metal
+    // stands in that line, the other ends and the middles can still see the other wall.
+    let half = |s: &Side| scale(add(s.a, s.b), 0.5);
+    let from_a = [a.a, a.b, half(a)].map(|p| (p, near(p, b)));
+    let from_b = [b.a, b.b, half(b)].map(|q| (near(q, a), q));
+    let mut lines: Vec<(V, V)> = from_a.into_iter().chain(from_b).collect();
+    lines.sort_by(|(p, q), (r, s)| len(sub(*q, *p)).total_cmp(&len(sub(*s, *r))));
+    let near_enough = lines.into_iter().map(|(p, q)| (p, q, sub(q, p)));
+    near_enough
+        .take_while(|(_, _, way)| len(*way) < most)
+        // The two sides of a rib look away from each other.
+        .take_while(|(_, _, way)| dot(*way, a.into) > SAME && dot(*way, b.into) < -SAME)
+        .find(|(p, q, _)| open(inner(*p, a), inner(*q, b)))
+        .map(|(_, _, way)| len(way))
+}
+
+/// No metal stands in the line from `p` to `q`, a little over the floor: the pockets on the two sides
+/// of a rib are two places, and the way through the rib is no neck (CamCraftLabs#1420).
+fn open(mesh: &Mesh, d: V, p: V, q: V) -> bool {
+    let way = unit(sub(q, p));
+    let from = add(add(p, scale(way, SAME)), scale(d, OVER));
+    let Some((gap, tri)) = mesh.hit(from, way) else {
+        return true;
+    };
+    // A line that comes out of a wall started in metal.
+    let out_of = mesh.tris.get(tri).is_some_and(|t| dot(t.n, way) > SQUARE);
+    !out_of && gap > len(sub(q, p)) - 3.0 * SAME
+}
+
+/// The point `p` of the side `s`, moved a little to its middle: a line from the very end can run
+/// along the next wall.
+fn inner(p: V, s: &Side) -> V {
+    let way = sub(scale(add(s.a, s.b), 0.5), p);
+    add(p, scale(unit(way), SAME.min(len(way))))
+}
+
+/// The middle of the wall `f` at the level of `at`, when it is a round inside corner along `d`.
+fn middle(f: &Face, d: V, at: V) -> Option<V> {
+    let round = f.kind == "cylinder" && f.concave == Some(true);
+    let (origin, axis) = (f.origin?, f.axis?);
+    let along = round && dot(unit(axis), d).abs() > ALIGN;
+    along.then(|| add(origin, scale(d, dot(sub(at, origin), d))))
+}
+
+/// How thick a tool gets in between `a` and `b` when they are walls of one round inside corner: as
+/// thick as the corner is round. Both walls have to run into the round without a bend, and the round
+/// has to close the corner between them: it says nothing about an opening, or about the sides of a
+/// slot with a flatter round at its end.
+fn corner(a: &Side, b: &Side, sides: &[Side]) -> Option<f64> {
+    let to_corner = scale(add(a.into, b.into), -1.0);
+    // Walls that lie square opposite each other are as far apart as their round is thick.
+    if len(to_corner) < SQUARE {
+        return None;
+    }
+    let ahead = unit(to_corner);
+    let round = |s: &Side| {
+        let middle = s.middle?;
+        let r = len(sub(s.a, middle));
+        let runs_in = |x: &Side| match x.middle {
+            Some(m) => len(sub(m, middle)) < SAME && (len(sub(x.a, m)) - r).abs() < SAME,
+            None => {
+                let touch = sub(middle, scale(x.into, r));
+                let before = |p: V| dot(sub(p, touch), ahead) < SAME;
+                let line = dot(sub(x.a, touch), x.into).abs() < SAME;
+                x.flat && line && before(x.a) && before(x.b)
+            }
+        };
+        // The farthest point of the corner is on this piece of the round.
+        let (p, q) = (sub(s.a, middle), sub(s.b, middle));
+        let beside = |v: V| sub(v, scale(ahead, dot(v, ahead)));
+        let closes = dot(add(p, q), ahead) > 0.0 && dot(beside(p), beside(q)) < SQUARE * SAME;
+        (closes && runs_in(a) && runs_in(b)).then_some(2.0 * r)
+    };
+    sides.iter().filter_map(round).reduce(f64::min)
 }
 
 /// The point of the side `s` nearest to `p`.

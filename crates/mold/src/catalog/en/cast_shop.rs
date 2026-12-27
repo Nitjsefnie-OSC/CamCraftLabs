@@ -21,4 +21,11 @@ pub const ENTRIES: Entries = &[
     // The way of the liquid metal from a feeder to a thick section. {feeder} and {at} are points.
     ("cast_path.narrow", "From the best place for a feeder, near {feeder}, the way through the metal narrows to about {thick} mm near {at}. That place freezes first and cuts the thick section off, so make the way thicker up to the feeder."),
     ("cast_path.open", "From the place for a feeder near {feeder} the metal never gets thinner on the way, so a feeder there can help if it is near enough."),
+    // Thin sand of the mold between two metal faces, such as between two thick ribs. {sand} and
+    // {metal} are thicknesses, {at} a point, {places} one to three points.
+    ("cast_sand.also", "The sand is thin near {places} too."),
+    ("cast_sand.cost", "A little more work on each mold."),
+    ("cast_sand.fix", "Push a vent into the sand near {at}: push a thin wire through the sand and pull it out again."),
+    ("cast_sand.more", "The sand is thin near {places} and at more places too."),
+    ("cast_sand.what", "the sand between faces {faces} is {sand} mm thick, and the metal on each side of it is at least {metal} mm thick"),
 ];

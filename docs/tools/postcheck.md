@@ -106,6 +106,7 @@ part of the [Labs site](../evaluation-site.md), which CI builds and deploys from
 | cutter compensation | G41 or G42 while it is on, its plane, a change of plane, codes refused while it is on, an arc as the lead-in or lead-out move | yes | yes | yes, but not G41 while it is on (a change of D or side in an arc is checked) | change of plane, codes refused, arcs |
 | rotation (G68) | while a G68 rotation in the plane is active: no G27 to G30, no change of the coordinate system (G52 to G59, G54.1, G92), no change of plane, no scaling (G51) or mirror image (G51.1) that starts; no G68 with scaling and cutter comp both on; an absolute first move after the G69 | not covered | not covered | change of plane, scaling | yes |
 | words of a block | G5: P and Q, I and J on the first of a series, never one of I and J alone; G5.1: I or J other than zero; both: X and Y only, in G17; G43.2: H or axis words, not both; M66: one input, a wait mode other than 0 with a time Q, and not for an analog input; a cycle with G0 to G3 in its block | the time Q of M66 | yes, except the cycle | not covered | the cycle: G74, G76, G84 and G85 |
+| O-word subroutines, branches and loops | each `endsub`, `return`, `else`, end, `break` and `continue` has its block, a label names one block, each block has its end (warning), a subroutine stands above its call ([guide](postcheck-o-words.md)) | yes (call: warning) | yes | not covered | not covered |
 | end of the program | M2, M30 or M99, and a second `%` line after a first one ([guide](postcheck-program-end.md)) | end code (warning, own rule) | yes (`%`: warning) | end code (warning, own rule), `%` (warning) | end code |
 | soft limits | end points, arc extremes, hole depth and R plane against the travel; spindle and feed maximum | with `--limits` | with `--limits` | with `--limits` | with `--limits` |
 | I/O words (M62 to M68) | required words in the same block: P for M62–M65; P or E for M66; E and Q for M67/M68 | M64/M65 P only | yes | not covered | not covered |
@@ -134,7 +135,7 @@ PathPilot and LinuxCNC it starts a comment.
 A block with `/` is read as if it runs (block delete off). With block delete on, the control skips
 it, and a state that only this block sets or cancels (`/G69`, `/G10 L2 P1 R0`) is then different.
 
-What it does not follow: macro statements, O-word branches and loops, and subprogram calls
+What it does not follow: macro statements, the inside of O-word branches and loops, and subprogram calls
 (reported as "not checked"; what they can change is unknown after them, and no finding rests on
 it), the position after a tool change, a change of work offset, G28, G30, G53 or a probe move
 (unknown until the next absolute move), and canned cycles in incremental mode. In G18 and G19 the

@@ -187,7 +187,7 @@ fn classify(t: &str) -> Line {
 }
 
 /// The label and the keyword of an O-word, after its `O`.
-fn o_key(rest: &str) -> Option<(String, String)> {
+pub(crate) fn o_key(rest: &str) -> Option<(String, String)> {
     let mut depth = 0i32;
     let at = rest.char_indices().find_map(|(i, c)| {
         match c {

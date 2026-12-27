@@ -55,6 +55,40 @@ pub(crate) fn with_open_comment(text: &str) -> Cow<'_, str> {
     }
 }
 
+/// Whether a line of the main program ends it (LinuxCNC Documentation 2.9.7, pp. 908, 921 and 991).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Ends {
+    Yes,
+    /// An M word with an expression, or an M99: the end of a numbered program, or a jump to line 1.
+    Maybe,
+}
+
+/// Looks for an M2 or M30 in a squeezed line. Assignments can stand before and after the words of a
+/// line; an M in brackets or in the name of a parameter is not a word.
+pub(crate) fn ends(text: &str) -> Option<Ends> {
+    let (mut depth, mut last, mut found) = (0i32, ' ', None);
+    for (i, c) in text.char_indices() {
+        depth += i32::from(matches!(c, '[' | '<')) - i32::from(matches!(c, ']' | '>'));
+        let word = c == 'M' && depth == 0 && !last.is_ascii_alphabetic();
+        last = c;
+        if !word {
+            continue;
+        }
+        let rest = &text[i + 1..];
+        let digits = rest.find(|c: char| !matches!(c, '0'..='9' | '.' | '+' | '-'));
+        let number = rest[..digits.unwrap_or(rest.len())].parse::<f64>();
+        match number.map(|n| (n * 10.0).round() as i64) {
+            Ok(20 | 300) => return Some(Ends::Yes),
+            Ok(990) => found = Some(Ends::Maybe),
+            Err(_) if rest.trim_start_matches(['+', '-']).starts_with(['#', '[']) => {
+                found = Some(Ends::Maybe);
+            }
+            _ => {}
+        }
+    }
+    found
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
