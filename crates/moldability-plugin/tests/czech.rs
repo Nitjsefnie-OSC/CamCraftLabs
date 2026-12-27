@@ -3,68 +3,7 @@
 //! that were once wrong. tests/marks compares numbers and codes; it cannot see these faults.
 //! Provenance: our own tests; the words are those of data/glossary and scripts/plugin-text/senses.
 
-mod all_texts;
-
-use serde_json::Value;
-use std::collections::BTreeMap;
-use std::path::Path;
-
-/// `(id, English, Czech)` of each text, the counted forms with the English of `x.other`.
-fn texts() -> Vec<(String, String, String)> {
-    let mut out = Vec::new();
-    for (name, english) in all_texts::all() {
-        let path = Path::new(env!("CARGO_MANIFEST_DIR")).join(format!("../{name}/locales/cs.json"));
-        let file = std::fs::read_to_string(path).expect("cs.json");
-        let own: BTreeMap<String, Value> = serde_json::from_str(&file).expect("JSON");
-        for (id, entry) in own.iter().filter(|(id, _)| !id.starts_with('_')) {
-            let base = id.strip_suffix(".few").or_else(|| id.strip_suffix(".many"));
-            let en = english
-                .get(id)
-                .or_else(|| english.get(&format!("{}.other", base?)));
-            let en = en.unwrap_or_else(|| panic!("{id} has no English"));
-            let text = entry["text"].as_str().expect("text");
-            out.push((id.clone(), en.clone(), text.to_string()));
-        }
-    }
-    out
-}
-
-/// Fails with every line of `wrong`.
-fn assert_none(wrong: Vec<String>) {
-    assert!(
-        wrong.is_empty(),
-        "{} wrong:\n{}",
-        wrong.len(),
-        wrong.join("\n")
-    );
-}
-
-/// `text` in lower case without code, placeholders and options (`--gate`), which stay English.
-fn plain(text: &str) -> String {
-    let mut out = String::new();
-    let mut inside = false;
-    for (n, part) in text.split('`').enumerate() {
-        if n % 2 == 0 {
-            for c in part.chars() {
-                inside = (inside || c == '{') && c != '}';
-                out.push(if inside || c == '}' { ' ' } else { c });
-            }
-        }
-    }
-    let words = out.split_whitespace().filter(|w| !w.contains("--"));
-    words.collect::<Vec<_>>().join(" ").to_lowercase()
-}
-
-/// True when the plain English `en` has `term` as a word of its own, in the singular or the plural.
-fn names(en: &str, term: &str) -> bool {
-    let start = |at: usize| !en[..at].ends_with(|c: char| c.is_alphanumeric() || "_-".contains(c));
-    let end = |at: usize| {
-        let rest = &en[at + term.len()..];
-        let rest = rest.strip_prefix('s').unwrap_or(rest);
-        !rest.starts_with(|c: char| c.is_alphanumeric() || "_-".contains(c))
-    };
-    en.match_indices(term).any(|(at, _)| start(at) && end(at))
-}
+mod catalog_words;
 
 /// An English term, and the starts of the Czech words that name it.
 const TERMS: [(&str, &[&str]); 25] = [
@@ -98,20 +37,7 @@ const TERMS: [(&str, &[&str]); 25] = [
 
 #[test]
 fn one_thing_has_one_word() {
-    let mut wrong = Vec::new();
-    for (id, en, text) in texts() {
-        // A usage text names options and their values.
-        if id.ends_with(".usage") {
-            continue;
-        }
-        let (en, own) = (plain(&en), text.to_lowercase());
-        for (term, words) in TERMS {
-            if names(&en, term) && !words.iter().any(|w| own.contains(w)) {
-                wrong.push(format!("{id}: {term} is {words:?}\n  {en}\n  {text}"));
-            }
-        }
-    }
-    assert_none(wrong);
+    catalog_words::one_word_for_one_thing("cs", &TERMS);
 }
 
 /// Words that name another thing here, or that a reading replaced in every text.
@@ -133,15 +59,7 @@ const NEVER: [(&str, &str); 13] = [
 
 #[test]
 fn a_replaced_word_does_not_come_back() {
-    let mut wrong = Vec::new();
-    for (id, _, text) in texts() {
-        for (never, why) in NEVER {
-            if text.to_lowercase().contains(never) {
-                wrong.push(format!("{id}: {why}\n  {text}"));
-            }
-        }
-    }
-    assert_none(wrong);
+    catalog_words::never_says("cs", &NEVER);
 }
 
 /// Texts whose meaning was once wrong or unclear, with the words that carry the meaning.
@@ -173,24 +91,13 @@ const SAYS: [(&str, &str); 12] = [
 
 #[test]
 fn a_corrected_meaning_stays() {
-    let all = texts();
-    let mut wrong = Vec::new();
-    for (id, words) in SAYS {
-        match all.iter().find(|(own, _, _)| own == id) {
-            Some((_, _, text)) if text.to_lowercase().contains(words) => {}
-            Some((_, en, text)) => wrong.push(format!("{id}: no „{words}“\n  {en}\n  {text}")),
-            None => wrong.push(format!("{id}: no such text")),
-        }
-    }
-    assert_none(wrong);
+    catalog_words::says("cs", &SAYS);
 }
 
 /// `2 nálezy`, `5 nálezů`: the noun after a count, in the case of its sentence.
 #[test]
 fn a_count_has_the_form_of_its_noun() {
-    let all = texts();
-    let mut wrong = Vec::new();
-    for (id, words) in [
+    let forms = [
         ("summary.findings.one", "{n} nález:"),
         ("summary.findings.few", "{n} nálezy:"),
         ("summary.findings.many", "{n} nálezů:"),
@@ -203,11 +110,6 @@ fn a_count_has_the_form_of_its_noun() {
         ("fix.inside.few", "rohy {n} nálezů"),
         ("step.stay.few", "{n} místa zůstávají"),
         ("step.stay.many", "{n} míst zůstává"),
-    ] {
-        match all.iter().find(|(own, _, _)| own == id) {
-            Some((_, _, text)) if text.contains(words) => {}
-            other => wrong.push(format!("{id}: no „{words}“: {other:?}")),
-        }
-    }
-    assert_none(wrong);
+    ];
+    catalog_words::says("cs", &forms);
 }

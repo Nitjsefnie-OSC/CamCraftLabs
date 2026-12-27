@@ -4,7 +4,7 @@
 //! Provenance: our own list.
 
 /// Language, term, and the start of the word in lower case.
-const WORDS: [(&str, &str, &str); 23] = [
+const WORDS: [(&str, &str, &str); 26] = [
     // The molding sense of senses/<tag>.json.
     ("es", "gate", "entrada"),
     ("es", "undercut", "contrasalida"),
@@ -37,6 +37,11 @@ const WORDS: [(&str, &str, &str); 23] = [
     ("cs", "gate", "ústí"),
     ("cs", "sprue", "hlavní vtok"),
     ("cs", "ejector", "vyhazov"),
+    // Polish: the glossary's face is ściana, one letter from ścianka, a wall (docs/decisions/
+    // 1106-polish.md), its ejector is the whole system, and płaszczyzna has a second stem.
+    ("pl", "face", "powierzchn"),
+    ("pl", "ejector", "wypychacz"),
+    ("pl", "plane", "płaszczyź"),
 ];
 
 /// The words of `lang` for `term` that the glossary does not have.
