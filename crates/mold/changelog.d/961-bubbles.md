@@ -1,0 +1,1 @@
+- New command `mold bubbles`: the size of the small bubbles that do not rise out of a silicone or a casting resin before its pot life ends, and the narrowest upright gap that it still fills, from the depth and the values of the data sheet (CamCraftLabs#961). It is an estimate, and not in the Moldability panel yet.

@@ -148,11 +148,16 @@ fn run(args: &[String]) -> Result<(), String> {
             print!("{}", mold::stretch_cli::run(&args[1..])?);
             Ok(())
         }
+        Some("bubbles") => {
+            print!("{}", mold::bubbles_cli::run(&args[1..])?);
+            Ok(())
+        }
         _ => Err(format!(
-            "{}{}\n{}\n{}\n{}",
+            "{}{}\n{}\n{}\n{}\n{}",
             t("cli.check.usage"),
             t("cli.make.usage"),
             t("cli.air.usage"),
+            t("cli.bubbles.usage"),
             t("cli.render.usage"),
             t("cli.stretch.usage")
         )),

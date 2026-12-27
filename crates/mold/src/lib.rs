@@ -42,6 +42,8 @@ mod axis;
 pub mod boss_gaps;
 mod boss_height;
 pub mod bosses;
+pub mod bubbles;
+pub mod bubbles_cli;
 pub mod cards;
 pub mod cast;
 mod cast_columns;
