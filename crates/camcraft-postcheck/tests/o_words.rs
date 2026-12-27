@@ -102,6 +102,9 @@ fn a_wrong_label_is_reported_at_both_lines() {
     assert_eq!(at(program), [(1, false), (3, true)]);
     let program = "o1 while [#1]\nG0 X1\no1 endif\nM30\n";
     assert_eq!(at(program), [(1, false), (3, true)]);
+    // A break or continue needs a while or a do.
+    let program = "o1 repeat [3]\no1 continue\no1 endrepeat\nM30\n";
+    assert_eq!(at(program), [(2, true)]);
     // A subroutine cannot close or leave a loop of the main program, or the other way round.
     let program = "o1 while [#1]\no2 sub\no1 break\no2 endsub\no1 endwhile\nM30\n";
     assert_eq!(at(program), [(3, true)]);
@@ -159,14 +162,10 @@ fn a_label_names_one_block() {
 #[test]
 fn a_subroutine_stands_above_its_call() {
     let below = "o1 call\no1 call\nM30\no1 sub\no1 endsub\n";
-    assert_eq!(
-        both(below),
-        [(
-            1,
-            false,
-            "o1 call: the subroutine is defined below, on line 4".into()
-        )]
-    );
+    let text = "o1 call: the subroutine is defined below, on line 4";
+    // LinuxCNC refuses it (rs274: harness/postcheck-rs274/o-words); Tormach's page names no alarm.
+    assert_eq!(found(LINUXCNC, below), [(1, true, text.into())]);
+    assert_eq!(found(PATHPILOT, below), [(1, false, text.into())]);
     // A call in a definition runs later.
     let inner = "o1 sub\no2 call\no1 endsub\no2 sub\no2 endsub\no1 call\nM30\n";
     assert_eq!(both(inner), []);
@@ -183,8 +182,7 @@ fn a_structure_that_is_not_certain_is_not_reported() {
         // The control does not read past the end.
         "G0 X1\nM2\no1 endif\n",
         "%\nG0 X1\n%\no1 endif\n",
-        // The facts do not agree on these.
-        "o1 repeat [3]\no1 continue\no1 endrepeat\nM30\n",
+        // The facts do not agree on this one.
         "o1 if [#1]\no1 break\no1 endif\nM30\n",
         // Program numbers, and comments.
         "O1000 (sub)\nG0 X1\n(o1 endif)\n; o1 endsub\nM30\nO2000\nM99\n",

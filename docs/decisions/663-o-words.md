@@ -1,6 +1,6 @@
 ---
 issue: 663
-summary: "Post checker: on LinuxCNC and PathPilot an O-word end, else, break, continue or return with no open block of its label is an error, and so is a second branch or loop with a used label; a block with no end, other reuse of a label and a call above the definition are warnings"
+summary: "Post checker: on LinuxCNC and PathPilot an O-word end, else, break, continue or return with no open block of its label is an error, and so is a second branch or loop with a used label; a block with no end, other reuse of a label and, on PathPilot, a call above the definition are warnings"
 ---
 
 ## CamCraftLabs#663 - Post checker: the structure of O-word subroutines, branches and loops
@@ -11,11 +11,13 @@ summary: "Post checker: on LinuxCNC and PathPilot an O-word end, else, break, co
 
 **Error where a page names an alarm.** LinuxCNC p. 995 and Tormach's pages say that the interpreter aborts. LinuxCNC has an INI bit that turns the alarm into a warning: a program that needs it depends on a setting of the machine, which is an error in this checker, as for the work offset (#5220).
 
-**Warning where a page gives the form only.** A block with no end, a label that two subroutines use, a second `do` or `sub` with a used label, and a call above the definition. The pages say how it must be and name no alarm.
+**Warning where a page gives the form only.** A block with no end, a label that two subroutines use, a second `do` or `sub` with a used label, and on PathPilot a call above the definition. The pages say how it must be and name no alarm.
 
-**The same label in one scope and in two.** The alarm fact says "already defined elsewhere" and does not say how far. Inside one subroutine, or inside the main program, it is an error. Between two subroutines it is a warning.
+**A call above the definition is an error on LinuxCNC.** The page (p. 990) says that the definition must come first and names no alarm. `rs274`, run as an external program in the CI lane, refuses such a program. This result is not used for PathPilot.
 
-**Nothing when it is not certain.** A label from an expression, or a line whose keyword cannot be read, switches the check off for the file. `break` and `continue` in a `repeat` or an `if` of the label are not reported: one Tormach page allows a `break` in an `if`.
+**The same label in one scope and in two.** The alarm fact says "already defined elsewhere" and does not say how far. Inside one subroutine, or inside the main program, it is an error. Between two subroutines it is a warning: `rs274` runs such a program.
+
+**Nothing when it is not certain.** A label from an expression, or a line whose keyword cannot be read, switches the check off for the file. `break` and `continue` with the label of an `if` are not reported: one Tormach page allows a `break` in an `if`.
 
 **Dropped.** Six-digit labels on PathPilot, crossed blocks and a definition inside another one: no alarm fact for them. The calls of a subroutine that is in no file: it can be a file of its own on the control.
 

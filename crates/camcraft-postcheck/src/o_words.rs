@@ -212,9 +212,8 @@ fn faults(blocks: &[Block]) -> Vec<Hit> {
             }
             OKey::ElseIf | OKey::Else if at(&[OKey::If]).is_none() => no_match("if"),
             OKey::Break | OKey::Continue => {
-                // In a repeat or an if with this label the facts do not agree: not reported.
-                let any = [OKey::While, OKey::Do, OKey::Repeat, OKey::If];
-                if at(&any).is_none() {
+                // In an if with this label the facts do not agree: not reported.
+                if at(&[OKey::While, OKey::Do, OKey::If]).is_none() {
                     no_match("while or do");
                 }
             }

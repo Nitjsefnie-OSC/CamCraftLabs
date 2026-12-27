@@ -1,4 +1,4 @@
-(Our own program: a continue in a repeat: the manual names while and do only, and the checker says nothing)
+(Our own program: a continue in a repeat, not in a while or a do)
 G21 G17 G90 G94 G40 G49 G80
 G54
 T1 M6

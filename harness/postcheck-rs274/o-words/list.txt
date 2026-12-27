@@ -14,5 +14,6 @@ fault-used-while.ngc
 fault-used-repeat.ngc
 clean.ngc
 warn-label-in-two-subs.ngc
-warn-call-first.ngc
-open-continue-in-repeat.ngc
+fault-call-first.ngc
+fault-call-below-end.ngc
+fault-continue-in-repeat.ngc
