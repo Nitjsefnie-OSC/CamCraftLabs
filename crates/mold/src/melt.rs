@@ -9,20 +9,14 @@
 
 use crate::gate_place::WeldLine;
 use crate::melt_grid::Cells;
+use crate::melt_join::sees;
 use crate::mesh::{Tri, volume};
 use crate::voxels::Item;
-use machinability::geom::{self, Mesh, V, add, cross, dot, len, sample_surface, scale, sub, unit};
+use machinability::geom::{self, Mesh, V, add, cross, dot, len, scale, sub, unit};
 use std::collections::BinaryHeap;
 
 /// At most this many places are named.
 pub const PLACES: usize = 3;
-/// A place counts as one of the last when its ratio is at least this share of the largest, and it
-/// is this share of the longest way from the places named before it (our own choices).
-const LAST: f64 = 0.8;
-const APART: f64 = 0.25;
-/// When more than this share of the surface has no cell in sight, walls are thinner than the cells
-/// and the way is not given (our own choice).
-const MISSED: f64 = 0.01;
 pub(crate) const NONE: usize = usize::MAX;
 
 /// Why the way inside the part is not known.
@@ -30,7 +24,7 @@ pub(crate) const NONE: usize = usize::MAX;
 pub enum Miss {
     /// The mesh is open, or holds faces inside the part.
     Mesh,
-    /// Walls thinner than the cells, or a second body that the melt does not reach.
+    /// A wall that the cells do not follow, or a second body that the melt does not reach.
     Thin,
     /// The gate is not on the part.
     Gate,
@@ -66,7 +60,7 @@ pub(crate) struct Front {
     pub order: Vec<usize>,
 }
 
-/// The part as a mesh for rays; no triangle without an area.
+/// The part as a mesh for rays; no triangle without an area. The face of each is its own number.
 fn mesh(tris: &[Tri]) -> Mesh {
     let (mut lo, mut hi) = ([f64::MAX; 3], [f64::MIN; 3]);
     let mut out = Vec::with_capacity(tris.len());
@@ -83,7 +77,7 @@ fn mesh(tris: &[Tri]) -> Mesh {
                 b: *b,
                 c: *c,
                 n: unit(x),
-                face: 0,
+                face: out.len(),
                 area,
             });
         }
@@ -105,27 +99,47 @@ pub fn melt(tris: &[Tri], gate: V, wall: f64, pull: V) -> Result<Melt, Miss> {
     let body = Body::new(tris, wall)?;
     let front = body.front(gate)?;
     let last = body.last(&front, gate)?;
-    Ok(Melt {
-        weld_lines: crate::melt_weld::weld_lines(&body.cells, &front, pull),
-        last,
-        cell_mm: body.cells.h,
-    })
+    Ok(body.melt(&front, last, pull))
 }
 
-/// Of the gates `a` and `b`, the one with the larger ratio to its last place; with the longer
-/// straight line when the way inside the part is not known.
-pub fn farther(tris: &[Tri], wall: f64, a: V, b: V) -> V {
-    let body = Body::new(tris, wall);
-    let ratio = |g: V| {
-        let body = body.as_ref().ok()?;
-        let last = body.last(&body.front(g).ok()?, g).ok()?;
-        last.first().map(|p| p.ratio)
+/// Of the gates `a` and `b`, the one with the larger ratio to its last place, and its ways; with the
+/// longer straight line when the way inside the part is not known from both.
+pub fn farther(tris: &[Tri], wall: f64, pull: V, a: V, b: V) -> (V, Result<Melt, Miss>) {
+    let body = match Body::new(tris, wall) {
+        Ok(body) => body,
+        Err(miss) => return (farther_straight(tris, a, b), Err(miss)),
     };
-    let farther = match (ratio(a), ratio(b)) {
-        (Some(a), Some(b)) => b > a,
-        _ => straight(tris, b) > straight(tris, a),
+    let from = |g: V| {
+        let front = body.front(g)?;
+        let last = body.last(&front, g)?;
+        Ok((front, last))
     };
-    if farther { b } else { a }
+    let (gate, found) = match (from(a), from(b)) {
+        (Ok(x), Ok(y)) => {
+            let ratio = |w: &(Front, Vec<Place>)| w.1.first().map_or(0.0, |p| p.ratio);
+            if ratio(&y) > ratio(&x) {
+                (b, Ok(y))
+            } else {
+                (a, Ok(x))
+            }
+        }
+        (x, y) => {
+            let gate = farther_straight(tris, a, b);
+            (gate, if gate == b { y } else { x })
+        }
+    };
+    (
+        gate,
+        found.map(|(front, last)| body.melt(&front, last, pull)),
+    )
+}
+
+fn farther_straight(tris: &[Tri], a: V, b: V) -> V {
+    if straight(tris, b) > straight(tris, a) {
+        b
+    } else {
+        a
+    }
 }
 
 /// The straight line from `gate` to the farthest point of the part, mm: also through the air.
@@ -134,9 +148,9 @@ pub fn straight(tris: &[Tri], gate: V) -> f64 {
     points.map(|p| len(sub(*p, gate))).fold(0.0, f64::max)
 }
 
-struct Body {
-    mesh: Mesh,
-    cells: Cells,
+pub(crate) struct Body {
+    pub mesh: Mesh,
+    pub cells: Cells,
 }
 
 impl Body {
@@ -146,22 +160,18 @@ impl Body {
         Ok(Body { mesh, cells })
     }
 
-    /// True when the straight way from `a` to `b` stays inside the part.
-    fn sees(&self, a: V, b: V) -> bool {
-        let d = sub(b, a);
-        let l = len(d);
-        let near = 1e-6 + 1e-6 * l;
-        l <= near
-            || self
-                .mesh
-                .hit(a, scale(d, 1.0 / l))
-                .is_none_or(|(t, _)| t >= l - near)
+    fn melt(&self, front: &Front, last: Vec<Place>, pull: V) -> Melt {
+        Melt {
+            weld_lines: crate::melt_weld::weld_lines(&self.cells, front, pull),
+            last,
+            cell_mm: self.cells.h,
+        }
     }
 
     /// The inside cells that see `p`, a point on the surface, at most two cells away.
-    fn seen_from(&self, p: V) -> Vec<(usize, f64)> {
+    pub fn seen_from(&self, p: V) -> Vec<(usize, f64)> {
         let mut near = self.cells.near(p, 2);
-        near.retain(|(i, _)| self.sees(self.cells.centre(*i), p));
+        near.retain(|(i, _)| sees(&self.mesh, self.cells.place[*i], p));
         near
     }
 
@@ -191,7 +201,16 @@ impl Body {
                 let Some(j) = hop(c, i, hops).filter(|j| !done[*j]) else {
                     continue;
                 };
-                let rj = r + l * c.h * (1.0 / c.wall[i] + 1.0 / c.wall[j]) / 2.0;
+                let gap = |a: V, b: V| len(sub(a, b));
+                let (p, q) = (c.place[i], c.place[j]);
+                let rj = r + match c.bend(i, j) {
+                    Some(bend) => gap(p, bend) / c.wall[i] + gap(bend, q) / c.wall[j],
+                    None => {
+                        let centres = i.max(j) < c.centres;
+                        let l = if centres { l * c.h } else { gap(p, q) };
+                        l * (1.0 / c.wall[i] + 1.0 / c.wall[j]) / 2.0
+                    }
+                };
                 if rj < f.ratio[j] {
                     f.ratio[j] = rj;
                     f.parent[j] = i;
@@ -202,74 +221,16 @@ impl Body {
         Ok(f)
     }
 
-    /// The places that the front reaches last.
-    fn last(&self, f: &Front, gate: V) -> Result<Vec<Place>, Miss> {
-        let c = &self.cells;
-        let mut places: Vec<(f64, V, usize)> = Vec::new();
-        let (mut area, mut missed) = (0.0, 0.0);
-        let points = sample_surface(&self.mesh, 3.0 * c.h);
-        let corners = self.mesh.tris.iter().flat_map(|t| [t.a, t.b, t.c]);
-        let mut corners: Vec<V> = corners.collect();
-        corners.sort_by(|a, b| {
-            let by = |k: usize| a[k].total_cmp(&b[k]);
-            by(0).then(by(1)).then(by(2))
-        });
-        corners.dedup();
-        let all = points.iter().map(|s| (s.p, s.w));
-        for (p, w) in all.chain(corners.into_iter().map(|p| (p, 0.0))) {
-            area += w;
-            let mut near: Vec<(f64, usize)> = c
-                .near(p, 2)
-                .into_iter()
-                .filter(|(i, _)| f.ratio[*i].is_finite())
-                .map(|(i, d)| (f.ratio[i] + d / c.wall[i], i))
-                .collect();
-            near.sort_by(|a, b| a.0.total_cmp(&b.0));
-            match near.iter().find(|(_, i)| self.sees(c.centre(*i), p)) {
-                Some((r, i)) => places.push((*r, p, *i)),
-                None => missed += w,
-            }
-        }
-        if missed > MISSED * area {
-            return Err(Miss::Thin);
-        }
-        places.sort_by(|a, b| b.0.total_cmp(&a.0));
-        let most = places.first().ok_or(Miss::Thin)?.0;
-        let mut out: Vec<Place> = Vec::new();
-        for (r, p, i) in places {
-            if r < LAST * most || out.len() == PLACES {
-                break;
-            }
-            let apart = APART * out.first().map_or(0.0, |x| x.length_mm);
-            let own = out.iter().all(|x| len(sub(x.at, p)) > apart);
-            if own && (out.is_empty() || self.ends_at(f, p)) {
-                out.push(self.place(f, gate, p, i));
-            }
-        }
-        out.sort_by(|a, b| b.ratio.total_cmp(&a.ratio));
-        Ok(out)
-    }
-
-    /// True when the front goes no farther at `p`: no cell near it is later than the nearest one by
-    /// more than half a cell.
-    fn ends_at(&self, f: &Front, p: V) -> bool {
-        let mut near = self.seen_from(p);
-        near.retain(|(i, _)| f.ratio[*i].is_finite());
-        let nearest = near.iter().min_by(|a, b| a.1.total_cmp(&b.1));
-        nearest.is_some_and(|(i, _)| {
-            let most = f.ratio[*i] + 0.5 * self.cells.h / self.cells.wall[*i];
-            near.iter().all(|(j, _)| f.ratio[*j] <= most)
-        })
-    }
-
     /// The way from the gate to `p` through the cell `i`, pulled straight where the part allows it
     /// and the sum gets no larger.
-    fn place(&self, f: &Front, gate: V, p: V, i: usize) -> Place {
+    pub fn place(&self, f: &Front, gate: V, p: V, i: usize) -> Place {
         let mut way = vec![p];
         let mut k = i;
         while k != NONE {
-            way.push(self.cells.centre(k));
-            k = f.parent[k];
+            way.push(self.cells.place[k]);
+            let from = f.parent[k];
+            way.extend(self.cells.bend(from, k));
+            k = from;
         }
         way.push(gate);
         // The sums of the way from its start to each of its points.
@@ -281,7 +242,7 @@ impl Body {
         while a + 1 < way.len() {
             let straight = |b: &usize| {
                 let r = self.ratio(way[a], way[*b]);
-                r <= (sum[*b] - sum[a]) * (1.0 + 1e-6) && self.sees(way[a], way[*b])
+                r <= (sum[*b] - sum[a]) * (1.0 + 1e-6) && sees(&self.mesh, way[a], way[*b])
             };
             let b = (a + 2..way.len()).rev().find(straight).unwrap_or(a + 1);
             length_mm += len(sub(way[b], way[a]));
@@ -296,7 +257,7 @@ impl Body {
     }
 
     /// Length over wall along the straight line from `a` to `b`, in pieces of at most half a cell.
-    fn ratio(&self, a: V, b: V) -> f64 {
+    pub fn ratio(&self, a: V, b: V) -> f64 {
         let d = sub(b, a);
         let l = len(d);
         let n = ((2.0 * l / self.cells.h).ceil() as usize).max(1);
@@ -338,11 +299,21 @@ fn steps() -> Vec<(Hops, f64)> {
 }
 
 /// The cell that a step from `i` ends at. A long step passes between two cells: the way through
-/// each of them must be inside the part.
+/// each of them must be inside the part. In a thin wall that leans, one of them can be beside the
+/// wall, so there the way through one is enough. No long step passes a bend.
 fn hop(c: &Cells, i: usize, (one, two): &Hops) -> Option<usize> {
     let Some(two) = two else {
         return c.next(i, *one);
     };
-    c.next(c.next(i, *two)?, *one)?;
-    c.next(c.next(i, *one)?, *two)
+    let by = |a: [i64; 3], b: [i64; 3]| {
+        let k = c.next(i, a)?;
+        let j = c.next(k, b)?;
+        let straight = c.bends.is_empty() || c.bend(i, k).or(c.bend(k, j)).is_none();
+        straight.then_some((k, j))
+    };
+    match (by(*two, *one), by(*one, *two)) {
+        (Some((_, j)), Some(_)) => Some(j),
+        (Some((k, j)), None) | (None, Some((k, j))) => (i.max(j).max(k) >= c.centres).then_some(j),
+        (None, None) => None,
+    }
 }

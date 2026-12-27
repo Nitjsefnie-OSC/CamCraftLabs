@@ -24,7 +24,7 @@ type Ball = (V, f64);
 pub fn diameters(mesh: &Mesh, cells: &Cells) -> Vec<f64> {
     let mut seed = None;
     let balls: Vec<Ball> = (0..cells.count())
-        .map(|i| ball(mesh, cells.centre(i), &mut seed))
+        .map(|i| ball(mesh, cells.place[i], &mut seed))
         .collect();
     // From the largest ball down, so that the first ball over a cell is its largest.
     let mut order: Vec<usize> = (0..balls.len()).collect();
@@ -71,7 +71,7 @@ fn cover(cells: &Cells, over: &mut [usize], k: usize, (m, r): Ball) {
             for z in lo[2]..=hi[2] {
                 if let Some(i) = cells.moved([x, y, z], [0; 3])
                     && over[i] == NONE
-                    && len(sub(cells.centre(i), m)) <= r
+                    && len(sub(cells.place[i], m)) <= r
                 {
                     over[i] = k;
                 }

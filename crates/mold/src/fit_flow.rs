@@ -7,12 +7,22 @@
 //! Provenance: our own code; the limits and their sources are in the data.
 
 use crate::catalog::{f0, f1, t, tr};
-use crate::fit::{Ctx, Fit, Flow, finding, known};
+use crate::fit::{Ctx, Fit, Flow, finding, known as sourced};
 use crate::melt::{self, Melt, Miss};
 use crate::mesh::Tri;
+use crate::rules::Rule;
 use findings::Severity;
 
-pub(crate) fn flow(c: &Ctx, tris: &[Tri], fit: &mut Fit) -> Result<(), String> {
+/// The ways of the melt from the job's gate, or why they are not known.
+type Known = Result<Melt, Miss>;
+
+/// MOLD-FLOW and the weld lines along the ways. `known`: the ways, when they are worked out already.
+pub(crate) fn flow(
+    c: &Ctx,
+    tris: &[Tri],
+    known: Option<Known>,
+    fit: &mut Fit,
+) -> Result<(), String> {
     let Some(rule) = c.rule("MOLD-FLOW") else {
         return Ok(());
     };
@@ -27,22 +37,33 @@ pub(crate) fn flow(c: &Ctx, tris: &[Tri], fit: &mut Fit) -> Result<(), String> {
     if f.measured.is_some_and(|m| !above_zero(m)) {
         return Err(t("fit.flow.measured.number").into());
     }
-    let (ratio, path) = way(c, tris, &f, fit);
+    let (ratio, path) = way(c, tris, &f, known, fit);
     fit.flow_ratio = Some(ratio);
-    let lim_v = known(c.material, "flow_ratio");
+    limit(c, rule, &f, (ratio, path), fit);
+    // The weld lines need no limit of the material.
+    if let Some(m) = &fit.melt {
+        let lines = crate::gate_weld::line_findings(&c.t.rules, &m.weld_lines)?;
+        fit.findings.extend(lines);
+    }
+    Ok(())
+}
+
+/// The finding: the ratio against its limit, or a note when the material has none.
+fn limit(c: &Ctx, rule: &Rule, f: &Flow, (ratio, path): (f64, String), fit: &mut Fit) {
+    let lim_v = sourced(c.material, "flow_ratio");
     let (lim, sources) = match (f.measured, lim_v) {
         (Some(m), _) => (m, vec![]),
         (None, None) => {
             fit.notes
                 .push(tr!("fit.flow.no_ratio", material = c.material.name));
-            return Ok(());
+            return;
         }
         (None, Some(v)) => match v.max.or(v.min) {
             Some(lim) => (lim, vec![v]),
             None => {
                 fit.notes
                     .push(tr!("fit.flow.ratio_text", material = c.material.name));
-                return Ok(());
+                return;
             }
         },
     };
@@ -86,16 +107,12 @@ pub(crate) fn flow(c: &Ctx, tris: &[Tri], fit: &mut Fit) -> Result<(), String> {
         &sources,
         over,
     ));
-    if let Some(m) = &fit.melt {
-        let lines = crate::gate_weld::line_findings(&c.t.rules, &m.weld_lines)?;
-        fit.findings.extend(lines);
-    }
-    Ok(())
 }
 
 /// The ratio and the words for the way: inside the part, or the straight line with a note why.
-fn way(c: &Ctx, tris: &[Tri], f: &Flow, fit: &mut Fit) -> (f64, String) {
-    let miss = match melt::melt(tris, f.gate, f.wall_mm, c.job.pull) {
+fn way(c: &Ctx, tris: &[Tri], f: &Flow, known: Option<Known>, fit: &mut Fit) -> (f64, String) {
+    let work_out = || melt::melt(tris, f.gate, f.wall_mm, c.job.pull);
+    let miss = match known.unwrap_or_else(work_out) {
         Ok(m) => {
             if let Some(p) = m.last.first() {
                 let (ratio, len) = (p.ratio, p.length_mm);

@@ -1,15 +1,31 @@
 //! Where the fronts of the melt meet behind a hole (CamCraftLabs#1471). A hole goes through the
-//! part along the pull. Two cells side by side are on a weld line when the ways to them go round
+//! part along the pull, or ends on a thin floor. Two cells side by side are on a weld line when the ways to them go round
 //! the hole on its two sides: then the ways together go once round it. The angle about the hole,
-//! added up along each way, says so without a guess. Provenance: our own geometry.
+//! added up along each way, says so without a guess. When a way over the floor of a blind hole is
+//! the quicker one, no fronts meet behind it. Provenance: our own geometry.
 
 use crate::gate_place::WeldLine;
 use crate::melt::{Front, NONE};
 use crate::melt_grid::Cells;
 use machinability::geom::{V, unit};
+use std::collections::HashSet;
 use std::f64::consts::PI;
 
 type P = [f64; 2];
+/// A blind hole is where the part is less than this share as deep along the pull as in the middle
+/// of its columns (our own choice).
+const FLOOR: f64 = 0.5;
+
+/// A way with this many cells in a row over the floor of a blind hole goes over the floor.
+const CROSSED: usize = 2;
+
+/// A hole: the middles of its columns along the pull, and their numbers in the box.
+struct Hole {
+    middles: Vec<P>,
+    columns: HashSet<usize>,
+    /// True when it ends on a floor.
+    blind: bool,
+}
 
 /// The weld lines behind the holes along `pull`; none when the pull is not along an axis.
 pub(crate) fn weld_lines(c: &Cells, f: &Front, pull: V) -> Vec<WeldLine> {
@@ -23,37 +39,62 @@ pub(crate) fn weld_lines(c: &Cells, f: &Front, pull: V) -> Vec<WeldLine> {
         _ => (0, 1),
     };
     let flat = |i: usize| {
-        let p = c.centre(i);
+        let p = c.place[i];
         [p[u], p[v]]
     };
     holes(c, (u, v))
         .into_iter()
-        .filter_map(|hole| behind(c, f, &flat, &hole))
+        .filter_map(|hole| {
+            let over =
+                |i: usize| hole.blind && hole.columns.contains(&(c.at[i][u] * c.n[v] + c.at[i][v]));
+            behind(c, f, &flat, &hole.middles, &over)
+        })
         .collect()
 }
 
-/// The holes: each a group of columns along the pull with no inside cell, closed in by the part.
-/// Each column is given by its middle.
-fn holes(c: &Cells, (u, v): (usize, usize)) -> Vec<Vec<P>> {
-    let (nu, nv) = (c.n[u], c.n[v]);
-    let mut seen = vec![false; nu * nv];
-    for a in &c.at {
-        seen[a[u] * nv + a[v]] = true;
+/// The holes: each a group of columns along the pull, closed in by the part, that hold nothing of
+/// the part, or that hold a thin floor and no hole through it.
+fn holes(c: &Cells, (u, v): (usize, usize)) -> Vec<Hole> {
+    // The lines along Z, Y and X, in the order of the columns.
+    let Some(depth) = c.depth.get(u + v - 1) else {
+        return Vec::new();
+    };
+    let mut deep: Vec<f64> = depth.iter().copied().filter(|d| *d > 0.0).collect();
+    deep.sort_by(f64::total_cmp);
+    let floor = FLOOR * deep.get(deep.len() / 2).copied().unwrap_or(0.0);
+    let mut out = groups(c, (u, v), |s| depth[s] == 0.0);
+    let low = groups(c, (u, v), |s| depth[s] < floor);
+    for mut hole in low {
+        hole.blind = hole.columns.iter().all(|s| depth[*s] > 0.0);
+        if hole.blind {
+            out.push(hole);
+        }
     }
-    let middle = c.at.first().map_or([0.0; 2], |a| {
-        let p = c.centre(0);
-        [p[u] - a[u] as f64 * c.h, p[v] - a[v] as f64 * c.h]
-    });
+    out
+}
+
+/// The groups of columns side by side for which `open` holds, without those at the edge of the box.
+fn groups(c: &Cells, (u, v): (usize, usize), open: impl Fn(usize) -> bool) -> Vec<Hole> {
+    let (nu, nv) = (c.n[u], c.n[v]);
+    let mut seen: Vec<bool> = (0..nu * nv).map(|s| !open(s)).collect();
+    let first = c.centre_of([0; 3]);
     let mut out = Vec::new();
     for start in 0..nu * nv {
         if seen[start] {
             continue;
         }
         seen[start] = true;
-        let (mut todo, mut hole, mut closed) = (vec![start], Vec::new(), true);
+        let (mut todo, mut closed) = (vec![start], true);
+        let mut hole = Hole {
+            middles: Vec::new(),
+            columns: HashSet::new(),
+            blind: false,
+        };
         while let Some(s) = todo.pop() {
             let (i, j) = (s / nv, s % nv);
-            hole.push([middle[0] + i as f64 * c.h, middle[1] + j as f64 * c.h]);
+            hole.columns.insert(s);
+            let middle = [first[u] + i as f64 * c.h, first[v] + j as f64 * c.h];
+            hole.middles.push(middle);
             if i == 0 || j == 0 || i + 1 == nu || j + 1 == nv {
                 closed = false;
             }
@@ -77,7 +118,14 @@ fn holes(c: &Cells, (u, v): (usize, usize)) -> Vec<Vec<P>> {
 }
 
 /// The line behind one hole, from where the fronts meet first to its far end.
-fn behind(c: &Cells, f: &Front, flat: &dyn Fn(usize) -> P, hole: &[P]) -> Option<WeldLine> {
+/// `over` says which cells are in the floor of the hole.
+fn behind(
+    c: &Cells,
+    f: &Front,
+    flat: &dyn Fn(usize) -> P,
+    hole: &[P],
+    over: &dyn Fn(usize) -> bool,
+) -> Option<WeldLine> {
     let n = hole.len() as f64;
     let mid = hole
         .iter()
@@ -98,8 +146,17 @@ fn behind(c: &Cells, f: &Front, flat: &dyn Fn(usize) -> P, hole: &[P]) -> Option
     // The angle that the way to each cell has turned about the hole. The cells at the gate are close
     // together, so their angles are taken from the first one, not from the cut at 180 deg.
     let mut turned = vec![0.0; c.count()];
+    // How many cells of the way are over the floor. A cell beside the wall of the hole can be in one
+    // of its columns too, so a single one does not count.
+    let mut floor = vec![0usize; c.count()];
     let first = f.order.first().map(|i| angle(*i))?;
     for &i in &f.order {
+        let before = floor.get(f.parent[i]).copied().unwrap_or(0);
+        floor[i] = if over(i) || before >= CROSSED {
+            before + 1
+        } else {
+            0
+        };
         turned[i] = if f.parent[i] == NONE {
             first + turn(first, angle(i))
         } else {
@@ -113,7 +170,8 @@ fn behind(c: &Cells, f: &Front, flat: &dyn Fn(usize) -> P, hole: &[P]) -> Option
             let Some(j) = c.next(i, o) else {
                 continue;
             };
-            if (turned[i] - turned[j]).abs() > PI {
+            let round = floor[i].max(floor[j]) < CROSSED;
+            if round && (turned[i] - turned[j]).abs() > PI {
                 let (a, b) = (flat(i), flat(j));
                 meet.push((
                     f.ratio[i].max(f.ratio[j]),

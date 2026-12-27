@@ -173,6 +173,26 @@ fn a_ring_is_followed_round_its_hole_and_the_fronts_meet_behind_it() {
     assert!(at(w.from, 25.0) && at(w.to, 40.0), "{w:?}");
 }
 
+/// A tube, 24 mm outside and 20 mm inside, 100 mm long: over the unrolled wall to the far side of the
+/// other end, on tangents of the bore as in the ring.
+#[test]
+fn a_tube_is_followed_along_and_round_its_bore() {
+    let circle = |r: f64| -> Vec<P> {
+        (0..45)
+            .map(|k| (f64::from(k) * 8.0).to_radians())
+            .map(|a| [r * a.cos(), r * a.sin()])
+            .collect()
+    };
+    let t = ring(&circle(12.0), &circle(10.0), 100.0);
+    let (big, small) = (12f64, 10f64);
+    let tangent = (big * big - small * small).sqrt();
+    let round = 2.0 * tangent + small * (std::f64::consts::PI - 2.0 * (small / big).acos());
+    let mm = round.hypot(100.0);
+    let start = std::time::Instant::now();
+    check("tube", &t, [12.0, 0.0, 0.0], 2.0, (mm, mm / 2.0));
+    println!("tube, both: {} ms", start.elapsed().as_millis());
+}
+
 /// 50 mm of a 4 mm wall, then 50 mm of a 2 mm wall: 50/4 + 50/2, not 100/4 or 100/2.
 #[test]
 fn a_thin_wall_costs_more_and_the_pieces_are_added() {

@@ -5,7 +5,7 @@
 
 use crate::catalog::{counted_id, t, tr};
 use crate::data::{Row, Table, Value, machines, materials, processes};
-use crate::melt::Melt;
+use crate::melt::{Melt, Miss};
 use crate::mesh::{Tri, V, extents, projected_area, volume};
 use crate::rules::{Rule, Rules, is_web, rules};
 use findings::{Confidence, Finding, Location, Severity, Source, Suggestion, Why};
@@ -254,6 +254,16 @@ fn row<'a>(table: &'a Table, missing: &'static str, id: &str) -> Result<&'a Row,
 
 /// Shot, clamp, flow and size of one part on one machine.
 pub fn check(tris: &[Tri], job: &Job, tables: &Tables) -> Result<Fit, String> {
+    check_with(tris, job, tables, None)
+}
+
+/// `check` with the way of the melt from the job's gate, when it is already worked out.
+pub(crate) fn check_with(
+    tris: &[Tri],
+    job: &Job,
+    tables: &Tables,
+    way: Option<Result<Melt, Miss>>,
+) -> Result<Fit, String> {
     let process = row(&tables.processes, "fit.no_process", &job.process)?;
     let material = row(&tables.materials, "fit.no_material", &job.material)?;
     let machine = row(&tables.machines, "fit.no_machine", &job.machine)?;
@@ -299,7 +309,7 @@ pub fn check(tris: &[Tri], job: &Job, tables: &Tables) -> Result<Fit, String> {
     };
     crate::fit_checks::shot(&c, &mut fit)?;
     crate::fit_checks::clamp(&c, &mut fit)?;
-    crate::fit_flow::flow(&c, tris, &mut fit)?;
+    crate::fit_flow::flow(&c, tris, way, &mut fit)?;
     let block = match job.block_mm {
         Some(b) => b,
         None => {

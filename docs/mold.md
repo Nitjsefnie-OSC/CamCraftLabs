@@ -275,10 +275,10 @@ The gate types are CamCraftLabs#577 ([decisions/577-gate-types.md](decisions/577
 **This is geometry and no flow simulation.** It knows no pressure and no cooling. A fill test decides.
 
 - The finding gives the length of the way, its ratio, and up to three places that fill last, with their positions.
-- Where the melt parts round a hole, a `MOLD-GATE` note gives the line behind it where the fronts meet. Only holes that go through the part along the pull are looked at, and a hole smaller than a cell is not seen.
-- The error: on bodies worked out by hand (a plate, a U, a slit, a ring, a step in thickness, a ribbed plate; as they stand and turned) length and ratio are within 3 %. The cells are a quarter to a half of the wall, larger in a big part with thin walls.
+- Where the melt parts round a hole, a `MOLD-GATE` note gives the line behind it where the fronts meet. Only holes along the pull are looked at: those that go through, and blind ones with a floor less than half as deep as the part is in the middle of its columns, when the way over that floor is the slower one. A hole smaller than a cell is not seen.
+- The error: on bodies worked out by hand (a plate, a U, a slit, a ring, a step in thickness, a ribbed plate, and open boxes with walls that lean out by 0 to 5 degrees; as they stand and turned) the ratio is within 3 %. The cells are a quarter to a half of the wall, larger in a big part with thin walls. A wall thinner than a cell is followed too: the boxes hold down to a wall of a sixth of a cell. Where the wall changes is known to half a cell, so a short tail of 0.05 mm on a 2 mm plate is up to 4 % off.
 - The wall at the root of a rib or boss is the largest ball that fits there.
-- When the mesh is open, a wall is thinner than the cells, the part has more than one body, or the gate is not on the part, the straight line from the gate to the farthest point is used, as before. It can pass through the air. A note says so, with the reason.
+- When the mesh is open, the cells do not follow every face of the part, the part has more than one body, or the gate is not on the part, the straight line from the gate to the farthest point is used, as before. It can pass through the air. A note says so, with the reason.
 
 `--measured-ratio N` is your own limit. Shoot a test part on your machine with your plastic, measure how far the melt came, and divide that by the wall: 90 mm in a 1.5 mm wall is 60. `MOLD-FLOW` and the choice of the gate then use this number in place of the production limit of `materials.json`, and call it measured. It holds for that machine, plastic, temperature and about that wall. Only an injection mold takes it.
 
