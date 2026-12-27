@@ -30,10 +30,11 @@ pub(crate) struct Reach {
 /// Where both jaws touch the part best.
 #[derive(Debug)]
 pub(crate) struct Contact {
-    /// At every place over `length`, both jaws touch at least this height.
+    /// At every place that counts in `length`, both jaws touch at least this height.
     pub height: f64,
+    /// All these places together, without the gaps between them (a slot, the space between teeth).
     pub length: f64,
-    /// The middle of the length, along `x`.
+    /// The middle of the jaws, along `x`.
     pub middle: f64,
     /// The highest point that both touch there, along `z`.
     pub top: f64,
@@ -46,9 +47,11 @@ struct Cell {
     top: f64,
 }
 
-/// The stretch along the jaws where both jaws touch the most: the largest height by length, each
-/// at least the grip of the settings. The error is the most height that they touch over that
-/// length, when it is less than the grip.
+/// The places along the jaws where both jaws touch the most: the largest height by length, of the
+/// places between the ends of the jaws. They reach over at least the grip of the settings, so the
+/// part does not turn, and the height is at least the grip too. Where the places are shorter
+/// together than the grip (the tips of teeth), the height counts by that share. The error is the
+/// most height that counts so, when it is less than the grip.
 pub(crate) fn shared(
     one: &[&Face],
     other: &[&Face],
@@ -58,46 +61,96 @@ pub(crate) fn shared(
     let back = y.map(|c| -c);
     let sides = [flat(one, [x, y, z]), flat(other, [x, back, z])];
     let cells = cells(&sides, jaws.ceiling);
+    let mut levels: Vec<f64> = cells.iter().map(|c| c.height).collect();
+    levels.sort_by(f64::total_cmp);
+    levels.dedup_by(|a, b| *a - *b < SAME);
     let (mut best, mut most): (Option<Contact>, f64) = (None, 0.0);
-    for (i, c) in cells.iter().enumerate() {
-        let holds = |o: &&Cell| o.height >= c.height - SAME;
-        let left = cells[..i].iter().rev().take_while(holds).count();
-        let right = cells[i..].iter().take_while(holds).count();
-        let run = &cells[i - left..i + right];
-        let (Some(first), Some(last)) = (run.first(), run.last()) else {
-            continue;
+    for height in levels.into_iter().rev().filter(|h| *h > SAME) {
+        let held: Vec<&Cell> = cells.iter().filter(|c| c.height >= height - SAME).collect();
+        let runs = runs(&held);
+        let less = |length: f64| {
+            let area = best.as_ref().map(|b| b.height * b.length);
+            area.is_some_and(|a| height * length <= a + SAME)
         };
-        let long = last.ends[1] - first.ends[0];
-        if long < jaws.min - TOUCH {
+        // All of them together would not be more than what is found already.
+        if less(within(&runs, [f64::MIN, f64::MAX]).min(jaws.wide)) {
             continue;
         }
-        most = most.max(c.height);
-        let length = long.min(jaws.wide);
-        let area = c.height * length;
-        if c.height < jaws.min - TOUCH
-            || best
-                .as_ref()
-                .is_some_and(|b| area <= b.height * b.length + SAME)
-        {
+        let Some([from, to]) = window(&runs, jaws) else {
+            continue;
+        };
+        let length = within(&runs, [from, to]);
+        let counts = height * (length / (jaws.min - TOUCH)).min(1.0);
+        most = most.max(counts);
+        if counts < jaws.min - TOUCH || less(length) {
             continue;
         }
-        let middle = (first.ends[0] + last.ends[1]) / 2.0;
-        // A run longer than the jaws: only what lies between their ends.
-        let near = |o: &&Cell| {
-            o.ends[1] > middle - length / 2.0 + SAME && o.ends[0] < middle + length / 2.0 - SAME
-        };
+        let near = |c: &&&Cell| c.ends[1] > from + SAME && c.ends[0] < to - SAME;
         best = Some(Contact {
-            height: c.height,
+            height,
             length,
-            middle,
-            top: run
-                .iter()
-                .filter(near)
-                .map(|o| o.top)
+            middle: (from + to) / 2.0,
+            top: (held.iter().filter(near))
+                .map(|c| c.top)
                 .fold(f64::MIN, f64::max),
         });
     }
     best.ok_or(most)
+}
+
+/// The places as stretches with a gap between each two.
+fn runs(held: &[&Cell]) -> Vec<[f64; 2]> {
+    let mut out: Vec<[f64; 2]> = Vec::new();
+    for c in held {
+        match out.last_mut() {
+            Some(l) if c.ends[0] - l[1] < SAME => l[1] = c.ends[1],
+            _ => out.push(c.ends),
+        }
+    }
+    out
+}
+
+/// Where the ends of the jaws stand for the stretches `runs`: in the middle of all of them, so that a
+/// slot or a notch does not push the jaws to one end of the part. Only when less than half as much
+/// lies there as at the best place do they stand at that one (the nearest to the middle, when
+/// several are as good). None when the places between them reach over less than the grip.
+fn window(runs: &[[f64; 2]], jaws: &Reach) -> Option<[f64; 2]> {
+    let (first, last) = (runs.first()?[0], runs.last()?[1]);
+    let middle = (first + last) / 2.0;
+    let holds = |w: [f64; 2]| {
+        let mut inside = runs.iter().filter(|r| r[1] > w[0] && r[0] < w[1]);
+        let Some(a) = inside.next() else { return false };
+        let b = inside.next_back().unwrap_or(a);
+        b[1].min(w[1]) - a[0].max(w[0]) >= jaws.min - TOUCH
+    };
+    let centred = [middle - jaws.wide / 2.0, middle + jaws.wide / 2.0];
+    if last - first <= jaws.wide {
+        return Some(centred).filter(|w| holds(*w));
+    }
+    // At the best place, one end of the jaws is at an end of a stretch.
+    let starts = runs.iter().flatten().flat_map(|e| [*e, e - jaws.wide]);
+    let mut best: Option<([f64; 2], f64)> = None;
+    for start in starts.map(|s| s.clamp(first, last - jaws.wide)) {
+        let w = [start, start + jaws.wide];
+        let long = within(runs, w);
+        let off = |w: [f64; 2]| (w[0] - centred[0]).abs();
+        let better = best
+            .is_none_or(|(b, most)| long > most + SAME || long > most - SAME && off(w) < off(b));
+        if better && holds(w) {
+            best = Some((w, long));
+        }
+    }
+    let most = best.map_or(0.0, |(_, long)| long);
+    if holds(centred) && within(runs, centred) >= most / 2.0 {
+        return Some(centred);
+    }
+    best.map(|(w, _)| w)
+}
+
+/// How much of the stretches lies between two places, without the gaps.
+fn within(runs: &[[f64; 2]], [from, to]: [f64; 2]) -> f64 {
+    let part = |r: &[f64; 2]| (r[1].min(to) - r[0].max(from)).max(0.0);
+    runs.iter().map(part).sum()
 }
 
 type Flat = [[f64; 2]; 3];
@@ -119,7 +172,7 @@ fn flat(faces: &[&Face], [x, y, z]: Axes) -> Vec<Flat> {
 }
 
 /// The length cut at the corners of the faces and in small steps, with what both sides have in
-/// each piece: the lesser of its two ends.
+/// each piece.
 fn cells(sides: &[Vec<Flat>; 2], ceiling: f64) -> Vec<Cell> {
     let mut corners: Vec<f64> = sides.iter().flatten().flatten().map(|p| p[0]).collect();
     corners.sort_by(f64::total_cmp);
@@ -136,30 +189,38 @@ fn cells(sides: &[Vec<Flat>; 2], ceiling: f64) -> Vec<Cell> {
             let ends = [w[0] + size * k as f64, w[0] + size * (k + 1) as f64];
             // Just inside the piece: at a corner itself the height can jump.
             let (a, b) = (ends[0] + size * 1e-6, ends[1] - size * 1e-6);
-            let (a, b) = (both(sides, a, ceiling), both(sides, b, ceiling));
-            out.push(Cell {
-                ends,
-                height: a.0.min(b.0),
-                top: a.1.max(b.1),
-            });
+            let at = [a, b].map(|x| [&sides[0], &sides[1]].map(|side| heights(side, x)));
+            let (height, top) = both(&at, ceiling);
+            out.push(Cell { ends, height, top });
         }
     }
     out
 }
 
-/// How much height both sides have at the place `x`, below `ceiling`, and the top of it.
-fn both(sides: &[Vec<Flat>; 2], x: f64, ceiling: f64) -> (f64, f64) {
-    let [one, other] = [&sides[0], &sides[1]].map(|side| heights(side, x));
-    let (mut height, mut top) = (0.0, f64::MIN);
-    for a in &one {
-        for b in &other {
-            let (lo, hi) = (a[0].max(b[0]), a[1].min(b[1]).min(ceiling));
-            if hi - lo > SAME {
-                height += hi - lo;
+/// How much height both sides have all along a piece, below `ceiling`, and the top of it, from
+/// their stretches at its two ends. No corner lies between the ends, so what two stretches share is
+/// nowhere less than at one of them; the pairs are taken one by one, because one pair can end where
+/// another begins. When a stretch splits in the piece, the lesser sum of the two ends counts.
+fn both(at: &[[Vec<[f64; 2]>; 2]; 2], ceiling: f64) -> (f64, f64) {
+    let mut top = f64::MIN;
+    let [a, b] = at.each_ref().map(|[one, other]| {
+        let mut shares = Vec::new();
+        for (p, q) in one.iter().flat_map(|p| other.iter().map(move |q| (p, q))) {
+            let hi = p[1].min(q[1]).min(ceiling);
+            let share = (hi - p[0].max(q[0])).max(0.0);
+            if share > SAME {
                 top = top.max(hi);
             }
+            shares.push(share);
         }
-    }
+        shares
+    });
+    let same = (0..2).all(|side| at[0][side].len() == at[1][side].len());
+    let height = if same {
+        a.iter().zip(&b).map(|(p, q)| p.min(*q)).sum()
+    } else {
+        a.iter().sum::<f64>().min(b.iter().sum())
+    };
     (height, top)
 }
 

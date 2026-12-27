@@ -145,7 +145,8 @@ pub struct Jaws {
     /// The faces of this setup the jaws cover: the held faces of a vise pair, the round faces of
     /// the stock for the V jaws.
     pub faces: Vec<usize>,
-    /// How much of these faces the jaws touch: along the tool (mm) and along the jaws (mm).
+    /// How much of these faces the jaws touch: along the tool (mm) and along the jaws (mm). For soft
+    /// jaws, gaps between the places that they touch do not count in the length.
     pub grip_height: f64,
     pub grip_length: f64,
 }
@@ -154,6 +155,11 @@ impl Jaws {
     /// The direction along the jaws.
     pub(crate) fn along(&self) -> crate::geom::V {
         self.frame.x
+    }
+
+    /// The middle of the lower edge of the fixed jaw's face, which touches the part.
+    pub fn middle(&self) -> crate::geom::V {
+        self.frame.origin
     }
 }
 
