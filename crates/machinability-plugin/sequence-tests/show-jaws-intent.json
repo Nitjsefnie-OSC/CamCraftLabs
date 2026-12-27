@@ -1,5 +1,5 @@
 {
-  "description": "CamCraftLabs#1273, #1294: Show jaws uses the settings of the rating, the design's intent over the plugin's. The settings say six sides and the intent says top only, so the rating has one setup, its ways to hold name soft jaws, and the press refuses them, because the two sides they would press on share no length along the jaws (CamCraftLabs#1294); with the intent removed the settings' six sides draw the plain jaws on the right. The design is the sheet part of CamCraftLabs#641 (sheet_holes_bad), imported from data/machinability/parts/sheet_holes_bad.step with solidcraft-cli 0.60.2 (run <step> --save <design>); it sits in designs/sequences/ because the design lanes gate every design of the folder above on expected.json, and this part is not one of them.",
+  "description": "CamCraftLabs#1273, #1294: Show jaws uses the settings of the rating, the design's intent over the plugin's. The settings say six sides and the intent says top only, so the rating has one setup, no way to hold it is a pair of jaws, and the press says so; soft jaws that are asked for by name are refused, because the two sides they would press on share no length along the jaws (CamCraftLabs#1294); with the intent removed the settings' six sides draw the plain jaws on the right. The design is the sheet part of CamCraftLabs#641 (sheet_holes_bad), imported from data/machinability/parts/sheet_holes_bad.step with solidcraft-cli 0.60.2 (run <step> --save <design>); it sits in designs/sequences/ because the design lanes gate every design of the folder above on expected.json, and this part is not one of them.",
   "design": "sequences/sheet_holes_bad.sc",
   "user_data": {
     "settings": {
@@ -34,6 +34,18 @@
       "params": {
         "panel": "machinability",
         "event": "press"
+      },
+      "expect": {
+        "applied": false,
+        "error": "No way to hold this part is a pair of jaws; the panel lists the ways to hold it."
+      }
+    },
+    {
+      "entry": "show-jaws",
+      "params": {
+        "panel": "machinability",
+        "event": "press",
+        "jaws": "soft"
       },
       "expect": {
         "applied": false,

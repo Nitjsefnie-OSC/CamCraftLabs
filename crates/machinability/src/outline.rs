@@ -5,6 +5,7 @@
 
 use crate::brep::Brep;
 use crate::geom::{Mesh, V, add, dot, scale, sub, unit};
+use crate::outline_rests::rests;
 use crate::sizes::opening;
 
 /// A face that leans up to 30 degrees from the tool direction is a side of the part.
@@ -40,6 +41,32 @@ pub struct Outline {
     pub stock_jaws: Option<f64>,
     /// A flat top (`grip` by `grip`) stays uncut, with nothing over it.
     pub top: bool,
+    /// The sides themselves, for the other ways that jaws can close on them.
+    sides: Vec<Side>,
+}
+
+/// One way that jaws can close: how far they open, the direction as in `Outline::jaws_dir`, and the
+/// faces of the two sides that they press on.
+pub(crate) struct Closing {
+    pub open: f64,
+    pub dir: V,
+    pub faces: Vec<usize>,
+}
+
+impl Outline {
+    /// The other ways for jaws to close on two uncut sides of at least `grip` by `grip`, square to
+    /// the tool direction `d`: flush with a straight edge of the part's convex outline, where a jaw
+    /// comes to rest on two corners or on a flat. The smallest opening first.
+    pub(crate) fn others(&self, brep: &Brep, d: V, grip: f64) -> Vec<Closing> {
+        let least = grip * grip - TOL;
+        let flush = rests(brep, d).into_iter().filter_map(|(open, dir)| {
+            let (one, _, mut faces) = jaw(brep, &self.sides, dir)?;
+            let (other, _, more) = jaw(brep, &self.sides, scale(dir, -1.0))?;
+            faces.extend(more);
+            (one.min(other) >= least).then_some(Closing { open, dir, faces })
+        });
+        flush.collect()
+    }
 }
 
 struct Side {
@@ -160,6 +187,7 @@ pub fn outline(
         out.jaws_dir = dir;
         out.jaws_faces = faces;
     }
+    out.sides = sides;
     out
 }
 

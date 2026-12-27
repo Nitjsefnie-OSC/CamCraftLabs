@@ -1,14 +1,15 @@
 //! The vise jaws the Machinability plugin draws round a part (CamCraftLabs#1085): the sizes of our
 //! 4 in vise jaws, the four jaw types, why they may be refused, and the check that they do not cut
 //! into the part. The plugin draws the jaws itself; this module has no SolidCraft call in it (where
-//! each pair sits is in `jaws_fit`, the frame and the solid model in `jaws_geo`, the command script
-//! in `jaws_script`).
+//! each pair sits is in `jaws_fit` and `jaws_soft`, the frame and the solid model in `jaws_geo`,
+//! the command script in `jaws_script`).
 //! Provenance: the sizes and the shapes are those of our own 4 in jaws in
 //! mkinney/cam-tools-and-fixtures (fixtures/models, data/machinability/jaws-4in.json).
 
 use crate::brep::Brep;
-use crate::jaws_fit::{pair_jaws, soft_jaws, v_jaws};
+use crate::jaws_fit::{pair_jaws, v_jaws};
 use crate::jaws_geo::{Frame, Solid};
+use crate::jaws_soft::soft_jaws;
 use crate::plan::Setup;
 use crate::settings::Settings;
 use serde::{Deserialize, Serialize};
