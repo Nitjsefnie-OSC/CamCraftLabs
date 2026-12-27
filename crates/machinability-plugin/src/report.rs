@@ -163,7 +163,9 @@ pub fn screen(saved: &crate::list::Saved) -> Vec<(String, Cell)> {
     out.extend(crate::steps::cells(saved));
     out.extend(crate::overview::rows(m));
     out.extend(crate::details::rows(saved));
-    out.extend(crate::make_it::rows(m.make_it.as_ref()));
+    out.extend(crate::make_it::page(m));
+    // Each button that can work now is on, the others are grey.
+    out.extend(crate::on::rows(saved));
     out
 }
 
@@ -189,7 +191,7 @@ const COLUMNS: [(&str, &str); 4] = [
 /// `panel_declarations` writes them as JSON for plugin.json, and the component's `describe`
 /// copies them into the WIT records without any JSON (CamCraftLabs#384). Node 0 is the root.
 /// Each label is a text id; the declarations look it up (text.rs).
-pub const LAYOUT: [Widget; 20] = [
+pub const LAYOUT: [Widget; 18] = [
     Widget::Group(&[1, 2, 3]),
     Widget::Toolbar(&crate::manifest::TOP_BUTTONS),
     table("/summary", "panel.summary"),
@@ -202,15 +204,15 @@ pub const LAYOUT: [Widget; 20] = [
     // One step at a time (CamCraftLabs#1386).
     Widget::Group(&[5, 6, 7]),
     table("/step", "panel.step"),
-    Widget::Toolbar(&crate::manifest::STEP_FIX),
-    Widget::Toolbar(&crate::manifest::STEP_BUTTONS),
-    // Everything the rating found, with every button of its own.
+    Widget::Switched(&crate::manifest::STEP_FIX),
+    Widget::Switched(&crate::manifest::STEP_BUTTONS),
+    // Everything the rating found, with the fixes of the part and of the chosen line.
     Widget::Group(&[9, 10, 11, 12, 13]),
-    Widget::Toolbar(&crate::manifest::PART_BUTTONS),
-    Widget::Toolbar(&crate::manifest::FIX_BUTTONS),
+    Widget::Switched(&crate::manifest::PART_BUTTONS),
+    Widget::Switched(&crate::manifest::FIX_BUTTONS),
     // The hole and radius fixes (CamCraftLabs#312): each button fixes only rows of its own
     // rule; the details under them say which apply to the chosen row and what they do.
-    Widget::Toolbar(&crate::manifest::HOLE_BUTTONS),
+    Widget::Switched(&crate::manifest::HOLE_BUTTONS),
     // One line for each kind of problem, and the details of the chosen one (CamCraftLabs#1415).
     Widget::Columns {
         bind: "/overview",
@@ -224,14 +226,13 @@ pub const LAYOUT: [Widget; 20] = [
     },
     // The Make it page (CamCraftLabs#1295): a click on a line opens its why.
     Widget::Group(&[15, 16]),
-    Widget::Toolbar(&crate::manifest::MAKE_BUTTONS),
+    Widget::Switched(&crate::manifest::MAKE_BUTTONS),
     Widget::Table {
         bind: "/make",
         label: "panel.make_it",
         on_select: Some("show"),
     },
-    Widget::Group(&[18, 19]),
-    Widget::Toolbar(&crate::manifest::LOG_BUTTONS),
+    // Its file is in the ribbon.
     table("/log", "panel.log"),
 ];
 
@@ -245,5 +246,12 @@ pub const LAYOUT: [Widget; 20] = [
 /// everything the rating found with its buttons, the Make it page, and the run log. A table SolidCraft draws above another one scrolls
 /// in what the later one leaves, so each tab holds one long table, last.
 pub fn panel_declarations() -> Value {
-    plugin_panel::declarations(crate::options::PANEL, PANEL_TITLE, PANEL_HEIGHT, &LAYOUT, t)
+    plugin_panel::declarations(
+        crate::options::PANEL,
+        PANEL_TITLE,
+        PANEL_HEIGHT,
+        &LAYOUT,
+        &crate::manifest::WORKSPACES,
+        t,
+    )
 }

@@ -117,8 +117,11 @@ pub const FUEL: u64 = 100_000_000_000;
 /// the user approves it.
 pub const MEMORY_MIB: u64 = 512;
 
+/// The schema of an entry without fields. A press in the ribbon or in the Plugins menu runs it at
+/// once: its dialog would only ask for OK (SolidCraft v0.75.0 `docs/plugins.md`).
 fn event_schema() -> Value {
-    json!({"type": "object", "additionalProperties": true, "properties": {}})
+    json!({"type": "object", "additionalProperties": true, "properties": {},
+        "x-solidcraft-dialog": false})
 }
 
 /// The ribbon slot of entry `name`: a button in [`RIBBON_TAB`] with its short label.
@@ -178,7 +181,7 @@ pub fn manifest(version: &str) -> Result<Value, String> {
         json!({"name": "intent", "effect": "read", "model_group": false,
      "input_schema": named("intent", event_schema())?}),
     );
-    // **Intent** in the ribbon and **Edit intent** in the panel (CamCraftLabs#396): open the
+    // **Intent** in the Inspect tab and **Edit intent** in the workspace (CamCraftLabs#396): open the
     // `set-intent` dialog filled with the design's intent, which that dialog alone cannot do.
     entries.push(json!({"name": crate::intent::EDIT_ENTRY, "effect": "read",
      "input_schema": named(crate::intent::EDIT_ENTRY, event_schema())?,
@@ -189,7 +192,7 @@ pub fn manifest(version: &str) -> Result<Value, String> {
      "input_schema": named(crate::tapped::ENTRY, crate::tapped::schema())?}),
     );
     // **Show jaws** (CamCraftLabs#1085): draws the vise jaws of the ways to hold round the part
-    // as fixture bodies, in one undo step; a panel button and an entry a script calls.
+    // as fixture bodies, in one undo step; a ribbon button and an entry a script calls.
     entries.push(
         json!({"name": crate::jaws::ENTRY, "effect": "edit", "job": true,
      "input_schema": named(crate::jaws::ENTRY, crate::jaws::schema()?)?}),
@@ -205,6 +208,16 @@ pub fn manifest(version: &str) -> Result<Value, String> {
         json!({"name": crate::make_it::ASK_ENTRY, "effect": "read", "model_group": false,
      "input_schema": named(crate::make_it::ASK_ENTRY, event_schema())?}),
     );
+    // What the workspace's ribbon has needs no second button in the Model tab, where it would show
+    // its id; one with a label of its own keeps it.
+    let ribbon = WORKSPACES.iter().flat_map(|w| w.groups);
+    let ribbon: Vec<&str> = ribbon.flat_map(|(_, e)| e.iter().copied()).collect();
+    for e in &mut entries {
+        let ours = e["name"].as_str().is_some_and(|n| ribbon.contains(&n));
+        if ours && e.get("slots").is_none() {
+            e["model_group"] = json!(false);
+        }
+    }
     Ok(json!({
         "id": ID,
         "name": NAME,

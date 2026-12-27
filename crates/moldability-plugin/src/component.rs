@@ -3,17 +3,17 @@
 //! (component/make.rs), what the panel shows (component/drawn.rs) and its declarations. Only the
 //! WebAssembly build has it; everything it calls is tested natively in the other modules. The WIT
 //! file is the machinability plugin's copy of SolidCraft's (crates/machinability-plugin/wit), world
-//! `panel-plugin`.
+//! `panel-plugin-v2`.
 //! Provenance: our own code against SolidCraft's WIT (Apache-2.0), v0.60.2.
 
-wit_bindgen::generate!({ path: "../machinability-plugin/wit", world: "panel-plugin", generate_all });
+wit_bindgen::generate!({ path: "../machinability-plugin/wit", world: "panel-plugin-v2", generate_all });
 
 use crate::failure::{self, Failure};
 use crate::kept::{self, Kept};
 use crate::options;
 use crate::stale;
 use crate::text::{t, tf};
-use crate::{hinge, pick, steps};
+use crate::{hinge, mold_tab, pick, steps};
 use craft::plugin::types::{Datum, FieldFailure, PluginError, Value as WitValue};
 use craft::plugin::{commands, control, design_state, files, forms, log, user_storage};
 use machinability_plugin::rated;
@@ -239,7 +239,9 @@ fn run_check(params: &Value) -> Result<crate::Checked, PluginError> {
 /// tab Make mold says with them.
 fn complete(panel: &mut Kept, values: Value, s: &mold::Settings, bodies: usize) {
     let (machine, gate) = (options::machine(&values), options::gate(&values));
-    panel.mold = crate::make_mold::about(s, machine, gate, bodies);
+    let missing = mold_tab::missing(s, machine, gate, bodies);
+    panel.mold_ready = missing.is_empty();
+    panel.mold = mold_tab::tab(&s.process, missing, None);
     panel.values = values;
 }
 
@@ -255,6 +257,10 @@ fn show(params: &Value) -> Result<Value, PluginError> {
     // A line of the advice for the pour opens or closes (pour.rs).
     if let Some(k) = crate::pour::step(row) {
         return step::pour(k);
+    }
+    // A line of the tab Make mold opens its full text, or closes it.
+    if let Some(n) = plugin_panel::lines::line_of(row) {
+        return step::mold(n);
     }
     // Rows of another shape may name other faces: nothing is selected.
     let last = last_check()?;
@@ -324,8 +330,7 @@ fn changed(params: &Value) -> Result<Value, PluginError> {
         cells.extend(shown.cells);
         draw_over(cells)?;
     } else if last.is_none() && drawn::noted()?.is_none() {
-        let mold = crate::make_mold::about(&mold::Settings::default(), None, None, 1);
-        draw_over(kept::first_cells(&mold))?;
+        draw_over(kept::first_cells(&mold_tab::first()))?;
     }
     Ok(reply)
 }
@@ -339,6 +344,7 @@ fn settings() -> Result<Value, PluginError> {
 impl exports::craft::plugin::entry::Guest for Plugin {
     fn execute(entry: String, params: String) -> Result<String, PluginError> {
         let p: Value = serde_json::from_str(&params).map_err(|e| invalid("params", e))?;
+        let p = options::from_ribbon(&entry, p);
         let result = match entry.as_str() {
             "check" => check(&p),
             "check-part" => part::entry(&p),

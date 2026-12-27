@@ -289,15 +289,11 @@ fn the_panel_and_listener_name_real_entries() {
             "step-why",
             "step-other",
             "fix-all",
-            "show-jaws",
-            "report-save",
-            "tap-confirm",
-            "intent-edit",
+            "show-all",
             "fix-row",
             "fix-like",
             "fix-relieve-diagonal",
             "fix-relieve-side",
-            "show-all",
             "fix-through",
             "fix-shorten",
             "fix-smaller-drill",
@@ -308,8 +304,7 @@ fn the_panel_and_listener_name_real_entries() {
             "show",
             "show",
             "make-it-ask",
-            "show",
-            "log-save"
+            "show"
         ]
     );
     // Tall enough for the list when it is first docked (SolidCraft takes at most 1200).

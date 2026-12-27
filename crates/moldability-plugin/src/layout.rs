@@ -6,7 +6,7 @@
 //! Provenance: our own layout against SolidCraft's panel widgets (Apache-2.0), v0.60.2.
 
 use crate::steps;
-use plugin_panel::{self as panel, Widget};
+use plugin_panel::{self as panel, Widget, Workspace};
 use serde_json::Value;
 
 /// The buttons at the top of the panel: the entry and the text id of the label.
@@ -22,12 +22,23 @@ pub const STEP_BUTTONS: [(&str, &str); 4] = [
     (steps::OTHER, "entry.step-other.title"),
 ];
 /// The buttons for the whole part, in the tab All.
-pub const PART_BUTTONS: [(&str, &str); 4] = [
+pub const PART_BUTTONS: [(&str, &str); 3] = [
     ("fix-draft", "button.fix-draft"),
     ("fix-corners", "button.fix-corners"),
-    ("export-report", "button.export-report"),
     ("show-all", "entry.show-all.title"),
 ];
+/// The plugin's workspace: the ribbon has the actions that are seldom used, and the panel stands
+/// beside it. Its buttons are always on, so each one does something in every design. **Settings**
+/// is in the panel too, because its texts send a beginner there.
+pub const WORKSPACES: [Workspace; 1] = [Workspace {
+    id: crate::manifest::ID,
+    name: crate::manifest::NAME,
+    icon: "ws_design",
+    groups: &[
+        ("ribbon.group.setup", &["settings"]),
+        ("ribbon.group.save", &["export-report"]),
+    ],
+}];
 /// The columns of the tab All: the key (`plugin_panel::overview::KEYS`) and the text id.
 const COLUMNS: [(&str, &str); 4] = [
     ("problem", "panel.column.problem"),
@@ -54,10 +65,10 @@ pub const LAYOUT: [Widget; 17] = [
     ]),
     Widget::Group(&[5, 6, 7]),
     panel::table("/step", "panel.step"),
-    Widget::Toolbar(&STEP_FIX),
-    Widget::Toolbar(&STEP_BUTTONS),
+    Widget::Switched(&STEP_FIX),
+    Widget::Switched(&STEP_BUTTONS),
     Widget::Group(&[9, 10, 11]),
-    Widget::Toolbar(&PART_BUTTONS),
+    Widget::Switched(&PART_BUTTONS),
     Widget::Columns {
         bind: "/overview",
         columns: &COLUMNS,
@@ -69,8 +80,12 @@ pub const LAYOUT: [Widget; 17] = [
         on_select: Some("show"),
     },
     Widget::Group(&[13, 14]),
-    Widget::Toolbar(&MOLD_BUTTONS),
-    panel::table("/mold", "panel.mold"),
+    Widget::Switched(&MOLD_BUTTONS),
+    Widget::Table {
+        bind: "/mold",
+        label: "panel.mold",
+        on_select: Some("show"),
+    },
     Widget::Group(&[16]),
     Widget::Table {
         bind: "/pour",
@@ -86,6 +101,7 @@ pub fn panel_declarations() -> Value {
         crate::report::PANEL_TITLE,
         crate::report::PANEL_HEIGHT,
         &LAYOUT,
+        &WORKSPACES,
         crate::text::t,
     )
 }

@@ -7,7 +7,7 @@
 use crate::steps::{self, Steps};
 use crate::text::t;
 use machinability_plugin::{listen, rated};
-use plugin_panel::Cell;
+use plugin_panel::{Cell, switch};
 use serde::de::DeserializeOwned;
 use serde_json::{Value, json};
 
@@ -25,6 +25,8 @@ pub struct Last {
     /// them away when the design is not the checked one, and gives them back when it is again.
     pub top: [String; 2],
     pub step: Vec<(bool, String)>,
+    /// The entries of the buttons that are on, with spaces between: they go grey with the steps.
+    pub on: String,
 }
 
 /// What the listener writes on the panel.
@@ -44,6 +46,7 @@ impl Last {
             status: status.into(),
             top: steps::unchecked(),
             step: steps::old(),
+            on: String::new(),
         })
     }
 
@@ -53,11 +56,27 @@ impl Last {
         self
     }
 
+    /// The record with the buttons `on`.
+    pub fn with_buttons(mut self, on: &[&str]) -> Last {
+        self.on = on.join(" ");
+        self
+    }
+
+    /// The flags of the buttons that this check turned on.
+    fn buttons(&self, on: bool) -> Vec<(String, Cell)> {
+        switch::cells(self.on.split_whitespace(), on)
+    }
+
     /// The record after a click under the new token `now`: the same check with another status.
     pub fn moved(self, now: &Value, status: &str) -> Option<Last> {
-        let (top, step) = (self.top, self.step);
+        let (top, step, on) = (self.top, self.step, self.on);
         let last = Last::new(now, self.fingerprint, status)?;
-        Some(Last { top, step, ..last })
+        Some(Last {
+            top,
+            step,
+            on,
+            ..last
+        })
     }
 
     /// The line of a press on the panel when the design `token` names has another shape.
@@ -69,29 +88,42 @@ impl Last {
         }
     }
 
-    /// The cells that take the answer and the steps of this check off the panel.
+    /// The cells that take the answer and the steps of this check off the panel, and turn its
+    /// buttons off: they work on the checked shape only.
     pub fn take_away(&self) -> Vec<(String, Cell)> {
-        steps::cells_over(&steps::unchecked(), &steps::old(), &self.step)
+        let mut out = steps::cells_over(&steps::unchecked(), &steps::old(), &self.step);
+        out.extend(self.buttons(false));
+        out
+    }
+
+    /// The cells that give them back.
+    fn give_back(&self) -> Vec<(String, Cell)> {
+        let mut out = steps::cells(&self.top, &self.step);
+        out.extend(self.buttons(true));
+        out
     }
 
     /// The record as user storage keeps it.
     pub fn to_json(&self) -> Value {
         json!({"document_id": self.document_id, "revision": self.revision,
             "fingerprint": self.fingerprint, "status": self.status,
-            "top": self.top, "step": self.step})
+            "top": self.top, "step": self.step, "on": self.on})
     }
 
     /// The record from [`Last::to_json`]'s value; `None` for one that names no design.
     pub fn from_json(v: &Value) -> Option<Last> {
         let text = |key: &str| v.get(key).and_then(Value::as_str).map(String::from);
+        // The steps of a version before the grey buttons would stand without any button.
+        let on = text("on");
+        let kept = |key| v.get(key).filter(|_| on.is_some());
         Some(Last {
             document_id: text("document_id")?,
             revision: text("revision"),
             fingerprint: text("fingerprint"),
             status: text("status").unwrap_or_default(),
-            // A record of a version before the steps has none.
-            top: read(v, "top").unwrap_or_else(steps::unchecked),
-            step: read(v, "step").unwrap_or_else(steps::old),
+            top: kept("top").and_then(read).unwrap_or_else(steps::unchecked),
+            step: kept("step").and_then(read).unwrap_or_else(steps::old),
+            on: on.unwrap_or_default(),
         })
     }
 
@@ -128,8 +160,8 @@ impl Last {
     }
 }
 
-fn read<T: DeserializeOwned>(v: &Value, key: &str) -> Option<T> {
-    serde_json::from_value(v.get(key)?.clone()).ok()
+fn read<T: DeserializeOwned>(v: &Value) -> Option<T> {
+    serde_json::from_value(v.clone()).ok()
 }
 
 /// The listener's reply and what it writes on the panel (`None`: leave the panel as it is).
@@ -156,7 +188,7 @@ pub fn changed(
             json!({"checked": true, "stale": false}),
             (!last.is_checked_token(token)).then(|| Shown {
                 status: last.status.clone(),
-                cells: steps::cells(&last.top, &last.step),
+                cells: last.give_back(),
             }),
         ),
     }

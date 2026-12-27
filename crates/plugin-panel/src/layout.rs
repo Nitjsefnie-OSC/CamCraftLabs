@@ -15,8 +15,10 @@ pub enum Widget {
     Group(&'static [u32]),
     /// (label, child node) per tab.
     Tabs(&'static [(&'static str, u32)]),
-    /// (entry, label) per button.
+    /// (entry, label) per button; each is always on.
     Toolbar(&'static [(&'static str, &'static str)]),
+    /// (entry, label) per button that is grey until the panel's data turns it on (switch.rs).
+    Switched(&'static [(&'static str, &'static str)]),
     /// A one-column table of text rows with the id `id`; a click calls `on_select`.
     Table {
         bind: &'static str,
@@ -30,6 +32,29 @@ pub enum Widget {
         columns: &'static [(&'static str, &'static str)],
         on_select: Option<&'static str>,
     },
+}
+
+/// A workspace of the plugin: a tab beside SolidCraft's own, whose ribbon has the actions that are
+/// seldom used, with the plugin's panel docked at the right (SolidCraft v0.75.0 `docs/plugins.md`).
+/// SolidCraft keeps its ribbon buttons on, so only entries that always do something belong there.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Workspace {
+    pub id: &'static str,
+    /// The plugin's name, on the workspace and on its one ribbon tab: the same in every language.
+    pub name: &'static str,
+    /// A name of SolidCraft's own icons.
+    pub icon: &'static str,
+    /// (text id of the name, entries) per group of the ribbon.
+    pub groups: &'static [(&'static str, &'static [&'static str])],
+}
+
+/// A workspace as plugin.json's JSON, with the panel `panel`.
+fn workspace_node(w: &Workspace, panel: &str, text: Lookup) -> Value {
+    let groups = w.groups.iter();
+    let groups = groups.map(|(name, entries)| json!({"name": text(name), "entries": entries}));
+    json!({"id": w.id, "name": w.name, "icon": w.icon, "applies_to": ["part", "assembly"],
+        "ribbon": [{"name": w.name, "groups": groups.collect::<Vec<_>>()}],
+        "panels": [["right", [panel]]], "builtin_panels": ["browser"]})
 }
 
 /// A table that a click does not select.
@@ -69,6 +94,11 @@ fn node(w: &Widget, text: Lookup) -> Value {
             .iter()
             .map(|(entry, label)| json!({"label": text(label), "icon": null, "entry": entry}))
             .collect::<Vec<_>>()}}),
+        Widget::Switched(buttons) => json!({"widget": {"toolbar": buttons
+            .iter()
+            .map(|(entry, label)| json!({"label": text(label), "icon": null, "entry": entry,
+                "enabled": {"bind": crate::switch::path(entry)}}))
+            .collect::<Vec<_>>()}}),
         Widget::Table {
             bind,
             label,
@@ -87,11 +117,13 @@ fn node(w: &Widget, text: Lookup) -> Value {
 /// the root), as `runtime.ui` in plugin.json holds them. SolidCraft 0.60.2 gives each column of a
 /// table the same width and cuts a cell's text at its edge (CamCraftLabs#309), so all tables but
 /// the overview (CamCraftLabs#1415) have one text column. `text` gives the text of the title and of each label ([`crate::text`]).
+/// `workspaces` are the plugin's own, each with this panel.
 pub fn declarations(
     id: &str,
     title: &'static str,
     height: f64,
     layout: &[Widget],
+    workspaces: &[Workspace],
     text: Lookup,
 ) -> Value {
     let nodes: Vec<Value> = layout.iter().map(|w| node(w, text)).collect();
@@ -101,5 +133,9 @@ pub fn declarations(
     panel.insert("zones".into(), json!(["right", "bottom"]));
     panel.insert("default_height".into(), json!(height));
     panel.insert("layout".into(), json!({"root": 0, "nodes": nodes}));
-    json!({"ui_version": 1, "panels": [Value::Object(panel)], "workspaces": []})
+    let workspaces: Vec<Value> = workspaces
+        .iter()
+        .map(|w| workspace_node(w, id, text))
+        .collect();
+    json!({"ui_version": 1, "panels": [Value::Object(panel)], "workspaces": workspaces})
 }

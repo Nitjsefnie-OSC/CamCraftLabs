@@ -1,0 +1,3 @@
+- A button that cannot work now is grey, and the panel says why in one line. After a change of the design the fixes are grey until **Check part**; an undo turns them on again.
+- New workspace **Machinability** with ribbon buttons for what is seldom used: **Settings**, **Edit intent**, **Confirm threads**, **Show jaws**, **Export report** and **Save the log to a file**. They are no longer in the panel (**Settings** stays there too), so the panel has only the buttons for fixing the part.
+- **Show jaws** asks for the side and the kind of jaws; an empty field takes the suggested one.

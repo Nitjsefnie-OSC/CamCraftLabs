@@ -3,7 +3,7 @@
 //! Provenance: our own code against SolidCraft's WIT (Apache-2.0), v0.60.2.
 
 use super::craft::plugin::types::PluginError;
-use super::craft::plugin::{log, ui};
+use super::craft::plugin::{log, ui_v2 as ui};
 use super::{say, shown, status, store_rating, to_wit, token};
 use crate::failure::{self, Failure};
 use crate::options::PANEL;

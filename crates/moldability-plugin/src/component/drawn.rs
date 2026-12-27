@@ -3,7 +3,7 @@
 //! Provenance: our own code against SolidCraft's WIT (Apache-2.0), v0.60.2.
 
 use super::craft::plugin::types::PluginError;
-use super::craft::plugin::{files, ui, user_storage};
+use super::craft::plugin::{files, ui_v2 as ui, user_storage};
 use super::{fingerprint, invalid, stored, to_wit, token};
 use crate::kept::{self, Kept};
 use crate::options::PANEL;
@@ -41,7 +41,8 @@ pub(super) fn draw_kept(
     draw(panel.cells(), &panel.status)?;
     let bytes = serde_json::to_vec(panel).map_err(|e| invalid("panel", e))?;
     files::write_file(crate::WORK_GRANT, kept::FILE, &bytes)?;
-    keep(Last::new(token, shape, &panel.status).map(|l| l.with_steps(&panel.steps)))
+    let last = Last::new(token, shape, &panel.status);
+    keep(last.map(|l| l.with_steps(&panel.steps).with_buttons(&panel.on())))
 }
 
 /// Draws `cells` over the panel's rows. It writes nothing, so the listener may call it.

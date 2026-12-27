@@ -65,6 +65,15 @@ pub fn is_panel_event(params: &Value) -> bool {
     params.get("panel").and_then(Value::as_str) == Some(PANEL)
 }
 
+/// The parameters of a run: a press in the ribbon sends an empty object, and then **Export report**
+/// uses the saved settings and tells the panel what went wrong, as a press in the panel does.
+pub fn from_ribbon(entry: &str, params: Value) -> Value {
+    if entry == "report-save" && params.as_object().is_some_and(Map::is_empty) {
+        return json!({"panel": PANEL, "event": "press"});
+    }
+    params
+}
+
 /// The dialog values in `params`, without anything else the host may add: what is kept as the
 /// user's settings and shown again by **Settings**.
 pub fn dialog_values(params: &Value) -> Value {

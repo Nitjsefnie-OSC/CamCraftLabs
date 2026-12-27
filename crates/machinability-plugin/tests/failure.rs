@@ -105,7 +105,7 @@ fn a_refusal_of_show_jaws_gives_advice_that_fits() {
     }
     for (code, _) in CATALOGS.others {
         with_language(code, || {
-            let button = t("button.show-jaws");
+            let button = t("entry.show-jaws.title");
             for field in ["bodies", "jaws"] {
                 let todo = refused(field, "no").todo;
                 assert!(todo.contains(button), "{code} {field}: {todo}");

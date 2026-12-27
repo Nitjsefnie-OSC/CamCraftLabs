@@ -19,7 +19,19 @@ pub fn chosen(m: &Model, row: Option<&str>) -> Vec<String> {
         .map(|x| x.count)
         .sum();
     let found = row.and_then(|row| find(m, row).map(|(rule, problem)| (rule, problem, row)));
+    let on = m.on.as_ref();
+    // The round and the hole buttons are grey for several bodies (on.rs).
+    let bodies = on.filter(|on| on.bodies != 1);
+    let bodies = bodies.map(|on| tf("fix.area.bodies", &[("n", &on.bodies)]));
+    let no_round = |row: &str| {
+        let narrow = on.and_then(|on| on.no_round(row));
+        bodies.clone().or(narrow.map(blocked))
+    };
     let Some((rule, problem, row)) = found else {
+        let corners = m.rules.iter().find(|x| x.rule_id == FIXABLE);
+        if let Some(why) = corners.and_then(|x| no_round(&x.id)) {
+            return vec![why];
+        }
         return vec![if sharp > 0 {
             tf("fix.area.click", &[("n", &sharp), ("radius", &r)])
         } else if m.rules.is_empty() {
@@ -39,7 +51,10 @@ pub fn chosen(m: &Model, row: Option<&str>) -> Vec<String> {
             (Some((Kind::Problem, _)), Some(p)) => tf("fix.area.like", &[("n", &p.count)]),
             _ => tf("fix.area.all", &[("n", &rule.count)]),
         };
-        let round = tf("fix.area.chosen", &[("what", &what), ("radius", &r)]);
+        let why = no_round(row);
+        let both = why.is_none();
+        let round =
+            why.unwrap_or_else(|| tf("fix.area.chosen", &[("what", &what), ("radius", &r)]));
         let Some(f) = fixes else {
             return vec![round];
         };
@@ -60,13 +75,23 @@ pub fn chosen(m: &Model, row: Option<&str>) -> Vec<String> {
             out.push(round);
             out.extend(relief);
         }
-        out.push(t("fix.area.which").to_string());
+        if both {
+            out.push(t("fix.area.which").to_string());
+        }
         return out;
     }
     // A hole, a small radius, a round edge or a deep slot (CamCraftLabs#312, #573): the fix
     // buttons act on the row's first finding.
     if let Some(f) = fixes {
-        let mut out = vec![tf("fix.area.buttons", &[("n", &f.finding)])];
+        let place = on.and_then(|on| on.place(f.finding));
+        let head = match place {
+            _ if bodies.is_some() => bodies.unwrap_or_default(),
+            Some(p) if !p.entries.is_empty() => tf("fix.area.buttons", &[("n", &f.finding)]),
+            Some(p) => p.why.as_deref().map_or(t("step.no_button").into(), blocked),
+            None if on.is_some() => t("step.no_button").into(),
+            None => tf("fix.area.buttons", &[("n", &f.finding)]),
+        };
+        let mut out = vec![head];
         out.extend(f.lines.iter().map(|l| format!("- {l}")));
         return out;
     }
@@ -77,4 +102,9 @@ pub fn chosen(m: &Model, row: Option<&str>) -> Vec<String> {
         out.extend(def.suggestions.iter().map(|s| format!("- {}", s.fix)));
     }
     out
+}
+
+/// Why no button rounds a corner, as a sentence.
+fn blocked(why: &str) -> String {
+    tf("step.blocked", &[("why", &why)])
 }

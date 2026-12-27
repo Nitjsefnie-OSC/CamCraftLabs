@@ -7,6 +7,7 @@ use machinability::Settings;
 use machinability::holefix::{Action, DEEP, DEEP_NARROW, EDGE_ROUND, FLAT_BOTTOM, SIZE};
 use machinability_plugin::fixmore::{self, Planned, Which};
 use machinability_plugin::list;
+use machinability_plugin::text::t;
 use serde_json::{Value, json};
 
 fn step(name: &str) -> String {
@@ -160,14 +161,16 @@ fn the_rating_lists_the_fixes_and_a_hint_for_each_row() {
         let area = list::chosen(&rated.model, Some(row)).join("\n");
         match f.rule_id.as_str() {
             FLAT_BOTTOM => {
-                assert!(
-                    area.starts_with(&format!("Finding {}: press one of its fix", i + 1)),
-                    "{area}"
-                );
+                // Its floor is too far from the other side, so no button is on.
+                assert!(area.starts_with(t("step.no_button")), "{area}");
                 assert!(area.contains("Make it a through hole: not here"), "{area}");
                 assert!(!area.contains("Drill-point"), "{area}");
             }
-            DEEP => assert!(area.contains("Make it a through hole: not here"), "{area}"),
+            DEEP => {
+                let press = format!("Finding {}: press one of its fix", i + 1);
+                assert!(area.starts_with(&press), "{area}");
+                assert!(area.contains("Make it a through hole: not here"), "{area}");
+            }
             _ => assert!(!area.is_empty()),
         }
     }

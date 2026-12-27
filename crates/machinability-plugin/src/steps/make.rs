@@ -178,7 +178,7 @@ fn hole_ways(r: &Rating, rule: &Rule, numbers: &[usize]) -> (Vec<Way>, Option<St
         if !r.offers.iter().any(|o| o.ok && o.finding == **n + 1) {
             return false;
         }
-        let narrow = no_room(r, rule, **n);
+        let narrow = no_room(r, &rule.rule_id, **n);
         let fits = narrow.is_none();
         why = why.take().or(narrow);
         fits
@@ -208,8 +208,8 @@ fn hole_ways(r: &Rating, rule: &Rule, numbers: &[usize]) -> (Vec<Way>, Option<St
 }
 
 /// Why the radius of finding `n` (from 0) cannot grow to the tool, when it is one (growroom.rs).
-fn no_room(r: &Rating, rule: &Rule, n: usize) -> Option<String> {
-    if rule.rule_id != SMALL_RADIUS {
+pub(crate) fn no_room(r: &Rating, rule: &str, n: usize) -> Option<String> {
+    if rule != SMALL_RADIUS {
         return None;
     }
     let s = Settings {

@@ -18,7 +18,9 @@ use crate::runlog::logged;
 use crate::steps::{BACK, NEXT, OTHER, WHY};
 use crate::text::{t, tf};
 use craft::plugin::types::{Datum, FieldFailure, PluginError, Value as WitValue};
-use craft::plugin::{clock, commands, control, design_state, files, forms, log, ui, user_storage};
+use craft::plugin::{
+    clock, commands, control, design_state, files, forms, log, ui_v2 as ui, user_storage,
+};
 use serde_json::{Value, json};
 
 struct Plugin;
@@ -142,6 +144,9 @@ fn draw(saved: &Saved) -> Result<(), PluginError> {
     let mut cells = crate::report::screen(saved);
     cells.extend(crate::runlog::rows(&log_lines()?));
     ui::set_data(PANEL, &to_wit(cells))?;
+    // The buttons that are on, for the listener.
+    let on = json!(crate::on::record(saved)).to_string();
+    user_storage::set(crate::on::KEY, &on)?;
     ui::show_panel(PANEL, true)
 }
 
@@ -280,6 +285,7 @@ impl exports::craft::plugin::entry::Guest for Plugin {
     fn execute(entry: String, params: String) -> Result<String, PluginError> {
         let p: Value = serde_json::from_str(&params).map_err(|e| invalid("params", e))?;
         let (entry, p) = step::resolve(entry, p)?;
+        let p = options::from_ribbon(&entry, p);
         let started = clock::now();
         let updated = logged(&entry) && update::due();
         let result = match entry.as_str() {
@@ -315,7 +321,7 @@ impl exports::craft::plugin::entry::Guest for Plugin {
         // panel (CamCraftLabs#315); every other failure fails the call as before. Export report
         // rates first, so its failure is a rating's (clicks::rating_of).
         let rating = clicks::rating_of(&entry);
-        // Show jaws (#1085) is a panel button like the fixes: a press that refuses before the
+        // Show jaws (#1085) from a panel is like the fixes: a press that refuses before the
         // first drawing command ends without error and the panel says why (#1273, #315); a
         // failure while the jaws are drawn fails the call, so SolidCraft takes them back.
         let shown = options::is_panel_event(&p)

@@ -3,7 +3,7 @@
 //! Provenance: our own code against SolidCraft's WIT (Apache-2.0), v0.60.2.
 
 use super::craft::plugin::types::PluginError;
-use super::craft::plugin::{control, log, ui, user_storage};
+use super::craft::plugin::{control, log, ui_v2 as ui, user_storage};
 use super::read;
 use super::relieve::{Of, relieve};
 use super::{

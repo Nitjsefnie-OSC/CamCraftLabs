@@ -5,13 +5,15 @@
 //! plugin's component/step.rs.
 
 use super::craft::plugin::types::PluginError;
-use super::craft::plugin::{log, ui};
-use super::drawn::{current, draw_kept, status};
+use super::craft::plugin::{log, ui_v2 as ui, user_storage};
+use super::drawn::{current, draw, draw_kept, last_check, status};
 use super::{apply, fingerprint, run, say, selection, stored, token};
 use crate::fix::Kind;
 use crate::options::PANEL;
 use crate::steps::{self, Steps};
 use crate::text::t;
+use crate::{kept, mold_tab};
+use plugin_panel::lines;
 use serde_json::{Value, json};
 
 /// A press that changes nothing: the status says why.
@@ -74,6 +76,29 @@ pub(super) fn pour(k: usize) -> Result<Value, PluginError> {
     let open = panel.pour.press(k);
     draw_kept(&panel, &token()?, fingerprint())?;
     Ok(json!({"selected": null, "pour": k + 1, "open": open}))
+}
+
+/// The user-storage key of the open line of the tab Make mold before the first check.
+const FIRST_OPEN: &str = "mold_open";
+
+/// A click on line `n` of the tab Make mold: its full text opens or closes. It can be read before
+/// the first check too, which keeps no panel in the work folder.
+pub(super) fn mold(n: usize) -> Result<Value, PluginError> {
+    if last_check()?.is_none() {
+        let mut tab = mold_tab::first();
+        tab.open = stored(FIRST_OPEN)?.and_then(|v| usize::try_from(v.as_u64()?).ok());
+        let tab = lines::clicked(&tab, n);
+        user_storage::set(FIRST_OPEN, &json!(tab.open).to_string())?;
+        draw(kept::first_cells(&tab), "")?;
+        return Ok(json!({"selected": null, "mold": n, "open": tab.open.is_some()}));
+    }
+    let mut panel = match current()? {
+        Ok(panel) => panel,
+        Err(line) => return refuse(line),
+    };
+    panel.mold = lines::clicked(&panel.mold, n);
+    draw_kept(&panel, &token()?, fingerprint())?;
+    Ok(json!({"selected": null, "mold": n, "open": panel.mold.open.is_some()}))
 }
 
 /// **Show all** (CamCraftLabs#1415): the details of the tab All list the findings of every line.

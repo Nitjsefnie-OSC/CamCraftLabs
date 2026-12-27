@@ -14,7 +14,7 @@ use super::{
     settings_for, token, values_for, with_pick,
 };
 use crate::text::{t, tf};
-use crate::{make_mold, options};
+use crate::{make_mold, mold_tab, options};
 use serde_json::{Value, json};
 
 fn refuse(why: &str) -> Result<Value, PluginError> {
@@ -51,6 +51,8 @@ pub(super) fn entry(params: &Value) -> Result<Value, PluginError> {
     // The rows name the faces of the part as it is now: after the mold is made the listener
     // marks them out of date, and an undo gives them back.
     complete(&mut planned.panel, values.clone(), &s, bodies.len());
+    let plan = Some(&planned.made.plan);
+    planned.panel.mold = mold_tab::tab(&s.process, Vec::new(), plan);
     draw_kept(&planned.panel, &token_before, shape_before)?;
     let mut reply = planned.reply;
     if let Some(why) = &planned.refusal {

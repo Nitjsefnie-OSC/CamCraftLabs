@@ -4,17 +4,18 @@
 //! panel is always cleared and drawn whole.
 //! Provenance: our own layout against SolidCraft's panel widgets (Apache-2.0), v0.60.2.
 
+use crate::layout::LAYOUT;
+use crate::mold_tab;
 use crate::report::{self, NONE_ROW};
 use crate::steps::{self, Steps};
 use crate::text::t;
-use plugin_panel::{self as panel, Cell, WIDTH};
+use plugin_panel::lines::{self, Tab};
+use plugin_panel::{self as panel, Cell, WIDTH, switch};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
 /// The file in the approved folder: the panel shows one check, so one panel is kept.
 pub const FILE: &str = "moldability-panel.json";
-/// The table of the tab Make mold.
-pub const MOLD: &str = "mold";
 
 /// A panel: what each table shows.
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -40,11 +41,11 @@ pub struct Kept {
     /// The details are whole, not folded (`plugin_panel::overview::folded`).
     #[serde(default)]
     pub more: bool,
-    /// What the tab Make mold says.
-    pub mold: Vec<String>,
-    /// Why **Make mold** made none, when that is too long for the status rows.
+    /// The tab Make mold (mold_tab.rs).
+    pub mold: Tab,
+    /// Nothing is missing for a mold, and no press on **Make mold** was refused since the check.
     #[serde(default)]
-    pub mold_told: Option<String>,
+    pub mold_ready: bool,
     /// The dialog values of the check (options.rs): **Fix this** checks with the stored ones, so
     /// it must know that they are the same.
     #[serde(default)]
@@ -58,9 +59,35 @@ impl Kept {
         out.extend(report::status_after_fix(&self.status));
         out.extend(crate::overview::cells(self));
         out.extend(panel::list_rows(crate::pour::BIND, &self.pour.rows()));
-        let mold: Vec<String> = self.mold_told.iter().chain(&self.mold).cloned().collect();
-        out.extend(panel::text_rows(MOLD, &mold));
+        out.extend(lines::rows(mold_tab::BIND, &self.mold));
+        let on = self.on();
+        out.extend(switch::cells(&on, true));
+        out.extend(switch::cells(
+            switch::switched(&LAYOUT).filter(|e| !on.contains(e)),
+            false,
+        ));
         out
+    }
+
+    /// The buttons that work now; the others are grey, and the tab of each says why.
+    pub fn on(&self) -> Vec<&'static str> {
+        let works = |entry: &&str| self.works(entry);
+        switch::switched(&LAYOUT).filter(works).collect()
+    }
+
+    fn works(&self, entry: &str) -> bool {
+        let s = &self.steps;
+        let ways = || s.list.iter().flat_map(|x| &x.ways);
+        match entry {
+            steps::FIX => s.button().is_ok(),
+            steps::BACK => s.at > 0,
+            steps::NEXT => s.at + 1 < s.list.len(),
+            steps::WHY => !s.list.is_empty(),
+            steps::OTHER => s.now().is_some_and(|x| x.ways.len() > 1),
+            "show-all" => !self.overview.is_empty(),
+            "make-mold" => self.mold_ready,
+            fix => ways().any(|w| w.entry.as_deref() == Some(fix)),
+        }
     }
 }
 
@@ -90,12 +117,12 @@ pub fn failed_cells(problem: &str, todo: &str) -> Vec<(String, Cell)> {
     out
 }
 
-/// The panel before the first check: what to press, and what is checked then. `mold` is the text
-/// of the tab Make mold.
-pub fn first_cells(mold: &[String]) -> Vec<(String, Cell)> {
+/// The panel before the first check: what to press, and what is checked then. `mold` is the tab
+/// Make mold. No button but the two at the top is on.
+pub fn first_cells(mold: &Tab) -> Vec<(String, Cell)> {
     let (top, lines) = steps::first();
     let mut out = steps::cells(&top, &lines);
-    out.extend(panel::text_rows(MOLD, mold));
+    out.extend(lines::rows(mold_tab::BIND, mold));
     out.extend(no_advice());
     out
 }

@@ -238,13 +238,14 @@ fn the_declarations_bind_the_tables_the_cells_fill() {
     ];
     let all: Vec<&str> = all.concat().iter().map(|(e, _)| *e).collect();
     assert_eq!(buttons, all);
-    // Nothing that a button did before the tabs is lost (CamCraftLabs#1386).
+    // Nothing that a button did before the tabs is lost (CamCraftLabs#1386): the report is in the
+    // ribbon of the workspace.
+    assert!(d["workspaces"].to_string().contains("export-report"));
     for old in [
         "check",
         "fix-draft",
         "fix-corners",
         "make-mold",
-        "export-report",
         "settings",
         "show-all",
     ] {

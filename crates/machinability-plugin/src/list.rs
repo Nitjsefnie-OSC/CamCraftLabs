@@ -72,6 +72,9 @@ pub struct Model {
     /// none, and overview.rs makes them from its rules.
     #[serde(default)]
     pub overview: Vec<plugin_panel::overview::Line>,
+    /// Which fixes can work (on.rs); a panel of an older version has none.
+    #[serde(default)]
+    pub on: Option<crate::on::On>,
 }
 
 /// The hole and radius fixes of one finding (number from 1), one line each: what the button
@@ -202,6 +205,7 @@ pub fn model(a: &Analysis, ids: &[String], radius: f64) -> Model {
         make_it: None,
         steps: None,
         overview: Vec::new(),
+        on: None,
     }
 }
 

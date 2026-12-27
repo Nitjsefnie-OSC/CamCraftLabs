@@ -3,7 +3,7 @@
 
 use machinability::holefix::Action;
 use machinability_plugin::manifest::{
-    COMMANDS, ENTRIES, FIX_BUTTONS, HOLE_BUTTONS, LOG_BUTTONS, RIBBON_TAB, STEP_BUTTONS, STEP_FIX,
+    COMMANDS, ENTRIES, FIX_BUTTONS, HOLE_BUTTONS, PART_BUTTONS, RIBBON_TAB, STEP_BUTTONS, STEP_FIX,
     TOP_BUTTONS, description, entry_text, manifest,
 };
 use machinability_plugin::text::t;
@@ -143,8 +143,6 @@ fn the_panel_only_entries_say_so() {
             "fix-relieve-diagonal",
             "fix-relieve-side",
             "show-all",
-            "log-save",
-            "report-save",
             "step-back",
             "step-next",
             "step-why",
@@ -156,8 +154,6 @@ fn the_panel_only_entries_say_so() {
             "fix-grow-radius",
             "fix-chamfer-edge",
             "fix-widen-slot",
-            "tap-confirm",
-            "show-jaws",
             "make-it-ask"
         ]
     );
@@ -172,7 +168,7 @@ fn the_panel_buttons_read_as_their_entries() {
     assert_eq!(shown(FIX_BUTTONS[1]), ("fix-like", "Fix all like chosen"));
     // CamCraftLabs#1386: Fix this calls `fix`, whose dialog rounds corners.
     assert_eq!(shown(STEP_FIX[0]), ("fix", "Fix this"));
-    let same = FIX_BUTTONS[2..].iter().chain(&LOG_BUTTONS);
+    let same = FIX_BUTTONS[2..].iter().chain(&PART_BUTTONS);
     for (entry, label) in same.chain(&HOLE_BUTTONS).chain(&STEP_BUTTONS) {
         assert_eq!(entry_text(entry).map(|(t, _)| t), Some(t(label)), "{entry}");
     }

@@ -9,11 +9,12 @@ use machinability_plugin::intent::{
     stored,
 };
 use machinability_plugin::list;
-use machinability_plugin::manifest::{PART_BUTTONS, RIBBON_LABELS, manifest};
+use machinability_plugin::manifest::{RIBBON_LABELS, WORKSPACES, entry_text, manifest};
 use machinability_plugin::text::t;
 use machinability_plugin::{Rated, rate};
 
-const NONE: &str = "No intent in the design: rated with the plugin settings (Edit intent).";
+const NONE: &str =
+    "No intent in the design: rated with the plugin settings (Machinability > Edit intent).";
 use serde_json::{Value, json};
 
 fn step(part: &str) -> String {
@@ -225,8 +226,8 @@ fn edit_intent_on_an_intent_that_does_not_read_offers_to_remove_it() {
     assert_eq!(write, Some(json!({})));
 }
 
-/// `intent-edit` only opens a dialog: from the ribbon (**Intent**) and the panel's top row
-/// (**Edit intent**). The dialog it opens is `set-intent`'s.
+/// `intent-edit` only opens a dialog: from the Inspect tab (**Intent**) and the workspace's
+/// ribbon (**Edit intent**). The dialog it opens is `set-intent`'s.
 #[test]
 fn the_manifest_has_the_edit_button_and_its_entry() {
     let m = manifest("1.2.3").expect("manifest");
@@ -244,10 +245,9 @@ fn the_manifest_has_the_edit_button_and_its_entry() {
             .iter()
             .any(|(e, label)| (*e, t(label)) == (EDIT_ENTRY, "Intent"))
     );
-    assert_eq!(
-        PART_BUTTONS.last().map(|(e, label)| (*e, t(label))),
-        Some((EDIT_ENTRY, "Edit intent"))
-    );
+    let mut workspace = WORKSPACES[0].groups.iter().flat_map(|(_, e)| *e);
+    assert!(workspace.any(|e| *e == EDIT_ENTRY));
+    assert_eq!(entry_text(EDIT_ENTRY).map(|(t, _)| t), Some("Edit intent"));
     // Every field the dialog is opened with is a field of set-intent's closed schema.
     let props = &entry(SET_ENTRY).expect("set-intent")["input_schema"]["properties"];
     let v = dialog(Some(&hard()), &json!({}));

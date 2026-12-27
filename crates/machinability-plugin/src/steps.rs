@@ -240,7 +240,13 @@ pub fn lines(steps: &Steps, checks: usize) -> Vec<(bool, String)> {
         add(m.clone());
     }
     match steps.way() {
-        Some(way) => way.text.iter().for_each(|x| add(x.clone())),
+        Some(way) => {
+            way.text.iter().for_each(|x| add(x.clone()));
+            // Why **Other way** is grey.
+            if s.ways.len() == 1 {
+                add(t("step.one_way").into());
+            }
+        }
         None => {
             let why = s.blocked.as_deref().unwrap_or(t("step.no_button"));
             add(why.into());

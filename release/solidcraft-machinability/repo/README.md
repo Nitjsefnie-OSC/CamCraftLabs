@@ -92,10 +92,12 @@ plugins from a file only.)
    **Smaller common drill**, **Larger common drill** and **Grow the radius to the tool** fix the
    chosen row, each also as one step that **Undo** takes back. For a round on an outside edge,
    **Chamfer instead of the round** makes it a 45° chamfer of the same width; for a deep narrow
-   slot, **Widen to a common cutter** moves its walls back to the next common end mill size. Each
-   refuses with the reason when it cannot be done, and **Undo** takes either one back.
+   slot, **Widen to a common cutter** moves its walls back to the next common end mill size. A
+   button that cannot work on the chosen row is grey, and the text under the list says why.
 5. When the rating proposes threads for tap drill holes ("looks like a tap drill for M5 x 0.8"),
-   **Confirm threads** keeps them in the design and rates again, with those holes checked as threads.
+   **Confirm threads** in the ribbon of the workspace **Machinability** keeps them in the design and
+   rates again, with those holes checked as threads. That ribbon also has **Settings**, **Edit
+   intent**, **Show jaws**, **Export report** and **Save the log to a file**.
 6. New to machining? **Make it** (in the panel and in the Plugins menu) asks up to three questions
    about the use of the part and gives one way to make it: material, holding, steps, tools, a careful
    first speed and feed, and what to measure. It also saves a page to print,

@@ -9,7 +9,7 @@
 
 use super::apply::FixFailed;
 use super::craft::plugin::types::PluginError;
-use super::craft::plugin::ui;
+use super::craft::plugin::ui_v2 as ui;
 use super::{bodies, invalid, read, run, status, stored};
 use crate::options::PANEL;
 use crate::placed::Part;

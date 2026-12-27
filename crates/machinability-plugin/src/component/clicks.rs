@@ -4,7 +4,7 @@
 //! Provenance: our own code against SolidCraft's WIT (Apache-2.0), v0.60.2.
 
 use super::craft::plugin::types::PluginError;
-use super::craft::plugin::{clock, files, ui, user_storage};
+use super::craft::plugin::{clock, files, ui_v2 as ui, user_storage};
 use super::{
     bodies, draw_kept, invalid, keep, load, log_lines, rate_run, run, shown, status, to_wit, token,
     usage,
@@ -64,6 +64,10 @@ pub(super) fn show(params: &Value) -> Result<Value, PluginError> {
         Err(why) => {
             let text = crate::saved::click_status(row, &why);
             status(&text)?;
+            if text == t("status.place_still_fixes") {
+                let on = plugin_panel::switch::cells(["fix-row"], true);
+                ui::set_data(PANEL, &to_wit(on))?;
+            }
             ui::show_panel(PANEL, true)?;
             reply["status"] = json!(text);
             reply["saved_error"] = json!(why);

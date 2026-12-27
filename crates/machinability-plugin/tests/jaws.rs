@@ -108,7 +108,10 @@ fn the_button_suggests_the_first_pair_of_jaws() {
         pick(&a, &json!({"setup": null, "jaws": null})),
         Ok((0, JawType::Plain))
     );
-    assert!(pick(&a, &json!({"setup": ""})).is_err());
+    // The dialog of the ribbon's button sends an empty text for a field that is not filled in.
+    let empty = pick(&a, &json!({"setup": "", "jaws": ""}));
+    assert_eq!(empty, pick(&a, &json!({})));
+    assert!(pick(&a, &json!({"setup": 1})).is_err());
 }
 
 /// `no_clamp` with every face cut, the stock faces too: a top and a bottom setup, and the ways

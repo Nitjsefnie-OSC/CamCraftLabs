@@ -2,9 +2,10 @@
 //! each file short. Provenance: our own code against SolidCraft's WIT (Apache-2.0), v0.60.2.
 
 use super::craft::plugin::types::PluginError;
-use super::craft::plugin::{log, user_storage};
-use super::{data, fingerprint, say, status, token, top};
-use crate::options;
+use super::craft::plugin::{log, ui_v2 as ui, user_storage};
+use super::{data, fingerprint, say, to_wit, token};
+use crate::options::{self, PANEL};
+use crate::{on, panel, steps};
 use serde_json::Value;
 
 /// The `design.changed` listener (and the same check from the Plugins menu): when the design's
@@ -24,11 +25,21 @@ pub(super) fn changed(params: &Value) -> Result<Value, PluginError> {
     let state = crate::listen::read_or_log(text.as_deref(), |why| say(log::Level::Warn, why));
     let checked = crate::listen::check(&state, &now, fingerprint);
     let (reply, shown) = crate::listen::shown(&state, checked, data);
+    let mut cells = Vec::new();
     if let Some(shown) = shown {
-        status(&shown.status)?;
+        cells = panel::status(&shown.status);
         if let Some(rows) = &shown.top {
-            top(rows)?;
+            cells.extend(steps::top_rows(rows));
         }
+    }
+    // The buttons that cannot work on this design go grey, and come back with the rated one.
+    if let Some(design) = crate::listen::design(&reply) {
+        let record = user_storage::get(on::KEY)?;
+        let record = record.as_deref().map(|r| r.trim_matches('"'));
+        cells.extend(on::changed(record, design));
+    }
+    if !cells.is_empty() {
+        ui::set_data(PANEL, &to_wit(cells))?;
     }
     Ok(reply)
 }

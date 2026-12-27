@@ -48,6 +48,7 @@ fn two_groups() -> list::Model {
         radius: 3.9,
         rating: Vec::new(),
         fixes: Vec::new(),
+        on: None,
         checks: Vec::new(),
         make_it: None,
         overview: Vec::new(),

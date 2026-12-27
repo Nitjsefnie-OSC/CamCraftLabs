@@ -2,6 +2,8 @@
 //! `LAYOUT`). Split from manifest.rs to keep each file short.
 //! Provenance: our own names against SolidCraft's manifest (`docs/plugins.md`, v0.60.2).
 
+use plugin_panel::Workspace;
+
 /// Each entry with the text ids of its human name and of what it does, in manifest order. The name is the schema `title`:
 /// the Plugins-menu row and the dialog title (SolidCraft 0.60.2 refuses an entry `label` on a
 /// command entry); the text is the schema `description`, which agents read in `plugin.tools`.
@@ -31,10 +33,10 @@ pub const ENTRIES: [(&str, &str, &str); 32] = [
     ),
     ("show-all", "entry.show-all.title", "entry.show-all.text"),
     ("log-save", "entry.log-save.title", "entry.log-save.text"),
-    // The panel's Export report button (CamCraftLabs#574).
+    // Export report, in the ribbon (CamCraftLabs#574).
     (
         "report-save",
-        "entry.report-save.title",
+        "button.report-save",
         "entry.report-save.text",
     ),
     // The tab Fix (CamCraftLabs#1386); its button Fix this calls `fix`.
@@ -92,19 +94,19 @@ pub const ENTRIES: [(&str, &str, &str); 32] = [
         "entry.set-intent.text",
     ),
     ("intent", "entry.intent.title", "entry.intent.text"),
-    // The panel's Edit intent button (CamCraftLabs#396).
+    // Edit intent, in the ribbon (CamCraftLabs#396).
     (
         crate::intent::EDIT_ENTRY,
-        "entry.intent-edit.title",
+        "button.intent-edit",
         "entry.intent-edit.text",
     ),
-    // The panel's Confirm threads button (CamCraftLabs#616).
+    // Confirm threads, in the ribbon (CamCraftLabs#616).
     (
         crate::tapped::ENTRY,
         "entry.tap-confirm.title",
         "entry.tap-confirm.text",
     ),
-    // The panel's Show jaws button (CamCraftLabs#1085).
+    // Show jaws, in the ribbon (CamCraftLabs#1085).
     (
         crate::jaws::ENTRY,
         "entry.show-jaws.title",
@@ -137,19 +139,36 @@ pub const STEP_BUTTONS: [(&str, &str); 4] = [
     (crate::steps::WHY, "entry.step-why.title"),
     (crate::steps::OTHER, "entry.step-other.title"),
 ];
-/// The buttons for the whole part, first in the tab All (they were at the top of the panel before
-/// CamCraftLabs#1386).
-pub const PART_BUTTONS: [(&str, &str); 5] = [
+/// The buttons for the whole part, first in the tab All: every corner, and every rule again. What a
+/// shop asks for now and then is in the ribbon ([`WORKSPACES`]).
+pub const PART_BUTTONS: [(&str, &str); 2] = [
     ("fix-all", "entry.fix-all.title"),
-    // Show jaws (CamCraftLabs#1085): the vise jaws of the ways to hold round the part.
-    ("show-jaws", "button.show-jaws"),
-    // A shop report (CamCraftLabs#574).
-    ("report-save", "button.report-save"),
-    // The rating's tap drill proposals (CamCraftLabs#616).
-    (crate::tapped::ENTRY, "entry.tap-confirm.title"),
-    // The design's machining intent (CamCraftLabs#396).
-    (crate::intent::EDIT_ENTRY, "button.intent-edit"),
+    ("show-all", "entry.show-all.title"),
 ];
+/// The plugin's workspace: the ribbon has the actions that are seldom used, and the panel stands
+/// beside it. Its buttons are always on, so each one does something in every design. **Settings**
+/// is in the panel too, because its texts send a beginner there.
+pub const WORKSPACES: [Workspace; 1] = [Workspace {
+    id: super::ID,
+    name: super::NAME,
+    icon: "ws_design",
+    groups: &[
+        (
+            "ribbon.group.setup",
+            &[
+                "settings",
+                // The design's machining intent (CamCraftLabs#396).
+                crate::intent::EDIT_ENTRY,
+                // The rating's tap drill proposals (CamCraftLabs#616).
+                crate::tapped::ENTRY,
+                // The vise jaws of the ways to hold round the part (CamCraftLabs#1085).
+                crate::jaws::ENTRY,
+            ],
+        ),
+        // The shop report (CamCraftLabs#574) and the run log.
+        ("ribbon.group.save", &["report-save", "log-save"]),
+    ],
+}];
 /// The panel's buttons of the hole and radius fixes (CamCraftLabs#312), one per
 /// `machinability::holefix::Action` but the two corner reliefs, which are beside **Fix chosen**
 /// ([`FIX_BUTTONS`]), each acting on the row clicked last and only on rows of
@@ -163,22 +182,19 @@ pub const HOLE_BUTTONS: [(&str, &str); 7] = [
     ("fix-chamfer-edge", "entry.fix-chamfer-edge.title"),
     ("fix-widen-slot", "entry.fix-widen-slot.title"),
 ];
-/// The buttons above the findings: they act on the row clicked last, its group, or show every
-/// rule again. `fix-row` and `fix-like` have their own words here, not their names in [`ENTRIES`]:
-/// the button stands above the list whose chosen row it acts on (CamCraftLabs#309).
-pub const FIX_BUTTONS: [(&str, &str); 5] = [
+/// The buttons above the findings: they act on the row clicked last or its group. `fix-row` and
+/// `fix-like` have their own words here, not their names in [`ENTRIES`]: the button stands above
+/// the list whose chosen row it acts on (CamCraftLabs#309).
+pub const FIX_BUTTONS: [(&str, &str); 4] = [
     ("fix-row", "button.fix-row"),
     ("fix-like", "button.fix-like"),
     // A corner relief of the chosen row's corners in place of the round (CamCraftLabs#1285).
     ("fix-relieve-diagonal", "entry.fix-relieve-diagonal.title"),
     ("fix-relieve-side", "entry.fix-relieve-side.title"),
-    ("show-all", "entry.show-all.title"),
 ];
-/// The button of the Log tab.
-pub const LOG_BUTTONS: [(&str, &str); 1] = [("log-save", "entry.log-save.title")];
 /// The button of the Make it tab.
 pub const MAKE_BUTTONS: [(&str, &str); 1] = [(crate::make_it::ASK_ENTRY, "entry.make-it.title")];
-/// The entries only the panel's buttons call, besides `show` (the click on a row).
+/// The entries only the buttons of the panel and of the ribbon call, besides `show` (the click on a row).
 pub const PANEL_ENTRIES: [&str; 12] = [
     "fix-row",
     "fix-like",

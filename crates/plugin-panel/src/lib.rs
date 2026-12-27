@@ -8,11 +8,13 @@
 
 pub mod host;
 pub mod layout;
+pub mod lines;
 pub mod overview;
 pub mod page;
 pub mod page_list;
 pub mod rows;
 pub mod steps;
+pub mod switch;
 pub mod width;
 mod wit;
 
@@ -20,7 +22,7 @@ mod wit;
 pub use findings::catalog as text;
 pub use findings::plural;
 
-pub use layout::{Widget, declarations, table};
+pub use layout::{Widget, Workspace, declarations, table};
 pub use rows::{
     RATING_ROW, SCORE_ROWS, STATUS_ROW, STATUS_ROWS, WIDTH, cell_row, later_status,
     later_status_over, list_rows, mm, rating_rows, row, rows_of, score_rows, sentence, severity_id,
@@ -34,4 +36,6 @@ pub enum Cell {
     Text(String),
     Number(f64),
     Integer(i64),
+    /// Whether a button is on ([`switch`]).
+    Flag(bool),
 }

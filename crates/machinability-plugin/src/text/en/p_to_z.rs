@@ -59,7 +59,7 @@ pub const ENTRIES: Entries = &[
     ("rating.score", "Score {score} of 100: {verdict}."),
     ("rating.setups", "{setups}. {material} (score x {factor})."),
     ("rating.threads", "Tapped holes: {holes}."),
-    ("rating.threads_ask", "Tapped holes: {holes}. Confirm threads checks them as tapped holes."),
+    ("rating.threads_ask", "Tapped holes: {holes}. Machinability > Confirm threads checks them as tapped holes."),
     // The corner relief (CamCraftLabs#1285), in the status line.
     ("relieve.done.one", "Relieved {n} corner with R{radius}. {score}"),
     ("relieve.done.other", "Relieved {n} corners with R{radius}. {score}"),
@@ -94,6 +94,8 @@ pub const ENTRIES: Entries = &[
     // The short labels of the ribbon buttons.
     ("ribbon.fix", "Fix corners"),
     ("ribbon.fix-finding", "Fix finding"),
+    ("ribbon.group.save", "Save"),
+    ("ribbon.group.setup", "Set up"),
     ("ribbon.intent-edit", "Intent"),
     ("ribbon.rate", "Rate"),
     // The rows of the findings list.

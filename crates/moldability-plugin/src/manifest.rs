@@ -61,7 +61,7 @@ pub const RIBBON_LABEL: &str = "Moldability";
 /// Each entry with the text ids of its human name and of what it does, in manifest order. The name
 /// is the schema `title` (the Plugins-menu row and the dialog title); the text is the schema
 /// `description`, which agents read in `plugin.tools`. "Panel only" entries are the ones only the
-/// panel calls, as its Export report button does (CamCraftLabs#574).
+/// panel calls.
 pub const ENTRIES: [(&str, &str, &str); 15] = [
     ("check", "entry.check.title", "entry.check.text"),
     (
@@ -71,7 +71,7 @@ pub const ENTRIES: [(&str, &str, &str); 15] = [
     ),
     (
         "export-report",
-        "entry.export-report.title",
+        "button.export-report",
         "entry.export-report.text",
     ),
     ("show", "entry.show.title", "entry.show.text"),
@@ -138,8 +138,11 @@ fn part_schema() -> Value {
     }})
 }
 
+/// The schema of an entry without fields. A press in the ribbon or in the Plugins menu runs it at
+/// once: its dialog would only ask for OK (SolidCraft v0.75.0 `docs/plugins.md`).
 fn event_schema() -> Value {
-    json!({"type": "object", "additionalProperties": true, "properties": {}})
+    json!({"type": "object", "additionalProperties": true, "properties": {},
+        "x-solidcraft-dialog": false})
 }
 
 /// The whole manifest of version `version`.
@@ -153,8 +156,9 @@ pub fn manifest(version: &str) -> Result<Value, String> {
         // For other plugins (check_part.rs): read-only, with no button on the Model tab.
         json!({"name": "check-part", "effect": "read", "job": true, "model_group": false,
          "input_schema": named("check-part", part_schema())?}),
-        // Checks again and writes the shop report to the approved folder (CamCraftLabs#574).
-        json!({"name": "export-report", "effect": "edit", "job": true,
+        // Checks again and writes the shop report to the approved folder (CamCraftLabs#574). It is in
+        // the ribbon of the workspace, so it needs no second button in the Model tab.
+        json!({"name": "export-report", "effect": "edit", "job": true, "model_group": false,
          "input_schema": named("export-report", event_schema())?}),
         json!({"name": "show", "effect": "edit", "input_schema": named("show", event_schema())?}),
         json!({"name": "show-all", "effect": "edit",

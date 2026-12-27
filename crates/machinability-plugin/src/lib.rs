@@ -31,6 +31,7 @@ pub mod list;
 pub mod listen;
 pub mod make_it;
 pub mod manifest;
+pub mod on;
 pub mod onbody;
 pub mod options;
 pub mod overview;
@@ -67,7 +68,7 @@ pub const STEP_FILE: &str = "machinability-plugin.step";
 pub const WORK_GRANT: &str = "work-folder-for-step-export";
 /// The most bodies whose faces are named (one `model.faces` call each).
 pub const MAX_NAMED_BODIES: usize = 64;
-/// The shop report the panel's Export report button writes, in the approved folder
+/// The shop report **Export report** writes, in the approved folder
 /// (CamCraftLabs#574, a web page since #1415; SolidCraft 0.60.2 gives a plugin no save dialog and
 /// no clipboard).
 pub const REPORT_FILE: &str = "machinability-report.html";
@@ -225,6 +226,7 @@ pub fn rate_part(
     todo.open = steps::open::open(&analysis, s, &sc, unread)?;
     model.overview = overview::lines(&rating, &model, &todo);
     model.steps = Some(todo);
+    model.on = Some(on::of(&rating, &model, bodies.len()));
     reply["groups"] = report::groups(&model);
     // What the panel's list shows first, for a caller and the CI cases (CamCraftLabs#309).
     reply["list"] = serde_json::json!({

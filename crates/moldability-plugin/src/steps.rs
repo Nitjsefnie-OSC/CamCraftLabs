@@ -194,7 +194,13 @@ impl Steps {
         }
         s.blocked.iter().for_each(|b| add(b.clone()));
         match self.way() {
-            Some(way) => way.text.iter().for_each(|x| add(x.clone())),
+            Some(way) => {
+                way.text.iter().for_each(|x| add(x.clone()));
+                // Why **Other way** is grey.
+                if s.ways.len() == 1 {
+                    add(t("step.one_way").into());
+                }
+            }
             None => add(t("step.no_button").into()),
         }
         self.told.iter().for_each(|x| add(x.clone()));

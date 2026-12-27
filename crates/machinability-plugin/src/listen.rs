@@ -23,6 +23,7 @@
 //! changed requirement or intent makes the answer old too (CamCraftLabs#1386).
 //! Provenance: our own code against SolidCraft's plugin API (Apache-2.0), v0.60.2.
 
+use crate::on::Design;
 use crate::rated;
 use crate::text::t;
 use serde::{Deserialize, Serialize};
@@ -214,4 +215,13 @@ pub fn shown(
         }
     }
     (reply, Some(Shown { status, top }))
+}
+
+/// What the design is to the panel's buttons, from [`shown`]'s reply; `None` without a design.
+pub fn design(reply: &Value) -> Option<Design> {
+    match reply["stale"].as_bool() {
+        Some(true) => Some(Design::Changed),
+        Some(false) => Some(Design::Rated),
+        None => reply.get("state").map(|_| Design::Other),
+    }
 }

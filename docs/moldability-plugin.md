@@ -52,12 +52,11 @@ parts, with the results: [moldability-moldcraft.md](moldability-moldcraft.md).
     why, where in plain words (`src/steps/places.rs`), the measured value and the limit, and what
     the button does, taken from the fix's own plan. **Fix this** runs it; **Back** and **Next**
     move; **Why?** opens the whole reason with its source; **Other way** goes through the ways by
-    hand. A button that cannot work changes nothing and says so in one line. The faces of the step
-    are selected. A step whose fix can change another one comes before it (`PAIRS` in
+    hand. A button that cannot work now is grey, and a line of the step says why
+    (CamCraftLabs#1498). The faces of the step are selected. A step whose fix can change another one comes before it (`PAIRS` in
     `src/steps/make.rs`: the wall, then the draft, then the corners). After a fix the status counts
     places: "Fixed. Places to consider: 3 → 1".
-  - **All** (CamCraftLabs#1415): **Fix draft**, **Round corners**, **Export report** and **Show
-    all**, then a table of four columns with one line for each kind of problem or tip: **Problem**,
+  - **All** (CamCraftLabs#1415): **Fix draft**, **Round corners** and **Show all**, then a table of four columns with one line for each kind of problem or tip: **Problem**,
     **Where**, **How bad** ("Must fix", "Costly", "Note" or "Tip") and **Fix** ("One click", "By
     hand", "No fix needed", or "After step 1" when another step can change it). The steps of the tab
     **Fix** come first, in their order. A click on a line (entry `show`) selects and frames its
@@ -70,12 +69,24 @@ parts, with the results: [moldability-moldcraft.md](moldability-moldcraft.md).
     lists every finding and tip. A column has about 17 characters in a panel about 700 points wide
     (a Chinese, Japanese or Korean character counts as two), and a longer text goes on in the next
     row; in a narrower panel SolidCraft cuts the cells, and the details still have everything whole.
-  - **Make mold**: the button, what it does, and what is missing for it.
+  - **Make mold** (CamCraftLabs#1498, `src/mold_tab.rs`): the button, and a table as in **Pour**.
+    What is missing before a mold can be made is first (the check, the machine, one body, a
+    process with a mold); while something is missing the button is grey. Under it stand the
+    steps of the mold: check that it fits, make the part a little larger, build the block, cut
+    the channels and holes, split the mold. A click on a line opens its whole text, with the
+    numbers of this part when the mold can be planned; a second click closes it.
   - **Pour** (CamCraftLabs#1406): the advice for a first pour, described below.
+
+  After a change of the design the fixes and **Make mold** are grey until **Check part**; an undo
+  back to the checked design turns them on again (`src/stale.rs`).
 
   The panel of the last check is kept in the approved folder (`moldability-panel.json`,
   `src/kept.rs`), so the step buttons draw it again without a new check.
-- **Export report** (entry `export-report`, a job; CamCraftLabs#574) checks again with the saved
+- **The workspace Moldability** (CamCraftLabs#1498) is in SolidCraft's list of workspaces. Its ribbon
+  has **Set up** with **Settings**, and **Save** with **Export report**. The panel stands beside it.
+  SolidCraft cannot turn a ribbon button grey.
+- **Export report** (entry `export-report`, a job, in that ribbon and in the Plugins menu;
+  CamCraftLabs#574) checks again with the saved
   settings and writes a report to send to a shop, `moldability-report.html`, in the approved folder.
   It is one web page (CamCraftLabs#1415): the answer on top, a picture of the part with the place of
   step 1 in blue, the steps in order with why and where, then each finding with its faces and fix,

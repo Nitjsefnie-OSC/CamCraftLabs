@@ -6,7 +6,7 @@
 //! storage (`storage@0.1`)", Apache-2.0), v0.60.2.
 
 use super::craft::plugin::types::PluginError;
-use super::craft::plugin::{log, ui, user_storage};
+use super::craft::plugin::{log, ui_v2 as ui, user_storage};
 use super::requirement::document;
 use super::{invalid, rate_run, run, status, stored, token};
 use crate::options::PANEL;
