@@ -96,9 +96,12 @@ def page_place(rel: Path) -> tuple[int, str, bool]:
 def render(rel: Path, tools: list[Entry], template: Template | None = None) -> str:
     """The bar of the page at REL (a path below the site root). Every link is relative to the page,
     so the site works at any address. The current tool has aria-current: "page" on its own page,
-    "true" on a page below it (the machinability examples)."""
+    "true" on a page below it (the machinability examples). The name of the current tool stands in
+    the folded bar beside the button (CamCraftLabs#1457), in the page itself: the bar never moves
+    after the first paint."""
     depth, here_tool, is_index = page_place(rel)
     up = "../" * depth
+    current_name = escape(next((t.label for t in tools if t.id == here_tool), ""))
     items = []
     for key, name in MENU.items():
         rows = []
@@ -116,6 +119,7 @@ def render(rel: Path, tools: list[Entry], template: Template | None = None) -> s
         home=up or "./",
         home_current=' aria-current="page"' if rel.as_posix() == "index.html" else "",
         tools="\n".join(items),
+        current=current_name,
         repo=REPO_URL,
     )
 

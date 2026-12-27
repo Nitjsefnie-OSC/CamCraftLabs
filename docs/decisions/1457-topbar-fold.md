@@ -8,7 +8,8 @@ summary: "top bar: tools shown whenever two lines of them fit, folded into an \"
 **Decided.** The tool links stay in the bar at every width where two lines of them fit, and fold into
 the button only below `34rem` (544 px), where two lines are not enough. The folded button reads
 "All tools" with a sign that turns when the list opens, and the name of the open page stands beside
-it (filled by `topbar.js` from the `aria-current` mark of the list). The same breakpoint replaces the
+it (written by `topbar.py` into the page itself, so the bar never moves after the first paint). The
+same breakpoint replaces the
 old `48rem` in `tool_pages.css`, so the pages of nc2sc and pdf2sc fold the same way. A new
 `scripts/site/topbar-test.mjs` checks every kind of page at 375, 768, 980 and 1400 px, at 100 and
 150 % zoom, light and dark, in CI.
@@ -19,7 +20,9 @@ CamCraftLabs#1457). Measured in headless Chrome, the whole list needs about 900â
 so two lines of it fit from about 530 px of viewport up; below a phone width they do not. 34rem is
 the round width above that fit and below every phone width the site is tested at (360, 375, 390).
 The name beside the button keeps the open page findable when the list is folded, which the
-`aria-current` mark alone did not, because the folded list is out of sight.
+`aria-current` mark alone did not, because the folded list is out of sight. The name is in the page,
+not set by script afterwards: a script that filled it in moved the bar after the first paint, and the
+layout-shift check of the docs pages (CamCraftLabs#1336) caught it.
 
 **Dropped.** Folding by a script that measures the lines (exact, but a flash of the wrong layout and
 a moving breakpoint with every font); a container query (the bar is the whole page width, so the
