@@ -311,6 +311,10 @@ jobs:
           RUSTFLAGS="--remap-path-prefix=$GITHUB_WORKSPACE=. --remap-path-prefix=$HOME/.cargo=/cargo --remap-path-prefix=$HOME/.rustup=/rustup"
           export RUSTFLAGS
           sh scripts/site/build.sh target/site
+        env:
+          # CamCraftLabs#1425: a page of nc2sc or pdf2sc that cannot be taken gets a stand-in here, so that a pull
+          # request does not depend on another repository. A deploy (labs-site.yml) stops instead.
+          TOOL_PAGES: --stand-in
       - name: No runner path in any output file (text or binary)
         run: |
           if grep -rla -e "$GITHUB_WORKSPACE" -e "$HOME" target/site; then
@@ -376,6 +380,9 @@ jobs:
           name: docs-phone-screenshots
           path: ${{ runner.temp }}/docs-phone
           if-no-files-found: ignore
+      # CamCraftLabs#768: where the browser draws each sign, range, point and unit on the right-to-left pages.
+      - name: The signs on the right-to-left docs pages in headless Chrome (drawn order)
+        run: node scripts/site/docs-signs-test.mjs target/site
       # CamCraftLabs#1225: the glossary at 390 and 1200 px, light and dark, with the keyboard, its marks and its links.
       - name: The glossary page in headless Chrome (languages, search, marks, contrast)
         run: node scripts/site/glossary-test.mjs target/site "$RUNNER_TEMP/glossary"
@@ -393,6 +400,15 @@ jobs:
         with:
           name: plugins-screenshots
           path: ${{ runner.temp }}/plugins
+          if-no-files-found: ignore
+      # CamCraftLabs#1425: the pages of nc2sc and pdf2sc at their address here, with the headers of Pages.
+      - name: The pages of nc2sc and pdf2sc in headless Chrome (open, save, open again, the menu, a phone)
+        run: node scripts/site/tool-pages-test.mjs target/pages "$RUNNER_TEMP/tool-pages"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: tool-pages-screenshots
+          path: ${{ runner.temp }}/tool-pages
           if-no-files-found: ignore
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -942,6 +958,8 @@ jobs:
             every_part_as_solidcraft_exports_it_gives_its_expected_findings
       - name: Build the plugin package as the release workflow does (build-package.sh)
         run: sh release/solidcraft-moldability/build-package.sh "$PKG"
+      - name: The module keeps room below SolidCraft's 16 MiB (CamCraftLabs#1435)
+        run: python3 -I crates/moldability-plugin/ci/module_room.py "$PKG/moldability.wasm"
       - name: SolidCraft checks the package
         run: solidcraft-cli plugin check "$PKG"
       - name: The plugin's test cases through SolidCraft headless (every entry has a case)
@@ -1511,6 +1529,11 @@ jobs:
       - name: LinuxCNC programs against rs274
         if: ${{ !cancelled() }}
         run: sh harness/postcheck-rs274/run.sh camcraft/crates/app/tests/golden/nc linuxcnc.txt out/linuxcnc linuxcnc -
+      - name: Our own programs with and without an end against rs274
+        if: ${{ !cancelled() }}
+        run: |
+          cd harness/postcheck-rs274/program-end
+          sh ../run.sh . list.txt "$GITHUB_WORKSPACE/out/program-end" linuxcnc -
       - name: Our own tool-number faults against rs274, both with tools 1 to 1000
         if: ${{ !cancelled() }}
         run: |
@@ -1521,6 +1544,11 @@ jobs:
         run: |
           cd harness/postcheck-rs274/m-words
           sh ../run.sh . list.txt "$GITHUB_WORKSPACE/out/m-words" linuxcnc -
+      - name: Our own G codes that LinuxCNC does not have, against rs274
+        if: ${{ !cancelled() }}
+        run: |
+          cd harness/postcheck-rs274/g-codes
+          sh ../run.sh . list.txt "$GITHUB_WORKSPACE/out/g-codes" linuxcnc -
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

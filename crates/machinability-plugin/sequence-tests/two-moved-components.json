@@ -1,0 +1,12 @@
+{
+  "description": "CamCraftLabs#1446: two parts, each in a component of its own, one of them moved: each is rated where it stands, and every face of both is named.",
+  "design": "sharp_corner.sc",
+  "steps": [
+    {"command": "solid.box", "params": {"length": 60, "width": 40, "height": 20, "corner": [-30, -20, 0], "operation": "new", "body_name": "Block"}},
+    {"command": "component.create", "params": {"name": "Second", "parent": "root", "activate": false}},
+    {"command": "component.move_bodies", "params": {"bodies": ["Block"], "component": "Second"}},
+    {"command": "occurrence.move", "params": {"occurrence": "Second", "translate": [0, 200, 0], "move_grounded": true}},
+    {"command": "inspect.measure", "params": {}, "expect": {"body_count": 2}},
+    {"entry": "rate", "params": {}, "expect": {"rules": {"MACH-SHARP-CORNER": 4}, "faces": 17, "faces_named": 17}}
+  ]
+}

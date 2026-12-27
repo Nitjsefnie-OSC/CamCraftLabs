@@ -174,19 +174,13 @@ fn log_lines() -> Result<Vec<String>, PluginError> {
 // `fn to_wit`: the panel's cells as `ui.set-data` takes them (shared, CamCraftLabs#575).
 plugin_panel::wit_data!();
 
-/// What a rating makes beside its reply: the shop report, and the settings it used.
-struct Made {
-    report: String,
-    settings: machinability::Settings,
-}
-
 /// `updated`: the status says to restart SolidCraft to finish the plugin's update (update.rs).
 fn rate(params: &Value, updated: bool) -> Result<Value, PluginError> {
     rate_run(params, updated).map(|(reply, _)| reply)
 }
 
-/// Rates the design, draws the panel and keeps the rating; gives the reply and what else it made.
-fn rate_run(params: &Value, updated: bool) -> Result<(Value, Made), PluginError> {
+/// Rates the design, draws the panel and keeps the rating; gives the reply and the rating.
+fn rate_run(params: &Value, updated: bool) -> Result<(Value, crate::Rated), PluginError> {
     let values = if options::is_panel_event(params) {
         stored("settings")?.unwrap_or_else(|| json!({}))
     } else {
@@ -205,8 +199,7 @@ fn rate_run(params: &Value, updated: bool) -> Result<(Value, Made), PluginError>
         return Err(PluginError::Unsupported(t("error.no_body").into()));
     }
     control::progress(0.1, t("progress.exporting"));
-    show_jaws::export(crate::STEP_FILE, &all, &bodies)?;
-    let text = crate::step_from_bytes(files::read_file(crate::WORK_GRANT, crate::STEP_FILE)?);
+    let part = read::part(crate::STEP_FILE, &all, &bodies)?.map_err(PluginError::Unsupported)?;
     control::progress(0.2, t("progress.naming"));
     // Naming is best effort: a body SolidCraft cannot list keeps `face <n>`; the log says why.
     let model_faces: Vec<Value> = bodies
@@ -221,29 +214,24 @@ fn rate_run(params: &Value, updated: bool) -> Result<(Value, Made), PluginError>
         })
         .collect();
     control::progress(0.3, t("progress.checking"));
-    let mut rated = crate::rate_within(&text, &s, &bodies, &model_faces, Some(memory()))
+    let mut rated = crate::rate_part(part, &s, &bodies, &model_faces, Some(memory()))
         .map_err(PluginError::Unsupported)?;
     // The intent's row goes under the score, above the requirement's (#396).
     crate::requirement::add(&mut rated, requirement.as_deref());
     crate::intent::add(&mut rated, used, design.as_ref());
-    drop(text);
-    let made = Made {
-        report: std::mem::take(&mut rated.report),
-        settings: rated.settings.clone(),
-    };
     let now = token()?;
     tapped::keep(&now, &rated.analysis)?; // what Confirm threads confirms (#616)
     let resting = rated.model.steps.as_ref().map(|s| s.resting());
     let resting = resting.unwrap_or(t("status.rated"));
     let mut saved = Saved {
-        model: rated.model,
+        model: rated.model.clone(),
         view: Default::default(),
         chosen: None,
         status: resting.into(),
     };
     step::select(&saved.model, false);
     keep(&now, &saved)?;
-    let mut reply = rated.reply;
+    let mut reply = rated.reply.take();
     if updated {
         // Only drawn: the kept panel and the listener have the plain status.
         saved.status = t("status.updated").into();
@@ -262,7 +250,7 @@ fn rate_run(params: &Value, updated: bool) -> Result<(Value, Made), PluginError>
         );
     }
     reply["usage"] = used;
-    Ok((reply, made))
+    Ok((reply, rated))
 }
 
 /// A line in SolidCraft's plugin log, cut to the length SolidCraft takes.
@@ -364,6 +352,7 @@ mod intent;
 mod limits;
 mod make_it;
 mod panel;
+mod read;
 mod relieve;
 mod requirement;
 mod show_jaws;

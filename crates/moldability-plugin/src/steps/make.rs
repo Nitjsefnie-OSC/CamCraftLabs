@@ -4,7 +4,8 @@
 
 use super::{Step, Steps, Way, open, places, whys};
 use crate::fix::{self, Kind, Plan};
-use crate::report::{MAX_ROW_FACES, Row};
+use crate::overview::title;
+use crate::report::{MAX_ROW_FACES, Row, parse_row};
 use crate::text::{t, tf, tn};
 use findings::{Finding, Severity};
 use machinability::brep::Brep;
@@ -18,7 +19,8 @@ use serde_json::Value;
 /// thinner away from it: the wall (and the tip of a rib) is set before the draft. The radius of a
 /// corner follows from the wall, and the draft goes on whole flat walls, before a round takes their
 /// edges away: the corners come after both.
-pub const PAIRS: [(&str, &str); 14] = [
+/// Sand and plaster casting have the corner rule of the molds (`MOLD-CORNER`), not `CAST-FILLET`.
+pub const PAIRS: [(&str, &str); 16] = [
     ("MOLD-WALL", "MOLD-DRAFT"),
     ("MOLD-WALL", "MOLD-DRAFT-TEXTURE"),
     ("MOLD-WALL", "MOLD-CORNER"),
@@ -30,6 +32,8 @@ pub const PAIRS: [(&str, &str); 14] = [
     ("CAST-WALL", "CAST-FILLET"),
     ("CAST-DRAFT", "CAST-FILLET"),
     ("CAST-DRAFT-SAND", "CAST-FILLET"),
+    ("CAST-WALL", "MOLD-CORNER"),
+    ("CAST-DRAFT-SAND", "MOLD-CORNER"),
     ("ROTO-WALL", "MOLD-DRAFT"),
     ("ROTO-WALL", "ROTO-CORNER"),
     ("MOLD-DRAFT", "ROTO-CORNER"),
@@ -104,13 +108,7 @@ pub fn steps(c: &Checked) -> Result<Steps, String> {
     });
     let list: Vec<(Step, f64)> = rules
         .iter()
-        .filter_map(|rule| {
-            let title = whys::title(rule)
-                .map(String::from)
-                .or_else(|| Some(names.rules.get(*rule)?.title.clone()))
-                .unwrap_or_else(|| rule.to_string());
-            step(c, rule, title, &part, &plans)
-        })
+        .filter_map(|rule| step(c, rule, title(&names, rule), &part, &plans))
         .collect();
     let ranks: Vec<Rank> = list
         .iter()
@@ -226,19 +224,21 @@ fn step(
     Some((step, found.len() as f64))
 }
 
-/// One row id with the faces of the findings `numbers`, at most [`MAX_ROW_FACES`].
-fn row(rows: &[Row], numbers: &[usize]) -> String {
-    let mut picks: Vec<&str> = Vec::new();
+/// One row id with the faces of the findings `numbers`, at most [`MAX_ROW_FACES`]. It starts with
+/// the number that the first one's own row has: the hints are numbered on from the findings.
+pub fn row(rows: &[Row], numbers: &[usize]) -> String {
+    let mut picks: Vec<(String, usize)> = Vec::new();
     let ids = numbers
         .iter()
-        .filter_map(|n| rows.get(*n)?.id.split('|').nth(1));
-    for pick in ids.flat_map(|f| f.split(',')).filter(|f| !f.is_empty()) {
+        .filter_map(|n| parse_row(&rows.get(*n)?.id).ok());
+    for pick in ids.flatten() {
         if picks.len() < MAX_ROW_FACES && !picks.contains(&pick) {
             picks.push(pick);
         }
     }
-    let first = numbers.first().map_or(0, |n| n + 1);
-    format!("{first}|{}", picks.join(","))
+    let first = numbers.first().and_then(|n| rows.get(*n));
+    let first = first.and_then(|r| r.id.split('|').next()).unwrap_or("0");
+    crate::row_id::show(first, &picks)
 }
 
 /// The number of items of the list `key` in the parameters of a command.

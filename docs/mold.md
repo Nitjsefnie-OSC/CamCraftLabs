@@ -97,6 +97,27 @@ With a gravity casting process, `CAST-JUNCTION` (CamCraftLabs#646, [decisions/64
 - `mold make` makes the same comparison where its risers and ingates stand on the part. One planted on a wall that runs past it on both sides is a T; one on the end of a section is not.
 - Not seen: a junction along a curve (a round boss on a plate), which is `CAST-RISER`'s when it is thick, and one whose walls are shorter than 2.5 circle radii.
 
+### Casting: a core that floats, and the way of the feed
+
+These follow the practice of an experienced founder, set beside other sources (CamCraftLabs#1406, [decisions/1406-casting-practice.md](decisions/1406-casting-practice.md)).
+
+- `CAST-CORE-FLOAT` (sand only): a hollow that neither half of the mold reaches needs a sand core, and the metal lifts it. The finding gives the lift in grams: the volume of the core times the density of the metal less that of rammed sand. Channels that meet are one core.
+  - Costly: a core with no opening, or one with a free end that reaches further in than its openings are wide. The end is free when the middle of the core does not lie between two openings, such as with one opening, or with two in the same wall. Otherwise it is a note.
+  - Not reported: a lift under 10 g; a hole narrower than 19 mm, which is drilled after casting, also when it bends and cannot be drilled in one go; a space that is open to the side, such as the one between two flanges, which is a part of the mold; and a hollow with metal above and below less than a third of it, such as a pocket with a small groove in its wall.
+  - Not seen: a hollow thinner across the pull than the distance between two rays, which is 0.5 mm, and more for a part over about 70 x 70 mm (2.1 mm for 300 x 300 mm).
+- `CAST-RISER` asks for a feeder on each thick section: on a face of it that looks up the pull, or on the free top straight above it when the metal on the way up is nowhere under 0.8 of the section, such as the top of each of two bosses (CamCraftLabs#1424). Sections with one top face share a feeder within 2 x the section. `mold make` stands a riser there.
+- `CAST-RISER`, for a thick section that no open riser can stand on: the finding also gives the way through the metal from the best place for a feeder, with its narrowest place, or says that the way never gets thinner. The voxels of this search are square to the part's largest sides, so a turn of the part about the pull changes nothing. It says nothing of the way when a wall on it is under about three voxels across (a voxel is about 3 mm for 300 x 200 x 150 mm), or when the narrowest place is 0.8 to 0.95 of the thick section. The way is measured at least every 0.5 mm, so a lower neck than that can be missed.
+- `CAST-JUNCTION`, for a T: the finding also says that a lug or rib as thick as its wall can leave a dimple on the other side, and that this comes from the part.
+- `CAST-DRAFT`, for an inside face that needs 5 deg or less: the finding also says that the casting shrinks onto that face. The limits are the same for inside and outside faces.
+
+### Casting: advice for the first pour
+
+For `gravity-sand`, `gravity-permanent` and `zamak-gravity`, the page and the [plugin](moldability-plugin.md) end with "Before you pour" (CamCraftLabs#1406, [decisions/1406-pour-advice.md](decisions/1406-pour-advice.md)): six safety lines, then the steps in the order of work, from the feeder to opening the mold. A click on a line opens the reason and the sources. The steps are the same for every part of a process: they are no findings and change no score.
+
+- Where sources differ, the step gives both sides. What rests on one founder's practice says so and links the place in the video.
+- No step gives a pouring temperature.
+- The command-line tool, MCP and the shop report do not have the steps. In code they are `mold::pour::advice`.
+
 ### Hints: gate, weld lines, vent
 
 After the findings, an injection check gives hints (CamCraftLabs#571): advice only, in the shared finding form with the rule's source, kept apart from the findings (`hints` and `hint_marks` in the JSON; the finding counts and `expected.json` do not include them). The text format prints them after the findings, the Markdown format under `## Hints`.

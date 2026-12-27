@@ -141,7 +141,7 @@ Which word does a shop say? The format of the cards is in [README.md](README.md)
 ## it-41
 
 - **Term:** index
-- **Meaning:** to rotate the work to a fixed angle
+- **Meaning:** to rotate the work to a fixed angle and lock it
 - **Our word:** indicizzato
 - **Other word:** posizionare, indicizzare, dividere, ruotare
 - **Sentence:** Finita la prima faccia, devi ___ il pezzo di 90 gradi con il divisore e bloccare l'asse.

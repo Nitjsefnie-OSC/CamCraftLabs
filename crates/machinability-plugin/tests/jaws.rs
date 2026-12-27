@@ -9,7 +9,7 @@ use machinability::text::with_language;
 use machinability_plugin::intent::{self, Intent};
 use machinability_plugin::jaws::{draw, drawn, kind_word, pick, reply, status};
 use machinability_plugin::panel::{STATUS_ROWS, rows_of};
-use machinability_plugin::text::{CATALOGS, t};
+use machinability_plugin::text::{CATALOGS, t, tf};
 use serde_json::json;
 
 fn part(name: &str) -> (machinability::brep::Brep, Analysis) {
@@ -69,7 +69,11 @@ fn the_settings_of_the_rating_decide_the_jaws() {
     assert_eq!(pick(&a, &json!({})), Ok((0, JawType::Soft)));
     match draw(&brep, 0, JawType::Soft, &s, &sizes(), &a) {
         Ok(j) => panic!("jaws that turn the part: {:?}, {}", j.faces, j.grip_length),
-        Err(e) => assert_eq!(e, t("error.jaws.nooutline")),
+        Err(e) => assert_eq!(
+            e,
+            "the soft jaws would not press on the part opposite each other over at least 3 mm, so \
+             it could turn between them"
+        ),
     }
 
     // The settings say top only, the design's intent says six sides: the button draws the
@@ -136,15 +140,39 @@ fn the_button_draws_soft_jaws_when_the_ways_name_them() {
     assert!(machinability::jaws::overlap(&brep, &jaws).is_none());
     let line = status(&jaws);
     assert!(line.starts_with("soft jaws drawn on "), "{line}");
-    let blanks = "blanks that the shop still has to mill to the shape of the part;";
+    let blanks = "blanks the shop mills to the part's shape;";
     assert!(line.contains(blanks), "{line}");
     // The panel shows the whole line, in every language.
-    for (tag, _) in CATALOGS.others.iter().chain(&[("en", CATALOGS.english)]) {
+    for tag in CATALOGS.others.iter().map(|(tag, _)| *tag).chain(["en"]) {
         let line = with_language(tag, || status(&jaws));
         let rows = rows_of(&line, STATUS_ROWS + 1).len();
         assert!(rows <= STATUS_ROWS, "{tag}: {rows} rows: {line}");
     }
     assert_eq!(kind_word(JawType::Soft), "soft");
+}
+
+/// The soft jaws status fits the three rows of the panel even with a side that has no name (the
+/// coordinate form of `directions::label`) and numbers to a micron, in every language
+/// (CamCraftLabs#1294, the NIT of the review of #1366 that #1421 left open).
+#[test]
+fn the_soft_jaws_status_fits_the_panel_with_a_long_side_and_numbers() {
+    let cases = [
+        ("(0.34, 0.00, 0.94)", "123.456", "123.456"),
+        ("bottom-front", "12.345", "77.354"),
+        ("bottom", "1234.568", "1234.568"),
+    ];
+    for tag in CATALOGS.others.iter().map(|(tag, _)| *tag).chain(["en"]) {
+        for (side, height, length) in cases {
+            let line = with_language(tag, || {
+                tf(
+                    "status.jaws.soft",
+                    &[("side", &side), ("height", &height), ("length", &length)],
+                )
+            });
+            let rows = rows_of(&line, STATUS_ROWS + 1).len();
+            assert!(rows <= STATUS_ROWS, "{tag} {side}: {rows} rows: {line}");
+        }
+    }
 }
 
 #[test]

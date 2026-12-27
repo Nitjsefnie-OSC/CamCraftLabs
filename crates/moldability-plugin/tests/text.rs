@@ -94,8 +94,9 @@ fn every_id_in_the_code_has_a_text_and_every_text_is_used() {
 fn the_catalogs_are_well_formed() {
     let problems = CATALOGS.problems();
     assert!(problems.is_empty(), "{}", problems.join("\n"));
-    for (lang, entries) in [("en", CATALOGS.english)].iter().chain(CATALOGS.others) {
-        for (id, text) in *entries {
+    let english = [("en", CATALOGS.english)];
+    for (lang, entries) in english.into_iter().chain(CATALOGS.languages()) {
+        for (id, text) in entries {
             assert!(!text.trim().is_empty(), "{lang}.json: {id} has no text");
             assert!(
                 id.chars()
@@ -112,8 +113,8 @@ fn texts_are_english_until_solidcraft_gives_a_language() {
     assert_eq!(t("button.check"), "Check part");
     assert_eq!(CATALOGS.text("xx", "button.check"), "Check part");
     let forms = ("summary.hints.one", "summary.hints.other");
-    assert_eq!(tn(forms, 1, &[]), "1 hint, advice only: see Hints.");
-    assert_eq!(tn(forms, 3, &[]), "3 hints, advice only: see Hints.");
+    assert_eq!(tn(forms, 1, &[]), "1 tip, advice only: see the table.");
+    assert_eq!(tn(forms, 3, &[]), "3 tips, advice only: see the table.");
     assert_eq!(tf("finding.where", &[("place", &"{n}")]), "Where: {n}");
 }
 
@@ -124,7 +125,7 @@ fn texts_are_english_until_solidcraft_gives_a_language() {
 fn the_served_table_is_the_json_file() {
     let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("locales");
     let mut served = vec![("en".to_string(), CATALOGS.english)];
-    served.extend(CATALOGS.others.iter().map(|(l, e)| (l.to_string(), *e)));
+    served.extend(CATALOGS.languages().map(|(l, e)| (l.to_string(), e)));
     let files = std::fs::read_dir(&dir).expect("locales").flatten();
     let mut count = 0;
     for path in files.map(|e| e.path()) {

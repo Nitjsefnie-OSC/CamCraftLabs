@@ -1,0 +1,28 @@
+{
+  "entry": "check",
+  "description": "The same hinge picked on the part itself, beside its copy: the findings of check-hinge (CamCraftLabs#1446).",
+  "design": "clean-copy-beside.sc",
+  "params": {
+    "hinge": "pick",
+    "hinge_faces": [
+      {
+        "type": "face",
+        "body": "Body1",
+        "index": 0
+      }
+    ]
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "finding_count": 2,
+        "rules": {
+          "MOLD-HINGE": 2
+        },
+        "bodies_left_out": [
+          "Body1 (Part:2)"
+        ]
+      }
+    }
+  }
+}

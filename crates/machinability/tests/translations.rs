@@ -6,7 +6,7 @@ mod data_ids;
 #[path = "../../findings/tests/translation_check/mod.rs"]
 mod translation_check;
 
-use findings::catalog::{Catalogs, Entries};
+use findings::catalog::{Catalogs, Entries, Texts};
 use machinability::text::{CATALOGS, language, tf, with_language};
 use std::path::Path;
 use translation_check::{catalog_errors, errors, file_errors};
@@ -25,7 +25,7 @@ fn each_locale_file_says_that_it_is_not_reviewed() {
     let listed: Vec<&str> = CATALOGS.others.iter().map(|(tag, _)| *tag).collect();
     assert_eq!(tags.iter().map(String::as_str).collect::<Vec<_>>(), listed);
     for tag in [
-        "de", "es", "fr", "ja", "ko", "nl", "ro", "ru", "sv", "zh-cn",
+        "cs", "de", "es", "fr", "ja", "ko", "nl", "ro", "ru", "sv", "zh-cn",
     ] {
         assert!(tags.contains(tag), "no {tag} in {tags:?}");
     }
@@ -76,7 +76,7 @@ fn a_missing_and_an_extra_text_are_found_and_a_missing_one_shows_english() {
     const XX: Entries = &[("a", "un"), ("c", "trois")];
     let catalogs = Catalogs {
         english: EN,
-        others: &[("xx", XX)],
+        others: &[("xx", Texts::Plain(XX))],
     };
     assert_eq!(
         catalog_errors(&catalogs, &[]),
@@ -122,7 +122,7 @@ fn a_forms_language_has_the_few_and_many_of_every_counted_pair() {
     ];
     let catalogs = Catalogs {
         english: ENGLISH,
-        others: &[("ru", GOOD)],
+        others: &[("ru", Texts::Plain(GOOD))],
     };
     assert_eq!(catalog_errors(&catalogs, &[]), Vec::<String>::new());
     const WITHOUT_MANY: Entries = &[
@@ -133,7 +133,7 @@ fn a_forms_language_has_the_few_and_many_of_every_counted_pair() {
     ];
     let catalogs = Catalogs {
         english: ENGLISH,
-        others: &[("ru", WITHOUT_MANY)],
+        others: &[("ru", Texts::Plain(WITHOUT_MANY))],
     };
     assert_eq!(catalog_errors(&catalogs, &[]), ["ru: no text for `a.many`"]);
     const EXTRA: Entries = &[
@@ -146,7 +146,7 @@ fn a_forms_language_has_the_few_and_many_of_every_counted_pair() {
     ];
     let catalogs = Catalogs {
         english: ENGLISH,
-        others: &[("ru", EXTRA)],
+        others: &[("ru", Texts::Plain(EXTRA))],
     };
     assert_eq!(
         catalog_errors(&catalogs, &[]),

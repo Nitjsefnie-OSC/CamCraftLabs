@@ -47,7 +47,7 @@ Se, mitä kosketusjärjestelmä ei pysty aidosti koskettamaan, hylätään: "the
 | Geometria | Säde (reikä / tappi) | 10 |
 | Geometria | Pituus X-suunnassa / leveys Y-suunnassa (suorakulmio) | 0 / 0 (0 ohittaa kyseisen akselin) |
 | Geometria | Odotettu kosketuskohta X / Y / Z | 0, 0, 0 (valinta asettaa sen) |
-| Korkeudet | Varmuusetäisyys (turvataso) | 25 aihion yläpinnan yläpuolella |
+| Korkeudet | Varmuuskorkeus (turvataso) | 25 aihion yläpinnan yläpuolella |
 | Työstökerrat | Lähestymisen varmuusetäisyys | 5 |
 | Työstökerrat | Kosketusjärjestelmän hakumatka | 1 |
 | Työstökerrat | Vetäytyminen | 1 |
@@ -74,7 +74,7 @@ Fanuc-, Haas-, Sinumerik-, Mazak-, Doosan DNM- ja Tormach-postprosessorit kirjoi
 
 **Suojatarkistukset.**
 
-- Jokainen mittakärjen liike arvioidaan mallia vasten: jos kuula tulee sädettään lähemmäs kappaletta missä tahansa ennen odotettua kosketuskohtaa tai sen jälkeen, mittakärkeä ajetaan materiaalin läpi. Tämä merkitään ylityöstöksi, ja postprosessorin ajo estetään. Mallinnettu kosketusjärjestelmän runko arvioidaan myös mittakärjen yläpuolelta.
+- Jokainen mittakärjen liike arvioidaan mallia vasten: jos kuula tulee sädettään lähemmäs kappaletta missä tahansa ennen odotettua kosketuskohtaa tai sen jälkeen, mittakärkeä ajetaan materiaalin läpi. Tämä merkitään ylileikkaukseksi, ja postprosessorin ajo estetään. Mallinnettu kosketusjärjestelmän runko arvioidaan myös mittakärjen yläpuolelta.
 - Kosketusjärjestelmän yli 2 mm:n mittausetäisyys merkitään ("probe distance ... mm at move ...: the search may run that far past the expected contact, beyond the 2.000 mm a stylus is trusted to overtravel (the post is not held)"; suom. postprosessorin ajoa ei estetä).
 
 **Yleiset hylkäykset:** "the back-off must not exceed the approach clearance" (peräytys ei saa ylittää lähestymisen varmuusetäisyyttä); "probe feeds must be positive and the measuring feed no faster than the seek" (kosketusjärjestelmän syöttöjen on oltava positiivisia, eikä mittaussyöttö saa olla hakusyöttöä nopeampi); "an edge is probed along X or Y, not Z" (reuna mitataan X- tai Y-suunnassa, ei Z-suunnassa); "a corner takes one X touch and one Y touch" (nurkkaan tarvitaan yksi X-kosketus ja yksi Y-kosketus); "a bore of radius ... mm has no room for a ... mm stylus ball and its back-off" (reikään ei mahdu mittakärjen kuula ja sen peräytys); "a rectangular boss or pocket needs a size in X or in Y (0 skips an axis)" (suorakulmainen tappi tai tasku tarvitsee koon X- tai Y-suunnassa; nolla ohittaa akselin); "a pocket ... mm wide in X has no room for a ... mm stylus ball and its back-off" (taskuun ei mahdu X-suunnassa mittakärjen kuula ja sen peräytys); "the safe plane Z ... does not clear the probed feature (top ...) by the stylus ball and the approach" (turvataso ei ole mitattavan piirteen yläpuolella mittakärjen kuulan ja lähestymisen verran); "the probe tolerance must be positive" (kosketusjärjestelmän toleranssin on oltava positiivinen); "the work offset to set must be one of G54..G59" (asetettavan nollapisteen siirron on oltava jokin luetelluista).

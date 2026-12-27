@@ -17,20 +17,20 @@ Työvaihe on yksi koneistusvaihe: työkalu, lastuttava alue ja lastuamistapa. Va
 
 | Ryhmä | Työvaiheet |
 |---|---|
-| 2D-jyrsintä | Tasojyrsintä, Ääriviiva, Tasku, Ura, Trokoidiura, Uran vastahellitys, Jäljitys, Adaptiivinen, Siirto, Kaiverrus, V-kaiverrus, Viiste, Ympyrä, Kierre |
-| 3D-jyrsintä | 3D-tasku, 3D-silitys, Jäysteenpoisto |
-| Poraus | Poraus, Väljennys, Kosketusjärjestelmämittaus |
-| Moniakselikoneistus | 5-akselinen ääriviiva, 5-akselinen yhdensuuntainen, Swarf, Adv. Swarf, Kiertoakselin ääriviiva, Kiertoakselin yhdensuuntainen, Kiertoakselin siirto, Kiertoakselin virtaus, Kiertoakselin ohjattu, Moniakselikoneistuksen rouhinta, 5-akselinen virtaus, Moniakselikoneistuksen ääriviiva, Moniakselikoneistuksen jäysteenpoisto |
-| Sorvaus | Tasosorvaus, Profiilin rouhinta, Profiilin silitys, Uran rouhinta, Uran silitys, Katkaisu, Kierteitys, Viiste, Kartio, Monilastu, Muoto, Väljennys |
-| Plasma | Plasmaprofiili, Keskiömerkintä |
-| Lankakipinätyöstö | Lankasahauksen ääriviiva |
-| Uppokipinätyöstö | Uppokipinöinti, Sivukipinöinti |
-| Vesileikkaus | Vesileikkausprofiili |
-| Laser | Laserprofiili |
+| 2D-jyrsintä | Face, Contour, Pocket, Slot, Trochoidal slot, Slot Undercut, Trace, Adaptive, Offset, Engrave, V-Carve, Chamfer, Circular, Thread |
+| 3D-jyrsintä | 3D Pocket, 3D Finish, Deburr |
+| Poraus | Drill, Bore, Probe |
+| Moniakselikoneistus | 5-Axis Contour, 5-Axis Parallel, Swarf, Adv. Swarf, Rotary Contour, Rotary Parallel, Rotary Offset, Rotary Flow, Rotary Guided, Multi-Axis Rough, 5-Axis Flow, Multi-Axis Contour, Multi-Axis Deburr |
+| Sorvaus | Facing, Profile Rough, Profile Finish, Groove Rough, Groove Finish, Part, Threading, Chamfer, Taper, Multi-Pass, Form, Bore |
+| Plasma | Plasma Profile, Center Punch |
+| Lankakipinätyöstö | Wire Contour |
+| Uppokipinätyöstö | Sinker Burn, Side Burn |
+| Vesileikkaus | Waterjet Profile |
+| Laser | Laser Profile |
 
 Jokaisella 3D-jyrsinnän lajilla on oma osionsa asetuksineen, oletusarvoineen ja yleisimpine hylkäyksineen sivulla [3D-jyrsinnän työvaiheet](@/guide/operations/operations-3d.md).
 
-Joillakin lajeilla on useita strategioita. 3D-lajit kattavat tasoittaisen adaptiivisen rouhinnan sekä waterline-, yhdensuuntaisen, scallop-, säteittäisen, spiraali-, morph-, virtaus-, pencil- ja jyrkkien/loivien alueiden silityksen. Poraus kattaa keskiöporaus-, poraus-, yleispistoporaus-, syväporaus-, kierteitys- ja väljennystyökierrot, ja **Detect holes** etsii mallin reiät puolestasi. Jyrsintätyövaiheet voidaan myös indeksoida (3+2) kallistettuun tasoon koneella, joka pystyy kallistamaan.
+Joillakin lajeilla on useita strategioita. 3D-lajit kattavat tasoittaisen adaptiivisen rouhinnan sekä waterline-, yhdensuuntaisen, scallop-, säteittäisen, spiraali-, morph-, virtaus-, pencil- ja jyrkkien/loivien alueiden silityksen. Drill kattaa keskiöporaus-, poraus-, pistoporaus-, syväporaus-, kierteitys- ja väljennystyökierrot, ja **Detect holes** etsii mallin reiät puolestasi. Jyrsintätyövaiheet voidaan myös indeksoida (3+2) kallistettuun tasoon koneella, joka pystyy kallistamaan.
 
 Jokaisella 2D-jyrsinnän ja reikätyöstön lajilla on oma osionsa asetuksineen, oletusarvoineen ja yleisimpine hylkäyksineen sivulla [2D-jyrsinnän työvaiheet](@/guide/operations/operations-2d.md).
 
@@ -38,14 +38,14 @@ Jokaisella 2D-jyrsinnän ja reikätyöstön lajilla on oma osionsa asetuksineen,
 
 ## Asetusvälilehdet
 
-Työvaiheen sivu ryhmittelee asetukset välilehdille. Laji näyttää vain ne välilehdet, joilla sillä on asetuksia. 2D-ääriviiva on poikkeus: sen sivu on yksi sarake taitettavia ryhmiä, ja yläreunassa on tilapalkki (katso [2D-ääriviiva](@/guide/operations/operations-2d.md#2d-contour)).
+Työvaiheen sivu ryhmittelee asetukset välilehdille. Laji näyttää vain ne välilehdet, joilla sillä on asetuksia. 2D Contour on poikkeus: sen sivu on yksi sarake taitettavia ryhmiä, ja yläreunassa on tilapalkki (katso [2D Contour](@/guide/operations/operations-2d.md#2d-contour)).
 
 Välilehdet ovat:
 
-- **Geometry:** työkalu ja lastuttava kohde. Valitse pintoja, särmiä tai silmukoita näkymästä ja aseta sitten rajaustapa, siirto, jatke sekä ylimääräiset tai avoimet rajoituskäyrät, jos lajissa on alue. Kun **Source** on asetettu arvoon Selection, painike **Align WCS (3-2-1)** näkyy vain lajeille, jotka ottavat peruselementtivalintoja (tasainen pinta, suora särmäketju ja kärkipiste tai reikä). Kiertoakselin virtaus, Kiertoakselin ohjattu, Moniakselikoneistuksen ääriviiva, Lankasahauksen ääriviiva, Uppokipinöinti ja Sivukipinöinti eivät ota tällaisia valintoja, joten niissä ei näy painiketta.
-- **Heights:** varmuusetäisyyden, vetäytymisen, yläpinnan ja pohjan korkeudet sekä se, mistä kukin mitataan.
+- **Geometry:** työkalu ja lastuttava kohde. Valitse pintoja, särmiä tai silmukoita näkymästä ja aseta sitten rajaustapa, siirto, jatke sekä ylimääräiset tai avoimet rajakäyrät, jos lajissa on alue. Kun **Source** on asetettu arvoon Selection, painike **Align WCS (3-2-1)** näkyy vain lajeille, jotka ottavat peruselementtivalintoja (tasainen pinta, suora särmäketju ja kärkipiste tai reikä). Rotary Flow, Rotary Guided, Multi-Axis Contour, Wire Contour, Sinker Burn ja Sinker Side Burn eivät ota tällaisia valintoja, joten niissä ei näy painiketta.
+- **Heights:** varmuuskorkeus, vetäytymiskorkeus sekä yläpinnan ja pohjan korkeudet sekä se, mistä kukin mitataan.
 - **Passes:** sivuttaissiirto, lastuamissyvyys, jätettävä työvara ja lajin omat strategia-asetukset.
-- **Lead in / Lead out:** työkalun lähestyminen, siirtyminen tasojen välillä ja poistumisliike lastusta sekä lastujen väliset yhdysliikkeet.
+- **Lead in / Lead out:** työkalun lähestyminen, siirtyminen tasojen välillä ja poistumisliike lastuamisesta sekä lastuamisliikkeiden väliset yhdysliikkeet.
 - **Feeds:** karan pyörimisnopeus ja syöttöarvot.
 - **Machine:** vain niillä harvoilla lajeilla, jotka ohjaavat jotakin omaa koneen toimintoa.
 
@@ -57,7 +57,7 @@ Jokaisella sorvauksen lajilla on oma osionsa asetuksineen, oletusarvoineen ja yl
 
 **Pick**-painikkeissa on lepotilassa himmeä valintasävy. Aktivoitu painike käyttää täyttä valintaväriä ja ääriviivaa. Tämä merkitsee aktiivisen valintakohteen. Vie osoitin näkymässä valitun pinnan, särmän tai kulman päälle, niin sen rivi korostuu Geometry-välilehdellä.
 
-Jokainen sivu, joka ottaa valinnan näkymästä (työvaiheen geometria, rajoituskäyrät, asetuksen kohdistus, kappaleen kiinnitysvälineen liitosehdot, työn alkupiste), noudattaa samaa sääntöä:
+Jokainen sivu, joka ottaa valinnan näkymästä (työvaiheen geometria, rajakäyrät, asetuksen kohdistus, kappaleen kiinnitysvälineen liitosehdot, työn alkupiste), noudattaa samaa sääntöä:
 
 - **Pinta on koko pinta.** Napsautus mihin tahansa kohtaan tasaisella pinnalla tai sileällä kaarevalla seinällä valitsee sen kokonaan, ei koskaan yhtä niistä kolmioista, joilla malli piirretään.
 - **Napsautus poimii yhden pinnan, kaksoisnapsautus tangentiaaliset pinnat.** Tavallinen napsautus poimii yhden kohdistimen alla olevan pinnan. Kaksoisnapsautus lisää pinnat, jotka jatkuvat siitä ilman taitetta (pyöristyksen ja seinät, jotka se yhdistää), samaan kumoamisaskeleeseen ensimmäisen napsautuksen kanssa. Face-tilan vihje sanoo näin: "Click: one face · Double-click: tangent faces" (napsautus: yksi pinta, kaksoisnapsautus: tangentiaaliset pinnat). Laatikkovalinta poimii yhden kohteen kutakin tasomaista tai kaarevaa pintaa kohti. **Do not touch** noudattaa samaa sääntöä: napsautus suojaa yhden pinnan ja kaksoisnapsautus tangentiaalisen pintajakson.

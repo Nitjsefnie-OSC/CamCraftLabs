@@ -12,6 +12,7 @@ use crate::tool_number::TableUse;
 #[serde(rename_all = "kebab-case")]
 pub enum Category {
     ModalGroups,
+    GCodes,
     MWords,
     CannedCycles,
     SetupState,
@@ -27,12 +28,14 @@ pub enum Category {
     Rotation,
     IoWords,
     BlockWords,
+    ProgramEnd,
     SoftLimits,
 }
 
 impl Category {
-    pub const ALL: [Category; 17] = [
+    pub const ALL: [Category; 19] = [
         Category::ModalGroups,
+        Category::GCodes,
         Category::MWords,
         Category::CannedCycles,
         Category::SetupState,
@@ -48,12 +51,14 @@ impl Category {
         Category::Rotation,
         Category::IoWords,
         Category::BlockWords,
+        Category::ProgramEnd,
         Category::SoftLimits,
     ];
 
     pub fn name(self) -> &'static str {
         match self {
             Category::ModalGroups => "modal groups",
+            Category::GCodes => "G codes that the control does not have",
             Category::MWords => "number of M codes in a block",
             Category::CannedCycles => "canned cycles",
             Category::SetupState => "state before motion",
@@ -69,6 +74,7 @@ impl Category {
             Category::Rotation => "rotation (G68)",
             Category::IoWords => "I/O words (M62 to M68)",
             Category::BlockWords => "words of G5, G5.1, G43.2 and M66",
+            Category::ProgramEnd => "end of the program",
             Category::SoftLimits => "soft limits",
         }
     }

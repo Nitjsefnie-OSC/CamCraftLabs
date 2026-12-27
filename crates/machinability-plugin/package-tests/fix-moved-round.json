@@ -1,0 +1,28 @@
+{
+  "entry": "fix",
+  "description": "CamCraftLabs#1446: sharp_corner in a component that lies on its side and is moved: its 4 corners are rounded where the part stands, to the volume of fix-all-sharp-corner.",
+  "design": "moved-sharp_corner.sc",
+  "params": {
+    "directions": "6",
+    "tool_min_radius": 1
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "rule": "MACH-SHARP-CORNER",
+        "radius": 1.3,
+        "corners": 4,
+        "gone_count": 4,
+        "kept_count": 0,
+        "new_count": 0
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 44811.605667323456
+      }
+    },
+    "tolerance": 0.0001
+  }
+}

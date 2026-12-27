@@ -1,7 +1,10 @@
 //! Words that name a tool (T, H, D, the P of G10 L1, L10 and L11): a number that no tool can have, and
 //! a tool that is not in the user's tool table (CamCraftLabs#663). Our own programs.
 
-use camcraft_postcheck::{Binding, Category, Cite, Limits, Report, Severity, TableUse, check};
+mod fragment;
+
+use camcraft_postcheck::{Binding, Category, Cite, Limits, Report, Severity, TableUse};
+use fragment::check;
 
 const HEAD: &str = "G21 G17 G90 G94 G40 G49 G80\nG54\nT1 M6\nG43 H1\nS1000 M3\nG0 X0 Y0 Z5\n";
 /// The line of the first block after [`HEAD`].

@@ -32,9 +32,9 @@ Läpikäynnissä istukka on työpöydän vasemmalla puolella. Jos kiertoakseli o
 
 ## Kappale ja sen kiinnitys
 
-Aihio on 3/4 in pyörötanko 6061-alumiinia, pituudeltaan vähintään 2.5 in. Kiinnitä se microARC 4 -istukkaan niin, että 1.5 in jää leukojen ulkopuolelle. Jokainen lastu on matala, joten ensimmäisen ajon riski on pieni.
+Aihio on 3/4 in pyörötanko 6061-alumiinia, pituudeltaan vähintään 2.5 in. Kiinnitä se microARC 4 -istukkaan niin, että 1.5 in jää leukojen ulkopuolelle. Jokainen lastuaminen on matala, joten ensimmäisen ajon riski on pieni.
 
-| Työvaihe | Indeksointi | Työkalu | Lastu |
+| Työvaihe | Indeksointi | Työkalu | Lastuaminen |
 |---|---|---|---|
 | Tasopinta A-90 | `G0 A-90` | T1, 1/4 in tasapäinen varsijyrsin | Tasopinta 0.020 in tangon ulkopinnan alapuolella |
 | Tasopinta A0 | `G0 A0` | T1 | Tasopinta 0.015 in ulkopinnan alapuolella yläpinnalla |
@@ -60,7 +60,7 @@ CamCraft ei tee omaa asetusta jokaiselle kulmalle. Yksi asetus sisältää kaikk
 2. **Sovita aihio.** Valitse Stock-sivulla **Box**, aseta **Fit margin** arvoon 0 ja napsauta **Fit to Models**. Aihio on nyt laatikko, johon pyörötanko mahtuu: **Length (X)** 1.5, **Width (Y)** 0.75 ja **Height (Z)** 0.75, ja **X center** on -0.75, **Y center** 0 ja **Z bottom** -0.375. Cylinder-aihio on aina Z-akselin suuntainen, joten se ei voi olla X-akselin suuntainen tanko. Laatikko koskettaa tankoa niillä neljällä pinnalla, joita työssä lastutaan.
 3. **Tarkista työkappaleen nollapiste.** Napsauta {{ <icon name="tree-wcs" /> }} **Origin**. Pidä **X origin**, **Y origin** ja **Z origin** arvossa 0. Työkappaleen nollapiste G54 on tällöin tangon vapaassa päässä, A-keskilinjalla.
 
-Työkappaleen nollapisteen on oltava A-keskilinjalla. `tormach.cps` kirjoittaa jokaisen indeksoidun lastun käännetyn kappaleen koordinaatistossa, ja se on oikein vain, kun G54 Y0 ja Z0 ovat sillä suoralla, jonka ympäri kappale kääntyy. Koneella:
+Työkappaleen nollapisteen on oltava A-keskilinjalla. `tormach.cps` kirjoittaa jokaisen indeksoidun lastuamisen käännetyn kappaleen koordinaatistossa, ja se on oikein vain, kun G54 Y0 ja Z0 ovat sillä suoralla, jonka ympäri kappale kääntyy. Koneella:
 
 - Aseta G54 X0 tangon vapaaseen päätypintaan.
 - Aseta G54 Y0 keskilinjalle: mittaa mittakellolla tangon kaksi sivua ja ota niiden keskikohta.
@@ -106,7 +106,7 @@ Kunkin työvaiheen indeksointi:
 | Tasopinta A180 | EM 1/4 | päällä | 0 | 180 |
 | Poikittaisura A0 | EM 1/8 | pois | | |
 
-Kunkin työvaiheen lastu (tuumina):
+Kunkin työvaiheen lastuaminen (tuumina):
 
 | Työvaihe | **A X**, **A Y** | **B X**, **B Y** | **Slot width** | **Clearance Z** | **Top Z** | **Bottom Z** | **Stepdown** | **Feed** | **Plunge feed** |
 |---|---|---|---|---|---|---|---|---|---|
@@ -138,7 +138,7 @@ Kun ajat postprosessorin, CamCraft tekee indeksoidulle ohjelmalle nämä tarkist
 - **Indeksoinnin pyörähdys.** Ennen jokaista indeksointia ohjelma nostaa Z-akselin liikealueen yläpäähän. Tarkistus varmistaa, että työkalun kärki pysyy 5 mm:n varalla vapaana siitä säteestä, jonka aihio ja kappale pyyhkäisevät, kun A kääntyy. Se käyttää konetiedoston arvoa `nose_to_axis`. Se ei tunne istukkaasi eikä sen leukoja. Sen täytyy myös tietää, missä G54 on A-keskilinjaan nähden. Napsauta asetuksen **Machine**-riviä ja valitse **This setup states its WCS origin from the rotary pivot**. X, Y ja Z ovat aluksi 0: tässä työssä G54 Y0 Z0 on A-keskilinjalla, joten säilytä ne. Ilman tätä postprosessorin ajo hylätään (`rotary pivot not stated`).
 - **Varsi ja työkalunpidin.** Työkalun varsi ja pidin tarkistetaan aihiota ja kappaletta vasten kallistettujen liikkeiden ajalta.
 
-Aihionäyttö voi näyttää, miten kallistettu työkalu poistaa materiaalia. Aihioarvio ei arvioi kallistettua ohjelmaa. Kuva, joka saadaan toiminnosta {{ <icon name="act-simulate" /> }} **Simulate**, ei ole ylilastuamisen tarkistus. **Deviate** ja postprosessorin tulos ilmoittavat, että aihiota ei arvioitu. Postprosessorin tuloksessa lukee:
+Aihionäyttö voi näyttää, miten kallistettu työkalu poistaa materiaalia. Aihioarvio ei arvioi kallistettua ohjelmaa. Kuva, joka saadaan toiminnosta {{ <icon name="act-simulate" /> }} **Simulate**, ei ole ylileikkaustarkistus. **Deviate** ja postprosessorin tulos ilmoittavat, että aihiota ei arvioitu. Postprosessorin tuloksessa lukee:
 
 ```text
 stock sim did not judge this program: Flat A-90: move 2: posed moves are not modelled by the column engine (its atoms stand upright on +Z; a tilted tool cut upright is a wrong verdict)

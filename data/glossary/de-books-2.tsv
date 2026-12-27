@@ -27,8 +27,8 @@ rank	term	meaning	language	native_term	source	confidence	note
 168	bend	curved fold in sheet metal	de	Biegekante	DE-JUNK-2022 p. 160	medium	sheet metal bend line
 169	toolpath	the computed path the tool centre or tip follows	de	Werkzeugbahn	DE-FACHKUNDE-2014 p. 567	medium	confirms catalog
 169	toolpath	the computed path the tool centre or tip follows	de	Werkzeugbahn	DE-KIEF-2013 p. 279	medium	
-171	rotary	rotary axis or table that turns the work	de	Rundtisch	WFT-2-2004 p. 140	high	rotary table
-171	rotary	rotary axis or table that turns the work	de	Drehtisch	WFT-2-2004 p. 48	high	rotating table
+171	rotary	table that turns the work about an axis	de	Rundtisch	WFT-2-2004 p. 140	high	rotary table
+171	rotary	table that turns the work about an axis	de	Drehtisch	WFT-2-2004 p. 48	high	rotating table
 172	assembly	design made of several placed parts	de	Baugruppe	WFT-3-2004 p. 4	high	confirms catalog
 172	assembly	design made of several placed parts	de	Baugruppe	DE-JUNK-2022 p. 24	medium	confirms catalog
 173	op	short for operation	de	Arbeitsgang	DE-SCHOENHERR-2002 p. 305	medium	

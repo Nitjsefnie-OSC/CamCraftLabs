@@ -23,9 +23,6 @@ KEEPS = {
     "pt-BR": ("`8384d13d6b`", "`c39e07785e`", "## Read 3", "## Second run (2026-12-25)"),
 }
 
-# Their only run had no third read, and the report says so. A language leaves this list with its third read.
-NO_THIRD_READ = {"ar", "fi", "ka", "sr"}
-
 # (language, the decision, the English text has this, the translation must not have this)
 DECISIONS = (
     ("it", "a clearance height or plane is not a distance", r"\bclearance (?:height|plane)",
@@ -34,6 +31,16 @@ DECISIONS = (
     ("ko", "after a punctuation mark, a closing ** directly before a Korean letter is not bold", r"…\*\*", r"…\*\*[가-힣]"),
     ("pt-BR", "the tool lead angle has one name", r"\*\*Tool lead angle\*\*", r"ângulo de (?:ataque|avanço)"),
     ("pt-BR", "a new setup is not a new workholding", r"\bnew setup\b", r"nova fixação da peça"),
+    ("fi", "a clearance height, plane or radius is not a gap", r"\b[Cc]learance (?:height|plane|radius|25 above)",
+     r"varmuusetäisyy\w* ?(?:korkeu|taso|säde|säte|25)"),
+    ("ka", "a clearance height, plane or radius is not a gap", r"\b[Cc]learance (?:height|plane|radius|25 above)",
+     r"ღრეჩოს? ?(?:სიმაღლ|სიბრტყ|რადიუს|25)"),
+    ("sr", "a clearance height, plane or radius is not a gap", r"\b[Cc]learance (?:height|plane|radius|25 above)",
+     r"(?:висин|рав[ан]|полупречник|радијус)\w* сигурносног размака|сигурносни размак 25"),
+    ("ar", "a clearance height is not a gap", r"\b[Cc]learance 25 above", r"(?<!ارتفاع )الخلوص 25"),
+    ("nb", "a clearance height, plane or radius is not a gap", r"\b[Cc]learance (?:height|plane|radius|25 above)",
+     r"(?:høyden|planet|radiusen) for sikkerhetsavstand|sikkerhetsavstand\w* 25"),
+    ("nb", "Boring alone is not the name of an operation", r"\bnew Drill\b", r"\b[Ee]n ny Boring\b"),
 )
 
 
@@ -56,8 +63,7 @@ class ReportTests(unittest.TestCase):
         # The report that a run writes has no such section, so one that replaced the older records fails here.
         for lang in languages():
             with self.subTest(lang=lang):
-                want = r"^Third meaning read: no\." if lang in NO_THIRD_READ else r"^## Read 3\b"
-                self.assertTrue(re.search(want, report(lang), re.M), "the records of the earlier reads are gone")
+                self.assertTrue(re.search(r"^## Read 3\b", report(lang), re.M), "the records of the earlier reads are gone")
 
     def test_a_report_keeps_each_run(self):
         for lang, parts in KEEPS.items():

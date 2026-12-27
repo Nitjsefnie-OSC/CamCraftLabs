@@ -29,6 +29,19 @@ parts, with the results: [moldability-moldcraft.md](moldability-moldcraft.md).
 - The plugin exports the design to STEP in the approved folder, reads it with the web page's STEP
   reader, runs `mold::check`, names each finding's faces from SolidCraft's `model.faces` and draws
   the **Moldability** panel.
+- The export names the bodies of the part, so SolidCraft writes each one where it stands in the
+  design. A part in a moved or turned component is checked, fixed and given a mold there. Up to
+  0.3.10 such a part was read where it was before the move (CamCraftLabs#1382).
+- A part that is placed more than once is checked one time. Its copies are the same part, and read
+  as one part with it they would hide each other from the pull. The details and the reply
+  (`bodies_left_out`) name the copies. The fixes and Make mold take a design with one body and count
+  the copies too (CamCraftLabs#1382).
+- **Points of a fix in a moved component** (`frame.rs` of the machinability plugin, which both use, CamCraftLabs#1382). SolidCraft 0.60.2 to
+  0.62.0 look for the points of a plugin's command in the component's own coordinates, a later one
+  (seen in the source of 0.67.1 and 0.68.0) in those of the design. So before a fix or Make mold
+  changes a part in a moved component, the plugin scales it once, measures which coordinates were
+  taken, and deletes that step again. When SolidCraft does not say where the component is, for
+  example after a move whose position is not captured, nothing is changed and the reason is shown.
 - **The panel** (CamCraftLabs#1386) has **Check part** (checks with the saved settings) and
   **Settings** (entry `settings`, opens the dialog again) at the top. Under them stand one answer
   ("Ready to make", "Can be made, but costly" or "Can't be made yet"), how many kinds of problems
@@ -36,7 +49,7 @@ parts, with the results: [moldability-moldcraft.md](moldability-moldcraft.md).
   (`src/steps/open.rs`: no wall was measured, no wall limit for the material, no strain limit for
   snap-fit arms, or snap-fit arms, show faces or a texture that the process has no check for), the
   answer is "Not ready: not everything is checked". Without a check of the
-  design as it is now it is "Not checked yet". Three tabs follow:
+  design as it is now it is "Not checked yet". Four tabs follow:
   - **Fix**: one step at a time, a step for each rule that stops the part or makes it costly: what,
     why, where in plain words (`src/steps/places.rs`), the measured value and the limit, and what
     the button does, taken from the fix's own plan. **Fix this** runs it; **Back** and **Next**
@@ -45,18 +58,41 @@ parts, with the results: [moldability-moldcraft.md](moldability-moldcraft.md).
     are selected. A step whose fix can change another one comes before it (`PAIRS` in
     `src/steps/make.rs`: the wall, then the draft, then the corners). After a fix the status counts
     places: "Fixed. Places to consider: 3 → 1".
-  - **All**: **Fix draft**, **Round corners** and **Export report**, the score and the details, the
-    findings and the hints. A click on any row of a finding (entry `show`) selects and frames its
-    faces.
+  - **All** (CamCraftLabs#1415): **Fix draft**, **Round corners**, **Export report** and **Show
+    all**, then a table of four columns with one line for each kind of problem or tip: **Problem**,
+    **Where**, **How bad** ("Must fix", "Costly", "Note" or "Tip") and **Fix** ("One click", "By
+    hand", "No fix needed", or "After step 1" when another step can change it). The steps of the tab
+    **Fix** come first, in their order. A click on a line (entry `show`) selects and frames its
+    faces, and the table under it, **Details of the chosen row**, lists its findings with their
+    places and fixes, then the score and the rest of the check. A click on a row there selects that
+    finding's faces. When the list has more than three rows and the details more than six, the
+    details show the first five and "Click here to see all 23 rows.": SolidCraft gives the list only
+    the room that the details leave, so long details would squeeze it to three rows. A click on that
+    row opens them; a click on another line makes them short again. **Show all** (entry `show-all`)
+    lists every finding and tip. A column has about 17 characters in a panel about 700 points wide
+    (a Chinese, Japanese or Korean character counts as two), and a longer text goes on in the next
+    row; in a narrower panel SolidCraft cuts the cells, and the details still have everything whole.
   - **Make mold**: the button, what it does, and what is missing for it.
+  - **Pour** (CamCraftLabs#1406): the advice for a first pour, described below.
 
   The panel of the last check is kept in the approved folder (`moldability-panel.json`,
   `src/kept.rs`), so the step buttons draw it again without a new check.
 - **Export report** (entry `export-report`, a job; CamCraftLabs#574) checks again with the saved
-  settings and writes a short Markdown report to send to a shop, `moldability-report.md`, in the
-  approved folder: the part, the settings, the rating, and each finding with its faces and fix.
-  SolidCraft 0.60.2 gives a plugin no save dialog, no clipboard and no PDF writer, so the report
-  is Markdown in that folder. `mold check --format report` prints the same report.
+  settings and writes a report to send to a shop, `moldability-report.html`, in the approved folder.
+  It is one web page (CamCraftLabs#1415): the answer on top, a picture of the part with the place of
+  step 1 in blue, the steps in order with why and where, then each finding with its faces and fix,
+  the tips for the mold, the settings and the version. Any web browser opens it, on a phone too, in
+  light and dark, and it prints on plain paper. It has no script and loads nothing from the net, and
+  the names of the part and of its faces are only text in it. The picture is taken from the usual
+  corner, or from the other corner or from below when only that shows the place of step 1; when none
+  shows it, the line under the picture says only "The part". It is left out for a part whose picture
+  would have more than 10,000 triangles (many round faces), because the page would be too large for
+  a phone. Pictures of a report: [wide, dark](images/report-moldability-1000-dark.png), [on a
+  phone](images/report-moldability-390-light.png), [on paper](images/report-moldability-paper.png).
+  SolidCraft 0.60.2 gives a plugin no save dialog, no clipboard and no PDF
+  writer, so the report is a file in that folder; a browser can save it as a PDF. Before
+  CamCraftLabs#1415 it was Markdown, `moldability-report.md`; `mold check --format report` still
+  prints that form.
 - **Fix draft** and **Round corners** (entries `fix-draft` and `fix-corners`, jobs; a tool call may
   give `finding`) change a design of one body, each in one undo step: `solid.draft` as the check
   offers it, or one `solid.fillet` of the sharp inside edges and one more of the sharp outside
@@ -65,13 +101,20 @@ parts, with the results: [moldability-moldcraft.md](moldability-moldcraft.md).
   is deleted when a targeted finding is still there or a new one appears
   ([decisions/565-moldability-fix.md](decisions/565-moldability-fix.md)). A fix that is kept
   records the changed design as the checked one, so the panel is not out of date after it.
-- Below the findings in the tab **All**, the **Hints** table (bind `/hints`, CamCraftLabs#571)
-  lists the gate, weld-line and vent hints of the check (`mold check`'s hints, see [mold.md](mold.md)): each with
-  its severity, what, where, the advice, and its rule and source. Its rows are numbered on from the
-  findings, so a click on a hint selects its faces through the same `show` entry. The details
+- The last lines of the table in the tab **All** are the tips (CamCraftLabs#571): the gate, weld-line
+  and vent hints of the check (`mold check`'s hints, see [mold.md](mold.md)). The details have each with
+  its severity, what, where, the advice, and its rule and source. Their rows are numbered on from the
+  findings, so a click on a tip selects its faces through the same `show` entry. The details
   count the hints, and the `check` reply has them under `hints` (with `source`). The panel takes
   the suggested gate, or the gate points of the dialog (`gate_at`); show and load faces are options
   of the command-line tool and MCP.
+- The last tab, **Pour**, has the table **Before you pour** (bind `/pour`, CamCraftLabs#1406): the advice for
+  a first pour in a sand mold or a metal mold (see [mold.md](mold.md)), the safety lines first. It has a tab of
+  its own because a long table under the list of the tab **All** would leave that list three rows. A
+  click on a line (`show` with a row id `pour|<step>|<row>`) opens its reason and sources, a second
+  click closes it; one step is open at a time and no face is selected. The `check` reply has the
+  steps under `pour`, with the whole address of each source. Any other process has one line that
+  says so, and no `pour` in the reply.
 - **Make mold** (entry `make-mold`, a job; CamCraftLabs#576) runs the plan of
   [`mold make`](mold.md) (`mold::make::make`, the same function the CLI calls) on a design of one
   body with the saved settings and the injection machine chosen in the dialog (`machine`, section
@@ -94,7 +137,8 @@ parts, with the results: [moldability-moldcraft.md](moldability-moldcraft.md).
   error.
 - The reply of `check` holds the whole result for a script or an agent: process, material, pull,
   parting, nominal wall, `rules` (rule id to count), `finding_count`, and each finding with its rule,
-  severity, text, faces, row id and point.
+  severity, text, faces, row id and point. The row id names the bodies of the faces (`src/row_id.rs`), so
+  a click finds the body also when the design has copies (CamCraftLabs#1382).
 
 ## check-part: the check another plugin calls
 
@@ -109,7 +153,7 @@ group; Moldability needs only its memory approved, and no folder: with just the 
 `tray971_low`: 12 findings, cannot be made as designed). A part Moldability refuses comes back
 as a normal reply (`checked: false`, `error`, `what_to_do`).
 
-Two limits that a caller must know:
+Limits of `check-part` that a caller must know:
 
 - **A part in a moved or turned component is refused** (`checked: false`). SolidCraft gives its
   mesh in the component's own coordinates and its faces in those of the design. Up to 0.3.9 the two
@@ -119,11 +163,16 @@ Two limits that a caller must know:
   component of a part is (`component.list`) and refuses the part when that component, or one that
   holds it, is moved or turned (CamCraftLabs#1321), also when the turn leaves its shape the same. Of
   a component that is placed more than once, the first placement counts for a body under its own name
-  (`Block`), so a copy at another place does not refuse it. The copy itself (`Block (Part:2)`) cannot
-  be checked: SolidCraft 0.60.2 has no mesh under that name, and the call ends the caller's run, as in
-  0.3.9. Without `bodies` the copies are asked for too, so name the body in such a design.
-  `check` does not refuse such a part: it reads the STEP file, which is in the component's own
-  coordinates too, so its points are where the part was before the move.
+  (`Block`), so a copy at another place does not refuse it. The refusal names a moved component only
+  when the component is moved or turned; a mesh that does not fit its faces for another reason has
+  its own text (CamCraftLabs#1382). `check` reads such a part where it stands, so it can be checked in
+  Moldability itself, as the refusal says.
+- **A copy is not checked** (CamCraftLabs#1382). SolidCraft has no mesh under a copy's name
+  (`Block (Part:2)`), and the failed call ended the caller's run, as in 0.3.9. Now `check-part`
+  asks the component list which bodies are the components' own and never asks for a copy: with
+  `bodies` naming a copy, the reply is a normal refusal that says to ask for the part under its own
+  name; without `bodies`, the copies are left out, the rest is checked, and the reply names the
+  copies left out under `bodies_left_out`, as `check` does.
 - **Some parts still end the caller's run**: those that need more fuel than the entry has, or whose
   mesh is over SolidCraft's limit although the estimate was under it
   ([measured parts](https://github.com/mkinney/CamCraftLabs/issues/1228#issuecomment-8056098888)).

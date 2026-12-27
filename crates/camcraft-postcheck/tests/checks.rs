@@ -1,7 +1,10 @@
 //! Seeded faults: each check fires on a small program with one fault, cites its fact, and stays
 //! quiet on the same program without the fault (CamCraftLabs#663).
 
-use camcraft_postcheck::{Binding, Cite, Limits, Severity, check};
+mod fragment;
+
+use camcraft_postcheck::{Binding, Cite, Limits, Severity};
+use fragment::check;
 
 /// A clean start for an inch program on any control.
 const HEAD: &str = "G20 G17 G90 G91.1 G94 G40 G49 G80\nG54\nT1 M6\nG43 H1\nS1000 M3\nG0 X0 Y0 Z1\n";

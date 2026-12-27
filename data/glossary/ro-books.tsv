@@ -38,11 +38,11 @@ rank	term	meaning	language	native_term	source	confidence	note
 38	turning	lathe work, where the part spins and a fixed tool cuts it	ro	strunjire	RO-BELCIN-2011 p. 27	high	also in RO-VOICU-1989 pp. 44-45
 39	bore	to enlarge a hole precisely with a single-point tool, or such a hole	ro	alezare	RO-BELCIN-2011 p. 27	high	sense: the boring operation; also RO-VOICU-1989 pp. 126-127
 39	bore	to enlarge a hole precisely with a single-point tool, or such a hole	ro	alezaj	RO-BELCIN-2011 p. 5	high	sense: the bored hole
-41	index	to rotate the work to a fixed angle	ro	divizare	RO-VOICU-1989 pp. 60-61	high	also: cap divizor; RO-ORGANE-1973 pp. 58-59
+41	index	to rotate the work to a fixed angle and lock it	ro	divizare	RO-VOICU-1989 pp. 60-61	high	also: cap divizor; RO-ORGANE-1973 pp. 58-59
 42	rest	material left by an earlier tool (as in rest machining)	ro	adaos de prelucrare	RO-VOICU-1989 pp. 8-9	low	sense: machining allowance; rest material is not named in the books
 43	travel	how far an axis can move	ro	cursă	RO-VOICU-1989 pp. 52-53	high	also: limitare cursă, RO-BELCIN-2011 p. 274
 44	pocket	closed recess cut down into a face; also the operation that clears it	ro	locaș	RO-BELCIN-2011 p. 7	low	sense: a recess for a screw head, not a milled pocket
-46	spline	smooth curve through control points; also a toothed shaft	ro	arbore canelat	RO-BELCIN-2011 p. 9	high	sense: toothed shaft only (also: caneluri, RO-HUSEIN-1989 pp. 22-23); spline curve: no source
+46	spline	smooth curve through control points (CAD); in machining, a toothed shaft that carries gears or clutches: the two senses have different words in most languages	ro	arbore canelat	RO-BELCIN-2011 p. 9	high	sense: toothed shaft only (also: caneluri, RO-HUSEIN-1989 pp. 22-23); spline curve: no source
 47	taper	conical shape or spindle/holder cone; in wire EDM, the tilt of the wire	ro	conicitate	RO-BELCIN-2011 p. 24	medium	also: con (conuri de fixare la scule, p. 28)
 48	rapid	fastest non-cutting move (G0)	ro	deplasare rapidă	RO-VOICU-1989 pp. 150-151	medium	also: mișcare rapidă (pp. 178-179)
 49	flute	helical groove on a cutter that forms a cutting edge and carries chips out	ro	canal elicoidal	RO-VOICU-1989 pp. 32-33	medium	sense: helical groove of a tap
@@ -112,7 +112,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 159	weld	joint made by fusing metal, or weldment features	ro	sudură	RO-BELCIN-2011 p. 133	high	also: sudare (p. 307); îmbinare sudată, RO-DROBOTA-1989 pp. 32-33
 160	drill	tool, or operation, that makes a round hole by plunging along its axis	ro	burghiu	RO-BELCIN-2011 p. 126	high	also RO-DROBOTA-1989 pp. 68-69
 168	bend	curved fold in sheet metal	ro	îndoire	RO-BELCIN-2011 p. 318	medium	îndoire la rece
-171	rotary	rotary axis or table that turns the work	ro	masă rotativă	RO-VOICU-1989 pp. 6-7	medium	also pp. 24-25
+171	rotary	table that turns the work about an axis	ro	masă rotativă	RO-VOICU-1989 pp. 6-7	medium	also pp. 24-25
 172	assembly	design made of several placed parts	ro	ansamblu	RO-BELCIN-2011 p. 35	medium	also p. 4
 175	scale	ratio of drawing size to real size	ro	scară	RO-BELCIN-2011 p. 18	medium	SR EN ISO 5455
 177	plunge	straight axial move of the tool into the material	ro	pătrundere	HEIDENHAIN-TNC640-RO p. 246	high	first pass 2026-12-19; word read in 6 documents

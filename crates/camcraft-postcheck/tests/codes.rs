@@ -2,7 +2,10 @@
 //! with axis words (G43.1), and codes that the walk does not follow. None may be read as a move of
 //! the mode before it (CamCraftLabs#663, a review of its pull request).
 
-use camcraft_postcheck::{Binding, Limits, Report, Severity, check};
+mod fragment;
+
+use camcraft_postcheck::{Binding, Limits, Report, Severity};
+use fragment::check;
 
 /// No spindle start, and G80 is the active motion mode.
 const HEAD: &str = "G20 G17 G90 G91.1 G94 G40 G49 G80\nG54\nT1 M6\nG43 H1\n";
@@ -20,7 +23,10 @@ fn run(control: &str, text: &str) -> Report {
     let b = Binding::builtin(control).expect("binding");
     let json = r#"{"units":"in","source":"t","z":[-1,0.5]}"#;
     let l = Limits::from_json(json).expect("limits");
-    check(&format!("{HEAD}{text}\n"), &b, Some(&l)).expect("check")
+    let mut r = check(&format!("{HEAD}{text}\n"), &b, Some(&l)).expect("check");
+    // A code that the control does not have is its own finding (tests/g_codes.rs).
+    r.findings.retain(|f| f.check != "g-codes");
+    r
 }
 
 fn ids(r: &Report) -> Vec<&'static str> {

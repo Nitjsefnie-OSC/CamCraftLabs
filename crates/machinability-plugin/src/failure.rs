@@ -49,15 +49,10 @@ pub fn plain(f: &Failure) -> Plain {
             tf("failure.permission", &[("reason", r)]),
             "failure.permission.todo",
         ),
-        // `file.export` when the design holds fixture bodies (CamCraftLabs#1250).
-        Failure::CommandFailed { command, reason }
-            if command == "file.export_step" || command == "file.export" =>
-        {
-            (
-                tf("failure.export", &[("reason", reason)]),
-                "failure.export.todo",
-            )
-        }
+        Failure::CommandFailed { command, reason } if command == "file.export_step" => (
+            tf("failure.export", &[("reason", reason)]),
+            "failure.export.todo",
+        ),
         Failure::CommandFailed { command, reason } => (
             tf(
                 "failure.command",
@@ -105,7 +100,7 @@ pub fn rate_cells(p: &Plain) -> Vec<(String, Cell)> {
     out.extend(plugin_panel::steps::answer_rows(t("step.answer.none"), ""));
     for table in ["step", "findings"] {
         let texts = [p.problem.clone(), p.todo.clone()];
-        out.extend(crate::panel::text_rows(table, &texts));
+        out.extend(plugin_panel::text_rows(table, &texts));
     }
     out
 }

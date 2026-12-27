@@ -21,6 +21,7 @@ import { DROP_IN_PAGE, LEAVE_IN_PAGE } from "../../machinability-web/web/smoke-d
 import { MOLD_PART, checkLink } from "../../machinability-web/web/smoke-link.mjs";
 import { startServer } from "../../nclint-web/web/smoke-server.mjs";
 import { checkDesigns } from "./smoke-designs.mjs";
+import { checkPour } from "./smoke-pour.mjs";
 
 const DATA = resolve(dirname(fileURLToPath(import.meta.url)), "../../../data/mold");
 
@@ -154,6 +155,7 @@ async function main() {
     })()`);
     assert.deepEqual(metal, ["gravity-permanent", "aluminium-a356"]);
     await expectPart("boss.step", expected["cast-boss"].rules);
+    const poured = await checkPour({ api, evaluate });
     const plastic = await evaluate(`(() => {
       const p = document.getElementById("process");
       p.value = "injection";
@@ -185,6 +187,7 @@ async function main() {
     assert.deepEqual(spoken.filter((t) => /^(:? ?\d+ places|; limit|Trade-off:|no safe fix|The \d+ places|Place \d|This finding|Fix:|Where:|Measured:|Why it matters:|Sources)/.test(t)), []);
     assert.equal(await evaluate(`document.getElementById("machine").lang + document.getElementById("machine").options[0].lang`), "deen");
     const english = await language("en");
+    assert.equal(await evaluate(`document.getElementById("pour").hidden`), true, "a molding has no advice for the pour");
     assert.deepEqual([german[1], german[3], english[1], english[3]], ["de", "injection", "en", "injection"]);
     assert.ok(german[0] !== english[0] && german[2] !== english[2], `${german} / ${english}`);
 
@@ -235,6 +238,7 @@ async function main() {
 
     assert.equal(errors.length, 0, `the console must stay clean:\n  ${errors.join("\n  ")}`);
     console.log(`browser: headless; ${first.status} view: ${first.triangles} triangles, ${marked} face(s) marked by the first finding`);
+    console.log(poured);
     console.log(designs);
     console.log(linked);
     console.log("smoke test passed");

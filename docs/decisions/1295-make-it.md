@@ -34,8 +34,10 @@ summary: "The Make it page: one way to make a small part on one sheet; speeds, l
   (CamCraftLabs#1412): a tool from above reaches the whole floor, the first end mill fits at each point where the width
   is measured and between each two walls round the floor that face each other, and no smaller corner stands on it. The
   walls are measured because the points can all miss a short neck. An outward corner is measured in each direction
-  between its two walls, because a place can be narrowest there while neither wall faces the other side. A part gets no
-  steps when an end mill is too short for its places.
+  between its two walls, because a place can be narrowest there while neither wall faces the other side. A point near a
+  round inside corner can measure across that corner. Such a width counts at least twice the radius of the corner,
+  because a tool of that size gets in there (CamCraftLabs#1431). A part gets no steps when an end mill is too short for
+  its places.
 - *Metal that stays is said, and does not stop the page* (CamCraftLabs#1412). This is for a small corner of the outline
   that the last end mill is too short for: the part is safe to make, but it is not the part of the drawing.
 - *A number only from a page that was opened*, in `data/machinability/worksheet.json`, each with its source:

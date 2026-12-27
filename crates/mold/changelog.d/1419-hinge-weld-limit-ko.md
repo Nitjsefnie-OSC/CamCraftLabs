@@ -1,0 +1,1 @@
+- The Korean text of the hinge weld line limit says the hinge should have no weld line (힌지에 웰드 라인이 없어야 함), not that it has none; a limit is a criterion, not a fact (CamCraftLabs#1419). The text stays machine translation, not reviewed by a native speaker.

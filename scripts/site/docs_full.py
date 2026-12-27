@@ -83,7 +83,6 @@ def page_html(pg: fl.FullPage, seq: list[fl.FullPage], by_key: dict, commit: str
     title = pg.title
     if not r.title:  # a website page has its title in the front matter; a user-guide page in its text (`# Title`)
         article = f"{dr.heading(f'<h1>{escape(pg.title)}</h1>', links.front.get('title', ''))}\n{article}"
-    article = sg.put(article, pg.lang)
     words = docs_md.Renderer(lambda u: None, dl.media_html).inline(pg.notice)
     notice = f'<p class="docs-full-review" lang="{pg.lang}">{words}</p>' if pg.notice else ""
     notice += f"{dt.note(pg.lang)}<p>{dr.page_link(pg)}</p>"
@@ -105,6 +104,7 @@ def page_html(pg: fl.FullPage, seq: list[fl.FullPage], by_key: dict, commit: str
                       fp.crumbs(here, fp.top(pg.lang)), dr.switch(pg, {p.lang: p for p in same}, here),
                       f"<article>\n{article}\n</article>", pager,
                       f'<footer class="docs-suggest"><p>{foot}</p></footer>'])
+    html = sg.put(html, pg.lang)
     return fp.shell(pg.lang, f"{title} (CamCraft guide, {pg.lang}, unofficial translation)", pg.english, here, html)
 
 
@@ -154,7 +154,7 @@ def lang_page(lang: str, pages: list[fl.FullPage], entries: list, by_key: dict, 
                       f'<h1><span lang="{lang}">{escape(dl.LANGS[lang])}</span>: CamCraft guide</h1>',
                       f'<p lang="en">{status} {UNKNOWN} Machine translated. {fp.review(mine)}</p>',
                       f'<div class="docs-full-head">{dt.note(lang)}</div>' if dt.few(lang) else "",
-                      toc_html(lang, entries, by_key),
+                      sg.put(toc_html(lang, entries, by_key), lang),
                       f'<footer class="docs-suggest"><p>{fp.dl_footer(f"guide {lang} contents", commit)}</p></footer>'])
     return fp.shell(lang, title, fl.REPO, here, html)
 

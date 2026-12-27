@@ -6,9 +6,20 @@
    "missing": 0,
    "glossary": {
     "uses": 508,
-    "ok": 436,
+    "ok": 434,
     "other_sense": 72,
-    "violations": []
+    "violations": [
+     {
+      "page": "milling-machine-simulator-2.md",
+      "hash": "42f989242fdf951e",
+      "term": "air"
+     },
+     {
+      "page": "milling-machine-simulator-2.md",
+      "hash": "2edccb0783c3003e",
+      "term": "air"
+     }
+    ]
    }
   }
  }

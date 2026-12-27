@@ -19,7 +19,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 39	bore	to enlarge a hole precisely with a single-point tool, or such a hole	ja	穴	SolidCraft assets/locales/ja.json@080669c39 shaft_spline.pick_bore	medium	catalog varies; also: 内径 (1)
 44	pocket	closed recess cut down into a face; also the operation that clears it	ja	ポケット	SolidCraft assets/locales/ja.json@080669c39 sheet.dxf_profile.role.pockets	high	
 45	roll	rolling the tool around a corner; also roll rotation of the view or a ball	ja	ロール	SolidCraft assets/locales/ja.json@080669c39 camera.shot_roll	medium	catalog varies; also: 転がり (3)
-46	spline	smooth curve through control points; also a toothed shaft	ja	スプライン	SolidCraft assets/locales/ja.json@080669c39 ui.spline	high	
+46	spline	smooth curve through control points (CAD); in machining, a toothed shaft that carries gears or clutches: the two senses have different words in most languages	ja	スプライン	SolidCraft assets/locales/ja.json@080669c39 ui.spline	high	
 47	taper	conical shape or spindle/holder cone; in wire EDM, the tilt of the wire	ja	テーパ	SolidCraft assets/locales/ja.json@080669c39 ui.taper_angle	medium	catalog varies; also: テーパー (3)
 50	square	at 90 degrees; to make square	ja	直角	SolidCraft assets/locales/ja.json@080669c39 thread.end_square	medium	catalog varies; also: 垂直 (7)
 51	boss	raised cylindrical or block feature standing off a face, often for a screw or pin	ja	ボス	SolidCraft assets/locales/ja.json@080669c39 cmd.plastic_boss	medium	catalog varies; also: 突起 (3)

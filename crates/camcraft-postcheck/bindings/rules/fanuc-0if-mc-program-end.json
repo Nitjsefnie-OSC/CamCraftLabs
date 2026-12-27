@@ -1,0 +1,6 @@
+{
+  "control": "fanuc-0if-mc",
+  "rules": [
+    {"check": "program-end", "form": {"code": {"codes": ["M2", "M30", "M99"]}}, "severity": "error", "fact": {"subject": "%", "qualifier": "FANUC America training", "predicate": "is_a", "object": "end-of-record program terminator symbol", "source": "FANUC America Setup, Programming and Machining D74F-0210-PB11/02.1", "page": 111}}
+  ]
+}

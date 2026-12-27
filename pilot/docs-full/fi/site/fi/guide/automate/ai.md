@@ -262,13 +262,13 @@ Ulkoisella agentilla `undo` kumoaa viimeisimmän komennon, ei nimettyä keskuste
 {"jsonrpc":"2.0","id":32,"method":"tools/call","params":{"name":"undo","arguments":{}}}
 ```
 
-Älä lähetä tätä kutsua enää sen jälkeen, kun olet käyttänyt toimintoa **Undo Turn**. Se kumoaisi aiemman komennon. Luo työvaiheen työstörata uudelleen ja varmenna se parametrin muutoksen tai kumoamisen jälkeen aina, kun työvaihe on vanhentunut.
+Älä lähetä tätä kutsua enää sen jälkeen, kun olet käyttänyt toimintoa **Undo Turn**. Se kumoaisi aiemman komennon. Generoi työvaiheen työstörata uudelleen ja varmenna se parametrin muutoksen tai kumoamisen jälkeen aina, kun työvaihe on vanhentunut.
 
 ## 4. Varmenna ohjelma ja luo G-koodi postprosessorilla paneelin vahvistuksella
 
 Valitse ensin oikea kone ja todellista ohjausta vastaava postprosessori. Tarkista asetus- ja konesivuilta liikealue, työkalut, pitimet, kappaleen kiinnitysvälineet, nollapisteen siirto ja raja-arvot. Myös koneen muutokset vaativat hyväksynnän. Älä käytä sopivalta tuntuvaa postprosessoria vain saadaksesi hylkäyksen pois.
 
-Paneelin kehote: ”Luo työn työstöradat uudelleen ja varmenna koko ohjelma. Selitä jokainen havainto. Jos ohjelma läpäisee tarkistuksen, ehdota tiedoston bracket.nc kirjoittamista valitsemallani postprosessorilla. Odota vahvistustani.”
+Paneelin kehote: ”Generoi työn työstöradat uudelleen ja varmenna koko ohjelma. Selitä jokainen havainto. Jos ohjelma läpäisee tarkistuksen, ehdota tiedoston bracket.nc kirjoittamista valitsemallani postprosessorilla. Odota vahvistustani.”
 
 ```json
 {"jsonrpc":"2.0","id":40,"method":"tools/call","params":{"name":"generate","arguments":{}}}

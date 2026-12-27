@@ -4,7 +4,8 @@ Provenance: our own script.
 
     python3 -I scripts/site/items.py SITE_DIR [TOOL]
 
-No TOOL: each web tool folder of tools.toml that the build made (in the order of tools.toml), then
+No TOOL: each web tool folder of tools.toml that the build made (in the order of tools.toml), the pages taken
+from other repositories (tool_pages.py), then
 "index" last, so a page is on the server before the index links it. With TOOL: that folder, then
 "index" (a manual run for one tool). The index item carries the shared site.css and the cache rules,
 and a tool's pages name site.css by its content hash (CamCraftLabs#329: `examples/index.html` links
@@ -14,15 +15,16 @@ Exit 2 with a message for anything else.
 """
 
 import sys
-import tomllib
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))  # `python3 -I` drops the script folder from the path
+
+import tool_registry  # noqa: E402
 
 
 def web_tools() -> list[str]:
-    reg = tomllib.loads((HERE / "tools.toml").read_text(encoding="utf-8"))
-    return [t["id"] for t in reg["tool"] if t.get("web")]
+    return [t["id"] for t in tool_registry.load()["tool"] if t.get("web") and "url" not in t]
 
 
 def items(site: Path, tool: str = "") -> list[str]:

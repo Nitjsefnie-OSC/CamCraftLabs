@@ -1,0 +1,30 @@
+{
+  "entry": "fix-finding",
+  "description": "CamCraftLabs#1446: the deep slot is widened, in a component that lies on its side and is moved, to the volume of the same fix on the part in its place.",
+  "design": "moved-deep_slot.sc",
+  "params": {
+    "action": "widen-slot",
+    "near": [
+      100,
+      -20,
+      50
+    ],
+    "directions": "6",
+    "tool_min_radius": 1
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "applied": true,
+        "action": "widen-slot"
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 92909.40579864269
+      }
+    },
+    "tolerance": 0.001
+  }
+}

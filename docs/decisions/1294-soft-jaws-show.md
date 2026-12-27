@@ -18,7 +18,7 @@ the shop still has to mill them to the part's own shape, and the status line and
 The Make it page keeps naming the soft jaws in words and does not draw them.
 
 **Why.** The issue asks for the soft jaws way to hold to be drawn; #1250 and #1273, which it
-waited for, are closed, and the way to hold is already offered (#1084), so nothing new is needed.
+waited for, are closed, and the way to hold is already offered (#1084), so no new way to hold is needed.
 The decision of #1085 priced another jaw kind at "a `JawType`, a text id and its cuts in
 `jaws_script.rs`"; the cuts turned out to be neither needed nor drawable: the blocks sit behind
 the tangent planes of the outline, so the part never enters them and cutting the part's shape out

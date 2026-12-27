@@ -2,7 +2,10 @@
 //! meaning is listed as not checked (so is a G33 or G33.1 move, whose feed is the lead and the
 //! spindle), and a switch needs a new F where a fact says so. Our own programs (CamCraftLabs#663).
 
-use camcraft_postcheck::{Binding, Limits, Report, check};
+mod fragment;
+
+use camcraft_postcheck::{Binding, Limits, Report};
+use fragment::check;
 
 const HEAD: &str = "G21 G17 G90 G91.1 G94 G40 G49 G80\nG54\nT1 M6\nG43 H1\nS1000 M3\nG0 X0 Y0 Z0\n";
 /// The line of the first block after [`HEAD`].

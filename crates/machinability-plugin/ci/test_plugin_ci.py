@@ -361,6 +361,12 @@ class Package(unittest.TestCase):
         self.assertTrue(os.path.isfile(os.path.join(crate, "..", "..", "tools", "solidcraft-parts",
                                                     f"{demo}.json")))
         made.add(f"part-{demo}.sc")
+        # The parts that it puts in a moved component (CamCraftLabs#1446), made from the copied ones.
+        moved = next(line for line in script.splitlines() if line.startswith("  for part in "))
+        self.assertIn('--save "$out/tests/moved-$part.sc"', script)
+        for part in moved[len("  for part in "):].split(";")[0].split():
+            self.assertIn(f"{part}.sc", made)
+            made.add(f"moved-{part}.sc")
         cases = os.path.join(crate, "package-tests")
         for name in sorted(os.listdir(cases)):
             with open(os.path.join(cases, name), encoding="utf-8") as f:

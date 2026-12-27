@@ -23,7 +23,7 @@ mod locales {
 
 pub const CATALOGS: Catalogs = Catalogs {
     english: en::ENTRIES,
-    others: locales::LOCALES,
+    others: locales::OTHERS,
 };
 
 /// The languages of locales/, as (tag, the language's own name): what a page offers.

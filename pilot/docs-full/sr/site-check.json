@@ -6,8 +6,8 @@
    "missing": 0,
    "glossary": {
     "uses": 6673,
-    "ok": 5512,
-    "other_sense": 704,
+    "ok": 5365,
+    "other_sense": 851,
     "violations": [
      {
       "page": "developers/ai-agents.md",

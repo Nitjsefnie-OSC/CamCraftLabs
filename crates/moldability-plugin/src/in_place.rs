@@ -1,9 +1,11 @@
-//! Whether SolidCraft's mesh of a body is where its listed faces and edges are (CamCraftLabs#1321).
+//! Whether SolidCraft's mesh of a body is where its listed faces and edges are (CamCraftLabs#1321),
+//! and which bodies are copies (CamCraftLabs#1382).
 //! Provenance: our own geometry; the placements are those of SolidCraft's documented command
 //! `component.list` (its schema).
 
 use crate::direct::{Listed, v3};
 use machinability::geom::{V, len, sub};
+pub use machinability_plugin::copies::{own_and_copies, owning};
 use serde_json::Value;
 use std::collections::BTreeSet;
 

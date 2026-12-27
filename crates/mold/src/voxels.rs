@@ -39,9 +39,14 @@ pub(crate) fn offsets() -> Vec<([i64; 3], f64)> {
 impl Grid {
     /// The voxel size for a part: `h`, or larger so that the box holds about MAX_VOXELS.
     pub fn size_for(mesh: &Mesh, h: f64) -> f64 {
+        Grid::size_within(mesh, h, MAX_VOXELS)
+    }
+
+    /// [`Grid::size_for`] with at most about `most` voxels in the box.
+    pub fn size_within(mesh: &Mesh, h: f64, most: f64) -> f64 {
         let d = sub(mesh.hi, mesh.lo);
         let vol = d.iter().map(|x| x.max(1e-3)).product::<f64>();
-        h.max((vol / MAX_VOXELS).cbrt())
+        h.max((vol / most).cbrt())
     }
 
     /// Marks the voxels whose centre is inside the mesh: one ray up each column, the inside

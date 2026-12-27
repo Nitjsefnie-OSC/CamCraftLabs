@@ -41,7 +41,7 @@ Sodick-postprosessoren støtter bare vertikale 2-aksede snitt. Den avviser konis
 
 <a id="wire-contour"></a>
 
-## Trådkontur
+## Wire Contour (trådkontur)
 
 <!-- catalog:examples:start -->
 **Eksempeltilfeller**
@@ -57,15 +57,15 @@ Ingen katalogtilfeller ennå.
 
 | Fane | Innstilling | Standard |
 |---|---|---|
-| Geometri | Side | Die - tråden går på innsiden av profilen; eller Punch - tråden går på utsiden av profilen |
-| Geometri | Starthull angitt | av |
-| Geometri | Starthull X / Starthull Y | 0 / 0 når det hakes av første gang |
-| Geometri | Skarpe innvendige hjørner ved trådradius | av som standard |
-| Geometri | Konisk vinkel | 0 grader (vertikal) |
-| Geometri | 4-akset (øvre og nedre profil) | av |
-| Høyder | Toppen av arbeidsstykket | modellens topp |
-| Høyder | Bunnen av arbeidsstykket | modellens bunn |
-| Passeringer | Betingelse | (ingen valgt) |
+| Geometry (geometri) | Side | Die - tråden går på innsiden av profilen; eller Punch - tråden går på utsiden av profilen |
+| Geometry (geometri) | Starthull angitt | av |
+| Geometry (geometri) | Starthull X / Starthull Y | 0 / 0 når det hakes av første gang |
+| Geometry (geometri) | Skarpe innvendige hjørner ved trådradius | av som standard |
+| Geometry (geometri) | Konisk vinkel | 0 grader (vertikal) |
+| Geometry (geometri) | 4-akset (øvre og nedre profil) | av |
+| Heights (høyder) | Toppen av arbeidsstykket | modellens topp |
+| Heights (høyder) | Bunnen av arbeidsstykket | modellens bunn |
+| Passes (passeringer) | Betingelse | (ingen valgt) |
 
 Det finnes ingen Lead in / Lead out-fane og ingen Feeds-fane: innkjøringen er den rette linjen fra starthullet, og styringens generator bestemmer skjærehastigheten ut fra betingelsen.
 
@@ -238,18 +238,18 @@ En senkgnistoperasjon monterer bare en senkelektrode, og ingen annen operasjonst
 
 | Fane | Innstilling | Standard |
 |---|---|---|
-| Geometri | Gnist ved X / Gnist ved Y | 0 / 0 |
-| Geometri | EDM-betingelse | (tom) - skriv inn id-en til maskinens betingelse |
-| Høyder | Tilkjøringsplan | utkastets sikkerhetsplan |
-| Høyder | Toppen av arbeidsstykket | modellens topp |
-| Høyder | Referansehøyde for bunnen av formhulrommet | modellens bunn |
-| Passeringer | Dybde fra | Toppen av arbeidsstykket (dybde nedover); eller Bunnen av formhulrommet (avstand oppover); eller Elektrodespissen (nedover fra tilkjøringen) |
-| Passeringer | Dybde | 5 mm |
-| Passeringer | Roter visningen | Ingen (vanlig nedsenking); eller Sirkulær, Vektor, Planetær |
-| Passeringer | Orbiteringsradius | 0.1 mm når et mønster velges første gang |
-| Passeringer | Vektorer (bare Vektor) | 4, fra 1 til 72 |
-| Passeringer | Omdreininger (bare Planetær) | 1, fra 1 til 20 |
-| Matehastigheter | Servomating | 50 mm/min |
+| Geometry (geometri) | Gnist ved X / Gnist ved Y | 0 / 0 |
+| Geometry (geometri) | EDM-betingelse | (tom) - skriv inn id-en til maskinens betingelse |
+| Heights (høyder) | Tilkjøringsplan | utkastets sikkerhetsplan |
+| Heights (høyder) | Toppen av arbeidsstykket | modellens topp |
+| Heights (høyder) | Referansehøyde for bunnen av formhulrommet | modellens bunn |
+| Passes (passeringer) | Dybde fra | Toppen av arbeidsstykket (dybde nedover); eller Bunnen av formhulrommet (avstand oppover); eller Elektrodespissen (nedover fra tilkjøringen) |
+| Passes (passeringer) | Dybde | 5 mm |
+| Passes (passeringer) | Roter visningen | None (vanlig nedsenking); eller Circular (sirkulær), Vector (vektor), Planetary (planetær) |
+| Passes (passeringer) | Orbiteringsradius | 0.1 mm når et mønster velges første gang |
+| Passes (passeringer) | Vektorer (bare Vector) | 4, fra 1 til 72 |
+| Passes (passeringer) | Omdreininger (bare Planetary) | 1, fra 1 til 20 |
+| Feeds (matehastigheter) | Servomating | 50 mm/min |
 
 Det finnes ingen Lead in / Lead out-fane: elektroden går rett ned.
 
@@ -259,7 +259,7 @@ Det finnes ingen Lead in / Lead out-fane: elektroden går rett ned.
 
 Merknadene til den genererte banen oppgir dybden og referansen den regnes fra, gnistbunnen og spissens Z, gnistgapet og referansehøyden for bunnen av formhulrommet, samt orbiteringens mønster, radius og antall bevegelser.
 
-**Mål for grov- og fingnisting.** **Electrode pass** velger Enkel elektrode, Grov (med undermål) eller Fin (til mål). Grov og Fin oppgir også **Finished cavity X/Y**. Betingelsens undermål bestemmer elektrodens mål. Målkontrollen tar med to ganger summen av gnistgapet og orbiteringsradiusen i XY. En grovelektrode må holde seg innenfor det ferdige formhulrommet; en finelektrode må nå målet. Spissens avstand til bunnen er undermålet minus orbiteringsradiusen. En vektororbitering for fingnisting trenger et antall retninger som er delelig med fire for å nå alle fire veggene. En orbitering som gnister for mye, eller som gjør at fingnistingen ikke når målet, avvises.
+**Mål for grov- og fingnisting.** **Electrode pass** velger Single electrode (enkel elektrode), Rough (grov, med undermål) eller Finish (fin, til mål). Rough og Finish oppgir også **Finished cavity X/Y**. Betingelsens undermål bestemmer elektrodens mål. Målkontrollen tar med to ganger summen av gnistgapet og orbiteringsradiusen i XY. En grovelektrode må holde seg innenfor det ferdige formhulrommet; en finelektrode må nå målet. Spissens avstand til bunnen er undermålet minus orbiteringsradiusen. En vektororbitering for fingnisting trenger et antall retninger som er delelig med fire for å nå alle fire veggene. En orbitering som gnister for mye, eller som gjør at fingnistingen ikke når målet, avvises.
 
 **Lag og slitasje.** **Layer step** kan dele nedsenkingen i lag. **Measured wear** og **Measured over** oppgir tapt lengde over gnistet dybde. Begge verdiene må oppgis sammen. Målt slitasje går foran betingelsens slitasjerate; uten noen av dem gnistes det uten korrigering. Merknadene til banen oppgir raten, lagsteget, den dypeste programmerte spissposisjonen og gjenværende elektrodelengde. Korrigeringen er fortsatt underlagt kontrollene av bunnen og elektrodelengden.
 
@@ -279,9 +279,9 @@ Fanene Geometry, Heights og Feeds, samt **Depth from** og **Depth** på Passes, 
 
 | Fane | Innstilling | Standard |
 |---|---|---|
-| Passeringer | Vegg som gnistes | +X-veggen; eller -X-veggen, +Y-veggen, -Y-veggen |
-| Passeringer | Veggen flyttes med | 0.1 mm |
-| Passeringer | Elektrodens undermål | 0.2 mm (per side) |
+| Passes (passeringer) | Vegg som gnistes | +X-veggen; eller -X-veggen, +Y-veggen, -Y-veggen |
+| Passes (passeringer) | Veggen flyttes med | 0.1 mm |
+| Passes (passeringer) | Elektrodens undermål | 0.2 mm (per side) |
 
 **Tillatt forflytning.** Elektroden er mindre enn det ferdige formhulrommet med sitt undermål på hver side; gnistgapet bruker allerede en del av dette. Derfor kan veggen flyttes med høyst undermålet minus betingelsens gap. En større bevegelse ville gniste inn i delen og avvises med en melding som navngir den; den blir aldri forkortet for deg. Startverdiene er et utkast du skal redigere, ikke verdier for din maskin.
 

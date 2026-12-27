@@ -1,0 +1,13 @@
+{
+  "description": "CamCraftLabs#1446: a part in its place, and a block in a component that lies on its side and is higher: each is rated from its own top, so the block adds no finding, and every face of both is named.",
+  "design": "sharp_corner.sc",
+  "steps": [
+    {"command": "solid.box", "params": {"length": 60, "width": 40, "height": 20, "corner": [-30, -20, 0], "operation": "new", "body_name": "Block"}},
+    {"command": "component.create", "params": {"name": "Second", "parent": "root", "activate": false}},
+    {"command": "component.move_bodies", "params": {"bodies": ["Block"], "component": "Second"}},
+    {"command": "occurrence.move", "params": {"occurrence": "Second", "axis": [1, 0, 0], "angle": "90 deg", "move_grounded": true}},
+    {"command": "occurrence.move", "params": {"occurrence": "Second", "translate": [0, 200, 70], "move_grounded": true}},
+    {"entry": "rate", "params": {}, "expect": {"rules": {"MACH-SHARP-CORNER": 4}, "faces": 17, "faces_named": 17}},
+    {"entry": "fix", "params": {"shape": "diagonal"}, "expect": {"applied": true, "corners": 4}}
+  ]
+}

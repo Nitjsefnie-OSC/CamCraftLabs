@@ -24,7 +24,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 39	bore	to enlarge a hole precisely with a single-point tool, or such a hole	ar	تجويف	SolidCraft assets/locales/ar.json@080669c39 shaft_spline.pick_bore	medium	catalog varies; also: ثقب (1)
 44	pocket	closed recess cut down into a face; also the operation that clears it	ar	جيوب	SolidCraft assets/locales/ar.json@080669c39 sheet.dxf_profile.role.pockets	high	
 45	roll	rolling the tool around a corner; also roll rotation of the view or a ball	ar	الدوران	SolidCraft assets/locales/ar.json@080669c39 camera.shot_roll	medium	catalog varies; also: لف (1)
-46	spline	smooth curve through control points; also a toothed shaft	ar	منحنى شريحي	SolidCraft assets/locales/ar.json@080669c39 ui.spline	high	
+46	spline	smooth curve through control points (CAD); in machining, a toothed shaft that carries gears or clutches: the two senses have different words in most languages	ar	منحنى شريحي	SolidCraft assets/locales/ar.json@080669c39 ui.spline	high	
 47	taper	conical shape or spindle/holder cone; in wire EDM, the tilt of the wire	ar	استدقاق	SolidCraft assets/locales/ar.json@080669c39 ui.taper_angle	medium	catalog varies; also: مخروطي (2) / تضييق (1) / متناقص (1)
 50	square	at 90 degrees; to make square	ar	عمودي	SolidCraft assets/locales/ar.json@080669c39 cmd.construct.plane.square_to_line	medium	catalog varies; also: قائمة (2)
 51	boss	raised cylindrical or block feature standing off a face, often for a screw or pin	ar	نتوء	SolidCraft assets/locales/ar.json@080669c39 cmd.plastic_boss	high	

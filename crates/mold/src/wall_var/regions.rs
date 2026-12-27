@@ -4,7 +4,7 @@
 
 use super::{
     LIKE_MOST, LIKE_SHARE, LIKE_SLOPE, NEAR, PARALLEL, Part, RULE, Region, drafted, foot_ring,
-    near, on, pair, solid, taper, wheel, with_nominal,
+    near, on, pair, plate_rim, solid, taper, wheel, with_nominal,
 };
 use crate::rules::Rules;
 use crate::sample::dist;
@@ -57,12 +57,20 @@ pub fn regions(rules: &Rules, p: &Part, leaders: &[usize]) -> Result<Vec<Region>
         .collect();
     // The measures of a low foot ring under a cup are the width of the ring, not a wall of the part
     // (CamCraftLabs#1284): both rules leave them out of their regions, as they do the heights of
-    // rims and ledges, and count them in the share over all measures.
-    common.rings = by_the_ball
-        .iter()
-        .filter(|&&(i, t)| foot_ring::is_ring_measure(p, i, t, &common.pairs))
-        .map(|&(i, _)| i)
-        .collect();
+    // rims and ledges, and count them in the share over all measures. So is the width of a low rim
+    // on one face of a plate a lip on the plate (CamCraftLabs#1322); its thickness is kept by the
+    // pairs to tell the height of the rim with the plate from a thick end of the plate. The height
+    // of a low rib shows by itself that it is no thick end (CamCraftLabs#1436).
+    for &(i, t) in &by_the_ball {
+        if foot_ring::is_ring_measure(p, i, t, &common.pairs) {
+            common.rings.insert(i);
+        } else if let Some(top) = plate_rim::plate_rim_top(p, i, t, &common.pairs) {
+            common.rings.insert(i);
+            common.pairs.rim_widths.push((top, t));
+        } else if plate_rim::is_rib_height(p, i, t, &common.pairs) {
+            common.rings.insert(i);
+        }
+    }
     // Asked once: the skins of a measure do not change below, so neither does the answer.
     let asked: BTreeMap<usize, f64> = by_the_ball.iter().copied().collect();
     let mut earlier = regions_by(p, &common, By::Earlier, by_the_ball);
@@ -71,7 +79,11 @@ pub fn regions(rules: &Rules, p: &Part, leaders: &[usize]) -> Result<Vec<Region>
     if let Some(all) = taper::for_the_added(p, &mut common) {
         // A ring measure the ball rejects is no measure of the added rule either.
         for &(i, t) in all.iter().filter(|(i, t)| asked.get(i) != Some(t)) {
-            if !common.rings.contains(&i) && foot_ring::is_ring_measure(p, i, t, &common.pairs) {
+            if !common.rings.contains(&i)
+                && (foot_ring::is_ring_measure(p, i, t, &common.pairs)
+                    || plate_rim::plate_rim_top(p, i, t, &common.pairs).is_some()
+                    || plate_rim::is_rib_height(p, i, t, &common.pairs))
+            {
                 common.rings.insert(i);
             }
         }
@@ -196,11 +208,21 @@ fn regions_by(p: &Part, common: &Common, by: By, all: Vec<(usize, f64)>) -> Vec<
                     let of: Vec<(usize, f64)> = (g.iter())
                         .filter_map(|&k| Some((all[kept[k]].0, *areas.get(kept[k])?)))
                         .collect();
-                    pair::skin_area(field, &of) >= pad * skin && solid::is_wall(p, &region)
+                    // The height of a low rim with the plate is no wall of the added rule either:
+                    // the ball fills the rim and the plate together, and the plate under the rim
+                    // is the wall (CamCraftLabs#1322).
+                    pair::skin_area(field, &of) >= pad * skin
+                        && solid::is_wall(p, &region)
+                        && !plate_rim::is_rim_height(p, &region, pairs)
                 }
             };
-            (main || (region.len() >= 2 && taper::led_to_the_end(p, &region, pairs)))
-                .then_some(of_it)
+            // The slope of a low rim on one face of a plate leads to no wall (CamCraftLabs#1322).
+            // Only the height of such a rim is asked for: a turned thick end with a small chamfer
+            // or a rounded edge is a wall by its taper (review of CamCraftLabs#1405).
+            let led = region.len() >= 2
+                && taper::led_to_the_end(p, &region, pairs)
+                && !plate_rim::is_rim_height(p, &region, pairs);
+            (main || led).then_some(of_it)
         })
         .filter_map(|g| Region::of(g.iter().map(|&k| measures[k]).collect()))
         .map(|r| Region {

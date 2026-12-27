@@ -175,15 +175,16 @@ fn model_faces(bodies: &[String]) -> Vec<Value> {
         .collect()
 }
 
-/// Names the faces of `bodies` and checks the exported design.
+/// Names the faces of `bodies` and checks the exported design. The `copies` are not in it.
 fn checked(
     text: &str,
     s: &mold::Settings,
     marks: &[Value],
-    bodies: &[String],
+    (bodies, copies): (&[String], &[String]),
     memory: machinability_plugin::Memory,
 ) -> Result<crate::Checked, PluginError> {
-    crate::check_within(text, s, marks, bodies, &model_faces(bodies), Some(memory))
+    let (faces, named) = (model_faces(bodies), (bodies, copies));
+    crate::check_within(text, s, marks, named, &faces, Some(memory))
         .map_err(PluginError::Unsupported)
 }
 
@@ -192,14 +193,11 @@ fn check(params: &Value) -> Result<Value, PluginError> {
 }
 
 /// **Export report** (CamCraftLabs#574): checks the design again, so the report is of the shape
-/// that is open, and writes the shop report to the approved folder.
+/// that is open, and writes the shop report as one web page to the approved folder (page.rs).
 fn export_report(params: &Value) -> Result<Value, PluginError> {
     let checked = run_check(params)?;
-    files::write_file(
-        crate::WORK_GRANT,
-        crate::REPORT_FILE,
-        checked.report.as_bytes(),
-    )?;
+    let page = crate::page::html(&checked);
+    files::write_file(crate::WORK_GRANT, crate::REPORT_FILE, page.as_bytes())?;
     status(t("status.exported"))?;
     let mut reply = checked.reply;
     reply["saved"] = json!(crate::REPORT_FILE);
@@ -210,23 +208,28 @@ fn export_report(params: &Value) -> Result<Value, PluginError> {
 fn run_check(params: &Value) -> Result<crate::Checked, PluginError> {
     let params = &with_pick(params)?;
     let s = settings_for(params)?;
+    // Before the settings are saved: a hinge on a copy must not stay in them.
+    let (bodies, copies) = to_check()?;
+    hinge::not_on_a_copy(params, &bodies, &copies).map_err(|e| invalid("hinge_faces", e))?;
     let marks = hinge_marks(params)?;
     if let Some(save) = options::settings_to_save(params) {
         user_storage::set("settings", &save.to_string())?;
         user_storage::set(hinge::KEY, &json!(marks).to_string())?;
     }
     control::progress(0.05, t("progress.reading"));
-    let bodies = parts()?;
     if bodies.is_empty() {
         return Err(PluginError::Unsupported(t("error.no_body").into()));
     }
     let (token, shape) = (token()?, fingerprint());
     control::progress(0.1, t("progress.exporting"));
-    let text = export()?;
+    let text = export(&bodies)?;
     control::progress(0.3, t("progress.checking"));
-    let mut checked = checked(&text, &s, &marks, &bodies, limits::memory())?;
+    let named = (bodies.as_slice(), copies.as_slice());
+    let mut checked = checked(&text, &s, &marks, named, limits::memory())?;
     drop(text);
-    complete(&mut checked.panel, values_for(params)?, &s, bodies.len());
+    // Make mold counts the copies too: it takes a design with one body.
+    let all = bodies.len() + copies.len();
+    complete(&mut checked.panel, values_for(params)?, &s, all);
     draw_kept(&checked.panel, &token, shape)?;
     step::select(&checked.panel.steps, false);
     Ok(checked)
@@ -249,6 +252,10 @@ fn show(params: &Value) -> Result<Value, PluginError> {
     if crate::report::is_info_row(row) {
         return Ok(json!({ "selected": null, "info_row": row }));
     }
+    // A line of the advice for the pour opens or closes (pour.rs).
+    if let Some(k) = crate::pour::step(row) {
+        return step::pour(k);
+    }
     // Rows of another shape may name other faces: nothing is selected.
     let last = last_check()?;
     let (now, shape) = (token()?, fingerprint());
@@ -257,19 +264,48 @@ fn show(params: &Value) -> Result<Value, PluginError> {
         status(t("status.stale"))?;
         return Ok(json!({ "selected": null, "stale": true }));
     }
-    // The row names the body by its place in the list without the fixture bodies (the jaws of
-    // Show jaws, CamCraftLabs#1250), so the click looks it up in that list too.
-    let args = crate::select_params(row, &machinability::jaws::parts(&bodies()?))
-        .map_err(|e| invalid("row", e))?;
-    let reply = run("select.set", &args)?;
-    run("view.fit", &json!({}))?;
+    // The row that opens folded details names no faces (CamCraftLabs#1415).
+    if row == plugin_panel::overview::MORE_ROW {
+        return step::more();
+    }
+    let args = selection(row)?;
+    // The details of the chosen line (CamCraftLabs#1415), when the work folder has the panel.
+    let kept = match last {
+        Some(_) => drawn::current()?.ok(),
+        None => None,
+    };
+    let line = kept
+        .as_ref()
+        .and_then(|k| crate::overview::chosen(&k.overview, row));
+    let (selected, said) = match args {
+        Ok(args) => {
+            let reply = run("select.set", &args)?;
+            run("view.fit", &json!({}))?;
+            let selected = reply.get("selected").cloned().unwrap_or(Value::Null);
+            (selected, t("status.clicked").to_string())
+        }
+        // A finding about the machine marks no face: its details open all the same.
+        Err(why) if line.is_some() => (Value::Null, why),
+        Err(why) => return Err(invalid("row", why)),
+    };
+    let mut reply = json!({ "selected": selected });
+    if let Some(mut panel) = kept {
+        if let Some(line) = line {
+            panel.more &= panel.chosen == Some(line);
+            (panel.chosen, panel.all) = (Some(line), false);
+            reply["line"] = json!(line + 1);
+        }
+        panel.status = said;
+        draw_kept(&panel, &now, shape)?;
+        return Ok(reply);
+    }
     status(t("status.clicked"))?;
     // The record follows the design the click was on (the same shape, perhaps reopened), so
     // that the listener keeps this status.
     if let Some(last) = last {
         keep(last.moved(&now, t("status.clicked")))?;
     }
-    Ok(json!({ "selected": reply.get("selected").cloned().unwrap_or(Value::Null) }))
+    Ok(reply)
 }
 
 /// The `design.changed` listener: the panel says when its check is out of date (stale.rs), and its
@@ -308,6 +344,7 @@ impl exports::craft::plugin::entry::Guest for Plugin {
             "check-part" => part::entry(&p),
             "export-report" => export_report(&p),
             "show" => show(&p),
+            "show-all" => step::show_all(),
             "settings" => settings(),
             "fix-draft" => apply::fix(&p, crate::fix::Kind::Draft),
             "fix-corners" => apply::fix(&p, crate::fix::Kind::Corners),
@@ -342,7 +379,7 @@ mod make;
 mod panel;
 mod part;
 mod step;
-use design::{export, parts};
+use design::{components, export, parts, placed, selection, to_check};
 use drawn::{draw, draw_kept, draw_over, keep, last_check, status, status_over};
 
 export!(Plugin);

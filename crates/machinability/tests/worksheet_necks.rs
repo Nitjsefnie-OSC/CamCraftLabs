@@ -242,6 +242,46 @@ fn a_round_end_far_from_a_corner_keeps_the_thick_end_mill() {
     }
 }
 
+/// The end of a room 8.5 to 10 wide has two corners R4 (CamCraftLabs#1431). A line from one corner to
+/// the other is shorter than the room is wide, and that is no narrow place.
+#[test]
+fn round_corners_at_the_end_of_a_room_keep_the_thick_end_mill() {
+    let mut wrong = Vec::new();
+    for x in [20.5, 21.0, 21.5, 22.0, 22.5, 23.0] {
+        let (ready, text) = page(&tooth(x, 10.0, 9.0));
+        let wide = format!("Cut the pocket or step with the {STRONG}, in layers, down to 15 mm");
+        if !ready || !text.contains(&wide) {
+            wrong.push(x);
+        }
+    }
+    assert!(wrong.is_empty(), "{} of 6: {wrong:?}", wrong.len());
+}
+
+/// The same room 5.5 to 7 wide is too narrow for the thick end mill, with its round corners too.
+#[test]
+fn a_narrow_room_with_round_corners_stops_the_thick_end_mill() {
+    let mut wrong = Vec::new();
+    for x in [17.5, 18.0, 18.5, 19.0] {
+        let wide = x - 12.0;
+        let r = wide / 2.0 - 0.1;
+        let pocket = [
+            ([2.0, 4.0], r),
+            ([x - 10.0, 4.0], r),
+            ([x - 10.0, 30.0], 0.0),
+            ([x + 10.0, 30.0], 0.0),
+            ([x + 10.0, 4.0], 4.0),
+            ([52.0, 4.0], 4.0),
+            ([52.0, 46.0], 4.0),
+            ([2.0, 46.0], 4.0),
+        ];
+        let (ready, text) = page(&beside_a_slot(&pocket, 15.0));
+        if ready || !text.contains("would have to cut 15 mm deep") {
+            wrong.push(wide);
+        }
+    }
+    assert!(wrong.is_empty(), "{} of 4: {wrong:?}", wrong.len());
+}
+
 /// A tooth 10 wide with a point of 30 degrees, 4 mm before a flat wall: its sides do not face it.
 #[test]
 fn a_point_before_a_wall_stops_the_thick_end_mill() {

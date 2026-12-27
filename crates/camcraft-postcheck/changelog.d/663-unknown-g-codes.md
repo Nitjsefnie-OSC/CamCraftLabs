@@ -1,0 +1,1 @@
+- Report a G code that the control does not have: on LinuxCNC each undefined G code and each G number above 99 (error), on PathPilot G8, G9, G12, G13, G15, G16, G52, G74 and G87 (warning).

@@ -1648,6 +1648,7 @@ checksum = "f35b0b9b788e7109a8eb0607f5c8a13495edee3ef8e246f60f0664a7cd25b277"
 name = "findings"
 version = "0.1.0"
 dependencies = [
+ "miniz_oxide 0.9.1",
  "serde",
  "serde_json",
 ]
@@ -2543,6 +2544,7 @@ name = "machinability"
 version = "0.1.0"
 dependencies = [
  "findings",
+ "miniz_oxide 0.9.1",
  "serde",
  "serde_json",
  "toml 0.8.23",

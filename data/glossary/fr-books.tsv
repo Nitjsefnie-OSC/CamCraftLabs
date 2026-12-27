@@ -63,13 +63,13 @@ rank	term	meaning	language	native_term	source	confidence	note
 39	bore	to enlarge a hole precisely with a single-point tool, or such a hole	fr	alésage	HAAS-FR-MILL-2023 p. 164	medium	cycle fixe d'alésage (G85)
 40	tabs	CAM: small bridges left to hold cut-out parts in place (also UI: page tabs)	fr	pattes	ROUTLEDGE-FTD-1994 p. 5293	medium	plural of patte; holding-tab sense
 40	tabs	CAM: small bridges left to hold cut-out parts in place (also UI: page tabs)	fr	onglets	HAAS-FR-MILL-2023 p. 35	medium	sense: UI page tabs (menu à onglets)
-41	index	to rotate the work to a fixed angle	fr	indexage	WFT-3-2004 p. 115	high	termbase empty
-41	index	to rotate the work to a fixed angle	fr	indexer	HAAS-FR-LATHE-2023 p. 88	medium	indexer la tourelle
+41	index	to rotate the work to a fixed angle and lock it	fr	indexage	WFT-3-2004 p. 115	high	termbase empty
+41	index	to rotate the work to a fixed angle and lock it	fr	indexer	HAAS-FR-LATHE-2023 p. 88	medium	indexer la tourelle
 43	travel	how far an axis can move	fr	course	ROUTLEDGE-FTD-1994 p. 5553	high	of carriage (MECH ENG)
 43	travel	how far an axis can move	fr	limite de course	HAAS-FR-MILL-2023 p. 182	medium	axis travel limit setting
 44	pocket	closed recess cut down into a face; also the operation that clears it	fr	poche	HAAS-FR-MILL-2023 p. 165	medium	G150 fraisage d'une poche
 45	roll	rolling the tool around a corner; also roll rotation of the view or a ball	fr	roulis	ROUTLEDGE-FTD-1994 p. 4585	medium	sense: roll rotation (PHYS); roll-around-corner sense not found
-46	spline	smooth curve through control points; also a toothed shaft	fr	cannelure	ROUTLEDGE-FTD-1994 p. 5045	high	sense: toothed shaft; differs from termbase: spline (curve sense not found)
+46	spline	smooth curve through control points (CAD); in machining, a toothed shaft that carries gears or clutches: the two senses have different words in most languages	fr	cannelure	ROUTLEDGE-FTD-1994 p. 5045	high	sense: toothed shaft; differs from termbase: spline (curve sense not found)
 47	taper	conical shape or spindle/holder cone; in wire EDM, the tilt of the wire	fr	conicité	ROUTLEDGE-FTD-1994 p. 5321	high	confirms termbase
 47	taper	conical shape or spindle/holder cone; in wire EDM, the tilt of the wire	fr	cône de broche	WFT-2-2004 p. 209	high	sense: spindle taper
 47	taper	conical shape or spindle/holder cone; in wire EDM, the tilt of the wire	fr	cône	HAAS-FR-MILL-2023 p. 52	medium	machines à cône 40/50
@@ -240,8 +240,8 @@ rank	term	meaning	language	native_term	source	confidence	note
 169	toolpath	the computed path the tool centre or tip follows	fr	trajectoire de l'outil	DPE-I2-2015 p. 253	high	confirms termbase
 169	toolpath	the computed path the tool centre or tip follows	fr	trajectoire d'outil	HAAS-FR-MILL-2023 p. 101	medium	confirms termbase
 170	job	a set of setups and operations for one part	fr	tâche d'usinage	HAAS-FR-MILL-2023 p. 20	low	sense uncertain
-171	rotary	rotary axis or table that turns the work	fr	table rotative	ROUTLEDGE-FTD-1994 p. 4546	high	also: table tournante
-171	rotary	rotary axis or table that turns the work	fr	table rotative	HAAS-FR-MILL-2023 p. 6	medium	also
+171	rotary	table that turns the work about an axis	fr	table rotative	ROUTLEDGE-FTD-1994 p. 4546	high	also: table tournante
+171	rotary	table that turns the work about an axis	fr	table rotative	HAAS-FR-MILL-2023 p. 6	medium	also
 172	assembly	design made of several placed parts	fr	assemblage	ROUTLEDGE-FTD-1994 p. 326	high	MECH; also: ensemble
 175	scale	ratio of drawing size to real size	fr	échelle	FR-BARBEY-1979 p. 6	high	confirms termbase; also FR-GOUSSET-2012, FR-BAHR-1991 p. 9
 177	plunge	straight axial move of the tool into the material	fr	plongée	WFT-2-2004 p. 231	medium	plunge grinding context

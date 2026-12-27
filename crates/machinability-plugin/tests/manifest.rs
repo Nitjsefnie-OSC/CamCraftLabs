@@ -11,12 +11,13 @@ fn m() -> Value {
 }
 
 /// The designs package.sh copies into the package's tests/ folder.
-const PACKAGED: [&str; 5] = [
+const PACKAGED: [&str; 6] = [
     "clean.sc",
     "sharp_corner.sc",
     "slot_plate.sc",
     "deep_hole.sc",
     "deep_slot.sc",
+    "odd_hole.sc",
 ];
 
 fn entries() -> Vec<String> {
@@ -191,6 +192,8 @@ fn every_entry_has_a_test_case() {
                     )
                 }
                 None => {
+                    // `moved-<name>.sc` is the packaged design in a moved component (package.sh).
+                    let d = d.strip_prefix("moved-").unwrap_or(d);
                     assert!(
                         PACKAGED.contains(&d),
                         "{}: package.sh copies only {PACKAGED:?}",
@@ -303,6 +306,7 @@ fn the_panel_and_listener_name_real_entries() {
             "fix-chamfer-edge",
             "fix-widen-slot",
             "show",
+            "show",
             "make-it-ask",
             "show",
             "log-save"
@@ -311,10 +315,13 @@ fn the_panel_and_listener_name_real_entries() {
     // Tall enough for the list when it is first docked (SolidCraft takes at most 1200).
     let h = panel["default_height"].as_f64().expect("default_height");
     assert!(h > 320.0 && h <= 1200.0, "{h}");
-    // Every table is one text column: SolidCraft gives columns equal widths and cuts text.
+    // Every table is one text column, because SolidCraft gives columns equal widths and cuts text;
+    // only the list of the tab All has four, whose cells are wrapped (CamCraftLabs#1415).
     for n in nodes {
-        if let Some(cols) = n["widget"]["table"]["columns"].as_array() {
-            assert_eq!(cols.len(), 1, "{n}");
+        let table = &n["widget"]["table"];
+        if let Some(cols) = table["columns"].as_array() {
+            let many = if table["bind"] == "/overview" { 4 } else { 1 };
+            assert_eq!(cols.len(), many, "{n}");
         }
     }
     let tabs: Vec<&str> = nodes

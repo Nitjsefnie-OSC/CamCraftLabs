@@ -1,0 +1,6 @@
+{
+  "control": "haas-ngc-mill",
+  "rules": [
+    {"check": "program-end", "form": "closing_percent", "severity": "warning", "fact": {"subject": "program-format", "qualifier": "", "predicate": "note", "object": "programs must start and end with percent (%) delimiters", "source": "Haas Mill Programming Workbook", "page": 28}}
+  ]
+}
