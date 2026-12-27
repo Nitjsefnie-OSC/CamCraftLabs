@@ -9,6 +9,8 @@ use crate::cyl::CylGroup;
 use crate::foot::Foot;
 use crate::geom::{Mesh, V, add, cross, dot, len, scale, sub, unit};
 use crate::holdways as ways;
+use crate::jaws::Sizes;
+use crate::jaws_soft;
 use crate::outline::{Outline, outline};
 use crate::pair::{self, Pair};
 use crate::plan::{self, Setup};
@@ -62,6 +64,8 @@ pub struct Facts {
     /// (CamCraftLabs#1264): `stockhold::holds` over the same geometry.
     stock: stockhold::Stock,
     outline: Outline,
+    /// The width across the two sides that soft jaws can hold the part by (`jaws_soft`).
+    soft: Option<f64>,
     /// The flat face under the whole part.
     seat: Option<usize>,
     /// The radius of each through hole along the tool that the setups before this one finished,
@@ -70,13 +74,14 @@ pub struct Facts {
 }
 
 /// The facts of the setup `p`, which comes after the setups `before`; `rest` is `p` and the setups
-/// after it.
+/// after it. `sizes` are the jaws that **Show jaws** draws.
 pub fn facts(
     brep: &Brep,
     mesh: &Mesh,
     (before, rest): (&[Setup], &[Setup]),
     p: &Setup,
     s: &Settings,
+    sizes: &Sizes,
 ) -> Facts {
     let d = p.direction;
     let (u, v) = square_to(d);
@@ -95,8 +100,15 @@ pub fn facts(
     if !low && pair::gave_way(brep, d, &taken, s.min_grip, held) {
         outline.jaws = held.map(|p| p.gap);
     }
+    // Soft jaws are for a part with no pair within the vise, and only where the drawing places them:
+    // two sides that touch the jaws over less than the grip do not hold it (CamCraftLabs#1294).
+    let (height, limit) = (extent(brep, d), s.vise_width + 1e-6);
+    let asked = height >= s.min_grip - 1e-6 && held.is_none_or(|p| p.gap > limit);
+    let soft = (outline.jaws.filter(|w| asked && *w <= limit))
+        .and_then(|_| jaws_soft::on_sides(brep, mesh, p, &outline, s, sizes).ok())
+        .map(|(_, open)| open);
     Facts {
-        height: extent(brep, d),
+        height,
         thickness: thickness(brep, d),
         across: across(brep, u, v),
         pair,
@@ -105,6 +117,7 @@ pub fn facts(
         stock_round: round_stock(brep, d, &p.faces, &p.faces, s.min_grip).is_some(),
         stock: stockhold::holds(brep, mesh, d, cut, s.min_grip, s.vise_width, pair_none),
         outline,
+        soft,
         seat: plan::seat(brep, d, &p.faces, s.min_grip).filter(|id| {
             let face = brep.faces.iter().find(|f| f.id == *id);
             face.is_some_and(|f| Foot::of(brep, f, u, v).covers(brep, u, v))
@@ -227,9 +240,7 @@ pub fn offer(when: &str, s: &Settings, f: &Facts) -> Option<String> {
             }
         }
         ways::SOFT_JAWS => f
-            .outline
-            .jaws
-            .filter(|w| gripped.is_none() && !thin && *w <= limit)
+            .soft
             .map(|w| tr!("holdways.reason.soft_jaws", w = f1(w), vise = vise)),
         ways::STOCK_LEFT => {
             // Not beside a way that holds the part by the sides that this setup leaves.
