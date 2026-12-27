@@ -160,8 +160,9 @@ fn the_harness_programs_have_their_findings() {
         eprintln!("skipped: no harness programs");
         return;
     };
-    assert_eq!(faults, [10, 14, 21, 28, 35, 39]);
-    assert_eq!(lines("clean.ngc"), Some(Vec::new()));
+    assert_eq!(faults, [10, 14, 21, 28, 35, 43, 48]);
+    // Our own warning: a feed move in G97 with the spindle stopped, which rs274 takes.
+    assert_eq!(lines("clean.ngc"), Some(vec![76]));
     assert_eq!(lines("spindle.ngc"), Some(vec![21]));
     assert_eq!(lines("sub.ngc"), Some(vec![3]));
 }
