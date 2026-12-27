@@ -107,7 +107,7 @@ whose width is left out, and the pairing of `is_rim_height` fails on it.
 - A share of the nominal on the way down: the way down of a measure high on a tall rim is twice the
   nominal wall, and a cap would keep its width.
 
-**Known limits.** CamCraftLabs#1436 has the first two. A turned thick end with a 45 degree chamfer of
+**Known limits.** CamCraftLabs#1436 solved the first two, see its decision. A turned thick end with a 45 degree chamfer of
 0.6 of the height of its step or more loses its finding: such a side leans in as a low rim does. A
 low rib with upright sides keeps its finding, as on `main` (see below). A rim whose top slopes more than about 41 degrees is
 not left out and keeps its finding. So does a low rim or a rib whose sides lean in by less than 0.6 of
