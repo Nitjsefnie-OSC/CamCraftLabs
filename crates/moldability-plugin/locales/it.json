@@ -136,6 +136,7 @@
   "field.hinge_faces": {"from": "a8c3dee3", "text": "Faccia piana della membrana sottile, una per ogni cerniera"},
   "field.machine": {"from": "8dd1def5", "text": "Pressa a iniezione (Crea stampo dimensiona lo stampo per questa pressa)"},
   "field.material": {"from": "ea41873f", "text": "Materiale (una plastica per iniezione, HDPE o LDPE per stampaggio rotazionale, un metallo accettato dal processo di fusione, gomma per la gomma)"},
+  "field.measured_ratio": {"from": "55ca1b41", "text": "Rapporto tra lunghezza di flusso e parete raggiunto dalla tua iniettata di prova, per Crea stampo (0 = non misurato)"},
   "field.parting": {"from": "dd9b7097", "text": "Altezza del piano di divisione lungo la direzione di apertura (-1 = punto più basso del pezzo, o la sommità di un bordo inferiore arrotondato)"},
   "field.process": {"from": "0a3d6d1a", "text": "Processo"},
   "field.pull": {"from": "44fd298c", "text": "Direzione di apertura (il verso in cui il semistampo mobile si allontana dal pezzo)"},
