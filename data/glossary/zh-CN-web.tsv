@@ -51,19 +51,101 @@ rank	term	meaning	language	native_term	source	confidence	note
 287	uncut stock	material still left after the planned cuts	zh-CN	残料	ZH-CNC-SCHOOL-2 section UG编程中残料开粗的干货分享	medium	
 287	uncut stock	material still left after the planned cuts	zh-CN	剩余材料	ZH-HEIDENHAIN-TNC7-MACHINING-CYCLES PDF p. 337	low	publisher's text in the language, a translation
 289	cross hole	hole drilled across a cylindrical part	zh-CN	交叉孔	ZH-COROMANT-3 section 稳定性、刀具装夹	low	publisher's text in the language, a translation; near sense: named beside irregular and inclined surfaces as a case needing the right feed; the page does not say which holes are meant; weak source: the word stands there without anything that shows its sense
+302	major diameter	largest diameter of a thread	zh-CN	大径	ZH-WIT-PLASTIC-CH6 PDF p. 26	medium	
+309	dielectric	insulating fluid in which EDM sparks	zh-CN	工作液	ZH-GDUPT-WIRE-EDM PDF p. 1	low	near sense: the word means any working fluid; wire EDM only
+320	casting	part made by pouring metal into a mould	zh-CN	铸件	ZH-HEBUT-CASTING PDF p. 4	medium	
 322	tip angle	angle of a drill or engraving point	zh-CN	刀尖角	ZH-HEIDENHAIN-TNC7-SETUP-AND-PROGRAM-RUN PDF p. 420	low	publisher's text in the language, a translation
 332	kinematics	how the machine axes are arranged and move	zh-CN	运动特性	ZH-HEIDENHAIN-TNC7-PROGRAMMING-AND-TESTING PDF p. 298	low	publisher's text in the language, a translation
 349	clearance height	height at which the tool moves fast between areas	zh-CN	安全高度	ZH-HEIDENHAIN-TNC7-MACHINING-CYCLES PDF p. 336	low	publisher's text in the language, a translation; near sense: set-up clearance Q200: the small distance between tool tip and workpiece surface
 349	clearance height	height at which the tool moves fast between areas	zh-CN	第二安全高度	ZH-HEIDENHAIN-TNC7-MACHINING-CYCLES PDF p. 109	low	publisher's text in the language, a translation
+354	draft angle	angle of taper given to walls for mould release	zh-CN	起模斜度	ZH-HEBUT-CASTING PDF p. 6	medium	sense: on a casting pattern
 356	feature control frame	box holding a geometric tolerance	zh-CN	公差框格	ZH-GSTARCAD section 一、局部限制的标注方法	medium	
 356	feature control frame	box holding a geometric tolerance	zh-CN	形位公差框格	ZH-GSTARCAD section 一、形位公差框格	medium	
+366	pitch diameter	thread diameter where groove and ridge are equal width	zh-CN	中径	ZH-WIT-PLASTIC-CH6 PDF p. 26	medium	
+374	work coordinate system	the coordinate frame placed at the part zero	zh-CN	工件坐标系	ZH-SCIENCEP-CNC p. 22	medium	
+379	lathe	machine that spins the work against a fixed cutting tool	zh-CN	车床	ZH-WIT-PLASTIC-CH6 PDF p. 34	medium	
 380	linear	straight-line move (G1)	zh-CN	直线运动	ZH-HEIDENHAIN-TNC7-PROGRAMMING-AND-TESTING PDF p. 666	low	publisher's text in the language, a translation
 380	linear	straight-line move (G1)	zh-CN	线性运动	ZH-HEIDENHAIN-TNC-ERROR-MESSAGES PDF p. 135	low	publisher's text in the language, a translation
+382	ISO	International Organization for Standardization	zh-CN	国际标准化组织	ZH-SCIENCEP-CNC p. 18	low	near sense: the name of the organization, not the word on a standard or a thread
+392	waterjet	cutting with high-pressure water and abrasive	zh-CN	水刀	ZH-YONGTAO-WATERJET section 水刀是如何工作的？揭秘高压水射流切割原理与核心技术	medium	
+400	injection molding	forming a part by forcing molten plastic into a closed mold	zh-CN	注塑成型	ZH-HOOREN-MOLDING section 注塑成型的9种工艺解析：原理、特点与应用	medium	
+404	silicone mold	flexible mold cast in silicone rubber around a master	zh-CN	硅胶模具	ZH-M2MTEC-SILICONE section 第三步：开模取原型	medium	
+405	two-plate mold	mold that opens at one parting plane, with runner and part released together	zh-CN	两板模	ZH-DAOQIN-PLATES section 1. 两板模结构	medium	
+406	three-plate mold	mold with an extra moving plate, so the runner and the part release at two separate openings	zh-CN	三板模	ZH-DAOQIN-PLATES section 2. 三板模结构	medium	
+409	parting line	line on the part where the mold halves meet and leave a mark	zh-CN	分型线	ZH-YIZE-DEFECTS section 六、溢边（飞边）	low	near sense: the line on the mold where flash escapes, not the mark on the part
+410	parting plane	flat surface along which the mold halves separate	zh-CN	分型面	ZH-HEBUT-CASTING PDF p. 5	high	agrees with ZH-HOOREN-MOLD section 3.1 分型面的选择
+410	parting plane	flat surface along which the mold halves separate	zh-CN	分型面	ZH-HOOREN-MOLD section 3.1 分型面的选择	high	agrees with ZH-HEBUT-CASTING PDF p. 5
+411	pull direction	direction in which a mold half or slide moves away from the part	zh-CN	开模方向	ZH-HEZI-UNDERCUT section 先判断是不是倒扣	medium	
+413	core pin	slender pin in the mold that forms a hole in the part	zh-CN	型芯	ZH-WIT-PLASTIC-CH6 PDF p. 9	low	near sense: any mold core that forms a hole of any shape, not only a slender pin
+414	side action	mold piece that moves sideways before opening, to free an undercut	zh-CN	侧向抽芯机构	ZH-HEZI-UNDERCUT section 先判断是不是倒扣	low	near sense: the whole side core-pulling mechanism, not one mold piece
+415	slider	block that slides across the pull direction to form and then release an undercut	zh-CN	滑块	ZH-WEIYADA-UNDERCUT section 常见问题	high	agrees with ZH-HEZI-UNDERCUT section 方案一：滑块（Slide）
+415	slider	block that slides across the pull direction to form and then release an undercut	zh-CN	滑块	ZH-HEZI-UNDERCUT section 方案一：滑块（Slide）	high	agrees with ZH-WEIYADA-UNDERCUT section 常见问题
+416	lifter	angled piece that moves with the ejectors to release an inside undercut	zh-CN	斜顶	ZH-WEIYADA-UNDERCUT section 常见问题	high	agrees with ZH-HEZI-UNDERCUT section 方案二：斜顶（Lifter）
+416	lifter	angled piece that moves with the ejectors to release an inside undercut	zh-CN	斜顶	ZH-HEZI-UNDERCUT section 方案二：斜顶（Lifter）	high	agrees with ZH-WEIYADA-UNDERCUT section 常见问题
+418	ejector pin	pin that pushes the part or runner out of the opened mold	zh-CN	顶针	ZH-HOOREN-MOLD section 2.2 顶出系统	medium	
+418	ejector pin	pin that pushes the part or runner out of the opened mold	zh-CN	顶杆	ZH-WIT-PLASTIC-CH6 PDF p. 59	medium	
+419	gate	narrow opening where the material passes from the runner into the cavity	zh-CN	浇口	ZH-WEIYADA-GATE section 一、浇口同时要做两件事	medium	
+420	edge gate	gate in the side of the part at the parting plane	zh-CN	侧浇口	ZH-WEIYADA-GATE section 常见问题	medium	
+421	fan gate	wide, thin gate that spreads out from the runner into the part	zh-CN	扇形浇口	ZH-WEIYADA-GATE section 二、六类浇口的截面特征与适用边界	medium	
+422	tunnel gate	gate drilled below the parting plane that shears off as the mold opens (also submarine gate)	zh-CN	潜浇口	ZH-WEIYADA-GATE section 二、六类浇口的截面特征与适用边界	medium	
+424	pin gate	very small round gate that enters a face of the part straight from a drop, typical of three-plate molds	zh-CN	点浇口	ZH-WEIYADA-GATE section 常见问题	medium	
+425	runner	channel that carries material from the sprue to the gates	zh-CN	分流道	ZH-HOOREN-MOLD section 2.1 浇注系统	medium	sense: injection molding
+425	runner	channel that carries material from the sprue to the gates	zh-CN	横浇道	ZH-ECUST-CASTING PDF p. 15	medium	sense: metal casting
+427	sprue	main channel from the nozzle or pouring point to the runners	zh-CN	主流道	ZH-HOOREN-MOLD section 2.1 浇注系统	medium	sense: injection molding
+427	sprue	main channel from the nozzle or pouring point to the runners	zh-CN	直浇道	ZH-ECUST-CASTING PDF p. 15	medium	sense: metal casting
+428	cold-slug well	short pocket at the end of a flow channel that catches the chilled first material	zh-CN	冷料穴	ZH-HOOREN-MOLD section 2.1 浇注系统	medium	
 429	nozzle seat	shaped recess in the mold that the press nozzle seals against	zh-CN	喷嘴接触部位	ZH-MISUMI-4 section 浇口套的喷嘴接触部位形状	low	publisher's text in the language, perhaps a translation
+430	vent	very shallow gap that lets trapped air leave the cavity	zh-CN	排气槽	ZH-HOOREN-MOLD section 2.4 排气系统	medium	
+431	flash	thin unwanted skin of material that leaks out between mold faces	zh-CN	飞边	ZH-YIZE-DEFECTS section 六、溢边（飞边）	medium	
+433	sink mark	shallow dent on a surface, caused by a thick section shrinking as it cools	zh-CN	缩水	ZH-YIZE-DEFECTS section 八、缩水（收缩痕）	medium	
+435	short shot	part that is incomplete because the material did not fill the whole cavity	zh-CN	短射	ZH-YIZE-DEFECTS section 一、短射（欠注）	medium	
+436	void	empty bubble trapped inside a wall or casting	zh-CN	真空空洞	ZH-YIZE-DEFECTS section 二、气泡或空洞	low	near sense: only the vacuum kind of hollow, set against gas bubbles
+437	warpage	distortion of a part out of its intended shape as it cools or cures	zh-CN	翘曲	ZH-YIZE-DEFECTS section 五、翘曲变形	medium	
+438	shrinkage	reduction in size as material cools or cures, which the mold must allow for	zh-CN	收缩	ZH-TUP-FORMING p. 120	high	agrees with ZH-HEBUT-CASTING PDF p. 6
+438	shrinkage	reduction in size as material cools or cures, which the mold must allow for	zh-CN	收缩	ZH-HEBUT-CASTING PDF p. 6	high	agrees with ZH-TUP-FORMING p. 120
+439	wall thickness	distance through a wall of the part	zh-CN	壁厚	ZH-TUP-FORMING PDF p. 1	medium	
+443	snap fit	joint where a flexible hook deflects and then catches to hold two parts	zh-CN	卡扣连接	ZH-HEZI-SNAPFIT section 一、卡扣连接的工作原理与优势	medium	
+444	snap arm	flexible cantilever that carries the hook of a snap fit	zh-CN	悬臂梁	ZH-HEZI-SNAPFIT section 二、卡扣的分类与选型	low	near sense: general word for any cantilever beam, here the arm of a snap
+445	hook	raised catch at the free end of a snap arm	zh-CN	卡钩	ZH-HEZI-SNAPFIT section 二、卡扣的分类与选型	medium	
+446	living hinge	thin flexible web of the same plastic that joins two sections and bends repeatedly	zh-CN	活动铰链	ZH-WIT-PLASTIC-CH6 PDF p. 82	medium	
+450	master	original model around which a flexible mold is made	zh-CN	原型	ZH-M2MTEC-SILICONE section 什么是硅胶复模？	high	agrees with ZH-KETAILI-SILICONE section 手板模型硅胶复模工艺流程：
+450	master	original model around which a flexible mold is made	zh-CN	原型	ZH-KETAILI-SILICONE section 手板模型硅胶复模工艺流程：	high	agrees with ZH-M2MTEC-SILICONE section 什么是硅胶复模？
+451	demold	take the cured or cooled part out of the mold	zh-CN	脱模	ZH-M2MTEC-SILICONE section 什么是硅胶复模？	high	agrees with ZH-KETAILI-SILICONE section 手板模型硅胶复模工艺流程：
+451	demold	take the cured or cooled part out of the mold	zh-CN	脱模	ZH-KETAILI-SILICONE section 手板模型硅胶复模工艺流程：	high	agrees with ZH-M2MTEC-SILICONE section 什么是硅胶复模？
+453	cure	set into a solid by chemical reaction	zh-CN	固化	ZH-M2MTEC-SILICONE section 第二步：制作硅胶模具	high	agrees with ZH-KETAILI-SILICONE section 手板模型硅胶复模工艺流程：
+453	cure	set into a solid by chemical reaction	zh-CN	固化	ZH-KETAILI-SILICONE section 手板模型硅胶复模工艺流程：	high	agrees with ZH-M2MTEC-SILICONE section 第二步：制作硅胶模具
+454	resin	liquid or raw polymer that is cured or molded into a part	zh-CN	树脂	ZH-M2MTEC-SILICONE section 第四步：真空浇注PU树脂	medium	
+463	gating system	the sprue, runners and ingates that lead metal into a casting mold	zh-CN	浇注系统	ZH-HEBUT-CASTING PDF p. 5	medium	
+464	ingate	opening where metal passes from the runner into the casting	zh-CN	内浇道	ZH-ECUST-CASTING PDF p. 15	high	agrees with ZH-TUP-FORMING p. 114
+464	ingate	opening where metal passes from the runner into the casting	zh-CN	内浇道	ZH-TUP-FORMING p. 114	high	agrees with ZH-ECUST-CASTING PDF p. 15
+465	pouring basin	cup at the top of the sprue that receives the poured metal	zh-CN	外浇口	ZH-ECUST-CASTING PDF p. 15	medium	
+469	pour rate	amount of liquid entering the mold per second	zh-CN	浇注速度	ZH-ECUST-CASTING PDF p. 17	low	near sense: speed of pouring in general; not given as an amount per second
+470	riser	reservoir of extra metal that feeds a thick section while it freezes (also feeder)	zh-CN	冒口	ZH-TUP-FORMING p. 116	medium	
+474	chill	metal insert that draws heat to make a spot freeze sooner; also over-hard metal from fast cooling	zh-CN	冷铁	ZH-TUP-FORMING p. 119	low	near sense: only said to cool the metal faster; not shown as an insert placed at one spot of the mold
+475	porosity	many small holes left inside a casting by gas or shrinkage	zh-CN	气孔	ZH-ECUST-CASTING PDF p. 17	low	near sense: gas holes only; shrinkage holes have another word
+485	through hole	hole that goes completely through the material	zh-CN	通孔	ZH-WIT-PLASTIC-CH6 PDF p. 5	medium	
+486	blind hole	hole that ends inside the material	zh-CN	盲孔	ZH-WIT-PLASTIC-CH6 PDF p. 17	medium	
+487	spot face	shallow flat machined around a hole so a screw head or washer seats squarely	zh-CN	锪平面	ZH-HEBUT-BENCH PDF p. 4	low	near sense: the operation of cutting a flat, only named in a list; not the flat itself
 488	web	thin strip of material left between two holes, pockets or a hole and an edge	zh-CN	孔间壁	ZH-SINBO-MACHINING section 边距与孔距	low	publisher's text in the language, perhaps a translation; near sense: The wall of material left between two holes
 488	web	thin strip of material left between two holes, pockets or a hole and an edge	zh-CN	薄壁	ZH-SINBO-MACHINING section 边距与孔距	low	publisher's text in the language, perhaps a translation; near sense: Any thin wall; here the one between a hole and a pocket
+503	T-slot cutter	disc-shaped cutter on a narrow neck that widens the bottom of a slot	zh-CN	T型槽铣刀	ZH-ICM-TSLOT section t型槽铣刀特点及怎么用呢？	medium	
+505	thread form	cross-section shape of a thread	zh-CN	牙型	ZH-WIT-PLASTIC-CH6 PDF p. 27	medium	
 509	angle plate	right-angled block that holds work square to the table	zh-CN	角铁	ZH-GYMF section 2、在卧式铣床上用角铁装夹进行铣削	medium	
 509	angle plate	right-angled block that holds work square to the table	zh-CN	直角弯板	ZH-PINGTAI section 铸铁弯板系列产品	low	near sense: Cast-iron right-angle plate, here mainly a reference for checking squareness and marking out
+516	quench	cool hot steel quickly to harden it	zh-CN	淬火	ZH-HEBUT-BENCH PDF p. 4	low	near sense: hardening treatment, given only by the hardness it reaches; the fast cooling is not described
+522	punch	tool that shears or forms sheet by pressing into a die; also to make a hole that way	zh-CN	冲头	ZH-WERIX-DFM section 最小孔径设计的基本规范	medium	sense: the tool that makes holes
+523	press brake	machine that bends sheet between a punch and a die	zh-CN	折弯机	ZH-WERIX-DFM section 尽量统一折弯的方向	medium	
+534	subprogram	separate block of program that the main program calls	zh-CN	子程序	ZH-GDUPT-WIRE-EDM PDF p. 7	low	near sense: named beside the main program but not explained; probably the right word
+537	word	one letter and its number in an NC program	zh-CN	字	ZH-GDUPT-WIRE-EDM PDF p. 7	medium	
+540	incremental	positions given as a distance from the previous position	zh-CN	增量坐标	ZH-SCIENCEP-CNC p. 20	high	agrees with ZH-GDUPT-WIRE-EDM PDF p. 5
+540	incremental	positions given as a distance from the previous position	zh-CN	增量坐标	ZH-GDUPT-WIRE-EDM PDF p. 5	high	agrees with ZH-SCIENCEP-CNC p. 20
 546	colour map	part view coloured by how far each place differs from the model	zh-CN	偏差云图	ZH-TAKETOW section 一、全尺寸比对怎么工作	medium	
+549	waterjet cutting	cutting with a very fast jet of water, usually carrying abrasive	zh-CN	水刀切割	ZH-YONGTAO-WATERJET section 水刀切割的主要特点与优势	medium	
+550	abrasive	hard grit added to a waterjet so that it can cut hard material	zh-CN	磨料	ZH-YONGTAO-WATERJET section 3. 磨料输送系统（Abrasive Delivery System）	medium	
+553	cut height	height of the cutting head above the sheet while cutting	zh-CN	割炬高度	ZH-MRO-PLASMA section 三、割炬高度与穿孔工艺	low	near sense: torch height in general, not only the height while cutting
+554	torch height control	system that keeps the plasma torch at the set height by sensing the arc	zh-CN	自动高度控制	ZH-MRO-PLASMA section 三、割炬高度与穿孔工艺	medium	the name of the system on the page of a plasma cutter
 556	overburn	extra travel past the start of a cut hole so that the slug falls free	zh-CN	过切	ZH-LASERFAIR section 三、工艺设置	low	near sense: A lead-in/lead-out setting in laser cutting software, listed beside gap and seal; the page does not explain it; weak source: the word stands there without anything that shows its sense
+563	cut order	sequence in which the contours of a sheet are cut	zh-CN	加工顺序	ZH-GDUPT-WIRE-EDM PDF p. 11	low	near sense: any machining sequence, here the order of wire EDM contours
+564	wire offset	sideways shift of the path by the wire radius plus spark gap	zh-CN	间隙补偿量	ZH-GDUPT-WIRE-EDM PDF p. 4	low	near sense: wire radius plus spark gap, but also a fit clearance between punch and die
+566	threading point	place where the wire is threaded to start a cut	zh-CN	穿丝点	ZH-GDUPT-WIRE-EDM PDF p. 10	medium	
 568	floating plate	middle plate of a three-plate mold: the fixed side of the cavity, which parts from the sprue plate to free the runner	zh-CN	中间板	ZH-FANSTARMOLD section 双分型面注射模工作原理	medium	

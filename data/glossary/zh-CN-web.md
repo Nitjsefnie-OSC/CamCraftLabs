@@ -6,13 +6,13 @@ place and checked the sense. Rules: [web-sources.md](web-sources.md) and
 [the decision](../../docs/decisions/1244-web-check.md). Questions for a native reader: [questions/zh-CN.md](questions/zh-CN.md)
 (24 cards).
 
-| Terms looked up | 48 |
+| Terms looked up | 154 |
 |---|---|
-| have a word from two publishers (`high`) | 1 |
-| from one publisher (`medium`) | 14 |
-| only a translated page, a near sense or a weak page (`low`) | 22 |
-| nothing found | 11 |
-| pages and documents cited | 38 |
+| have a word from two publishers (`high`) | 10 |
+| from one publisher (`medium`) | 59 |
+| only a translated page, a near sense or a weak page (`low`) | 38 |
+| nothing found | 47 |
+| pages and documents cited | 59 |
 
 ## What changed in the older rows
 
@@ -84,9 +84,21 @@ gauge length (*量规长度*), plunge (*插入*), clamp (*夹紧*), chord (*弦�
 
 None: no segment of the translated guides has a word that both readers call wrong and a better one with a source.
 
+## More sources, 2026-12-27 (CamCraftLabs#756)
+
+A pass over the terms that had no good source, most of them the product terms and the ranks from 301. The two readers and the
+rules are those above. Words of the first reader that the second one refused are in the table of rejected words or left out.
+
+- Foundry and plastics have different words for one English term; both rows stay, and the note names the sense: *sprue* `主流道` and `直浇道`, *runner* `分流道` and `横浇道`.
+- The national termbase `termonline.cn` gave us only its title, so no row comes from it.
+- Not read by the second reader, so not taken: 18 rows of `www.mmsonline.com.cn`, which asks a visitor to solve a puzzle. *taper tap*, *plug tap*, *bottoming tap*, *full thread*, *laser cutting*, *plasma cutting* and *weld line* wait for another page.
+- Refused us, and nothing was read there: `m.tbook.qq.com`, `www.ymlaser.com`.
+- Left out: `banjinquan.com` (no author, written for search engines), `www.lionstechfoundry.com` (names another company as its author), `www.mujubaojia.com` (an article of a site member), and two pages of `daoqinsh.com` that look like texts of others.
+- `机床坐标系` is the machine coordinate system, not a machine position.
+
 ## Nothing found
 
-cusp, scallop, skin, start hole, clamp, peck, spot drill, cross-drill, subplate, control dialect, slug.
+cusp, scallop, skin, start hole, clamp, peck, spot drill, cross-drill, subplate, control dialect, slug, tab gate, hinge land, flow leader, Shore hardness, compression molding, transfer molding, choke, crucible, gravity casting, pierce delay, skeleton, jet lag, taper compensation, wire guide, tap drill, ball end mill, lollipop cutter, sine plate, sine vise, canned cycle, macro, taper tap, plug tap, bottoming tap, full thread, laser cutting, plasma cutting, weld line, shut-off, hot spot, bend relief, bend allowance, assist gas, micro-joint, rotational molding, machine position.
 
 These terms have no row: no usable page, or only a word that the page uses in another sense. A word can still exist.
 

@@ -6,13 +6,13 @@ place and checked the sense. Rules: [web-sources.md](web-sources.md) and
 [the decision](../../docs/decisions/1244-web-check.md). Questions for a native reader: [questions/ja.md](questions/ja.md)
 (25 cards).
 
-| Terms looked up | 78 |
+| Terms looked up | 170 |
 |---|---|
-| have a word from two publishers (`high`) | 24 |
-| from one publisher (`medium`) | 24 |
-| only a translated page, a near sense or a weak page (`low`) | 28 |
-| nothing found | 2 |
-| pages and documents cited | 124 |
+| have a word from two publishers (`high`) | 32 |
+| from one publisher (`medium`) | 63 |
+| only a translated page, a near sense or a weak page (`low`) | 45 |
+| nothing found | 30 |
+| pages and documents cited | 164 |
 
 ## What changed in the older rows
 
@@ -119,9 +119,21 @@ overburn (*オーバーバーン*).
 
 None: no segment of the translated guides has a word that both readers call wrong and a better one with a source.
 
+## More sources, 2026-12-27 (CamCraftLabs#756)
+
+A pass over the terms that had no good source, most of them the product terms and the ranks from 301. The two readers and the
+rules are those above. Words of the first reader that the second one refused are in the table of rejected words or left out.
+
+- Makers' own glossaries gave most rows (Ryobi, Shibaura Machine, Aikata Matching, Kamimoto, Nakamura Magic, Shinyei).
+- `湯口` is `low` for *sprue*: it is right for sand casting, and other foundry glossaries use it for the gate or for all channels.
+- `冷し金` is `low` for *chill*: it is the insert, and the term also means over-hard metal. `加工液` is `low` for *dielectric*: it is any working fluid.
+- Refused us, and nothing was read there: `jp.misumi-ec.com`, `jp.meviy.misumi-ec.com`, `www.monotaro.com`, `moldsuite.weaveai.jp`.
+- Left out: `gijutsu-hyakka.com` (no company, texts made with AI), `ginou.jp` and `takenokolab.com` (private), `shashutsuseikeikanagata.net` (no company), `www.tapping-biz.com`, `www.laserprocessing-pro.com` and `is-tail.com` (advertising).
+- Left out for the clean room: every page of `nc-program.s-projects.net` that the first reader proposed. The site also has pages on custom macros; the first reader opened one, took nothing from it, and no row of this pass comes from the site.
+
 ## Nothing found
 
-skin, overburn.
+skin, overburn, living hinge, flow leader, Shore hardness, nominal wall, crucible, choke, pour rate, pierce height, pierce delay, cut height, taper compensation, jet lag, wire guide, clearance hole, overcut, material left, lollipop cutter, sine plate, mist coolant, air blast, air cut, polar coordinates, marking, thread engagement, tab gate, cold-slug well, plasma cutting, torch height control.
 
 These terms have no row: no usable page, or only a word that the page uses in another sense. A word can still exist.
 

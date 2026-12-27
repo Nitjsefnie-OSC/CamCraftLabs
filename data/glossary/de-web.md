@@ -5,13 +5,13 @@
 place and checked the sense. Rules: [web-sources.md](web-sources.md) and
 [the decision](../../docs/decisions/1244-web-check.md). Questions for a native reader: [questions/de.md](questions/de.md).
 
-| Terms looked up | 47 |
+| Terms looked up | 148 |
 |---|---|
-| have a word from two publishers (`high`) | 20 |
-| from one publisher (`medium`) | 8 |
-| only a translated page, a near sense or a weak page (`low`) | 16 |
-| nothing found | 3 |
-| pages and documents cited | 88 |
+| have a word from two publishers (`high`) | 31 |
+| from one publisher (`medium`) | 40 |
+| only a translated page, a near sense or a weak page (`low`) | 28 |
+| nothing found | 49 |
+| pages and documents cited | 103 |
 
 ## What changed in the older rows
 
@@ -99,9 +99,20 @@ word. A list only, nothing in the guides was changed. The word can stand there i
 | through | Durchgangsbohrung | Durchgangsloch | 12 | guide/check-and-post/order-of-operations, guide/getting-started/first-router-part, guide/operations/operations-2d, guide/reference/refusals, guide/set-up/tools, solidcraft-camcraft-mcp |
 | mill-turn | Komplettbearbeitung | Dreh-Fräszentrum / Dreh-Bohr-Fräszentrum | 2 | guide/multi-axis/operations-multiaxis, guide/set-up/workholding |
 
+## More sources, 2026-12-27 (CamCraftLabs#756)
+
+A pass over the terms that had no good source, most of them the product terms and the ranks from 301. The two readers and the
+rules are those above. Words of the first reader that the second one refused are in the table of rejected words or left out.
+
+- Foundry and plastics have different words for one English term; both rows stay, and the note names the sense: *sprue* `Angusskegel` and `Eingusstrichter`, *runner* `Verteilerkanal` and `Lauf`.
+- `Entformung` for *ejection* and `Fließweg` for *flow path* were read again and are not offered: they are in the list of rejected senses.
+- `Bandanguss` is the film gate, not the fan gate; `Kernlochbohrung` is the hole, not the tap drill.
+- Refused us, and nothing was read there: `pure.unileoben.ac.at`, `giessereilexikon.com`, `www.industrial-production.de`, `www.handwerk-technik.de`, `media.bossard.com`, `www.lkt.tf.fau.de`.
+- Left out: a magazine article of WACKER, put online by a dealer. *Shore hardness*, *silicone mold* and *resin* wait for another page.
+
 ## Nothing found
 
-burn, skin, overburn.
+burn, skin, overburn, edge gate, tab gate, shut-off, core pin, lifter, flow leader, hinge land, texture, choke, crucible, gravity casting, porosity, press brake, bend relief, bend allowance, edge distance, plasma cutting, pierce height, pierce delay, cut height, torch height control, waterjet cutting, abrasive, jet lag, taper compensation, wire offset, threading point, thread engagement, thread depth, blind hole, clearance hole, rotary table, tilting table, T-slot, sine plate, sine vise, chip room, circular milling, coordinate rotation, polar coordinates, fan gate, tap drill, vent, Shore hardness, silicone mold, resin.
 
 This says that the readers found no usable page, not that no word exists.
 

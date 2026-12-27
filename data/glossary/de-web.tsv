@@ -97,11 +97,78 @@ rank	term	meaning	language	native_term	source	confidence	note
 299	countersink	conical enlargement at a hole mouth for a flat-head screw	de	Senkung	DE-TUM-ZEICHNUNG PDF p. 23	high	agrees with DE-GUEHRING-NC-ANBOHRER section NC-Anbohrer
 299	countersink	conical enlargement at a hole mouth for a flat-head screw	de	Formsenkung	DE-ONSHAPE-HOLE section Schritte	low	maker's text in the language, a translation; sense: Exact sense, but a word of one translated help only.
 299	countersink	conical enlargement at a hole mouth for a flat-head screw	de	Kegelsenkung	DE-CREO-HOLE section Form (Shape)	low	maker's text in the language, a translation; sense: Only for the cone at the lower end of the hole; at the top the same page says Kegelsenker (Countersink) and kegelgesenkte Bohrung.
+303	operator	the person running the machine	de	Bediener	DE-TRUMPF-MATERIAL PDF p. 3	medium	
+303	operator	the person running the machine	de	Maschinenbediener	DE-HAW-SPRITZGIESSWERKZEUG p. 43	medium	
+306	sinker EDM	EDM that sinks a shaped electrode into the work	de	Senkerodieren	DE-TUD-ERODIEREN section Erodieren	low	near sense: only listed as one kind of EDM beside wire and drilling EDM; not explained
+309	dielectric	insulating fluid in which EDM sparks	de	Dielektrikum	DE-TUD-ERODIEREN section Erodieren	medium	
+320	casting	part made by pouring metal into a mould	de	Gussstück	DE-EUROPA-GIESSEREI p. 9	medium	
+326	bill of materials	parts list of an assembly	de	Teileliste	DE-HAW-SPRITZGIESSWERKZEUG p. 72	medium	
+348	burr	sharp ridge of material left at an edge after cutting	de	Grat	DE-EUROPA-WERKZEUGBAU p. 15	medium	
+351	cycle time	time to run one part	de	Zykluszeit	DE-HAW-SPRITZGIESSWERKZEUG p. 43	medium	
+354	draft angle	angle of taper given to walls for mould release	de	Entformungsschräge	DE-HAW-SPRITZGIESSWERKZEUG p. 49	high	agrees with DE-KIMW-WERKZEUG PDF p. 55
+354	draft angle	angle of taper given to walls for mould release	de	Entformungsschräge	DE-KIMW-WERKZEUG PDF p. 55	high	agrees with DE-HAW-SPRITZGIESSWERKZEUG p. 49
+354	draft angle	angle of taper given to walls for mould release	de	Schrägungswinkel	DE-WILEY-KUNSTSTOFF p. 34	medium	
 378	cutting	removing material with a tool edge	de	Zerspanung	DE-MM-FRAESEN-SCHLEIFEN section Fräsen oder Schleifen? Antworten zum richtigen Bearbeitungsverfahren	high	agrees with DE-BAER-ZERSPANUNG section Zerspanung
 378	cutting	removing material with a tool edge	de	Spanen	DE-FHOOE-GLOSSAR PDF p. 91	medium	
 378	cutting	removing material with a tool edge	de	Zerspanung	DE-BAER-ZERSPANUNG section Zerspanung	low	maker's text in the language, perhaps a translation; sense: The definition is given with thread cutting in mind.
 385	inch	inch units (G20)	de	Zoll	DE-BECKHOFF-G70 section Maßeinheiten (G70/G71)	high	agrees with DE-SANDVIK-INFEED section Zustelltiefe pro Durchgang
 385	inch	inch units (G20)	de	Zoll	DE-SANDVIK-INFEED section Zustelltiefe pro Durchgang	low	maker's text in the language, a translation
+406	three-plate mold	mold with an extra moving plate, so the runner and the part release at two separate openings	de	Abreißwerkzeug	DE-HAW-SPRITZGIESSWERKZEUG p. 39	medium	
+414	side action	mold piece that moves sideways before opening, to free an undercut	de	Schieber	DE-HAW-SPRITZGIESSWERKZEUG p. 39	medium	
+415	slider	block that slides across the pull direction to form and then release an undercut	de	Schieber	DE-HAW-SPRITZGIESSWERKZEUG p. 39	high	agrees with DE-WILEY-KUNSTSTOFF p. 34
+415	slider	block that slides across the pull direction to form and then release an undercut	de	Schieber	DE-WILEY-KUNSTSTOFF p. 34	high	agrees with DE-HAW-SPRITZGIESSWERKZEUG p. 39
+419	gate	narrow opening where the material passes from the runner into the cavity	de	Anschnitt	DE-HAW-SPRITZGIESSWERKZEUG p. 34	high	agrees with DE-KIMW-WERKZEUG PDF p. 10
+419	gate	narrow opening where the material passes from the runner into the cavity	de	Anschnitt	DE-KIMW-WERKZEUG PDF p. 10	high	agrees with DE-HAW-SPRITZGIESSWERKZEUG p. 34
+422	tunnel gate	gate drilled below the parting plane that shears off as the mold opens (also submarine gate)	de	Tunnelanguss	DE-HAW-SPRITZGIESSWERKZEUG p. 36	medium	
+422	tunnel gate	gate drilled below the parting plane that shears off as the mold opens (also submarine gate)	de	Tunnelanschnitt	DE-KIMW-WERKZEUG PDF p. 22	medium	
+424	pin gate	very small round gate that enters a face of the part straight from a drop, typical of three-plate molds	de	Punktanguss	DE-HAW-SPRITZGIESSWERKZEUG p. 35	medium	
+424	pin gate	very small round gate that enters a face of the part straight from a drop, typical of three-plate molds	de	Punktanschnitt	DE-KIMW-WERKZEUG PDF p. 46	low	near sense: means the point gate of a hot-runner nozzle, not the gate of a three-plate mold
+425	runner	channel that carries material from the sprue to the gates	de	Verteilerkanal	DE-HAW-SPRITZGIESSWERKZEUG p. 33	high	agrees with DE-KIMW-WERKZEUG PDF p. 40; sense: injection molding
+425	runner	channel that carries material from the sprue to the gates	de	Verteilerkanal	DE-KIMW-WERKZEUG PDF p. 40	high	agrees with DE-HAW-SPRITZGIESSWERKZEUG p. 33; sense: injection molding
+425	runner	channel that carries material from the sprue to the gates	de	Lauf	DE-EUROPA-GIESSEREI p. 6	medium	sense: metal casting
+427	sprue	main channel from the nozzle or pouring point to the runners	de	Angusskegel	DE-HAW-SPRITZGIESSWERKZEUG p. 32	high	agrees with DE-KIMW-WERKZEUG PDF p. 28; sense: injection molding
+427	sprue	main channel from the nozzle or pouring point to the runners	de	Angusskegel	DE-KIMW-WERKZEUG PDF p. 28	high	agrees with DE-HAW-SPRITZGIESSWERKZEUG p. 32; sense: injection molding
+427	sprue	main channel from the nozzle or pouring point to the runners	de	Eingusstrichter	DE-EUROPA-GIESSEREI p. 6	medium	sense: metal casting
+431	flash	thin unwanted skin of material that leaks out between mold faces	de	Grat	DE-HAW-SPRITZGIESSWERKZEUG p. 55	medium	
+431	flash	thin unwanted skin of material that leaks out between mold faces	de	Grat	DE-EUROPA-WERKZEUGBAU p. 20	low	near sense: means the flash of forgings and pressed parts, not of molded parts
+433	sink mark	shallow dent on a surface, caused by a thick section shrinking as it cools	de	Einfallstelle	DE-WILEY-KUNSTSTOFF p. 33	medium	
+433	sink mark	shallow dent on a surface, caused by a thick section shrinking as it cools	de	Einfallsstelle	DE-HAW-SPRITZGIESSWERKZEUG p. 47	medium	
+434	weld line	visible and often weaker seam where two flow fronts meet	de	Bindenaht	DE-WILEY-KUNSTSTOFF p. 32	high	agrees with DE-HAW-SPRITZGIESSWERKZEUG p. 23
+434	weld line	visible and often weaker seam where two flow fronts meet	de	Bindenaht	DE-HAW-SPRITZGIESSWERKZEUG p. 23	high	agrees with DE-WILEY-KUNSTSTOFF p. 32
+436	void	empty bubble trapped inside a wall or casting	de	Lunker	DE-WILEY-KUNSTSTOFF p. 31	high	agrees with DE-HAW-SPRITZGIESSWERKZEUG p. 47
+436	void	empty bubble trapped inside a wall or casting	de	Lunker	DE-HAW-SPRITZGIESSWERKZEUG p. 47	high	agrees with DE-WILEY-KUNSTSTOFF p. 31
+436	void	empty bubble trapped inside a wall or casting	de	Lunker	DE-EUROPA-GIESSEREI p. 16	high	agrees with DE-WILEY-KUNSTSTOFF p. 31
+437	warpage	distortion of a part out of its intended shape as it cools or cures	de	Verzug	DE-WILEY-KUNSTSTOFF p. 31	high	agrees with DE-HAW-SPRITZGIESSWERKZEUG p. 20
+437	warpage	distortion of a part out of its intended shape as it cools or cures	de	Verzug	DE-HAW-SPRITZGIESSWERKZEUG p. 20	high	agrees with DE-WILEY-KUNSTSTOFF p. 31
+439	wall thickness	distance through a wall of the part	de	Wanddicke	DE-KIMW-WERKZEUG PDF p. 11	high	agrees with DE-HAW-SPRITZGIESSWERKZEUG p. 47
+439	wall thickness	distance through a wall of the part	de	Wanddicke	DE-HAW-SPRITZGIESSWERKZEUG p. 47	high	agrees with DE-KIMW-WERKZEUG PDF p. 11
+439	wall thickness	distance through a wall of the part	de	Wandstärke	DE-WILEY-KUNSTSTOFF p. 30	medium	
+445	hook	raised catch at the free end of a snap arm	de	Schnapphaken	DE-WILEY-KUNSTSTOFF p. 36	low	near sense: means the whole elastic snap hook, not only the catch at its end
+446	living hinge	thin flexible web of the same plastic that joins two sections and bends repeatedly	de	Filmscharnier	DE-WILEY-KUNSTSTOFF p. 29	medium	
+450	master	original model around which a flexible mold is made	de	Urmodell	DE-EUROPA-GIESSEREI p. 10	low	near sense: means the first foundry pattern from which a working pattern is cast, not the master for a flexible mold
+455	elastomer	rubber-like material that returns to shape after stretching	de	Elastomer	DE-HAW-SPRITZGIESSWERKZEUG p. 12	medium	
+457	melt temperature	temperature of the molten plastic as it enters the mold	de	Massetemperatur	DE-HAW-SPRITZGIESSWERKZEUG p. 58	high	agrees with DE-KIMW-WERKZEUG PDF p. 33
+457	melt temperature	temperature of the molten plastic as it enters the mold	de	Massetemperatur	DE-KIMW-WERKZEUG PDF p. 33	high	agrees with DE-HAW-SPRITZGIESSWERKZEUG p. 58
+458	mold temperature	temperature the mold surface is held at	de	Werkzeugtemperatur	DE-HAW-SPRITZGIESSWERKZEUG p. 23	medium	
+458	mold temperature	temperature the mold surface is held at	de	Werkzeugwandtemperatur	DE-KIMW-WERKZEUG PDF p. 40	medium	
+459	service temperature	temperature the finished part must withstand in use	de	Gebrauchstemperatur	DE-HAW-SPRITZGIESSWERKZEUG p. 20	medium	
+461	clamp force	force that holds the mold shut against the filling pressure	de	Schließkraft	DE-HAW-SPRITZGIESSWERKZEUG p. 40	medium	
+461	clamp force	force that holds the mold shut against the filling pressure	de	Zuhaltekraft	DE-EUROPA-GIESSEREI p. 19	medium	sense: die casting
+463	gating system	the sprue, runners and ingates that lead metal into a casting mold	de	Gießsystem	DE-EUROPA-GIESSEREI p. 6	low	near sense: the first reader calls it a near sense
+463	gating system	the sprue, runners and ingates that lead metal into a casting mold	de	Angusssystem	DE-HAW-SPRITZGIESSWERKZEUG p. 32	low	near sense: means the channels of a plastics injection mold, not of a metal casting mold
+464	ingate	opening where metal passes from the runner into the casting	de	Anschnitt	DE-EUROPA-GIESSEREI p. 2	medium	
+465	pouring basin	cup at the top of the sprue that receives the poured metal	de	Gießtümpel	DE-EUROPA-GIESSEREI p. 6	medium	
+469	pour rate	amount of liquid entering the mold per second	de	Gießleistung	DE-EUROPA-GIESSEREI p. 3	medium	
+470	riser	reservoir of extra metal that feeds a thick section while it freezes (also feeder)	de	Speiser	DE-EUROPA-GIESSEREI p. 9	medium	
+471	feeder	reservoir or channel that supplies metal to a shrinking section of a casting	de	Speiser	DE-EUROPA-GIESSEREI p. 9	medium	
+472	hot spot	thick place that freezes last and tends to form shrinkage defects	de	Materialanhäufung	DE-HAW-SPRITZGIESSWERKZEUG p. 48	low	near sense: means a thick place in a plastic part that gives sinks and voids, not the last place to freeze in a casting
+474	chill	metal insert that draws heat to make a spot freeze sooner; also over-hard metal from fast cooling	de	Kühlkörper	DE-EUROPA-GIESSEREI p. 7	low	near sense: a foundry item listed beside gating and feeders; the page does not say what it is
+480	taper tap	hand tap with a long lead chamfer, used to start a thread	de	Vorschneider	DE-KLETT-GEWINDE PDF p. 1	low	near sense: means the first tap of a serial three-piece hand set, told apart by its share of the cut; no lead chamfer is mentioned
+481	plug tap	tap with a medium lead chamfer for general use	de	Mittelschneider	DE-KLETT-GEWINDE PDF p. 1	low	near sense: means the second tap of a serial hand set, not a tap for general use
+482	bottoming tap	tap with a very short lead chamfer that threads close to the bottom of a blind hole	de	Fertigschneider	DE-KLETT-GEWINDE PDF p. 1	low	near sense: means the third tap of a serial hand set; nothing is said about blind holes
+485	through hole	hole that goes completely through the material	de	Durchgangsbohrung	DE-HAW-SPRITZGIESSWERKZEUG p. 53	medium	
+488	web	thin strip of material left between two holes, pockets or a hole and an edge	de	Steg	DE-EUROPA-WERKZEUGBAU p. 11	low	near sense: seen only in the compound Stegbreite; means the strip left between blanks in stamping
+490	cap screw	screw with a formed head, often with a hex socket	de	Zylinderkopfschraube	DE-HAW-SPRITZGIESSWERKZEUG p. 71	medium	
 497	overcut	material removed beyond the model surface (also over-cut)	de	Konturverletzung	DE-BECKHOFF-POCKET section Ablauf	low	near sense: Damage to the contour by the plunge helix; not a surface below the model.
 502	lollipop cutter	cutter with a ball tip on a thinner neck, used to reach under overhangs	de	Kugelfräser Lollipop	DE-ZT-LOLLIPOP section Prozesssicher entgraten	medium	sense: Name of one product (ACTIONMILL Lollipop, HB microtec), also called Entgratfräser there: a deburring cutter.
 502	lollipop cutter	cutter with a ball tip on a thinner neck, used to reach under overhangs	de	Lollipop-Kugelfräser	DE-SPPW-LOLLIPOP section Beschreibung	medium	
@@ -110,12 +177,25 @@ rank	term	meaning	language	native_term	source	confidence	note
 519	finding	one problem or note that a check reports about a part or program	de	Befund	DE-MM-ADDITIV-QS section Qualitätssicherung in der Additiven Fertigung	low	near sense: Inspection results in quality records, not an item from a software check.
 519	finding	one problem or note that a check reports about a part or program	de	Meldung	DE-BECKHOFF-MELDUNG section Werkzeugradius zu gross	low	near sense: A message or error of an NC cycle.
 520	verdict	overall judgement a check gives for a part	de	Prüfergebnis	DE-MM-WAERMEBILD section Wärmebildkameras optimieren die Fertigung von Instrumententafeln im Automobilbau	low	near sense: Result of one inspection, output as an image; not an overall judgement.
+522	punch	tool that shears or forms sheet by pressing into a die; also to make a hole that way	de	Stempel	DE-EUROPA-WERKZEUGBAU p. 10	medium	sense: the tool, not the act of punching
 530	driven dimension	reference dimension that only reports a size and cannot set it	de	gesteuerte Bemaßung	DE-ONSHAPE-DIMENSION section Gesteuerte Bemaßungen	low	maker's text in the language, a translation
 530	driven dimension	reference dimension that only reports a size and cannot set it	de	getriebene Bemaßung	DE-MUM-INVENTOR PDF p. 7	low	near sense: Only a line in the table of contents, in the sketch chapter; the page does not show what it means.
 530	driven dimension	reference dimension that only reports a size and cannot set it	de	Referenzbemaßung	DE-CREO-REFDIM section Allgemeine Einführung: Referenzbemaßungen	low	maker's text in the language, a translation
+533	canned cycle	built-in control routine that runs a whole drilling or tapping sequence from one command	de	Zyklus	DE-BECKHOFF-ZYKLEN section Zyklen als globale oder lokale Unterprogramme (Aufruf L / LL CYCLE)	medium	
+534	subprogram	separate block of program that the main program calls	de	Unterprogramm	DE-BECKHOFF-UNTERPROGRAMM section Unterprogrammtechniken	medium	
+537	word	one letter and its number in an NC program	de	NC-Wort	DE-BECKHOFF-NC-SATZ section NC-Wort	medium	
+540	incremental	positions given as a distance from the previous position	de	Kettenmaß	DE-BECKHOFF-G90 section Maßsysteme (Absolutmaß/Kettenmaß) (G90/G91)	medium	a noun for the way of dimensioning
 546	colour map	part view coloured by how far each place differs from the model	de	Falschfarbendarstellung	DE-3DMESS-OPTISCH section Welche Datenformate liefern Sie?	medium	
 546	colour map	part view coloured by how far each place differs from the model	de	Falschfarbenvergleich	DE-MESSTRONIK-CT section Industrielle Computertomographie Dienstleistungen	medium	
 546	colour map	part view coloured by how far each place differs from the model	de	Farbkarte	DE-ALGONA-ERSTMUSTER section CAD-Abgleich im 3D-Viewer	medium	
 546	colour map	part view coloured by how far each place differs from the model	de	Falschfarbenanalyse	DE-DEGNER-VERMESSUNG section Punktbasierte Wandstärkenanalyse mittels optischer 3D-Bauteilvermessung	low	near sense: Names the analysis, not the picture.
+547	laser cutting	cutting sheet with a focused laser beam	de	Laserschneiden	DE-TUD-LASER section Lasermaterialbearbeitung	high	agrees with DE-TRUMPF-MATERIAL PDF p. 1
+547	laser cutting	cutting sheet with a focused laser beam	de	Laserschneiden	DE-TRUMPF-MATERIAL PDF p. 1	high	agrees with DE-TUD-LASER section Lasermaterialbearbeitung
+555	assist gas	gas that blows molten material out of a laser cut and protects it	de	Prozessgas	DE-TUD-LASER section Lasermaterialbearbeitung	medium	
+559	micro-joint	tiny uncut link that keeps a cut part in the sheet	de	Mikrojoint	DE-TRUMPF-MATERIAL PDF p. 1	medium	
+560	skeleton	leftover sheet after the parts are cut out	de	Restgitter	DE-TRUMPF-MATERIAL PDF p. 1	medium	
+561	slug	piece that drops out when a closed contour is cut	de	Butzen	DE-EUROPA-WERKZEUGBAU p. 14	low	near sense: means the waste piece punched out in a die; not shown for contour cutting
+561	slug	piece that drops out when a closed contour is cut	de	Stanzbutzen	DE-TUD-STANZEN section Stanzen	low	near sense: means the waste piece from punching only, narrower
+565	wire guide	fitting that holds and positions the EDM wire above or below the work	de	Drahtführung	DE-BECKHOFF-WIRE-EDM section Technologiefunktionen für das Drahterodieren	low	near sense: seen only in a compound for the positions of the guides; the part is not explained
 568	floating plate	middle plate of a three-plate mold: the fixed side of the cavity, which parts from the sprue plate to free the runner	de	Zwischenplatte	DE-PRECUPA-3PLATTEN section Was ist ein Dreiplattenwerkzeug?	medium	sense: Picture caption; the text says the second parting plane is for the runner.
 568	floating plate	middle plate of a three-plate mold: the fixed side of the cavity, which parts from the sprue plate to free the runner	de	Zwischenplatte	DE-MM-GASDRUCK section Mit Gasdruckfedern im Werkzeug zum produktiveren Spritzgießen	low	near sense: Any extra plate moved in the parting plane; three-plate mould not named.

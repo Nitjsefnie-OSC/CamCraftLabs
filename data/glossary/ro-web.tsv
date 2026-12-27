@@ -102,18 +102,101 @@ rank	term	meaning	language	native_term	source	confidence	note
 150	spark gap	gap between electrode and work during EDM	ro	interstițiu	RO-MICACIU-2018 PDF p. 2	high	agrees with RO-UTPRESS-RADU-2019 section Tăierea prin electro-eroziune cu fir
 150	spark gap	gap between electrode and work during EDM	ro	interstițiu	RO-UTPRESS-RADU-2019 section Tăierea prin electro-eroziune cu fir	high	agrees with RO-MICACIU-2018 PDF p. 2
 156	pattern	copies of a feature placed in a row or circle	ro	multiplicare	RO-UTPRESS-SZABO-2026 p. 10	medium	
+214	leader	line from a note to the feature it describes	ro	linie de indicație	RO-UTCLUJ-FILET p. 12	medium	
+216	modal	a code that stays active until changed	ro	modal	RO-UTCLUJ-CN-3 PDF p. 9	medium	
 217	peck	drilling in steps, backing out to clear chips	ro	găurire pas cu pas	RO-AOSR-ZAPCIU-2015 p. 3	medium	
 217	peck	drilling in steps, backing out to clear chips	ro	ciocănire	RO-HEIDENHAIN-TNC620-ISO-2018 p. 465	low	maker's text in the language, a translation
+244	start point	where a toolpath begins	ro	punct de start	RO-UTCLUJ-CN-3 PDF p. 31	medium	
 261	wire EDM	electrical discharge machining with a moving wire electrode	ro	electroeroziune cu fir	RO-UPB-FIERA-2015 p. 2	high	agrees with RO-UTPRESS-CAMPEAN-2019 p. 35
 261	wire EDM	electrical discharge machining with a moving wire electrode	ro	electroeroziune cu fir	RO-UTPRESS-CAMPEAN-2019 p. 35	high	agrees with RO-UPB-FIERA-2015 p. 2
 261	wire EDM	electrical discharge machining with a moving wire electrode	ro	electroeroziune cu fir	RO-MEUSBURGER-WEB section Accesorii de fixare pentru EDM	low	maker's text in the language, a translation
+296	bend radius	inside radius of a sheet metal bend	ro	rază de îndoire	RO-COLORMETAL-INDOIRE section Îndoirea tablelor - descrierea procedurii	medium	
 299	countersink	conical enlargement at a hole mouth for a flat-head screw	ro	adâncire	RO-UTPRESS-CAMPEAN-2019 p. 11	low	near sense: counterboring or countersinking; wider: cylindrical or conical, so it needs conică
 299	countersink	conical enlargement at a hole mouth for a flat-head screw	ro	zencuire	RO-HEIDENHAIN-TNC620-ISO-2018 p. 465	low	maker's text in the language, a translation; near sense: List of hole cycles without a shape. The cycle list on p. 32 (cycles 201-205, 208, 240, 241) points to counterboring, not to a conical countersink.
+302	major diameter	largest diameter of a thread	ro	diametrul exterior al filetului	RO-UTCLUJ-FILET p. 3	low	near sense: the first reader calls it a near sense
+311	helical	following a helix (spiral) path	ro	elicoidal	RO-UTCLUJ-CN-3 PDF p. 29	medium	
+314	sharp corner	corner without a radius	ro	colț ascuțit	RO-UTM-DEFECTE-2025 p. 656	medium	
+320	casting	part made by pouring metal into a mould	ro	piesă turnată	RO-TUIASI-TURNARE PDF p. 25	medium	
+350	cutter compensation	control offsetting the path by the tool radius (G41/G42)	ro	corecție de rază	RO-UTCLUJ-CN-3 PDF p. 16	medium	
+369	reference point	fixed machine position used to set up axes	ro	punct de referință	RO-UTCLUJ-CN-3 PDF p. 28	medium	
+373	tapped hole	hole with an internal thread	ro	gaură tarodată	RO-UTCLUJ-FILET p. 1	medium	
+385	inch	inch units (G20)	ro	inch	RO-UTCLUJ-CN-3 PDF p. 24	medium	the course gives G70, not G20
+386	clockwise	rotation direction CW (G2, M3)	ro	în sens orar	RO-UTCLUJ-CN-3 PDF p. 22	medium	
+393	metric	millimetre units (G21)	ro	metric	RO-UTCLUJ-CN-3 PDF p. 24	medium	the course gives G71, not G21
+397	counterclockwise	rotation direction CCW (G3, M4)	ro	în sens trigonometric	RO-UTCLUJ-CN-3 PDF p. 23	medium	
+399	mold	hollow tool whose closed halves give a molded or cast part its shape	ro	matriță	RO-UORADEA-HARAGAS-2006 p. 730	medium	
+400	injection molding	forming a part by forcing molten plastic into a closed mold	ro	injectare în matriță	RO-UTM-DEFECTE-2025 p. 653	medium	
+407	fixed half	side of the mold that stays still on the press, on the material inlet side	ro	semimatriță fixă	RO-UORADEA-HARAGAS-2006 p. 730	medium	
+408	moving half	side of the mold that travels with the press and usually carries the ejectors	ro	semimatriță mobilă	RO-UORADEA-HARAGAS-2006 p. 732	high	agrees with RO-TUIASI-PPEI p. 100
+408	moving half	side of the mold that travels with the press and usually carries the ejectors	ro	semimatriță mobilă	RO-TUIASI-PPEI p. 100	high	agrees with RO-UORADEA-HARAGAS-2006 p. 732
+410	parting plane	flat surface along which the mold halves separate	ro	plan de separație	RO-TUIASI-TURNARE PDF p. 110	medium	
+413	core pin	slender pin in the mold that forms a hole in the part	ro	miez metalic	RO-TUIASI-TURNARE PDF p. 110	low	near sense: Any metal core that makes a hollow, not a slender pin in particular
+417	ejector	mechanism that pushes the finished part out of the mold	ro	sistem de aruncare	RO-UORADEA-HARAGAS-2006 p. 730	low	near sense: the whole ejection system, not the part that pushes
+417	ejector	mechanism that pushes the finished part out of the mold	ro	extractor	RO-TUIASI-TURNARE PDF p. 110	low	near sense: Lifting plate that takes wax patterns out of a hand-worked die, not the ejector of a part mold
+418	ejector pin	pin that pushes the part or runner out of the opened mold	ro	tijă aruncătoare	RO-UORADEA-HARAGAS-2006 p. 731	medium	
+418	ejector pin	pin that pushes the part or runner out of the opened mold	ro	pin de ejecție	RO-UTM-DEFECTE-2025 p. 656	medium	
 419	gate	narrow opening where the material passes from the runner into the cavity	ro	dig	RO-UTM-CIUREA-2020 PDF p. 4	low	maker's text in the language, perhaps a translation; near sense: Only a contents heading; no text shows what dig means. Gate is a likely reading, from the order of the chapters (feed system, diguri, cooling, ejection), but it is an inference.
 419	gate	narrow opening where the material passes from the runner into the cavity	ro	gură de alimentare	RO-TTONLINE-MOLDFLOW section Autodesk Sim 360 MoldFlow, urmatorul pas în utilizarea tehnologiilor avansate de simulare	low	maker's text in the language, perhaps a translation
 419	gate	narrow opening where the material passes from the runner into the cavity	ro	punct de injectare	RO-UORADEA-UNGUR-2005 PDF p. 2	low	near sense: place where the material enters the part; the place, not the narrow opening; page typed without diacritics; also a label in HARAGAS 2005 (PDF p. 2)
 419	gate	narrow opening where the material passes from the runner into the cavity	ro	punct de injectare	RO-UORADEA-HARAGAS-2005 PDF p. 2	low	near sense: place where the material enters the part, in a figure legend; other authors than UNGUR, same journal
 419	gate	narrow opening where the material passes from the runner into the cavity	ro	punct de injecție	RO-TUIASI-INJECTIE-2026 PDF p. 13	low	weak source; near sense: place where the material enters the part; the place, not the narrow opening
+419	gate	narrow opening where the material passes from the runner into the cavity	ro	puntiță	RO-TUIASI-PPEI p. 124	medium	
+425	runner	channel that carries material from the sprue to the gates	ro	distribuitor	RO-TUIASI-TURNARE PDF p. 90	low	near sense: Distributing channel between sprue and ingates of a sand mold; not a plastics runner
+425	runner	channel that carries material from the sprue to the gates	ro	canal de curgere	RO-TUIASI-PPEI p. 124	medium	sense: injection molding
+427	sprue	main channel from the nozzle or pouring point to the runners	ro	picior de turnare	RO-TUIASI-TURNARE PDF p. 108	medium	sense: sand casting
+427	sprue	main channel from the nozzle or pouring point to the runners	ro	canal principal de injecție	RO-TUIASI-PPEI p. 101	medium	sense: injection molding
+430	vent	very shallow gap that lets trapped air leave the cavity	ro	canal de aerisire	RO-TUIASI-TURNARE PDF p. 90	low	near sense: Hole pricked in a sand mold to let gas out, not a shallow gap in a plastics mold
+431	flash	thin unwanted skin of material that leaks out between mold faces	ro	bavură	RO-TUIASI-TURNARE PDF p. 120	high	agrees with RO-UORADEA-HARAGAS-2006 p. 735
+431	flash	thin unwanted skin of material that leaks out between mold faces	ro	bavură	RO-UORADEA-HARAGAS-2006 p. 735	high	agrees with RO-TUIASI-TURNARE PDF p. 120
+432	ejection	pushing the finished part out of the mold	ro	aruncare	RO-UORADEA-HARAGAS-2006 p. 730	high	agrees with RO-TUIASI-PPEI p. 123
+432	ejection	pushing the finished part out of the mold	ro	aruncare	RO-TUIASI-PPEI p. 123	high	agrees with RO-UORADEA-HARAGAS-2006 p. 730
+434	weld line	visible and often weaker seam where two flow fronts meet	ro	linie de sudură	RO-UTM-DEFECTE-2025 p. 656	medium	
+435	short shot	part that is incomplete because the material did not fill the whole cavity	ro	piesă incompletă	RO-UTM-DEFECTE-2025 p. 655	medium	
+436	void	empty bubble trapped inside a wall or casting	ro	retasură	RO-TUIASI-TURNARE PDF p. 14	low	near sense: Only a cavity caused by shrinkage in a casting
+436	void	empty bubble trapped inside a wall or casting	ro	gol de aer	RO-UTM-DEFECTE-2025 p. 656	low	near sense: The page means an air trap at wall junctions
+437	warpage	distortion of a part out of its intended shape as it cools or cures	ro	deformare	RO-TUIASI-TURNARE PDF p. 25	high	agrees with RO-UTM-DEFECTE-2025 p. 656
+437	warpage	distortion of a part out of its intended shape as it cools or cures	ro	deformare	RO-UTM-DEFECTE-2025 p. 656	high	agrees with RO-TUIASI-TURNARE PDF p. 25
+438	shrinkage	reduction in size as material cools or cures, which the mold must allow for	ro	contracție	RO-TUIASI-TURNARE PDF p. 10	high	agrees with RO-UTM-DEFECTE-2025 p. 653
+438	shrinkage	reduction in size as material cools or cures, which the mold must allow for	ro	contracție	RO-UTM-DEFECTE-2025 p. 653	high	agrees with RO-TUIASI-TURNARE PDF p. 10
+439	wall thickness	distance through a wall of the part	ro	grosimea peretelui	RO-TUIASI-TURNARE PDF p. 142	medium	
+451	demold	take the cured or cooled part out of the mold	ro	demula	RO-TUIASI-TURNARE PDF p. 105	low	near sense: Here the pattern is taken out of the sand mold, not the finished part
+453	cure	set into a solid by chemical reaction	ro	a se întări	RO-TUIASI-TURNARE PDF p. 113	medium	
+456	glass-filled	plastic reinforced with short glass fibres	ro	armat cu fibră de sticlă	RO-UTM-DEFECTE-2025 p. 654	medium	
+457	melt temperature	temperature of the molten plastic as it enters the mold	ro	temperatura topiturii	RO-TUIASI-PPEI p. 108	low	near sense: Temperature of the melt at any moment, here as it cools in the mold; the value at entry has another name on the same page
+458	mold temperature	temperature the mold surface is held at	ro	temperatura matriței	RO-UTM-DEFECTE-2025 p. 654	medium	
+461	clamp force	force that holds the mold shut against the filling pressure	ro	forță de închidere	RO-TUIASI-PPEI p. 114	medium	
+463	gating system	the sprue, runners and ingates that lead metal into a casting mold	ro	rețea de turnare	RO-TUIASI-TURNARE PDF p. 37	medium	
+464	ingate	opening where metal passes from the runner into the casting	ro	alimentator	RO-TUIASI-TURNARE PDF p. 97	medium	
+465	pouring basin	cup at the top of the sprue that receives the poured metal	ro	pâlnie de turnare	RO-TUIASI-TURNARE PDF p. 108	medium	
+466	pour spout	funnel-like opening where liquid is poured into a mold	ro	pâlnie de turnare	RO-TUIASI-TURNARE PDF p. 108	low	near sense: The page means the pouring cup of a sand mold, the same thing as the pouring basin; the page first cited prints only the short word
+467	crucible	vessel in which metal is melted and from which it is poured	ro	creuzet	RO-TUIASI-TURNARE PDF p. 124	low	near sense: Only listed among the melting equipment, without explanation
+468	choke	narrowest section of the gating system, which limits the pour rate	ro	secțiune minimă a rețelei	RO-TUIASI-TURNARE PDF p. 37	low	near sense: A description of the smallest section of the gating system, not a set term
+469	pour rate	amount of liquid entering the mold per second	ro	debit	RO-TUIASI-TURNARE PDF p. 37	low	near sense: Flow rate in general, here of alloy in the ingates
+470	riser	reservoir of extra metal that feeds a thick section while it freezes (also feeder)	ro	maselotă	RO-TUIASI-TURNARE PDF p. 16	medium	
+471	feeder	reservoir or channel that supplies metal to a shrinking section of a casting	ro	maselotă	RO-TUIASI-TURNARE PDF p. 16	medium	
+472	hot spot	thick place that freezes last and tends to form shrinkage defects	ro	nod termic	RO-TUIASI-TURNARE PDF p. 16	medium	
+473	junction	place where walls or ribs meet	ro	îmbinare	RO-TUIASI-TURNARE PDF p. 22	medium	the bare word means any joint; name the walls
+474	chill	metal insert that draws heat to make a spot freeze sooner; also over-hard metal from fast cooling	ro	răcitor	RO-TUIASI-TURNARE PDF p. 16	low	near sense: the metal insert only; the term also means over-hard metal
+475	porosity	many small holes left inside a casting by gas or shrinkage	ro	porozitate	RO-TUIASI-TURNARE PDF p. 125	medium	
+477	thread engagement	length or share of the thread that actually holds between screw and hole	ro	lungime de înșurubare	RO-UTCLUJ-FILET p. 6	medium	
+478	thread depth	length of full thread measured into the hole	ro	lungimea filetului	RO-UTCLUJ-FILET p. 7	low	near sense: The page means thread length, for screws as well as holes; in the drawn blind hole it is the same distance; wording follows the Romanian edition of ISO 6410
+479	full thread	thread cut to its complete form, not the partial lead at the end	ro	filet cu spire complete	RO-UTCLUJ-FILET p. 7	medium	descriptive wording
+483	pipe thread	thread form for sealing pipe joints, often tapered	ro	filet de tip gaz	RO-UTCLUJ-FILET p. 7	low	near sense: Only the parallel G thread, not pipe threads in general
+485	through hole	hole that goes completely through the material	ro	gaură străpunsă	RO-UTCLUJ-FILET p. 11	medium	
+486	blind hole	hole that ends inside the material	ro	gaură înfundată	RO-UTCLUJ-FILET p. 7	medium	
+493	thin wall	wall so thin that it bends or vibrates when cut or does not fill when molded	ro	perete subțire	RO-TUIASI-TURNARE PDF p. 6	high	agrees with RO-UORADEA-HARAGAS-2006 p. 729
+493	thin wall	wall so thin that it bends or vibrates when cut or does not fill when molded	ro	perete subțire	RO-UORADEA-HARAGAS-2006 p. 729	high	agrees with RO-TUIASI-TURNARE PDF p. 6
+494	inside corner	concave corner, which a round cutter cannot leave sharp	ro	colț interior	RO-TUIASI-TURNARE PDF p. 35	medium	
+495	outside corner	convex corner of a part	ro	colț exterior	RO-TUIASI-TURNARE PDF p. 35	medium	
+505	thread form	cross-section shape of a thread	ro	profilul filetului	RO-UTCLUJ-FILET p. 2	medium	
+511	rotary table	table that turns the work about an axis, by hand or under control	ro	masă rotativă	RO-UTCLUJ-CN-3 PDF p. 23	medium	
+522	punch	tool that shears or forms sheet by pressing into a die; also to make a hole that way	ro	poanson	RO-COLORMETAL-INDOIRE section Îndoirea pe maşini de îndoit tablă cu acţionare mecanică	medium	sense: the bending tool
+523	press brake	machine that bends sheet between a punch and a die	ro	mașină de îndoit tablă	RO-COLORMETAL-INDOIRE section Îndoirea pe maşini de îndoit tablă cu acţionare mecanică	low	near sense: Any sheet bending machine; the caption adds a separate word for the press brake type (Abcant)
+534	subprogram	separate block of program that the main program calls	ro	subprogram	RO-UTCLUJ-CN-3 PDF p. 14	medium	
+535	macro	control program that uses variables, arithmetic and conditions	ro	macro	RO-UTCLUJ-CN-3 PDF p. 12	low	near sense: Named program called on one control; no variables or conditions shown
+537	word	one letter and its number in an NC program	ro	cuvânt	RO-UTCLUJ-CN-3 PDF p. 7	medium	
+540	incremental	positions given as a distance from the previous position	ro	incremental	RO-UTCLUJ-CN-3 PDF p. 20	medium	
+542	polar coordinates	positions given as a radius and an angle	ro	coordonate polare	RO-UTCLUJ-CN-3 PDF p. 33	medium	
 555	assist gas	gas that blows molten material out of a laser cut and protects it	ro	gaz asistant	RO-UNITBV-GIRDU-2022 PDF p. 8	medium	
 555	assist gas	gas that blows molten material out of a laser cut and protects it	ro	gaz de tăiere	RO-UNITBV-GIRDU-2022 PDF p. 25	medium	
 555	assist gas	gas that blows molten material out of a laser cut and protects it	ro	gaz de asistență	RO-ATLASCOPCO-LASER section De ce azotul este gazul de asistență preferat	low	maker's text in the language, a translation

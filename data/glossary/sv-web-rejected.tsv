@@ -11,5 +11,8 @@ rank	term	language	rejected_word	source	actual_sense
 299	countersink	sv	försänkningsborr	SV-MFGGUIDE-ORDLISTA entry Försänkningsborr	the cutting tool, not the conical form at the hole mouth
 299	countersink	sv	försänkt	SV-SANDVIK-STEGBORR section Stegborrning eller steg- och fasborrning	participle that describes a sunk screw or bolt, not the conical form at the hole mouth
 300	deburr	sv	avgradare	SV-MFGGUIDE-ORDLISTA entry Avgradare	the hand tool that removes burrs, not the action
+414	side action	sv	kärndragning	SV-MDH-VITLOKSPRESS PDF p. 27	means the process step of pulling a core before ejection, not the mold piece that moves
+427	sprue	sv	ingöt	SV-MDH-VITLOKSPRESS PDF p. 62	the word list means the plastic that has solidified in the runners and is broken off, not the main channel
 448	vent land	sv	avluftningskanal	SV-MDH-FORMSPRUTA PDF p. 45	the whole vent channel of a mold, not its shallow land
+449	texture	sv	etsad yta	SV-LIU-FORMSPRUTNING PDF p. 22	means a surface treated by etching, named in a draft angle rule; not the pattern itself, and a phrase rather than a term
 476	tap drill	sv	gängkärnhål	SV-CERATIZIT-HSS PDF p. 45	names the hole, not the drill

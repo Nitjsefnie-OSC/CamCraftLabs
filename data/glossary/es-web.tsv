@@ -185,32 +185,108 @@ rank	term	meaning	language	native_term	source	confidence	note
 300	deburr	removing burrs and sharp edges	es	desbarbado	ES-EUS section Desbarbado	high	agrees with EUROTRANS-WKE4-1987 p. 133
 300	deburr	removing burrs and sharp edges	es	rebabado	ES-INTEREMPRESAS-36 section Procesos de acabado	medium	
 300	deburr	removing burrs and sharp edges	es	desbarbar	ES-HEIDENHAIN-TNC640-MACHINING-CYCLES PDF p. 372	low	publisher's text in the language, a translation
+302	major diameter	largest diameter of a thread	es	diámetro exterior	ES-INTEREMPRESAS-MACHO section Medidas diametrales de la rosca	medium	
+306	sinker EDM	EDM that sinks a shaped electrode into the work	es	electroerosión por penetración	ES-EHU-NO-CONVENCIONAL p. 5	medium	
+309	dielectric	insulating fluid in which EDM sparks	es	dieléctrico	ES-EHU-NO-CONVENCIONAL p. 4	high	agrees with ES-INTEREMPRESAS-EROSION section El mecanizado por descarga eléctrica
+309	dielectric	insulating fluid in which EDM sparks	es	dieléctrico	ES-INTEREMPRESAS-EROSION section El mecanizado por descarga eléctrica	high	agrees with ES-EHU-NO-CONVENCIONAL p. 4
+320	casting	part made by pouring metal into a mould	es	pieza fundida	ES-EHU-FUNDICION p. 9	medium	
+322	tip angle	angle of a drill or engraving point	es	ángulo de punta	ES-UTN-TALADRADO p. 3	medium	sense: of a drill
+334	point angle	included angle of a drill point	es	ángulo de punta	ES-UTN-TALADRADO p. 3	medium	
+336	reamer	tool that finishes a drilled hole to an exact size and finish	es	escariador	ES-UTN-TALADRADO p. 12	medium	
 347	arc	part of a circle	es	arco	ES-HEIDENHAIN-TNC7-PROGRAMMING-AND-TESTING PDF p. 232	low	publisher's text in the language, a translation
 347	arc	part of a circle	es	arco de círculo	ES-HEIDENHAIN-TNC640-KLARTEXT-PROGRAMMING PDF p. 175	low	publisher's text in the language, a translation
+348	burr	sharp ridge of material left at an edge after cutting	es	rebaba	ES-EHU-CHAPA p. 12	medium	
+350	cutter compensation	control offsetting the path by the tool radius (G41/G42)	es	compensación del radio	ES-UNIV-ZARAGOZA-OCW-PROGRAMACION-DE-CNC PDF p. 22	medium	
+354	draft angle	angle of taper given to walls for mould release	es	ángulo de salida	ES-UAQ-MOLDE p. 62	medium	
 356	feature control frame	box holding a geometric tolerance	es	marco de control	ES-HERRAMENTAL section Símbolos	medium	
 356	feature control frame	box holding a geometric tolerance	es	marco de control de características	ES-FORMLABS-2 section La tolerancia en la impresión 3D	low	publisher's text in the language, a translation
 356	feature control frame	box holding a geometric tolerance	es	marco de tolerancia	ES-ONSHAPE-11 section Creación de una tolerancia	low	publisher's text in the language, a translation
+386	clockwise	rotation direction CW (G2, M3)	es	sentido horario	ES-UNIV-ZARAGOZA-OCW-PROGRAMACION-DE-CNC PDF p. 30	medium	
+392	waterjet	cutting with high-pressure water and abrasive	es	corte por chorro de agua abrasivo	ES-EHU-NO-CONVENCIONAL p. 8	medium	
+397	counterclockwise	rotation direction CCW (G3, M4)	es	sentido antihorario	ES-UNIV-ZARAGOZA-OCW-PROGRAMACION-DE-CNC PDF p. 30	medium	
+400	injection molding	forming a part by forcing molten plastic into a closed mold	es	moldeo por inyección	ES-UAQ-MOLDE p. 11	medium	
+401	compression molding	forming a part by pressing a charge of material in a heated mold as it closes	es	moldeo por compresión	ES-UAQ-MOLDE p. 9	medium	
+403	rotational molding	making a hollow part by turning a heated mold that holds plastic powder or liquid	es	rotomoldeo	ES-INTEREMPRESAS-ROTOMOLDEO section El rotomoldeo	medium	
+405	two-plate mold	mold that opens at one parting plane, with runner and part released together	es	molde de dos placas	ES-UAQ-MOLDE p. 40	medium	
+406	three-plate mold	mold with an extra moving plate, so the runner and the part release at two separate openings	es	molde de tres placas	ES-INTEREMPRESAS-CANALES section Número de líneas de partición	high	agrees with ES-UAQ-MOLDE p. 41; the article reads as a translation
+406	three-plate mold	mold with an extra moving plate, so the runner and the part release at two separate openings	es	molde de tres placas	ES-UAQ-MOLDE p. 41	high	agrees with ES-INTEREMPRESAS-CANALES section Número de líneas de partición
+407	fixed half	side of the mold that stays still on the press, on the material inlet side	es	lado fijo	ES-UAQ-MOLDE p. 41	medium	
+408	moving half	side of the mold that travels with the press and usually carries the ejectors	es	lado móvil	ES-UAQ-MOLDE p. 42	medium	
+409	parting line	line on the part where the mold halves meet and leave a mark	es	línea de partición	ES-UAQ-MOLDE p. 61	medium	
 413	core pin	slender pin in the mold that forms a hole in the part	es	macho	ES-MOLDBLADE-2 section AGUJEROS	low	near sense: perhaps too wide for a slender pin; it would be the only word that the check accepts
 413	core pin	slender pin in the mold that forms a hole in the part	es	núcleo	ES-PROTOLABS-3 entry Núcleo	low	publisher's text in the language, a translation; near sense: mold core in general, the part that forms the inside of a hollow part
+413	core pin	slender pin in the mold that forms a hole in the part	es	macho	ES-EHU-FUNDICION p. 17	low	near sense: means any sand core that forms inner spaces of a casting, not a slender mold pin
 414	side action	mold piece that moves sideways before opening, to free an undercut	es	corredera	ES-ABADIPI section Moldes con correderas	medium	
 414	side action	mold piece that moves sideways before opening, to free an undercut	es	acción lateral	ES-PROTOLABS-4 section Advertencia: se ha utilizado un tiro lateral	low	publisher's text in the language, a translation
 414	side action	mold piece that moves sideways before opening, to free an undercut	es	tiro lateral	ES-PROTOLABS-4 section Advertencia: se ha utilizado un tiro lateral	low	publisher's text in the language, a translation
+415	slider	block that slides across the pull direction to form and then release an undercut	es	corredera	ES-INTEREMPRESAS-MOLDES-2000 section Estructura general de los moldes	medium	
 416	lifter	angled piece that moves with the ejectors to release an inside undercut	es	expulsor inclinado	ES-ABADIPI section Moldes con expulsores inclinados	medium	
 416	lifter	angled piece that moves with the ejectors to release an inside undercut	es	elevador	ES-PROTOLABS-4 section Correderas de asa al rescate	low	publisher's text in the language, a translation
+417	ejector	mechanism that pushes the finished part out of the mold	es	expulsor	ES-UAQ-MOLDE p. 49	high	agrees with ES-INTEREMPRESAS-MOLDES-2000 section Estructura general de los moldes
+417	ejector	mechanism that pushes the finished part out of the mold	es	expulsor	ES-INTEREMPRESAS-MOLDES-2000 section Estructura general de los moldes	high	agrees with ES-UAQ-MOLDE p. 49
+418	ejector pin	pin that pushes the part or runner out of the opened mold	es	perno eyector	ES-UAQ-MOLDE p. 70	medium	
+419	gate	narrow opening where the material passes from the runner into the cavity	es	entrada	ES-UAQ-MOLDE p. 45	medium	
+422	tunnel gate	gate drilled below the parting plane that shears off as the mold opens (also submarine gate)	es	entrada submarina	ES-UAQ-MOLDE p. 48	medium	
+424	pin gate	very small round gate that enters a face of the part straight from a drop, typical of three-plate molds	es	entrada capilar	ES-UAQ-MOLDE p. 46	high	agrees with ES-INTEREMPRESAS-MOLDES-2000 section Estructura general de los moldes
+424	pin gate	very small round gate that enters a face of the part straight from a drop, typical of three-plate molds	es	entrada capilar	ES-INTEREMPRESAS-MOLDES-2000 section Estructura general de los moldes	high	agrees with ES-UAQ-MOLDE p. 46
+425	runner	channel that carries material from the sprue to the gates	es	canal de alimentación	ES-UAQ-MOLDE p. 42	medium	
+427	sprue	main channel from the nozzle or pouring point to the runners	es	bebedero	ES-UAQ-MOLDE p. 41	high	agrees with ES-EHU-FUNDICION p. 9
+427	sprue	main channel from the nozzle or pouring point to the runners	es	bebedero	ES-EHU-FUNDICION p. 9	high	agrees with ES-UAQ-MOLDE p. 41
+428	cold-slug well	short pocket at the end of a flow channel that catches the chilled first material	es	pozo frío	ES-UAQ-MOLDE p. 60	medium	
+430	vent	very shallow gap that lets trapped air leave the cavity	es	venteo	ES-INTEREMPRESAS-DEFECTOS section Piezas incompletas	low	near sense: means the venting of the mold as a system, not the single gap
+431	flash	thin unwanted skin of material that leaks out between mold faces	es	rebaba	ES-INTEREMPRESAS-DEFECTOS section Rebaba	medium	
+432	ejection	pushing the finished part out of the mold	es	expulsión	ES-UAQ-MOLDE p. 70	medium	
+434	weld line	visible and often weaker seam where two flow fronts meet	es	línea de soldadura	ES-UAQ-MOLDE p. 59	high	agrees with ES-INTEREMPRESAS-DEFECTOS section Líneas de soldadura
+434	weld line	visible and often weaker seam where two flow fronts meet	es	línea de soldadura	ES-INTEREMPRESAS-DEFECTOS section Líneas de soldadura	high	agrees with ES-UAQ-MOLDE p. 59
+435	short shot	part that is incomplete because the material did not fill the whole cavity	es	pieza incompleta	ES-INTEREMPRESAS-DEFECTOS section Piezas incompletas	medium	
 436	void	empty bubble trapped inside a wall or casting	es	hueco	ES-PROTOLABS-5 section ¿Qué son los huecos?	low	publisher's text in the language, a translation
 436	void	empty bubble trapped inside a wall or casting	es	vacuola	ES-EURECATACADEMY section 3. FUNDAMENTOS DE LA CONTRACCIÓN DE LOS TERMOPLÁSTICOS	low	near sense: some defect caused by shrinkage, listed beside sink marks; a void is likely but not stated; weak source: the word stands there without anything that shows its sense
+436	void	empty bubble trapped inside a wall or casting	es	burbuja interna	ES-INTEREMPRESAS-DEFECTOS section Burbujas internas en la pieza	low	near sense: means any bubble inside the part, including those from moisture, so it is broader than a shrinkage void
+437	warpage	distortion of a part out of its intended shape as it cools or cures	es	alabeo	ES-INTEREMPRESAS-DEFECTOS section Alabeo	medium	
+438	shrinkage	reduction in size as material cools or cures, which the mold must allow for	es	contracción	ES-UAQ-MOLDE p. 65	medium	
+439	wall thickness	distance through a wall of the part	es	espesor de pared	ES-UAQ-MOLDE p. 45	medium	
 443	snap fit	joint where a flexible hook deflects and then catches to hold two parts	es	cierre a presión	ES-FORMLABS-3 section ¿Qué es un cierre a presión?	low	publisher's text in the language, a translation
 443	snap fit	joint where a flexible hook deflects and then catches to hold two parts	es	clip	ES-EURECATACADEMY section 8. GEOMETRÍAS BÁSICAS FUNCIONALES	low	near sense: clips as a functional feature of a plastic part, not named as the joint; weak source: the word stands there without anything that shows its sense
 443	snap fit	joint where a flexible hook deflects and then catches to hold two parts	es	unión mediante presilla	ES-FORMLABS-3 section ¿Qué es un cierre a presión?	low	publisher's text in the language, a translation
 448	vent land	short shallow length of a vent, between the cavity and its deeper relief	es	longitud de la salida de gases	ES-INTEREMPRESAS-37 section Longitud (Land length) Dimensiones del canal de ventilación	low	near sense: the length of the land, not the land; it would be the only word that the check accepts
 448	vent land	short shallow length of a vent, between the cavity and its deeper relief	es	longitud del canal de ventilación	ES-INTEREMPRESAS-38 section Dimensiones del canal de ventilación. Longitud. Land length	low	near sense: the length of the land, not the land; it would be the only word that the check accepts
 448	vent land	short shallow length of a vent, between the cavity and its deeper relief	es	respiradero	ES-PROTOLABS-3 entry Respiraderos	low	publisher's text in the language, a translation; near sense: the whole mold vent, not its land
+450	master	original model around which a flexible mold is made	es	master	ES-INTEREMPRESAS-PROTOTIPOS section Fabricación de prototipos de elevada precisión y detalle	low	near sense: means the originals used to make casting molds, but the page does not define it and prints only the plural without accent
+453	cure	set into a solid by chemical reaction	es	curar	ES-UAQ-MOLDE p. 9	medium	
+454	resin	liquid or raw polymer that is cured or molded into a part	es	resina	ES-UAQ-MOLDE p. 26	medium	
+455	elastomer	rubber-like material that returns to shape after stretching	es	elastómero	ES-UAQ-MOLDE p. 27	medium	
+457	melt temperature	temperature of the molten plastic as it enters the mold	es	temperatura de masa fundida	ES-UAQ-MOLDE p. 56	medium	
+458	mold temperature	temperature the mold surface is held at	es	temperatura del molde	ES-UAQ-MOLDE p. 33	medium	
+460	Shore hardness	hardness scale for rubber and soft plastics, read by an indenter	es	dureza Shore	ES-INTEREMPRESAS-PROTOTIPOS section Fabricación de prototipos de elevada precisión y detalle	low	near sense: means a hardness value on the Shore D scale; the joined term is not printed on the page
+461	clamp force	force that holds the mold shut against the filling pressure	es	fuerza de cierre	ES-UAQ-MOLDE p. 21	medium	
+464	ingate	opening where metal passes from the runner into the casting	es	ataque	ES-EHU-FUNDICION p. 10	low	near sense: means a part of the mold channels, but it stands only in a bare list and the sense is not shown
+470	riser	reservoir of extra metal that feeds a thick section while it freezes (also feeder)	es	mazarota	ES-EHU-FUNDICION p. 10	medium	
+474	chill	metal insert that draws heat to make a spot freeze sooner; also over-hard metal from fast cooling	es	enfriador	ES-EHU-FUNDICION p. 10	low	near sense: the metal insert only; the term also means over-hard metal
 477	thread engagement	length or share of the thread that actually holds between screw and hole	es	longitud de acoplamiento de la rosca	ES-MX-HANSHIN-NEJI section 1. La regla general (Guía básica)	low	publisher's text in the language, perhaps a translation
 477	thread engagement	length or share of the thread that actually holds between screw and hole	es	longitud roscada de enganche	ES-BLOGSPOT section CÁLCULO DE LA LONGITUD ROSCADA.	low	weak source: a private page or blog with no company, school or publisher behind it
+478	thread depth	length of full thread measured into the hole	es	longitud roscada	ES-INTEREMPRESAS-MACHO section 2) Características del orificio	medium	
+485	through hole	hole that goes completely through the material	es	orificio pasante	ES-INTEREMPRESAS-MACHO section 2) Características del orificio	medium	
+486	blind hole	hole that ends inside the material	es	orificio ciego	ES-INTEREMPRESAS-MACHO section 2) Características del orificio	medium	
+493	thin wall	wall so thin that it bends or vibrates when cut or does not fill when molded	es	pared delgada	ES-EHU-FUNDICION p. 18	medium	
+506	tool table	list of tools and their sizes that a program or control uses	es	tabla de herramientas	ES-UNIV-ZARAGOZA-OCW-PROGRAMACION-DE-CNC PDF p. 22	medium	
 519	finding	one problem or note that a check reports about a part or program	es	aviso	ES-HEIDENHAIN-TNC-ERROR-MESSAGES PDF p. 341	low	publisher's text in the language, a translation; near sense: warnings issued by a check of the machine parameters
 519	finding	one problem or note that a check reports about a part or program	es	hallazgo	ES-GESTIOPOLIS section Figura 3. Definiciones de evidencias y criterios de auditoría.	low	near sense: audit findings in quality management
 520	verdict	overall judgement a check gives for a part	es	estado de la medición	ES-HEIDENHAIN-TNC7-MEASURING-CYCLES PDF p. 317	low	publisher's text in the language, a translation; near sense: status of a measurement: within tolerance, rework or scrap
 521	bend relief	small notch at the end of a bend that stops the material tearing	es	alivio de curvatura	ES-XOMETRY section Características alrededor de los pliegues: agujeros, muescas y relieves	low	publisher's text in the language, a translation
 521	bend relief	small notch at the end of a bend that stops the material tearing	es	desahogo	ES-TRGSL section Agujeros, colisos y muescas cerca del pliegue	low	publisher's text in the language, perhaps a translation
 521	bend relief	small notch at the end of a bend that stops the material tearing	es	liberación de pliegue	ES-ONSHAPE-12 section Liberación de pliegue de chapa metálica	low	publisher's text in the language, a translation
+522	punch	tool that shears or forms sheet by pressing into a die; also to make a hole that way	es	punzón	ES-EHU-CHAPA p. 12	high	agrees with ES-INTEREMPRESAS-30 section Acuñado / Estampado; sense: the tool, not the act of punching
+522	punch	tool that shears or forms sheet by pressing into a die; also to make a hole that way	es	punzón	ES-INTEREMPRESAS-30 section Acuñado / Estampado	high	agrees with ES-EHU-CHAPA p. 12; sense: the tool, not the act of punching
+523	press brake	machine that bends sheet between a punch and a die	es	plegadora	ES-EHU-CHAPA p. 15	high	agrees with ES-INTEREMPRESAS-30 section Lo que hay que saber sobre el plegado
+523	press brake	machine that bends sheet between a punch and a die	es	plegadora	ES-INTEREMPRESAS-30 section Lo que hay que saber sobre el plegado	high	agrees with ES-EHU-CHAPA p. 15
+533	canned cycle	built-in control routine that runs a whole drilling or tapping sequence from one command	es	ciclo fijo	ES-UNIV-ZARAGOZA-OCW-PROGRAMACION-DE-CNC PDF p. 14	medium	
+541	coordinate rotation	control function that turns the programmed coordinates about a point	es	giro del sistema de coordenadas	ES-UNIV-ZARAGOZA-OCW-PROGRAMACION-DE-CNC PDF p. 29	medium	
+547	laser cutting	cutting sheet with a focused laser beam	es	corte por láser	ES-EHU-CHAPA p. 11	medium	
+549	waterjet cutting	cutting with a very fast jet of water, usually carrying abrasive	es	corte por chorro de agua	ES-EHU-NO-CONVENCIONAL p. 7	medium	
+550	abrasive	hard grit added to a waterjet so that it can cut hard material	es	abrasivo	ES-INTEREMPRESAS-AGUA section La formación del haz de agua en el cabezal de corte	medium	
+554	torch height control	system that keeps the plasma torch at the set height by sensing the arc	es	control de altura del soplete	ES-INTEREMPRESAS-PLASMA section Control numérico	medium	
+555	assist gas	gas that blows molten material out of a laser cut and protects it	es	gas de asistencia	ES-INTEREMPRESAS-LASER section 1. El proceso de corte por láser	medium	
+557	jet lag	trailing of the lower part of a waterjet behind the upper part	es	retraso del haz	ES-INTEREMPRESAS-AGUA section El futuro de la tecnología de corte con chorro de agua	low	near sense: the first reader calls it a near sense
 561	slug	piece that drops out when a closed contour is cut	es	retal	ES-INTEREMPRESAS-39 section Ciclo de punzonado	low	near sense: punching slug, the piece punched out of a hole
+561	slug	piece that drops out when a closed contour is cut	es	recorte	ES-EHU-CHAPA p. 11	low	near sense: means the scrap punched out in a die, not a loose piece from contour cutting
+565	wire guide	fitting that holds and positions the EDM wire above or below the work	es	guía del hilo	ES-INTEREMPRESAS-EROSION section Electroerosión con hilo	medium	
