@@ -8,8 +8,8 @@ place and checked the sense. Rules: [web-sources.md](web-sources.md) and
 | Terms looked up | 218 |
 |---|---|
 | have a word from two publishers (`high`) | 29 |
-| from one publisher (`medium`) | 69 |
-| only a translated page, a near sense or a weak page (`low`) | 49 |
+| from one publisher (`medium`) | 59 |
+| only a translated page, a near sense or a weak page (`low`) | 59 |
 | nothing found | 71 |
 | pages and documents cited | 76 |
 
@@ -146,6 +146,7 @@ rules are those above. Words of the first reader that the second one refused are
 - *depth of cut* `skärdjup` and *pitch diameter* `medeldiameter` rest on the labels of the symbols ap and d2.
 - One thesis (`SV-HB-VERKTYG`) reads as non-native Swedish and counts like a translated page.
 - Refused us, and nothing was read there: `core.ac.uk`.
+- Lowered in the review, because each would be the only word that the check accepts and make another right word an error: *blind* `icke genomgående` (`ej genomgående` and `bottenhål` are right too), *nesting* `nesting` (the guides write `nästling`), *wire EDM* `trådgnistning` (the process, not the machine), *sprue* `nedlopp` (casting only), *parting line* `formdelningslinje`, *stainless* `rostfritt stål`, *abrasive* `abrasivt medel` (the shorter form is right too), *re-clamp* `omspänning` (a noun), *T-slot cutter* `T-spårsfräs` (one spelling) and *punch* `stans` (the bending tool only). The rows stay as `low`.
 
 ## Nothing found
 

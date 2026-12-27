@@ -202,7 +202,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 356	feature control frame	box holding a geometric tolerance	es	marco de control de características	ES-FORMLABS-2 section La tolerancia en la impresión 3D	low	publisher's text in the language, a translation
 356	feature control frame	box holding a geometric tolerance	es	marco de tolerancia	ES-ONSHAPE-11 section Creación de una tolerancia	low	publisher's text in the language, a translation
 386	clockwise	rotation direction CW (G2, M3)	es	sentido horario	ES-UNIV-ZARAGOZA-OCW-PROGRAMACION-DE-CNC PDF p. 30	medium	
-392	waterjet	cutting with high-pressure water and abrasive	es	corte por chorro de agua abrasivo	ES-EHU-NO-CONVENCIONAL p. 8	medium	
+392	waterjet	cutting with high-pressure water and abrasive	es	corte por chorro de agua abrasivo	ES-EHU-NO-CONVENCIONAL p. 8	low	near sense: with its qualifier; the bare corte por chorro de agua would be an error; it would be the only word that the check accepts
 397	counterclockwise	rotation direction CCW (G3, M4)	es	sentido antihorario	ES-UNIV-ZARAGOZA-OCW-PROGRAMACION-DE-CNC PDF p. 30	medium	
 400	injection molding	forming a part by forcing molten plastic into a closed mold	es	moldeo por inyección	ES-UAQ-MOLDE p. 11	medium	
 401	compression molding	forming a part by pressing a charge of material in a heated mold as it closes	es	moldeo por compresión	ES-UAQ-MOLDE p. 9	medium	
@@ -275,12 +275,12 @@ rank	term	meaning	language	native_term	source	confidence	note
 521	bend relief	small notch at the end of a bend that stops the material tearing	es	alivio de curvatura	ES-XOMETRY section Características alrededor de los pliegues: agujeros, muescas y relieves	low	publisher's text in the language, a translation
 521	bend relief	small notch at the end of a bend that stops the material tearing	es	desahogo	ES-TRGSL section Agujeros, colisos y muescas cerca del pliegue	low	publisher's text in the language, perhaps a translation
 521	bend relief	small notch at the end of a bend that stops the material tearing	es	liberación de pliegue	ES-ONSHAPE-12 section Liberación de pliegue de chapa metálica	low	publisher's text in the language, a translation
-522	punch	tool that shears or forms sheet by pressing into a die; also to make a hole that way	es	punzón	ES-EHU-CHAPA p. 12	high	agrees with ES-INTEREMPRESAS-30 section Acuñado / Estampado; sense: the tool, not the act of punching
-522	punch	tool that shears or forms sheet by pressing into a die; also to make a hole that way	es	punzón	ES-INTEREMPRESAS-30 section Acuñado / Estampado	high	agrees with ES-EHU-CHAPA p. 12; sense: the tool, not the act of punching
+522	punch	tool that shears or forms sheet by pressing into a die; also to make a hole that way	es	punzón	ES-EHU-CHAPA p. 12	low	agrees with ES-INTEREMPRESAS-30 section Acuñado / Estampado; near sense: the tool only, while the term also names the act of making a hole; it would be the only word that the check accepts
+522	punch	tool that shears or forms sheet by pressing into a die; also to make a hole that way	es	punzón	ES-INTEREMPRESAS-30 section Acuñado / Estampado	low	agrees with ES-EHU-CHAPA p. 12; near sense: the tool only, while the term also names the act of making a hole; it would be the only word that the check accepts
 523	press brake	machine that bends sheet between a punch and a die	es	plegadora	ES-EHU-CHAPA p. 15	high	agrees with ES-INTEREMPRESAS-30 section Lo que hay que saber sobre el plegado
 523	press brake	machine that bends sheet between a punch and a die	es	plegadora	ES-INTEREMPRESAS-30 section Lo que hay que saber sobre el plegado	high	agrees with ES-EHU-CHAPA p. 15
 533	canned cycle	built-in control routine that runs a whole drilling or tapping sequence from one command	es	ciclo fijo	ES-UNIV-ZARAGOZA-OCW-PROGRAMACION-DE-CNC PDF p. 14	medium	
-541	coordinate rotation	control function that turns the programmed coordinates about a point	es	giro del sistema de coordenadas	ES-UNIV-ZARAGOZA-OCW-PROGRAMACION-DE-CNC PDF p. 29	medium	
+541	coordinate rotation	control function that turns the programmed coordinates about a point	es	giro del sistema de coordenadas	ES-UNIV-ZARAGOZA-OCW-PROGRAMACION-DE-CNC PDF p. 29	low	near sense: the longer phrase; giro de coordenadas would be an error; it would be the only word that the check accepts
 547	laser cutting	cutting sheet with a focused laser beam	es	corte por láser	ES-EHU-CHAPA p. 11	medium	
 549	waterjet cutting	cutting with a very fast jet of water, usually carrying abrasive	es	corte por chorro de agua	ES-EHU-NO-CONVENCIONAL p. 7	medium	
 550	abrasive	hard grit added to a waterjet so that it can cut hard material	es	abrasivo	ES-INTEREMPRESAS-AGUA section La formación del haz de agua en el cabezal de corte	medium	

@@ -8,9 +8,9 @@ place and checked the sense. Rules: [web-sources.md](web-sources.md) and
 
 | Terms looked up | 154 |
 |---|---|
-| have a word from two publishers (`high`) | 10 |
-| from one publisher (`medium`) | 59 |
-| only a translated page, a near sense or a weak page (`low`) | 38 |
+| have a word from two publishers (`high`) | 9 |
+| from one publisher (`medium`) | 53 |
+| only a translated page, a near sense or a weak page (`low`) | 45 |
 | nothing found | 47 |
 | pages and documents cited | 59 |
 
@@ -95,6 +95,7 @@ rules are those above. Words of the first reader that the second one refused are
 - Refused us, and nothing was read there: `m.tbook.qq.com`, `www.ymlaser.com`.
 - Left out: `banjinquan.com` (no author, written for search engines), `www.lionstechfoundry.com` (names another company as its author), `www.mujubaojia.com` (an article of a site member), and two pages of `daoqinsh.com` that look like texts of others.
 - `机床坐标系` is the machine coordinate system, not a machine position.
+- Lowered in the review, because each would be the only word that the check accepts and make another right word an error: *draft angle* `起模斜度` (casting only), *injection molding* `注塑成型`, *silicone mold* `硅胶模具`, *snap fit* `卡扣连接`, *incremental* `增量坐标` (the shorter form is right too), *T-slot cutter* `T型槽铣刀` (one spelling) and *punch* `冲头` (the tool that makes holes only). The rows stay as `low`.
 
 ## Nothing found
 

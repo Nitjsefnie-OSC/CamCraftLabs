@@ -8,9 +8,9 @@ place and checked the sense. Rules: [web-sources.md](web-sources.md) and
 
 | Terms looked up | 170 |
 |---|---|
-| have a word from two publishers (`high`) | 32 |
-| from one publisher (`medium`) | 63 |
-| only a translated page, a near sense or a weak page (`low`) | 45 |
+| have a word from two publishers (`high`) | 30 |
+| from one publisher (`medium`) | 48 |
+| only a translated page, a near sense or a weak page (`low`) | 62 |
 | nothing found | 30 |
 | pages and documents cited | 164 |
 
@@ -130,6 +130,7 @@ rules are those above. Words of the first reader that the second one refused are
 - Refused us, and nothing was read there: `jp.misumi-ec.com`, `jp.meviy.misumi-ec.com`, `www.monotaro.com`, `moldsuite.weaveai.jp`.
 - Left out: `gijutsu-hyakka.com` (no company, texts made with AI), `ginou.jp` and `takenokolab.com` (private), `shashutsuseikeikanagata.net` (no company), `www.tapping-biz.com`, `www.laserprocessing-pro.com` and `is-tail.com` (advertising).
 - Left out for the clean room: every page of `nc-program.s-projects.net` that the first reader proposed. The site also has pages on custom macros; the first reader opened one, took nothing from it, and no row of this pass comes from the site.
+- Lowered in the review, because each would be the only word that the check accepts and make another right word an error: *wire EDM*, *sinker EDM*, *draft angle*, *silicone mold*, *two-plate mold*, *three-plate mold*, *ejector pin*, *riser*, *feeder*, *pouring basin*, *hardening* and *waterjet cutting* (one of two spellings each), *soft jaws* `生爪` (the guides write `ソフトジョー`), *core pin* `中子ピン` (die casting only), *sprue* `スプルー` (plastics only), *rotational molding* `回転成形法` (the form without `法` is right too) and *punch* `パンチ`, `ポンチ` (the tool only). The rows stay as `low`.
 
 ## Nothing found
 

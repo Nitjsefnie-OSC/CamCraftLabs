@@ -8,8 +8,8 @@ place and checked the sense. Rules: [web-sources.md](web-sources.md) and
 | Terms looked up | 177 |
 |---|---|
 | have a word from two publishers (`high`) | 28 |
-| from one publisher (`medium`) | 69 |
-| only a translated page, a near sense or a weak page (`low`) | 37 |
+| from one publisher (`medium`) | 63 |
+| only a translated page, a near sense or a weak page (`low`) | 43 |
 | nothing found | 43 |
 | pages and documents cited | 45 |
 
@@ -98,6 +98,7 @@ rules are those above. Words of the first reader that the second one refused are
 - That course gives G70 and G71 for *inch* and *metric*, not G20 and G21.
 - `Lungimea filetului` is `low` for *thread depth*: the page means the length of a thread, on screws too. `Deplasare cu avans` is not offered for *feed move*: the course uses it for the rapid move as well.
 - Refused us: `dspace.upt.ro` (its robots.txt names our reader; one file was fetched before this was understood, it was not opened, and nothing comes from it) and `mec.gov.md`.
+- Lowered in the review, because each would be the only word that the check accepts and make another right word an error: *start point* `punct de start` (the guides write `punct de pornire`), *runner* `canal de curgere` (plastics only), *injection molding* `injectare în matriță`, *full thread* `filet cu spire complete` (the shorter form is right too), *junction* `îmbinare` (any joint) and *punch* `poanson` (the bending tool only). The rows stay as `low`.
 
 ## Nothing found
 

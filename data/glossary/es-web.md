@@ -8,9 +8,9 @@ place and checked the sense. Rules: [web-sources.md](web-sources.md) and
 
 | Terms looked up | 199 |
 |---|---|
-| have a word from two publishers (`high`) | 20 |
-| from one publisher (`medium`) | 76 |
-| only a translated page, a near sense or a weak page (`low`) | 59 |
+| have a word from two publishers (`high`) | 19 |
+| from one publisher (`medium`) | 74 |
+| only a translated page, a near sense or a weak page (`low`) | 62 |
 | nothing found | 44 |
 | pages and documents cited | 125 |
 
@@ -136,6 +136,7 @@ rules are those above. Words of the first reader that the second one refused are
 - `Entrada laminar` is the film gate, not the fan gate.
 - Refused us, and nothing was read there: `edu.xunta.gal`, `repositorio.upct.es`, `uvadoc.uva.es`, `zaguan.unizar.es`, `pt-mexico.com`, `mms-mexico.com`; pages that answered 403: `tesis.pucp.edu.pe`, `metalmecanica.com`, `plastico.com`.
 - Left out because a third party put it online: a casting chapter of a Bolivian university on a Colombian one, and a plasma brochure of a maker on a university site. Left out because it names no author or school: a text on threads. *gating system*, *crucible*, *pour rate*, *thread form*, *pitch diameter*, *tapped hole*, *lathe*, *plasma cutting* and *cut height* wait for another page.
+- Lowered in the review, because each would be the only word that the check accepts and make another right word an error: *waterjet* `corte por chorro de agua abrasivo` and *coordinate rotation* `giro del sistema de coordenadas` (the shorter form is right too), and *punch* `punzón` (the tool only). The rows stay as `low`.
 
 ## Nothing found
 

@@ -8,8 +8,8 @@ place and checked the sense. Rules: [web-sources.md](web-sources.md) and
 | Terms looked up | 169 |
 |---|---|
 | have a word from two publishers (`high`) | 28 |
-| from one publisher (`medium`) | 71 |
-| only a translated page, a near sense or a weak page (`low`) | 36 |
+| from one publisher (`medium`) | 65 |
+| only a translated page, a near sense or a weak page (`low`) | 42 |
 | nothing found | 34 |
 | pages and documents cited | 105 |
 
@@ -132,6 +132,7 @@ rules are those above. Words of the first reader that the second one refused are
 - Refused us, and nothing was read there: `www.usinenouvelle.com`, `di.univ-blida.dz`; pages that answered 403: `www.education.gouv.fr`, `www.john-steel.com`, `travail-industrie.com`.
 - Left out: a mold course on Technologue Pro and its near copy at the Batna 2 university (other authors' text), `www.e-kart.fr` (no author or school), `www.mecanique-industrielle.com` (advertising, texts drafted with AI), the EPFL page on press brakes (its text is credited to Wikipedia).
 - `avant-trou de taraudage` is the hole, not the tap drill. `Seuil en éventail` is not offered: the one page that has it shows another gate.
+- Lowered in the review, because each would be the only word that the check accepts and make another right word an error: *setup sheet* `contrat de phase` (the sheet of one phase; the guides write `fiche de réglage`), *runner* `canal secondaire` and *sprue* `carotte` (plastics only), *clearance hole* `trou de passage pour vis`, *sinker EDM* `électroérosion par enfonçage` (one spelling) and *punch* `poinçon` (the tool only). The rows stay as `low`.
 
 ## Nothing found
 

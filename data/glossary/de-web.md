@@ -8,8 +8,8 @@ place and checked the sense. Rules: [web-sources.md](web-sources.md) and
 | Terms looked up | 148 |
 |---|---|
 | have a word from two publishers (`high`) | 31 |
-| from one publisher (`medium`) | 40 |
-| only a translated page, a near sense or a weak page (`low`) | 28 |
+| from one publisher (`medium`) | 38 |
+| only a translated page, a near sense or a weak page (`low`) | 30 |
 | nothing found | 49 |
 | pages and documents cited | 103 |
 
@@ -109,6 +109,7 @@ rules are those above. Words of the first reader that the second one refused are
 - `Bandanguss` is the film gate, not the fan gate; `Kernlochbohrung` is the hole, not the tap drill.
 - Refused us, and nothing was read there: `pure.unileoben.ac.at`, `giessereilexikon.com`, `www.industrial-production.de`, `www.handwerk-technik.de`, `media.bossard.com`, `www.lkt.tf.fau.de`.
 - Left out: a magazine article of WACKER, put online by a dealer. *Shore hardness*, *silicone mold* and *resin* wait for another page.
+- Lowered in the review, because each would be the only word that the check accepts and make another right word an error: *incremental* `Kettenmaß` (a noun; `inkremental` is right too) and *punch* `Stempel` (the tool only). The rows stay as `low`.
 
 ## Nothing found
 

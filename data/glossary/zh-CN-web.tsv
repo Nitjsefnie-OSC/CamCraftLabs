@@ -58,7 +58,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 332	kinematics	how the machine axes are arranged and move	zh-CN	运动特性	ZH-HEIDENHAIN-TNC7-PROGRAMMING-AND-TESTING PDF p. 298	low	publisher's text in the language, a translation
 349	clearance height	height at which the tool moves fast between areas	zh-CN	安全高度	ZH-HEIDENHAIN-TNC7-MACHINING-CYCLES PDF p. 336	low	publisher's text in the language, a translation; near sense: set-up clearance Q200: the small distance between tool tip and workpiece surface
 349	clearance height	height at which the tool moves fast between areas	zh-CN	第二安全高度	ZH-HEIDENHAIN-TNC7-MACHINING-CYCLES PDF p. 109	low	publisher's text in the language, a translation
-354	draft angle	angle of taper given to walls for mould release	zh-CN	起模斜度	ZH-HEBUT-CASTING PDF p. 6	medium	sense: on a casting pattern
+354	draft angle	angle of taper given to walls for mould release	zh-CN	起模斜度	ZH-HEBUT-CASTING PDF p. 6	low	near sense: on a casting pattern only; 拔模斜度 would be an error; it would be the only word that the check accepts
 356	feature control frame	box holding a geometric tolerance	zh-CN	公差框格	ZH-GSTARCAD section 一、局部限制的标注方法	medium	
 356	feature control frame	box holding a geometric tolerance	zh-CN	形位公差框格	ZH-GSTARCAD section 一、形位公差框格	medium	
 366	pitch diameter	thread diameter where groove and ridge are equal width	zh-CN	中径	ZH-WIT-PLASTIC-CH6 PDF p. 26	medium	
@@ -68,8 +68,8 @@ rank	term	meaning	language	native_term	source	confidence	note
 380	linear	straight-line move (G1)	zh-CN	线性运动	ZH-HEIDENHAIN-TNC-ERROR-MESSAGES PDF p. 135	low	publisher's text in the language, a translation
 382	ISO	International Organization for Standardization	zh-CN	国际标准化组织	ZH-SCIENCEP-CNC p. 18	low	near sense: the name of the organization, not the word on a standard or a thread
 392	waterjet	cutting with high-pressure water and abrasive	zh-CN	水刀	ZH-YONGTAO-WATERJET section 水刀是如何工作的？揭秘高压水射流切割原理与核心技术	medium	
-400	injection molding	forming a part by forcing molten plastic into a closed mold	zh-CN	注塑成型	ZH-HOOREN-MOLDING section 注塑成型的9种工艺解析：原理、特点与应用	medium	
-404	silicone mold	flexible mold cast in silicone rubber around a master	zh-CN	硅胶模具	ZH-M2MTEC-SILICONE section 第三步：开模取原型	medium	
+400	injection molding	forming a part by forcing molten plastic into a closed mold	zh-CN	注塑成型	ZH-HOOREN-MOLDING section 注塑成型的9种工艺解析：原理、特点与应用	low	near sense: the longer form; the bare 注塑 would be an error; it would be the only word that the check accepts
+404	silicone mold	flexible mold cast in silicone rubber around a master	zh-CN	硅胶模具	ZH-M2MTEC-SILICONE section 第三步：开模取原型	low	near sense: the longer form; the shorter 硅胶模 would be an error; it would be the only word that the check accepts
 405	two-plate mold	mold that opens at one parting plane, with runner and part released together	zh-CN	两板模	ZH-DAOQIN-PLATES section 1. 两板模结构	medium	
 406	three-plate mold	mold with an extra moving plate, so the runner and the part release at two separate openings	zh-CN	三板模	ZH-DAOQIN-PLATES section 2. 三板模结构	medium	
 409	parting line	line on the part where the mold halves meet and leave a mark	zh-CN	分型线	ZH-YIZE-DEFECTS section 六、溢边（飞边）	low	near sense: the line on the mold where flash escapes, not the mark on the part
@@ -104,7 +104,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 438	shrinkage	reduction in size as material cools or cures, which the mold must allow for	zh-CN	收缩	ZH-TUP-FORMING p. 120	high	agrees with ZH-HEBUT-CASTING PDF p. 6
 438	shrinkage	reduction in size as material cools or cures, which the mold must allow for	zh-CN	收缩	ZH-HEBUT-CASTING PDF p. 6	high	agrees with ZH-TUP-FORMING p. 120
 439	wall thickness	distance through a wall of the part	zh-CN	壁厚	ZH-TUP-FORMING PDF p. 1	medium	
-443	snap fit	joint where a flexible hook deflects and then catches to hold two parts	zh-CN	卡扣连接	ZH-HEZI-SNAPFIT section 一、卡扣连接的工作原理与优势	medium	
+443	snap fit	joint where a flexible hook deflects and then catches to hold two parts	zh-CN	卡扣连接	ZH-HEZI-SNAPFIT section 一、卡扣连接的工作原理与优势	low	near sense: the longer form; the bare 卡扣 would be an error; it would be the only word that the check accepts
 444	snap arm	flexible cantilever that carries the hook of a snap fit	zh-CN	悬臂梁	ZH-HEZI-SNAPFIT section 二、卡扣的分类与选型	low	near sense: general word for any cantilever beam, here the arm of a snap
 445	hook	raised catch at the free end of a snap arm	zh-CN	卡钩	ZH-HEZI-SNAPFIT section 二、卡扣的分类与选型	medium	
 446	living hinge	thin flexible web of the same plastic that joins two sections and bends repeatedly	zh-CN	活动铰链	ZH-WIT-PLASTIC-CH6 PDF p. 82	medium	
@@ -128,17 +128,17 @@ rank	term	meaning	language	native_term	source	confidence	note
 487	spot face	shallow flat machined around a hole so a screw head or washer seats squarely	zh-CN	锪平面	ZH-HEBUT-BENCH PDF p. 4	low	near sense: the operation of cutting a flat, only named in a list; not the flat itself
 488	web	thin strip of material left between two holes, pockets or a hole and an edge	zh-CN	孔间壁	ZH-SINBO-MACHINING section 边距与孔距	low	publisher's text in the language, perhaps a translation; near sense: The wall of material left between two holes
 488	web	thin strip of material left between two holes, pockets or a hole and an edge	zh-CN	薄壁	ZH-SINBO-MACHINING section 边距与孔距	low	publisher's text in the language, perhaps a translation; near sense: Any thin wall; here the one between a hole and a pocket
-503	T-slot cutter	disc-shaped cutter on a narrow neck that widens the bottom of a slot	zh-CN	T型槽铣刀	ZH-ICM-TSLOT section t型槽铣刀特点及怎么用呢？	medium	
+503	T-slot cutter	disc-shaped cutter on a narrow neck that widens the bottom of a slot	zh-CN	T型槽铣刀	ZH-ICM-TSLOT section t型槽铣刀特点及怎么用呢？	low	spelling variant of T形槽铣刀; the other spelling would be an error; it would be the only word that the check accepts
 505	thread form	cross-section shape of a thread	zh-CN	牙型	ZH-WIT-PLASTIC-CH6 PDF p. 27	medium	
 509	angle plate	right-angled block that holds work square to the table	zh-CN	角铁	ZH-GYMF section 2、在卧式铣床上用角铁装夹进行铣削	medium	
 509	angle plate	right-angled block that holds work square to the table	zh-CN	直角弯板	ZH-PINGTAI section 铸铁弯板系列产品	low	near sense: Cast-iron right-angle plate, here mainly a reference for checking squareness and marking out
 516	quench	cool hot steel quickly to harden it	zh-CN	淬火	ZH-HEBUT-BENCH PDF p. 4	low	near sense: hardening treatment, given only by the hardness it reaches; the fast cooling is not described
-522	punch	tool that shears or forms sheet by pressing into a die; also to make a hole that way	zh-CN	冲头	ZH-WERIX-DFM section 最小孔径设计的基本规范	medium	sense: the tool that makes holes
+522	punch	tool that shears or forms sheet by pressing into a die; also to make a hole that way	zh-CN	冲头	ZH-WERIX-DFM section 最小孔径设计的基本规范	low	near sense: the tool that makes holes only; it would be the only word that the check accepts
 523	press brake	machine that bends sheet between a punch and a die	zh-CN	折弯机	ZH-WERIX-DFM section 尽量统一折弯的方向	medium	
 534	subprogram	separate block of program that the main program calls	zh-CN	子程序	ZH-GDUPT-WIRE-EDM PDF p. 7	low	near sense: named beside the main program but not explained; probably the right word
 537	word	one letter and its number in an NC program	zh-CN	字	ZH-GDUPT-WIRE-EDM PDF p. 7	medium	
-540	incremental	positions given as a distance from the previous position	zh-CN	增量坐标	ZH-SCIENCEP-CNC p. 20	high	agrees with ZH-GDUPT-WIRE-EDM PDF p. 5
-540	incremental	positions given as a distance from the previous position	zh-CN	增量坐标	ZH-GDUPT-WIRE-EDM PDF p. 5	high	agrees with ZH-SCIENCEP-CNC p. 20
+540	incremental	positions given as a distance from the previous position	zh-CN	增量坐标	ZH-SCIENCEP-CNC p. 20	low	agrees with ZH-GDUPT-WIRE-EDM PDF p. 5; near sense: with its noun; the bare 增量 would be an error; it would be the only word that the check accepts
+540	incremental	positions given as a distance from the previous position	zh-CN	增量坐标	ZH-GDUPT-WIRE-EDM PDF p. 5	low	agrees with ZH-SCIENCEP-CNC p. 20; near sense: with its noun; the bare 增量 would be an error; it would be the only word that the check accepts
 546	colour map	part view coloured by how far each place differs from the model	zh-CN	偏差云图	ZH-TAKETOW section 一、全尺寸比对怎么工作	medium	
 549	waterjet cutting	cutting with a very fast jet of water, usually carrying abrasive	zh-CN	水刀切割	ZH-YONGTAO-WATERJET section 水刀切割的主要特点与优势	medium	
 550	abrasive	hard grit added to a waterjet so that it can cut hard material	zh-CN	磨料	ZH-YONGTAO-WATERJET section 3. 磨料输送系统（Abrasive Delivery System）	medium	

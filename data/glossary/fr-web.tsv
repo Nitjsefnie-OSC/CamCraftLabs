@@ -77,7 +77,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 148	rest machining	cutting only the material that the previous larger tool could not reach	fr	réusinage	FR-ONSHAPE-CAM section Création d'une trajectoire d'outil	low	maker's text in the language, a translation; near sense: The sentence speaks only of settings that optimise the toolpath; it does not say that left material is cut.
 149	setup sheet	printed sheet telling the operator how to set the job	fr	contrat de phase	FR-ULILLE-APEF PDF p. 1	low	near sense: sheet that fixes how one phase is made; school and process-planning document
 149	setup sheet	printed sheet telling the operator how to set the job	fr	contrat de phase	FR-EDUSCOL-TU-REF PDF p. 16	low	near sense: sheet that fixes how one phase is made; list entry
-149	setup sheet	printed sheet telling the operator how to set the job	fr	contrat de phase	FR-EDUSCOL-OUTILLEUR-2017 PDF p. 31	medium	
+149	setup sheet	printed sheet telling the operator how to set the job	fr	contrat de phase	FR-EDUSCOL-OUTILLEUR-2017 PDF p. 31	low	near sense: sheet that fixes how one phase is made; school exam paper; fiche de réglage would be an error; it would be the only word that the check accepts
 153	mesh	surface made of triangles (STL)	fr	maillage	FR-ONSHAPE-MIXED section Modélisation mixte	low	maker's text in the language, a translation
 156	pattern	copies of a feature placed in a row or circle	fr	répétition	FR-TOPSOLID-WN2021 p. 7	high	agrees with FR-ONSHAPE-PATTERN section Répétition linéaire
 156	pattern	copies of a feature placed in a row or circle	fr	motif	FR-TOPSOLID-REPETITION section Répétition	low	near sense: layout that the repetition follows; the layout, not the command
@@ -126,7 +126,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 296	bend radius	inside radius of a sheet metal bend	fr	rayon de courbure	FR-ONSHAPE-FLANGE section Bord tombé en tôle	low	maker's text in the language, a translation
 300	deburr	removing burrs and sharp edges	fr	ébavurer	FR-TOPSOLID-WN2022 p. 68	high	agrees with TERMIUM JN-7190
 300	deburr	removing burrs and sharp edges	fr	ébavurage	FR-PFERD-CARBURE p. 36	low	maker's text in the language, a translation
-306	sinker EDM	EDM that sinks a shaped electrode into the work	fr	électroérosion par enfonçage	FR-EPFL-EDM section L'enfonçage	medium	printed with a hyphen after électro; the text is credited to Agie Charmilles
+306	sinker EDM	EDM that sinks a shaped electrode into the work	fr	électroérosion par enfonçage	FR-EPFL-EDM section L'enfonçage	low	printed with a hyphen after électro; the text is credited to Agie Charmilles; spelling variant of électro-érosion; the other spelling would be an error; it would be the only word that the check accepts
 309	dielectric	insulating fluid in which EDM sparks	fr	diélectrique	FR-EPFL-EDM section La base	medium	
 347	arc	part of a circle	fr	arc de cercle	FR-HEIDENHAIN-CYC-2015 p. 299	low	maker's text in the language, a translation
 354	draft angle	angle of taper given to walls for mould release	fr	angle de dépouille	FR-EDUSCOL-FONDERIE p. 3	medium	
@@ -156,9 +156,9 @@ rank	term	meaning	language	native_term	source	confidence	note
 419	gate	narrow opening where the material passes from the runner into the cavity	fr	seuil d'injection	FR-EDUSCOL-LYON-INJECTION p. 5	medium	
 422	tunnel gate	gate drilled below the parting plane that shears off as the mold opens (also submarine gate)	fr	moulage par injection sous-marine	FR-OQLF-26539485 entry moulage par injection sous-marine	low	near sense: Names the molding process and not the gate; officially recommended term from FranceTerme, 2011
 425	runner	channel that carries material from the sprue to the gates	fr	canal d'alimentation	FR-EDUSCOL-LYON-INJECTION p. 5	low	near sense: Broader: the whole way from the nozzle to the part, with the sprue
-425	runner	channel that carries material from the sprue to the gates	fr	canal secondaire	FR-EDUSCOL-LYON-INJECTION p. 5	medium	sense: injection molding
+425	runner	channel that carries material from the sprue to the gates	fr	canal secondaire	FR-EDUSCOL-LYON-INJECTION p. 5	low	near sense: injection molding only, not metal casting; it would be the only word that the check accepts
 425	runner	channel that carries material from the sprue to the gates	fr	canal de coulée	FR-OQLF-17084175 entry canal de coulée	low	near sense: The runner of metal casting only; preferred term, filed under furnaces, with launder as English; 1973
-427	sprue	main channel from the nozzle or pouring point to the runners	fr	carotte	FR-EDUSCOL-LYON-INJECTION p. 5	medium	
+427	sprue	main channel from the nozzle or pouring point to the runners	fr	carotte	FR-EDUSCOL-LYON-INJECTION p. 5	low	near sense: injection molding only, and another source means the plastic left in the channel; it would be the only word that the check accepts
 427	sprue	main channel from the nozzle or pouring point to the runners	fr	carotte	FR-OQLF-8354858 entry carotte	low	near sense: Defined as the plastic left in the main channel and not the channel; English there is sprue; no preferred mark; Bureau de normalisation du Québec, 2000
 427	sprue	main channel from the nozzle or pouring point to the runners	fr	trou de coulée	FR-EDUSCOL-ENS-GRAVITE p. 9	low	near sense: The pouring hole of a metal casting mold only
 428	cold-slug well	short pocket at the end of a flow channel that catches the chilled first material	fr	piège à goutte froide	FR-OQLF-26571783 entry piège à goutte froide	medium	
@@ -206,14 +206,14 @@ rank	term	meaning	language	native_term	source	confidence	note
 480	taper tap	hand tap with a long lead chamfer, used to start a thread	fr	taraud ébaucheur	FR-OQLF-2071507 entry jeu de tarauds et filières	medium	
 481	plug tap	tap with a medium lead chamfer for general use	fr	taraud intermédiaire	FR-OQLF-2071507 entry jeu de tarauds et filières	medium	
 482	bottoming tap	tap with a very short lead chamfer that threads close to the bottom of a blind hole	fr	taraud finisseur	FR-OQLF-2071507 entry jeu de tarauds et filières	medium	
-484	clearance hole	hole slightly larger than the screw so it passes through freely	fr	trou de passage pour vis	FR-OQLF-8495312 entry trou de passage pour vis	medium	
+484	clearance hole	hole slightly larger than the screw so it passes through freely	fr	trou de passage pour vis	FR-OQLF-8495312 entry trou de passage pour vis	low	near sense: with its qualifier; the bare trou de passage would be an error; it would be the only word that the check accepts
 485	through hole	hole that goes completely through the material	fr	trou débouchant	FR-OQLF-18987401 entry trou débouchant	medium	
 499	flip	turn the part over to machine the other side in another setup	fr	retournement	FR-EDUSCOL-FONDERIE p. 9	low	near sense: Turning over one half of a sand mold, not a workpiece for a second setup
 510	tilting table	table that can be set or driven to an angle	fr	table inclinable	FR-OQLF-8495033 entry table inclinable	medium	
 513	mist coolant	fine spray of cutting fluid carried by air	fr	arrosage par brouillard	FR-LINUXCNC-USER-23 p. 102	low	maker's text in the language, a translation
 513	mist coolant	fine spray of cutting fluid carried by air	fr	micro-lubrification	FR-KNOLL-WISPATECH PDF p. 1	low	maker's text in the language, a translation; near sense: minimum quantity lubrication; MQL, a narrower method than mist coolant
 513	mist coolant	fine spray of cutting fluid carried by air	fr	microlubrification	FR-INRS-FLUIDES section Mesures de protection collective	low	near sense: minimum quantity lubrication; MQL; spelled without a hyphen
-522	punch	tool that shears or forms sheet by pressing into a die; also to make a hole that way	fr	poinçon	FR-OQLF-2072723 entry poinçon	medium	sense: the tool, not the act of punching
+522	punch	tool that shears or forms sheet by pressing into a die; also to make a hole that way	fr	poinçon	FR-OQLF-2072723 entry poinçon	low	near sense: the tool only, while the term also names the act of making a hole; it would be the only word that the check accepts
 523	press brake	machine that bends sheet between a punch and a die	fr	presse plieuse	FR-OQLF-2072746 entry presse plieuse	medium	
 536	control dialect	the particular variant of G-code that one maker's control accepts	fr	dialecte	FR-LINUXCNC-USER-23 p. 4	low	maker's text in the language, a translation
 547	laser cutting	cutting sheet with a focused laser beam	fr	découpe laser	FR-FLASHMETAL-LASER section Comment fonctionne la découpe laser ?	medium	

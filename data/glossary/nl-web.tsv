@@ -32,7 +32,6 @@ rank	term	meaning	language	native_term	source	confidence	note
 60	chip	piece of material removed by the cutting edge	nl	spaan	NL-SANDVIK-UITWENDIG section Kleine instelhoek	low	maker's text in the language, a translation
 63	cusp	ridge height left between passes	nl	ribbelhoogte	NL-SANDVIK-PROFIEL section Genereren van gesculpteerde oppervlakken	low	maker's text in the language, a translation
 64	true	running without wobble; to make concentric	nl	klokken	NL-TUD-VERSPANEN p. 23	low	near sense: Checking and adjusting the clamped work with a dial, not running true as a state.
-64	true	running without wobble; to make concentric	nl	klokken	NL-TUD-VERSPANEN p. 23	low	near sense: Measuring and adjusting a part after it is clamped again; running without wobble is not mentioned
 67	ramp	sloped entry move that lets the tool reach depth gradually	nl	hellend frezen	NL-SANDVIK-HOLTES section Verbreden van een gat	low	maker's text in the language, a translation
 68	datum	reference feature or point that dimensions are measured from	nl	referentiepunt	NL-HEIDENHAIN-TNC128 p. 161	low	maker's text in the language, a translation; sense: Workpiece datum point on the control, not a datum feature on a drawing.
 69	gauge	measuring tool or fixed size check	nl	kaliber	NL-KENTEQ-DRAAIEN-2 p. 14	medium	
@@ -69,14 +68,13 @@ rank	term	meaning	language	native_term	source	confidence	note
 112	start hole	pre-drilled hole the wire is threaded through	nl	startgat	NL-MIKRONIEK-1984 PDF p. 9	medium	
 117	through	going all the way through the part	nl	doorgaand	NL-SANDVIK-BOREN section Boren van grote gaten	low	maker's text in the language, a translation
 117	through	going all the way through the part	nl	doorgaand	NL-SANDVIK-TAPPEN section Draadsnijgereedschappen	low	maker's text in the language, a translation
-117	through	going all the way through the part	nl	doorlopend	NL-MIKRONIEK-1984 p. 14	medium	
+117	through	going all the way through the part	nl	doorlopend	NL-MIKRONIEK-1984 p. 14	low	one article of 1984; the other right word, doorgaand, would be an error; it would be the only word that the check accepts
 118	holder	tool holder: the body that clamps a cutter and fits the spindle taper	nl	freeshouder	NL-KENTEQ-FREZEN-1 p. 12	medium	sense: Only the holder for face and shell mills; end mills go in a Clarksonhouder or Weldonhouder on the same page.
 118	holder	tool holder: the body that clamps a cutter and fits the spindle taper	nl	gereedschapshouder	NL-SANDVIK-BOORTIPS section Stabiliteit, gereedschapsconfiguratie	low	maker's text in the language, a translation
 120	collet	slotted sleeve that grips a tool or bar when tightened	nl	spantang	NL-KENTEQ-DRAAIEN-1 p. 12	high	agrees with NL-LEITZ-SPANTANG section Informatie
 120	collet	slotted sleeve that grips a tool or bar when tightened	nl	spantang	NL-LEITZ-SPANTANG section Informatie	low	maker's text in the language, a translation; sense: In the table row Technische informatie.
 120	collet	slotted sleeve that grips a tool or bar when tightened	nl	spantang	NL-SANDVIK-SLEUF section Hoe te gebruiken	low	maker's text in the language, a translation; sense: Only in the compound spantanghouder.
 121	flat pattern	unfolded flat shape of a sheet metal part	nl	uitslagtekening	NL-KENTEQ-ZWENKBUIGEN p. 5	low	near sense: The drawing of the unfolded part; a section title, no sentence.
-121	flat pattern	unfolded flat shape of a sheet metal part	nl	uitslag	NL-FME-VM113 p. 23	medium	
 122	island	raised area inside a pocket that must not be cut	nl	eiland	NL-HEIDENHAIN-TNC7 p. 106	low	maker's text in the language, a translation
 124	parting	cutting off the part from the bar on a lathe	nl	afsteken	NL-KENTEQ-DRAAIEN-2 p. 5	high	agrees with NL-SANDVIK-AFSTEKEN section Afsteken; sense: A chapter title in the contents of a turning book, no sentence.
 124	parting	cutting off the part from the bar on a lathe	nl	afsteken	NL-SANDVIK-AFSTEKEN section Afsteken	low	maker's text in the language, a translation
@@ -104,11 +102,9 @@ rank	term	meaning	language	native_term	source	confidence	note
 157	vise	machine vise: two jaws that clamp the work on the table	nl	machineklem	NL-KENTEQ-FREZEN-1 p. 11	medium	
 165	tilt	tilting a rotary axis or the tool	nl	zwenken	NL-TUD-VERSPANEN p. 25	medium	
 165	tilt	tilting a rotary axis or the tool	nl	kantelen	NL-SANDVIK-PROFIEL section Puntfrezen – schuine frees	low	maker's text in the language, a translation
-168	bend	curved fold in sheet metal	nl	buiging	NL-FME-VM113 p. 23	medium	
 170	job	a set of setups and operations for one part	nl	opdracht	NL-SIEMENS-840D p. 40	low	maker's text in the language, a translation; near sense: Only in Opdrachtnummer, a customer order number, not a CAM job.
 174	exit	how the tool leaves the material	nl	uittreden	NL-SANDVIK-DRAADFREES section Tegenlopend frezen	low	maker's text in the language, a translation
 174	exit	how the tool leaves the material	nl	uittreden	NL-SANDVIK-HOEK section In de snede draaien	low	maker's text in the language, a translation
-186	nesting	arranging parts on a sheet to save material	nl	nesting	NL-FME-VM113 p. 25	low	near sense: Means how a part lies relative to the rolling direction, not a layout that saves sheet
 195	probe	touch sensor that measures the work or tool	nl	meettaster	NL-SIEMENS-840D p. 589	low	maker's text in the language, a translation; near sense: Here it measures an axis position for the compensation table. Page 77 of the same manual lists 3D-meettaster as a tool type, which is the wanted sense: cite p. 77 instead.
 195	probe	touch sensor that measures the work or tool	nl	tastsysteem	NL-HEIDENHAIN-TNC128 p. 161	low	maker's text in the language, a translation
 204	sheet metal	parts made by bending flat sheet	nl	plaatwerk	NL-KENTEQ-ZWENKBUIGEN p. 5	medium	sense: A chapter title in the contents, no sentence.
@@ -119,7 +115,6 @@ rank	term	meaning	language	native_term	source	confidence	note
 225	weldment	frame or structure made of welded members	nl	lasconstructie	NL-NIL-TI0740 p. 3	medium	
 228	dowel	precision pin for locating parts	nl	paspen	NL-SOM-TRANSMISSIE p. 8	high	agrees with NL-ELESAGANTER-6325 section Informatie
 228	dowel	precision pin for locating parts	nl	paspen	NL-ELESAGANTER-6325 section Informatie	low	maker's text in the language, perhaps a translation
-230	centerline	chain line marking an axis of symmetry	nl	hartlijn	NL-FME-VM113 p. 51	low	near sense: The axis of symmetry of a tool, not the chain line on a drawing
 239	constrain	add a fixed relation to sketch geometry	nl	beperking	NL-WEGWIJS-3D-17 PDF p. 1	low	maker's text in the language, perhaps a translation; weak source; near sense: The noun, once, as a gloss for the English word that the text goes on with.
 248	counterbore	stepped flat-bottomed enlargement of a hole for a screw head	nl	vlakke verzinking	NL-PFERD-BOREN PDF p. 22	low	maker's text in the language, a translation
 248	counterbore	stepped flat-bottomed enlargement of a hole for a screw head	nl	vlakverzinken	NL-KENTEQ-BASIS-1 PDF p. 5	low	near sense: The operation, not the hole; printed vlak-verzinken in a simplified spelling.
@@ -130,7 +125,6 @@ rank	term	meaning	language	native_term	source	confidence	note
 280	cut-off	parting the part from the bar	nl	afsteken	NL-SANDVIK-AFSTEKEN section Afsteken	low	maker's text in the language, a translation
 286	trochoidal	looping toolpath that keeps engagement low in slots	nl	trochoïdaal	NL-SANDVIK-SLEUF section Vingerfrezen	low	maker's text in the language, a translation
 286	trochoidal	looping toolpath that keeps engagement low in slots	nl	wervelfrezen	NL-HEIDENHAIN-TNC7 p. 71	low	maker's text in the language, a translation; sense: Page 359 of the same manual has it for slots.
-288	controller	the CNC control unit	nl	besturing	NL-FME-VM113 p. 47	low	near sense: the control unit of a press brake, not that of a CNC machine tool
 290	end mill	rotating cutter that cuts with its side and end	nl	vingerfrees	NL-KENTEQ-FREZEN-1 p. 12	high	agrees with NL-TUD-VERSPANEN p. 25
 290	end mill	rotating cutter that cuts with its side and end	nl	vingerfrees	NL-TUD-VERSPANEN p. 25	high	agrees with NL-KENTEQ-FREZEN-1 p. 12
 290	end mill	rotating cutter that cuts with its side and end	nl	schachtfrees	NL-HEIDENHAIN-TNC7 p. 763	low	maker's text in the language, a translation
@@ -142,22 +136,18 @@ rank	term	meaning	language	native_term	source	confidence	note
 297	boring bar	single-point tool for enlarging and truing a hole	nl	kotterbaar	NL-SANDVIK-SILENT section Tips en hints, samenvatting	low	maker's text in the language, a translation
 297	boring bar	single-point tool for enlarging and truing a hole	nl	kotterbaar	NL-HEIDENHAIN-TNC7 p. 231	low	maker's text in the language, a translation; sense: Back boring bar only.
 302	major diameter	largest diameter of a thread	nl	buitendiameter	NL-TAMESON-TAPBOOR section Maattabel Voor Het Snijden Van Schroefdraad	low	maker's text in the language, a translation
-303	operator	the person running the machine	nl	operator	NL-FME-VM113 p. 48	high	agrees with NL-KENTEQ-SCHEIDEN p. 22
-303	operator	the person running the machine	nl	operator	NL-KENTEQ-SCHEIDEN p. 22	high	agrees with NL-FME-VM113 p. 48
+303	operator	the person running the machine	nl	operator	NL-KENTEQ-SCHEIDEN p. 22	medium	
 306	sinker EDM	EDM that sinks a shaped electrode into the work	nl	zinkvonken	NL-MIKRONIEK-1984 p. 16	medium	
 309	dielectric	insulating fluid in which EDM sparks	nl	diëlektricum	NL-MIKRONIEK-1984 p. 14	medium	
 320	casting	part made by pouring metal into a mould	nl	gietstuk	NL-TUD-GIETEN p. 18	medium	
 322	tip angle	angle of a drill or engraving point	nl	punthoek	NL-KENTEQ-ONDERSTEUNEND p. 9	high	agrees with NL-PFERD-BOREN PDF p. 3
 322	tip angle	angle of a drill or engraving point	nl	punthoek	NL-PFERD-BOREN PDF p. 3	low	maker's text in the language, a translation
 322	tip angle	angle of a drill or engraving point	nl	tophoek	NL-HOFFMANN-VERZINKBOOR PDF p. 1	low	maker's text in the language, a translation; sense: A data table row of a flat counterbore (180 degrees), not a drill or an engraving tool.
-348	burr	sharp ridge of material left at an edge after cutting	nl	braam	NL-KENTEQ-SCHEIDEN p. 7	high	agrees with NL-FME-VM113 p. 29
-348	burr	sharp ridge of material left at an edge after cutting	nl	braam	NL-FME-VM113 p. 29	high	agrees with NL-KENTEQ-SCHEIDEN p. 7
-351	cycle time	time to run one part	nl	cyclustijd	NL-FME-VM113 p. 15	high	agrees with NL-MIKRONIEK-1989 p. 66
-351	cycle time	time to run one part	nl	cyclustijd	NL-MIKRONIEK-1989 p. 66	high	agrees with NL-FME-VM113 p. 15
-370	stainless	corrosion-resistant steel	nl	roestvast staal	NL-FME-VM113 p. 28	medium	
+348	burr	sharp ridge of material left at an edge after cutting	nl	braam	NL-KENTEQ-SCHEIDEN p. 7	medium	
+351	cycle time	time to run one part	nl	cyclustijd	NL-MIKRONIEK-1989 p. 66	medium	
 373	tapped hole	hole with an internal thread	nl	tapgat	NL-TAMESON-TAPBOOR section Rekenvoorbeeld verenigd (inch)	low	near sense: A hole named by its thread size while its drill size is looked up, so it may be the hole before tapping
 379	lathe	machine that spins the work against a fixed cutting tool	nl	draaibank	NL-TUD-VERSPANEN p. 25	medium	
-389	5-axis	machining with five simultaneous axes	nl	vijfassig	NL-TUD-VERSPANEN p. 25	medium	
+389	5-axis	machining with five simultaneous axes	nl	vijfassig	NL-TUD-VERSPANEN p. 25	low	spelling variant of 5-assig; the other spelling would be an error; it would be the only word that the check accepts
 392	waterjet	cutting with high-pressure water and abrasive	nl	waterstraalsnijden	NL-KENTEQ-SCHEIDEN p. 12	medium	
 399	mold	hollow tool whose closed halves give a molded or cast part its shape	nl	matrijs	NL-MIKRONIEK-1989 p. 66	high	agrees with NL-TUD-GIETEN p. 18
 399	mold	hollow tool whose closed halves give a molded or cast part its shape	nl	matrijs	NL-TUD-GIETEN p. 18	high	agrees with NL-MIKRONIEK-1989 p. 66
@@ -166,7 +156,6 @@ rank	term	meaning	language	native_term	source	confidence	note
 404	silicone mold	flexible mold cast in silicone rubber around a master	nl	siliconen mal	NL-POLYESTERSHOPPEN-MAL section Omschrijving	low	near sense: A ready-made reusable hobby mold of silicone; casting it around a master is not shown
 405	two-plate mold	mold that opens at one parting plane, with runner and part released together	nl	tweeplatenmatrijs	NL-TUD-SPUITGIETEN p. 46	medium	
 406	three-plate mold	mold with an extra moving plate, so the runner and the part release at two separate openings	nl	drieplatenmatrijs	NL-TUD-SPUITGIETEN p. 47	medium	
-415	slider	block that slides across the pull direction to form and then release an undercut	nl	schuif	NL-FME-VM113 p. 55	low	near sense: A cam-driven slide that moves a bending tool sideways, not a mold part that frees an undercut
 419	gate	narrow opening where the material passes from the runner into the cavity	nl	aanspuitopening	NL-MIKRONIEK-1989 p. 66	medium	
 419	gate	narrow opening where the material passes from the runner into the cavity	nl	aanspuiting	NL-MIKRONIEK-1979 p. 35	medium	
 424	pin gate	very small round gate that enters a face of the part straight from a drop, typical of three-plate molds	nl	pinpoint aanspuiting	NL-MIKRONIEK-1979 p. 37	low	near sense: A gate that freezes quickly; half English, and its shape and place are not described
@@ -184,12 +173,10 @@ rank	term	meaning	language	native_term	source	confidence	note
 443	snap fit	joint where a flexible hook deflects and then catches to hold two parts	nl	klikverbinding	NL-MIKRONIEK-1989 p. 64	medium	
 451	demold	take the cured or cooled part out of the mold	nl	lossen	NL-MIKRONIEK-1989 p. 66	medium	
 451	demold	take the cured or cooled part out of the mold	nl	ontvormen	NL-MIKRONIEK-1979 p. 36	medium	
-455	elastomer	rubber-like material that returns to shape after stretching	nl	elastomeer	NL-FME-VM113 p. 8	low	near sense: A polyurethane pad used as a bending die; the elastic return that defines the material is not explained
 456	glass-filled	plastic reinforced with short glass fibres	nl	met glasvezel gevuld	NL-MIKRONIEK-1989 p. 64	low	near sense: The sense is right, but it is a descriptive phrase and not a term
 457	melt temperature	temperature of the molten plastic as it enters the mold	nl	massatemperatuur	NL-MIKRONIEK-1979 p. 36	medium	
 457	melt temperature	temperature of the molten plastic as it enters the mold	nl	inspuittemperatuur	NL-MIKRONIEK-1989 p. 66	low	near sense: Injection temperature: that of the melt as the extruder prepares it
 458	mold temperature	temperature the mold surface is held at	nl	matrijstemperatuur	NL-MIKRONIEK-1979 p. 35	medium	
-460	Shore hardness	hardness scale for rubber and soft plastics, read by an indenter	nl	hardheid	NL-FME-VM113 p. 8	low	near sense: Broader: hardness in general; Shore A appears only as the unit
 461	clamp force	force that holds the mold shut against the filling pressure	nl	sluitkracht	NL-MIKRONIEK-1979 p. 34	medium	
 462	gravity casting	pouring liquid metal into a mold so that it fills under its own weight	nl	zwaartekrachtgieten	NL-TUD-GIETEN p. 20	low	near sense: Named as a casting method and contrasted with high-pressure casting, but never explained
 463	gating system	the sprue, runners and ingates that lead metal into a casting mold	nl	gietsysteem	NL-TUD-GIETEN p. 18	medium	
@@ -202,15 +189,10 @@ rank	term	meaning	language	native_term	source	confidence	note
 492	deep hole	hole that is long compared with its diameter	nl	diep gat	NL-KENTEQ-DRAAIEN-2 p. 8	low	near sense: Any hole that is deep to measure, printed in the plural; no ratio of length to diameter
 493	thin wall	wall so thin that it bends or vibrates when cut or does not fill when molded	nl	dunwandig	NL-MIKRONIEK-1989 p. 67	low	near sense: An adjective for a part with thin walls, not the noun for the wall
 497	overcut	material removed beyond the model surface (also over-cut)	nl	contourbeschadiging	NL-HEIDENHAIN-TNC7 p. 763	low	maker's text in the language, a translation
-499	flip	turn the part over to machine the other side in another setup	nl	omkeren	NL-FME-VM113 p. 23	low	near sense: Turning a sheet over between two bends, not for machining the other side in a new setup
 499	flip	turn the part over to machine the other side in another setup	nl	omspannen	NL-TUD-VERSPANEN p. 23	low	near sense: Broader: any re-clamping; turning the part over is only the example
 500	re-clamp	release the part and clamp it again in a new position	nl	omspannen	NL-TUD-VERSPANEN p. 23	medium	
 501	ball end mill	end mill whose tip is a half sphere	nl	bolkopfrees	NL-TUD-VERSPANEN p. 25	medium	
-516	quench	cool hot steel quickly to harden it	nl	afschrikken	NL-FME-VM113 p. 39	medium	
-517	hardening	heat treatment that makes a metal harder	nl	harden	NL-FME-VM113 p. 39	medium	
-522	punch	tool that shears or forms sheet by pressing into a die; also to make a hole that way	nl	stempel	NL-FME-VM113 p. 42	medium	sense: the bending tool
-522	punch	tool that shears or forms sheet by pressing into a die; also to make a hole that way	nl	pons	NL-KENTEQ-SCHEIDEN p. 6	medium	sense: the tool that makes holes
-523	press brake	machine that bends sheet between a punch and a die	nl	kantpers	NL-FME-VM113 p. 41	medium	
+522	punch	tool that shears or forms sheet by pressing into a die; also to make a hole that way	nl	pons	NL-KENTEQ-SCHEIDEN p. 6	low	near sense: the tool that makes holes only, not the bending tool; it would be the only word that the check accepts
 544	deviation	difference between the simulated part and the model	nl	afwijking	NL-KENTEQ-DRAAIEN-2 p. 15	low	near sense: How far a measured size is off, not a simulated part compared with a model
 547	laser cutting	cutting sheet with a focused laser beam	nl	lasersnijden	NL-KENTEQ-SCHEIDEN p. 20	medium	
 548	plasma cutting	cutting conductive metal with a jet of ionised gas	nl	plasmasnijden	NL-KENTEQ-PLASMA p. 6	medium	
