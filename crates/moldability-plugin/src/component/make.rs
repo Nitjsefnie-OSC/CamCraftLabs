@@ -65,7 +65,15 @@ pub(super) fn entry(params: &Value) -> Result<Value, PluginError> {
         Err(why) => return refuse(why),
     };
     let mut made = Vec::new();
+    // MEASURING ONLY: the scale about the point as the wrong coordinates read it.
+    let wrong = crate::frame::of_body(&super::components()?, &bodies[0]);
     for (command, args) in &planned.commands {
+        let args = &match &wrong {
+            crate::frame::Place::Moved(f) if command == "solid.scale" => {
+                crate::frame::in_component(command, args, f)
+            }
+            _ => args.clone(),
+        };
         match run(command, &placed.params(command, args)) {
             Ok(r) => made.push(r),
             Err(PluginError::CommandFailed(c)) => {
