@@ -39,13 +39,12 @@ setup_interpreter rs274
 # command line.
 (cd "$src" && tar cf - -T "$list") | on_host "docker exec -i $name tar xf - -C /w"
 on_host "docker exec -i $name sh -c 'cat > /w/list.txt'" < "$list"
-# rs274 repeats its message at the end of a program with no end: the filter stops it there.
+# rs274 repeats its message at the end of a program with no end: these two stop it there.
 on_host "docker exec -i $name sh -c 'cat > /w/rs274-end.awk'" < "$here/rs274-end.awk"
+on_host "docker exec -i $name sh -c 'cat > /w/rs274-programs.sh'" < "$here/rs274-programs.sh"
 on_host "docker exec $name sh -c '\
   cd /w && seq 1 1000 | sed \"s/.*/T& P& D0 Z0/\" > /w/tools.tbl && \
-  while IFS= read -r f; do \
-    timeout 300 rs274 -t /w/tools.tbl -n 0 -g \"\$f\" 2>&1 </dev/null | awk -f /w/rs274-end.awk > \"\$f.canon\" || true; \
-  done < list.txt && \
+  sh rs274-programs.sh && \
   sed \"s/\$/.canon/\" list.txt > canon-list.txt && \
   dpkg-query -W linuxcnc-uspace > rs274-version.txt'"
 on_host "docker exec $name sh -c 'cd /w && tar cf - -T canon-list.txt rs274-version.txt'" \
