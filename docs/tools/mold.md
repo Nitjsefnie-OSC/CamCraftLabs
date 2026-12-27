@@ -32,3 +32,4 @@ Message catalog and contributor checks: [Mold check messages](mold-check-catalog
 [Silicone grade reference](silicone-grade-data.md): grade-specific Mold Star
 properties for material comparison and downloadable source records.
 - `mold stretch PART` gives the least stretch that lets a one-piece silicone mold come straight off the part, beside the silicone's elongation at break: [mold stretch](mold-stretch.md).
+- `mold bubbles` estimates which small bubbles stay in a silicone or a casting resin, and how narrow a gap it still fills: [mold bubbles](mold-bubbles.md).

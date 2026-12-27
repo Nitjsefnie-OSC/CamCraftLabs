@@ -29,11 +29,10 @@ manufacturing tolerance or guaranteed bound. `modulus_100` means tensile stress
 at 100% extension; it is not a linear elastic modulus and must not be used to
 extrapolate stress at arbitrary extensions. Elongation at break is a reported
 failure property, not an allowable demolding strain. Mixed viscosity refers
-to the uncured mixture; specific gravity is not a confirmed liquid-density input
-for a bubble-rise calculation.
+to the uncured mixture; specific gravity is not a confirmed liquid density.
+[`mold bubbles`](mold-bubbles.md) takes it as one for its estimate, and
+[`mold stretch`](mold-stretch.md) shows the elongation at break beside the
+stretch of a part.
 
-This delivers reference data only for CamCraftLabs#961. The other silicone
-families and casting resins still need grade data. Bubble rise, pressure,
-pocket geometry, demolding stress, finished-mold checks and the silicone plugin
-process remain to be implemented. No rheology or demolding verdict is produced
-from these records.
+The other silicone families and casting resins still need grade data
+(CamCraftLabs#961).
