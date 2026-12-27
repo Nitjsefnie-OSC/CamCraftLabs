@@ -1,0 +1,3 @@
+# Our own programs: G codes that LinuxCNC does not have, and G codes that it has.
+faults.ngc
+clean.ngc

@@ -1,5 +1,5 @@
 //! camcraft-postcheck: checks a posted G-code program against cited facts of its control
-//! (ncfacts data): modal groups, M codes in a block, canned cycles, state before motion, tool change,
+//! (ncfacts data): modal groups, G codes that the control does not have, M codes in a block, canned cycles, state before motion, tool change,
 //! spindle, arcs, feed, dwell and offset words, required I/O words, probe moves, G53 moves, cutter compensation,
 //! codes in a G68 rotation, tool numbers, and soft limits from the user's machine limits. Original design over
 //! RS-274/NGC (NIST IR 6556), ISO 6983 and the controls' manuals as cited in ncfacts; no
@@ -21,6 +21,7 @@ mod cycle;
 mod cycle_words;
 mod flow;
 mod frame;
+mod g_codes;
 mod io_words;
 pub mod known;
 pub mod limits;
@@ -45,6 +46,7 @@ pub use camcraft_nclint::token::lines;
 
 pub use binding::{Binding, FactRef, Item, Rule, Severity, Switch};
 pub use block_words::WordForm;
+pub use g_codes::GCodeSet;
 pub use limits::{Limits, Tools};
 pub use m_words::MWordLimit;
 pub use report::{Category, Checked, Cite, Coverage, Finding, Report};
@@ -116,6 +118,20 @@ pub fn verify(binding: &Binding, facts: &FactSet) -> Vec<String> {
                 rule.category()
             ));
         }
+        if let Rule::GCodes { set, .. } = rule {
+            for code in set.listed() {
+                let named = |x: &camcraft_ncfacts::Fact| {
+                    x.control == binding.control && names(&x.subject, code)
+                };
+                if !facts.iter().any(named) {
+                    problems.push(format!(
+                        "rule {}: {code} has no fact for {}",
+                        n + 1,
+                        binding.control
+                    ));
+                }
+            }
+        }
         if let Rule::ModalGroup { group, codes, .. } = rule {
             for code in codes {
                 let q = Query::new()
@@ -134,4 +150,11 @@ pub fn verify(binding: &Binding, facts: &FactSet) -> Vec<String> {
         }
     }
     problems
+}
+
+/// Whether the subject of a fact is this code, alone or with a word (`G10 L2`), also `G08` for `G8`.
+fn names(subject: &str, code: &str) -> bool {
+    let first = subject.split(' ').next().unwrap_or_default();
+    let parse = camcraft_nclint::token::parse_code;
+    matches!((parse(first), parse(code)), (Ok(a), Ok(b)) if a == b)
 }
