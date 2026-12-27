@@ -281,9 +281,7 @@ impl<'a> Ctx<'a> {
         if crate::probe::is_probe_mode(mode) {
             crate::probe::check_words(self, b, mode, fx.motion_code.is_some());
         }
-        if is_sync(mode) && fx.motion_code.is_none() && crate::axis_word::has_any(b) {
-            crate::block_words::check_later_move(self, b, mode);
-        }
+        crate::block_words::check_later_move(self, b, mode, fx);
         if !moves {
             return;
         }
