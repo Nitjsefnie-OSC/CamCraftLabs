@@ -1568,6 +1568,11 @@ jobs:
         run: |
           cd harness/postcheck-rs274/parameters
           sh ../run.sh . list.txt "$GITHUB_WORKSPACE/out/parameters" linuxcnc -
+      - name: Our own blocks with no word that their code needs, against rs274
+        if: ${{ !cancelled() }}
+        run: |
+          cd harness/postcheck-rs274/needed-words
+          sh ../run.sh . list.txt "$GITHUB_WORKSPACE/out/needed-words" linuxcnc -
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
