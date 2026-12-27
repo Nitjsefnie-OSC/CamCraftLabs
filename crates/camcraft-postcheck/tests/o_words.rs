@@ -180,6 +180,33 @@ fn a_subroutine_stands_above_its_call() {
         let text = "o1 call: the subroutine is defined below the end of the program, on line 4";
         assert_eq!(both(&below), [(1, false, text.into())]);
     }
+    // Assignments can stand before and after the M30 (LinuxCNC, p. 921).
+    for end in [
+        "M30 #1=1",
+        "#1=1 M30",
+        "N9 M 30 #<m1>=[1]",
+        "#1=#2 M02 (end)",
+        "#1=[2] M2 #2=3",
+    ] {
+        let below = format!("o1 call\n{end}\no1 sub\no1 endsub\nOperator notes\n");
+        assert_eq!(at(&below), [(1, false)], "{end}");
+        for control in BOTH {
+            assert!(not_read(control, &below).is_empty(), "{end}");
+        }
+    }
+    // These do not end the program.
+    for line in [
+        "#<m30>=1",
+        "#1=#<m30>",
+        "#1=1 (M30)",
+        "#1=1 ; M30",
+        "#1=30 M3",
+        "M300 #1=1",
+    ] {
+        let above = format!("o1 call\n{line}\no1 sub\no1 endsub\nM30\n");
+        assert_eq!(found(LINUXCNC, &above).len(), 1, "{line}");
+        assert!(found(LINUXCNC, &above)[0].1, "{line}");
+    }
     // An M30 in a branch is not that end.
     let branch = "o1 call\no2 if [#1]\nM30\no2 endif\no1 sub\no1 endsub\nM30\n";
     assert!(found(LINUXCNC, branch)[0].1);
@@ -257,6 +284,21 @@ fn text_below_the_end_does_not_switch_the_check_off() {
             for control in BOTH {
                 assert!(not_read(control, &program).is_empty(), "{program}");
             }
+        }
+    }
+}
+
+#[test]
+fn below_a_line_that_may_end_the_program_nothing_is_read() {
+    // An M word from an expression, and an M99, which jumps to line 1 (LinuxCNC, p. 991).
+    for line in ["M#1", "M[#1 + 1]", "M#1 #2=1", "#2=1 M99", "M99"] {
+        let program = format!("o2 endif\no1 call\n{line}\nG0 X1\no1 sub\no1 endsub\nM30\n");
+        assert_eq!(at(&program), [(1, true)], "{line}");
+        for control in BOTH {
+            assert_eq!(not_read(control, &program), [5], "{line}");
+            // With no O-word below it there is nothing to say.
+            let program = format!("o2 endif\n{line}\nG0 X1\nM30\no1 sub\no1 endsub\n");
+            assert!(not_read(control, &program).is_empty(), "{line}");
         }
     }
 }

@@ -8,9 +8,9 @@ use camcraft_nclint::token::Block;
 use serde::{Deserialize, Serialize};
 
 use crate::binding::Rule;
+use crate::blocks::{Ends, ends};
 use crate::flow::{o_key, squeeze};
 use crate::run::Ctx;
-use crate::state::m;
 
 /// The keyword of an O-word.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -123,15 +123,17 @@ struct Open<'a>(&'a str, OKey, usize);
 /// stays short.
 const MAX_OPEN: usize = 1000;
 
-/// Each O-word with a keyword. Or the line of a label that comes from an expression, or of a keyword
-/// that is not known, when the program has one: the structure is not certain then. Below the end of
-/// the program such a line is only text.
-fn read(blocks: &[Block]) -> Result<Vec<Word>, usize> {
+/// Each O-word with a keyword, and the line from which they are not read, if there is one: the first
+/// one below a line that may end the program. Or the line of a label that comes from an expression,
+/// or of a keyword that is not known: the structure is not certain then. Below the end of the
+/// program such a line is only text.
+fn read(blocks: &[Block]) -> Result<(Vec<Word>, Option<usize>), usize> {
     let mut out: Vec<Word> = Vec::new();
     // Whether the last `do` or `while` of a label is a `do`: the next `while` closes it.
     let mut is_do: HashMap<String, bool> = HashMap::new();
     let mut depth = 0usize;
     let (mut seen, mut place) = (false, Place::Program);
+    let mut may_end = false;
     for b in blocks {
         if b.is_percent {
             if seen {
@@ -141,20 +143,25 @@ fn read(blocks: &[Block]) -> Result<Vec<Word>, usize> {
             continue;
         }
         seen |= b.is_macro || !b.words.is_empty();
-        if !b.is_macro {
-            let end = depth == 0 && (b.has_code(m(20)) || b.has_code(m(300)));
-            if end && place == Place::Program {
-                place = Place::BelowEnd;
+        let text = squeeze(&b.text);
+        let word = text.strip_prefix('O').filter(|_| b.is_macro);
+        // One letter is an address: a program number with other words.
+        let word = word.and_then(o_key).filter(|(_, key)| key.len() > 1);
+        let Some((label, key)) = word else {
+            if depth == 0 && place == Place::Program {
+                match ends(&text) {
+                    Some(Ends::Yes) => place = Place::BelowEnd,
+                    Some(Ends::Maybe) => may_end = true,
+                    None => {}
+                }
             }
             continue;
-        }
-        let text = squeeze(&b.text);
-        let Some((label, key)) = text.strip_prefix('O').and_then(o_key) else {
-            continue;
         };
+        if may_end && place == Place::Program {
+            return Ok((out, Some(b.line)));
+        }
         let Some((key, _)) = KEYS.iter().find(|(_, n)| key.eq_ignore_ascii_case(n)) else {
-            // One letter is an address: a program number with other words.
-            if key.len() > 1 && place == Place::Program {
+            if place == Place::Program {
                 return Err(b.line);
             }
             continue;
@@ -183,7 +190,7 @@ fn read(blocks: &[Block]) -> Result<Vec<Word>, usize> {
         }
         out.push((b.line, label, *key, place));
     }
-    Ok(out)
+    Ok((out, None))
 }
 
 /// The index of the open block with this label, inside the subroutine that is being defined.
@@ -336,7 +343,10 @@ pub(crate) fn check(cx: &mut Ctx<'_>, blocks: &[Block]) {
         return;
     }
     let (hits, stop) = match read(blocks) {
-        Ok(words) => faults(&words),
+        Ok((words, end)) => {
+            let (hits, stop) = faults(&words);
+            (hits, stop.or(end))
+        }
         Err(line) => (Vec::new(), Some(line)),
     };
     if let Some(line) = stop {

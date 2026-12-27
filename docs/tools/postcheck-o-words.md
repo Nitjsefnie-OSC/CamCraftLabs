@@ -30,11 +30,13 @@ Haas and FANUC have no O-words of this kind (there `O` is a program number): not
 - **A label from an expression** (`o[#1] if`), or another word on the line of a keyword (`o1 endif M5`): the
   structure is not certain then, and nothing about O-words is reported for the whole file. The report says so
   under "not checked", with the line.
+- **What stands below a line that may end the program**: an M word from an expression (`M#1`), or an `M99`,
+  which jumps to line 1 in a main program. The report names the first O-word below it as not checked.
 - On PathPilot, a `break` with the label of an `if`: Tormach's pages do not agree about it.
 - Blocks that cross (`o1 if`, `o2 while`, `o1 endif`, `o2 endwhile`), and a subroutine that is defined inside another one.
 - A second `else`, or an `elseif` after the `else`, in one `if`.
 - A subroutine that calls one defined further down (`o1 sub`, `o2 call`, `o1 endsub`, `o1 call`, `o2 sub`).
-- What stands below an M2 or M30 of the main program or below the second `%` line. A subroutine there is
+- What stands below an M2 or M30 of the main program (also one with an assignment in its line, `M30 #1=1`) or below the second `%` line. A subroutine there is
   only looked up for the calls above it, and text there changes nothing.
 - A subroutine in a file of its own.
 

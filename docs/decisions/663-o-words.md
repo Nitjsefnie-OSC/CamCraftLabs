@@ -17,6 +17,8 @@ summary: "Post checker: on LinuxCNC and PathPilot an O-word end, else, break, co
 
 **A definition below the M2 or M30 is a warning on both controls.** The main program never comes to it, and `rs274` gives no error. The page still says that the definition comes first. Below the second `%` line it is an error on LinuxCNC: the file has ended there.
 
+**An M2 or M30 ends the program also with an assignment in its line** (`M30 #1=1`): LinuxCNC p. 921 lets words and assignments mix. After an M word from an expression, or an M99 (LinuxCNC p. 991: in a main program it jumps to line 1), the end is not certain: the O-words below it are not read, and the report says from which line.
+
 **The same label in one scope and in two.** The alarm fact says "already defined elsewhere" and does not say how far. Inside one subroutine, or inside the main program, it is an error. Between two subroutines it is a warning: `rs274` runs such a program.
 
 **Nothing when it is not certain.** A label from an expression, or a line whose keyword cannot be read, switches the check off for the file, and the report lists that line as not checked. Below the end of the program such a line is only text and changes nothing. On PathPilot a `break` with the label of an `if` is not reported: one Tormach page allows it, another names an alarm.
