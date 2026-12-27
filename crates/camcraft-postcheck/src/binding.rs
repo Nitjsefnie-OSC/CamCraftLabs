@@ -3,7 +3,10 @@
 
 use serde::{Deserialize, Serialize};
 
-use crate::{block_words::WordForm, m_words::MWordLimit, tool_number::ToolWord, words::WordRule};
+use crate::{
+    block_words::WordForm, g_codes::GCodeSet, m_words::MWordLimit, tool_number::ToolWord,
+    words::WordRule,
+};
 
 pub use crate::builtin::BUILTIN;
 
@@ -103,6 +106,12 @@ pub enum Rule {
         /// The group as the fact names it, e.g. `Group 1 (Motion)`.
         group: String,
         codes: Vec<String>,
+        severity: Severity,
+        fact: FactRef,
+    },
+    /// None of the G codes that the control does not have.
+    GCodes {
+        set: GCodeSet,
         severity: Severity,
         fact: FactRef,
     },
