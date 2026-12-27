@@ -166,3 +166,53 @@ fn what_ends_within_a_piece_does_not_count() {
     let c = touch(&[&low, &climb, &high], &[&others[0], &others[1]]).expect("a contact");
     near(&c, [4.0, 9.75, 5.0, 12.0]);
 }
+
+/// Narrow tips on a part longer than the jaws: more than half of the most lies in the middle, but
+/// too little to hold, so the jaws go to the place that holds (CamCraftLabs#1440).
+#[test]
+fn the_jaws_leave_a_middle_that_does_not_hold() {
+    let at = [0.0, 10.0, 20.0, 90.0, 110.0, 199.5];
+    let tips = |out| at.map(|x| quad(out, [x, x + 0.5], [0.0, 6.0], 0.0));
+    let (one, other) = (tips(true), tips(false));
+    let c = touch(&one.each_ref(), &other.each_ref()).expect("a contact");
+    assert!((c.height - 6.0).abs() < 1e-3 && (c.length - 2.0).abs() < 1e-3);
+    assert!((c.middle - 50.0).abs() < 1.0, "{}", c.middle);
+}
+
+/// A side 160 long as a mesh of 40,000 triangles, with uneven points and a wavy top.
+fn meshed(out: bool) -> Face {
+    let (long, high) = (10_000, 2);
+    let mut f = quad(out, [0.0, 1.0], [0.0, 1.0], 0.0);
+    f.vertices.clear();
+    f.triangles.clear();
+    for i in 0..=long {
+        for k in 0..=high {
+            // No two points at the same place along the jaws, on this side or the other.
+            let place = (3 * i + k) as f64 + if out { 0.5 } else { 0.0 };
+            let uneven = 0.3 * (place * 12.9898).sin();
+            let x = 160.0 * (i as f64 + uneven) / long as f64;
+            let top = 22.0 + 5.0 * (x / 9.0).sin() + 2.0 * (x / 1.7).cos();
+            f.vertices.push([x, 0.0, top * k as f64 / high as f64]);
+        }
+    }
+    for a in (0..long * (high + 1)).filter(|a| a % (high + 1) < high) {
+        let b = a + high + 1;
+        let two = [[a, b, b + 1], [a, b + 1, a + 1]];
+        f.triangles
+            .extend(two.map(|[p, q, r]| if out { [r, q, p] } else { [p, q, r] }));
+    }
+    f
+}
+
+/// The time grew with the square of the triangles (CamCraftLabs#1440). A slow computer runs this too,
+/// so the limit is far above the time that it takes, and still below what it took before.
+#[test]
+fn a_finely_meshed_side_does_not_take_long() {
+    let (one, other) = (meshed(true), meshed(false));
+    assert_eq!(one.triangles.len() + other.triangles.len(), 80_000);
+    let start = std::time::Instant::now();
+    let c = touch(&[&one], &[&other]).expect("a contact");
+    let took = start.elapsed().as_secs_f64();
+    assert!(c.height > 14.0 && c.length > 90.0, "{c:?}");
+    assert!(took < 4.0, "{took} s");
+}

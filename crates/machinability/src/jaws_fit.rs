@@ -15,7 +15,10 @@ use crate::pair;
 use crate::plan::Setup;
 use crate::settings::Settings;
 use crate::sizes::{face_reach, reach, square_to};
+use crate::soft_body;
 use crate::soft_contact;
+use crate::soft_places::SAME;
+use crate::soft_tips;
 
 /// The plain and step jaws, which close on the vise pair of the setup.
 pub(crate) fn pair_jaws(
@@ -126,19 +129,38 @@ pub(crate) fn soft_jaws(
     let (one, other) = (touched(y, plus), touched(scale(y, -1.0), minus));
     let ([a0, a1], [b0, b1]) = (stretch(&one, x), stretch(&other, x));
     let across = [a0.max(b0), a1.min(b1)];
-    if across[1] - across[0] < s.min_grip - TOUCH {
-        // The two sides do not lie opposite each other: the jaws would turn the part.
-        return Err(Refusal::NoOutline);
-    }
     let jaws = soft_contact::Reach {
         ceiling: lowest(brep, z) + sizes.jaw_h,
         wide: sizes.jaw_w,
         min: s.min_grip,
     };
-    let held = soft_contact::shared(&one, &other, [x, y, z], &jaws).map_err(|grip| {
+    let opposite = if across[1] - across[0] < s.min_grip - TOUCH {
+        Err(0.0)
+    } else {
+        soft_contact::shared(&one, &other, [x, y, z], &jaws)
+    };
+    let refusal = |grip| {
         let min = s.min_grip;
-        Refusal::LowGrip { grip, min }
-    })?;
+        if grip > SAME {
+            Refusal::LowGrip { grip, min }
+        } else {
+            Refusal::Apart { min }
+        }
+    };
+    let held = match opposite {
+        // Where nothing lies opposite, one tip can still press half way between two (a gear with an
+        // odd number of teeth), when the part is solid between the three.
+        Err(grip) if grip <= SAME => {
+            let three = soft_tips::between(&one, &other, [x, y, z], &jaws);
+            let (held, three) = three.map_err(refusal)?;
+            let band = [held.top - held.height, held.top];
+            if !soft_body::solid(&mesh, [x, y, z], (plus, gap), band, &three) {
+                return Err(Refusal::Bends);
+            }
+            held
+        }
+        opposite => opposite.map_err(refusal)?,
+    };
     // The top of the jaws is level with the top of what they hold, as in `level`.
     let bottom = held.top - sizes.jaw_h;
     let mut faces: Vec<usize> = one.iter().chain(&other).map(|f| f.id).collect();

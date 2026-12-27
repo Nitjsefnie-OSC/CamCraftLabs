@@ -69,7 +69,11 @@ fn the_settings_of_the_rating_decide_the_jaws() {
     assert_eq!(pick(&a, &json!({})), Ok((0, JawType::Soft)));
     match draw(&brep, 0, JawType::Soft, &s, &sizes(), &a) {
         Ok(j) => panic!("jaws that turn the part: {:?}, {}", j.faces, j.grip_length),
-        Err(e) => assert_eq!(e, t("error.jaws.nooutline")),
+        Err(e) => assert_eq!(
+            e,
+            "the soft jaws would not press on the part opposite each other over at least 3 mm, so \
+             it could turn between them"
+        ),
     }
 
     // The settings say top only, the design's intent says six sides: the button draws the
