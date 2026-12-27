@@ -10,6 +10,7 @@ summary: "a thick section whose own metal keeps its thickness straight up to a f
 1. **The free top counts.** The thick faces of a solid boss are its sides, and its small top is often not one of them. `CAST-RISER` looked for a place on the thick faces only and said that no open riser can stand there. Now it also looks straight up from the middle of the thickest place. When the metal keeps at least 0.95 of that section all the way up to a face that looks up the pull with nothing above it, the riser stands there.
    - The finding is then the note that each section with a riser gets, and not the costly one. `mold make` gets the place too and stands a riser on it.
    - Thick sections under one top share one riser.
+   - The facets of a round side can make the reading of one place too large, and a STEP file on the page has fewer facets than a stored part. So the way up is compared with the thickness that the mesh has at that place, and a place that measures less than 0.8 of its reading does not count. The wall of a boss with a hole is as thick all round, so a place under a riser that stands already goes first.
    - A neck on the way up, a top under other metal and a slanted top do not count, as before.
 2. **Finer voxels, once, and only when needed.** When the first voxels (about 80,000 in the box round the part) cannot tell the way, it is searched on about 320,000. The limits do not change: a wall under about three voxels across is still not spoken of, and each thickness is still measured on the mesh.
 

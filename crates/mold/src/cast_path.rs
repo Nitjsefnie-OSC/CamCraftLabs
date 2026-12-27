@@ -21,7 +21,7 @@ use std::f64::consts::PI;
 const LEAST: f64 = 4.0;
 /// The way is said to narrow when its narrowest place is under this share of the thick section,
 /// and never to get thinner from `SAME` on (our own choice). Between the two nothing is said.
-const NARROW: f64 = 0.8;
+pub const NARROW: f64 = 0.8;
 const SAME: f64 = 0.95;
 /// The metal is measured at least this often along a way, in mm, so that a neck of this height or
 /// more is not stepped over, wherever it is (review of CamCraftLabs#1427).
@@ -220,7 +220,13 @@ pub fn own_top(mesh: &Mesh, (heart, section): (V, f64), pull: V) -> Option<V> {
     if !looks_up || mesh.blocked(add(top, scale(pull, 1e-3)), pull) {
         return None;
     }
-    let keeps = |(_, thick): (V, f64)| thick >= SAME * section;
+    // `section` is the largest reading of the samples, and the facets of a round side can make one
+    // of them too large. So the way up is held to the thickness that the mesh has at `heart`.
+    let here = across(mesh, heart)?;
+    if here < NARROW * section {
+        return None;
+    }
+    let keeps = |(_, thick): (V, f64)| thick >= SAME * here.min(section);
     let below = sub(top, scale(pull, up.min(UNDER)));
     let whole = keeps(narrowest(mesh, heart, below)?);
     (whole && neck_below(mesh, heart, top, pull)?.is_none_or(keeps)).then_some(top)

@@ -4,7 +4,7 @@
 //! Provenance: our own geometry; the rule and its sources are in data/mold/rules/CAST-RISER.json.
 
 use crate::cast::Feeder;
-use crate::cast_path::{Voxels, Way, own_top, way};
+use crate::cast_path::{NARROW, Voxels, Way, own_top, way};
 use crate::catalog::{f1, faces_near, sentences, t, tr};
 use crate::hit::{Hit, HitSpec, face_list, hit, p3};
 use crate::rules::Rules;
@@ -33,11 +33,9 @@ pub fn check(
 ) -> Risers {
     let (mut hits, mut feeders, mut without) = (Vec::new(), Vec::new(), Vec::new());
     for h in thick {
-        let place = top_point(mesh, field, &h.faces, pull).or_else(|| {
-            // The top is no part of the thick faces, but their metal goes straight up to it.
-            let thick = heart(field, &h.faces)?;
-            Some((own_top(mesh, thick, pull)?, thick.1))
-        });
+        // Or the top is no part of the thick faces, but their metal goes straight up to it.
+        let place = top_point(mesh, field, &h.faces, pull)
+            .or_else(|| top_above((mesh, field), &h.faces, &feeders, pull));
         match place {
             Some((at, section)) => {
                 hits.push(riser_note(rules, &h, section));
@@ -69,8 +67,7 @@ pub fn check(
 /// A feeder for the thick section behind `faces`, of `section` mm, at `at`. Two sections under one
 /// top, such as the sides of a boss in two groups, share the one that stands there.
 fn stand(feeders: &mut Vec<Feeder>, at: V, section: f64, faces: Vec<usize>) {
-    let near = |f: &&mut Feeder| len(sub(f.at, at)) < f.section.max(section) / 2.0;
-    if let Some(f) = feeders.iter_mut().find(near) {
+    if let Some(f) = feeders.iter_mut().find(|f| shared(f, at, section)) {
         f.section = f.section.max(section);
         f.faces.extend(faces);
     } else {
@@ -78,14 +75,48 @@ fn stand(feeders: &mut Vec<Feeder>, at: V, section: f64, faces: Vec<usize>) {
     }
 }
 
+/// True when a section of `section` mm with its place at `at` can use the feeder `f`.
+fn shared(f: &Feeder, at: V, section: f64) -> bool {
+    len(sub(f.at, at)) < f.section.max(section) / 2.0
+}
+
+/// The free top straight above the thickest section behind `faces`, and that section. The wall of a
+/// boss with a hole is about as thick all round, and which place reads the most is chance: one
+/// under a feeder that stands already goes first, so that the side and the hole share it.
+fn top_above(
+    (mesh, field): (&Mesh, &Field),
+    faces: &[usize],
+    feeders: &[Feeder],
+    pull: V,
+) -> Option<(V, f64)> {
+    let thickest = heart(field, faces)?;
+    let section = thickest.1;
+    let under = |p: V| {
+        feeders.iter().any(|f| {
+            let d = sub(f.at, p);
+            shared(f, add(p, scale(pull, dot(d, pull))), section)
+        })
+    };
+    let fed = hearts(field, faces)
+        .filter(|(p, s)| *s >= NARROW * section && under(*p))
+        .filter_map(|h| own_top(mesh, h, pull))
+        .find(|top| feeders.iter().any(|f| shared(f, *top, section)));
+    let top = fed.or_else(|| own_top(mesh, thickest, pull))?;
+    Some((top, section))
+}
+
+/// The middle of the section behind each sample of `faces`, and that section.
+fn hearts<'a>(field: &'a Field, faces: &'a [usize]) -> impl Iterator<Item = (V, f64)> + 'a {
+    let of = |i: &usize| faces.contains(&field.samples[*i].face);
+    (0..field.samples.len()).filter(of).map(|i| {
+        let (s, section) = (&field.samples[i], field.section(i));
+        (sub(s.p, scale(s.n, section / 2.0)), section)
+    })
+}
+
 /// The middle of the thickest section behind `faces`, and that section.
 fn heart(field: &Field, faces: &[usize]) -> Option<(V, f64)> {
-    let of = |i: &usize| faces.contains(&field.samples[*i].face);
-    let i = (0..field.samples.len())
-        .filter(of)
-        .max_by(|a, b| field.section(*a).total_cmp(&field.section(*b)))?;
-    let (s, section) = (&field.samples[i], field.section(i));
-    Some((sub(s.p, scale(s.n, section / 2.0)), section))
+    hearts(field, faces).max_by(|a, b| a.1.total_cmp(&b.1))
 }
 
 /// The heaviest place of the part that an open feeder can stand on.
