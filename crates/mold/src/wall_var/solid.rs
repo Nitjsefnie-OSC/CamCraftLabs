@@ -3,7 +3,7 @@
 //! Provenance: our own geometry; the shares are our own choices.
 
 use super::near::Round;
-use super::{LIKE_MOST, LIKE_SHARE, PARALLEL, Part, plate_rim, rises, taper};
+use super::{LIKE_MOST, LIKE_SHARE, PARALLEL, Part, plate_rim, rim, rises, taper};
 use crate::sample::{Field, ball_fits, ball_fits_slid, dist};
 use machinability::geom::{V, add, cross, dot, len, scale, sub};
 use std::cell::OnceCell;
@@ -21,6 +21,9 @@ fn in_thinner_wall(f: &Field, j: usize, t: f64) -> bool {
 /// In a main wall the inside ball reaches at least this share of the ray: it touches both skins.
 /// Where it nowhere does, the ray is a length through a solid part (our own choice).
 const FILLS: f64 = 0.9;
+
+/// A sample stands for a square of skin one spacing wide: its corners are this many spacings away.
+const HALF_DIAGONAL: f64 = std::f64::consts::FRAC_1_SQRT_2;
 
 /// The part through the centre of the ball beside a region of the earlier rule, at its thinnest
 /// across the normal of the ball's skin, is at most this many times the region's thickness (our
@@ -67,13 +70,20 @@ pub(super) fn is_wall_earlier(p: &Part, region: &[(usize, f64)], pairs: &taper::
     if region.iter().any(|&(i, t)| fills(p, i, t)) && !is_lip() {
         return true;
     }
+    // On a bar few samples are where the ball fits in a short thick end, and at wide spacings
+    // none: there the ball may sit anywhere on the skin that a sample stands for
+    // (CamCraftLabs#1099).
+    let ring = OnceCell::new();
+    let is_ring = || *ring.get_or_init(|| rises::is_foot_ring(p, region, pairs));
+    if (region.iter()).any(|&(i, t)| fills_the_end(p, i, t, pairs)) && !is_ring() && !is_lip() {
+        return true;
+    }
     // A measure is beside a sample only within half its thickness: samples outside the box of
     // the region grown by that are not looked at (CamCraftLabs#1063, for speed).
     let most = region.iter().map(|r| r.1).fold(0.0, f64::max);
     let round = Round::new(region.iter().map(|r| f.samples[r.0].p), most / 2.0);
     let in_region = member(f.samples.len(), region);
     let tapered = OnceCell::new();
-    let ring = OnceCell::new();
     (0..f.samples.len())
         .filter(|&j| f.ball[j] >= FILLS * least && !in_region[j] && round.holds(f.samples[j].p))
         .any(|j| {
@@ -93,9 +103,7 @@ pub(super) fn is_wall_earlier(p: &Part, region: &[(usize, f64)], pairs: &taper::
                 // then the long side of a block, and not much thicker, as under a low rim.
                 let section = least_across(p, c, s.n);
                 section >= (1.0 - LIKE_SHARE) * t
-                    && ((section <= END_SECTION * t
-                        && !*ring.get_or_init(|| rises::is_foot_ring(p, region, pairs))
-                        && !is_lip())
+                    && ((section <= END_SECTION * t && !is_ring() && !is_lip())
                         || *tapered.get_or_init(|| rises::rises_to(p, region, least, pairs)))
             }
         })
@@ -145,6 +153,17 @@ fn member(count: usize, region: &[(usize, f64)]) -> Vec<bool> {
 fn fills(p: &Part, i: usize, t: f64) -> bool {
     let s = &p.field.samples[i];
     p.field.ball[i] >= FILLS * t && ball_fits(p.mesh, s.p, s.n, FILLS * t)
+}
+
+/// True when the measure `t` at sample `i` is the height, along the pull, of an end of the part wider
+/// than the ball that fills it (`rim::is_wide_end`), and that ball fits on the skin that the
+/// sample stands for: slid from it by at most HALF_DIAGONAL spacings (CamCraftLabs#1099).
+fn fills_the_end(p: &Part, i: usize, t: f64, pairs: &taper::Pairs) -> bool {
+    let s = &p.field.samples[i];
+    let (ball, reach) = (FILLS * t, p.field.spacing * HALF_DIAGONAL);
+    dot(s.n, p.settings.pull).abs() >= rim::ACROSS
+        && rim::is_wide_end(p, i, t, ball, pairs)
+        && ball_fits_slid(p.mesh, s.p, s.n, ball, reach).is_some()
 }
 
 /// True when a ball that fills the thickness of the region touches a skin parallel or opposite
