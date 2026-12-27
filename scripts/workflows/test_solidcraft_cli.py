@@ -153,7 +153,8 @@ class Scripts(unittest.TestCase):
 
 
     # The few tools install.sh runs that are not stand-ins (CamCraftLabs#1484).
-    CORE = ("rm", "mkdir", "find", "head", "chmod", "basename", "dirname")
+    # touch is for the stand-ins: without it an unpacker that did run would leave no trace.
+    CORE = ("rm", "mkdir", "find", "head", "chmod", "basename", "dirname", "touch")
 
     def isolated_env(self, bindir=None, extra=()):
         """A PATH of one folder: the stand-ins of the test, plus links to the core tools. Nothing
@@ -219,7 +220,8 @@ class Scripts(unittest.TestCase):
         # checksum tool is shasum -a 256 and which has no sha256sum at all (CamCraftLabs#1484).
         self.program("uname", 'case "$1" in -s) echo Darwin ;; *) echo arm64 ;; esac')
         self.program("curl", 'echo "$6" >> "$(dirname "$0")/asked"; echo other > "$5"')
-        self.program("shasum", 'read -r sum file; [ "$(python3 -I "$(dirname "$0")/sum.py" "$file")" = "$sum" ]')
+        self.program("shasum", 'echo "$*" > "$(dirname "$0")/summed"; read -r sum file; '
+                               '[ "$(python3 -I "$(dirname "$0")/sum.py" "$file")" = "$sum" ]')
         self.program("unzip", 'touch "$(dirname "$0")/unpacked"')
         with open(os.path.join(self.bin, "sum.py"), "w", encoding="utf-8") as f:
             f.write("import hashlib, sys\nprint(hashlib.sha256(open(sys.argv[1], 'rb').read()).hexdigest())\n")
@@ -231,6 +233,9 @@ class Scripts(unittest.TestCase):
             asked = f.read().split()
         self.assertEqual(len(asked), 1, asked)
         self.assertTrue(asked[0].endswith("-macos-aarch64.zip"), asked)
+        # shasum itself ran, as SHA-256: a missing checksum tool also stops the script.
+        with open(os.path.join(self.bin, "summed"), encoding="utf-8") as f:
+            self.assertEqual(f.read().strip(), "-a 256 -c -")
         self.assertFalse(os.path.exists(os.path.join(self.bin, "unpacked")))
 
     def test_every_pinned_digest_is_a_sha256(self):
