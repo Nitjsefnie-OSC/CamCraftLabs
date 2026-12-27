@@ -329,18 +329,21 @@ class PullRetryTests(unittest.TestCase):
         calls = []
         waited = []
 
-        def runner(cmd):
-            calls.append(cmd)
+        def runner(cmd, **kwargs):
+            calls.append((cmd, kwargs))
             return self._proc(0 if len(calls) == 3 else 125, err="docker daemon is starting")
 
         redirect_apache.pull_image(tries=4, wait=7, runner=runner, sleep=waited.append)
-        self.assertEqual(calls, [["docker", "pull", redirect_apache.IMAGE]] * 3)
+        self.assertEqual([cmd for cmd, _ in calls], [["docker", "pull", redirect_apache.IMAGE]] * 3)
         self.assertEqual(waited, [7, 7])
+        for _, kwargs in calls:
+            self.assertTrue(kwargs.get("capture_output"), "the output of docker must be kept, not shown")
+            self.assertTrue(kwargs.get("text"), "the output of docker must be text")
 
     def test_a_download_that_never_works_ends_with_an_error(self):
         calls = []
 
-        def runner(cmd):
+        def runner(cmd, **kwargs):
             calls.append(cmd)
             return self._proc(125, err="Unable to find image")
 
@@ -355,7 +358,7 @@ class PullRetryTests(unittest.TestCase):
         self.assertIn("docker pull", said)
 
     def test_a_docker_failure_prints_what_docker_said(self):
-        def runner(cmd):
+        def runner(cmd, **kwargs):
             return self._proc(1, out="", err="unknown shorthand flag: 'z' in -z")
 
         err = io.StringIO()
@@ -371,7 +374,7 @@ class PullRetryTests(unittest.TestCase):
         err = io.StringIO()
         with contextlib.redirect_stderr(err):
             out = redirect_apache.docker("run", "--rm", redirect_apache.IMAGE, "cat", "file",
-                                         runner=lambda cmd: self._proc(0, out="  conf text\n"))
+                                         runner=lambda cmd, **kwargs: self._proc(0, out="  conf text\n"))
         self.assertEqual(out, "conf text")
         self.assertEqual(err.getvalue(), "")
 

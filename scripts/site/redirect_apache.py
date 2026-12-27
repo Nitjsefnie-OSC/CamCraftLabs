@@ -58,7 +58,7 @@ def _report(args: tuple[str, ...], proc: subprocess.CompletedProcess) -> None:
 
 
 def docker(*args: str, runner=subprocess.run) -> str:
-    proc = runner(["docker", *args])
+    proc = runner(["docker", *args], capture_output=True, text=True)
     if proc.returncode != 0:
         _report(args, proc)
         raise RuntimeError(f"docker {args[0]} failed with exit {proc.returncode} (what docker said is above)")
@@ -74,7 +74,7 @@ def pull_image(tries: int = PULL_TRIES, wait: int = PULL_WAIT, runner=subprocess
     untested and the job is red, as before.
     """
     for attempt in range(1, tries + 1):
-        proc = runner(["docker", "pull", IMAGE])
+        proc = runner(["docker", "pull", IMAGE], capture_output=True, text=True)
         if proc.returncode == 0:
             return
         _report(("pull", IMAGE), proc)
