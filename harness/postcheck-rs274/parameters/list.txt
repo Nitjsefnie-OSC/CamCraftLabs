@@ -27,3 +27,5 @@ clean-end-in-sub.ngc
 fault-return-value.ngc
 fault-below-branch.ngc
 fault-continue-do.ngc
+clean-loop-stop.ngc
+clean-not-called-read-only.ngc

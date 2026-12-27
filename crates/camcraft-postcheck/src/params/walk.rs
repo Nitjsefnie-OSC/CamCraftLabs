@@ -27,19 +27,42 @@ pub(super) struct Found {
     pub unset: Vec<Unset>,
     /// The line from which the parameters are not read.
     pub stop: Option<usize>,
-    /// The subroutines that end the program: their calls do not come back.
-    last: HashSet<String>,
+    known: Known,
 }
 
-pub(super) fn walk(blocks: &[Block], words: &[o_words::Word]) -> Found {
-    let mut found = pass(blocks, words, &HashSet::new());
-    let mut known = HashSet::new();
+/// What a pass found about the calls of subroutines, for the next pass.
+#[derive(Default, PartialEq)]
+struct Known {
+    /// The subroutines that end the program: their calls do not come back.
+    last: HashSet<String>,
+    /// The ones that the walk did not read to their end: it is not certain that their calls come
+    /// back.
+    unsure: HashSet<String>,
+}
+
+/// `cut`: the O-words are not read to the end of the file.
+pub(super) fn walk(blocks: &[Block], words: &[o_words::Word], cut: bool) -> Found {
+    let with = |key: OKey| words.iter().filter(move |w| w.2 == key).map(|w| &w.1);
+    let defined: HashSet<&String> = with(OKey::Sub).collect();
+    // The definitions of these can be in the part that is not read.
+    let missing = with(OKey::Call).filter(|l| cut && !defined.contains(l));
+    let missing: HashSet<String> = missing.cloned().collect();
+    let pass = |known: &Known| {
+        let mut found = pass(blocks, words, known);
+        found.known.unsure.extend(missing.iter().cloned());
+        found
+    };
+    let mut known = Known {
+        unsure: missing.clone(),
+        ..Known::default()
+    };
+    let mut found = pass(&known);
     for _ in 1..MAX_PASSES {
-        if found.last == known {
+        if found.known == known {
             break;
         }
-        known = found.last;
-        found = pass(blocks, words, &known);
+        known = found.known;
+        found = pass(&known);
     }
     found
 }
@@ -51,11 +74,16 @@ fn not_certain(b: &Block, text: &str) -> bool {
     key.is_some_and(|k| k.len() > 1 && k != "CALL")
 }
 
-/// One walk. A call of a subroutine of `last` ends the program.
-fn pass(blocks: &[Block], words: &[o_words::Word], last: &HashSet<String>) -> Found {
+/// One walk, with what the pass before it found about the calls.
+fn pass(blocks: &[Block], words: &[o_words::Word], known: &Known) -> Found {
     let at: HashMap<usize, (&str, OKey)> =
         words.iter().map(|w| (w.0, (w.1.as_str(), w.2))).collect();
     let mut found = Found::default();
+    let mut used: Vec<(Option<&str>, usize, Use)> = Vec::new();
+    // The line of the first call that is not certain to come back.
+    let mut doubt: Option<usize> = None;
+    // The line of the last endsub.
+    let mut ended = 0;
     // Who calls whom, in lines that run. The main program has no name.
     let mut calls: HashMap<Option<&str>, Vec<&str>> = HashMap::new();
     let mut comes_back: HashSet<&str> = HashSet::new();
@@ -92,11 +120,15 @@ fn pass(blocks: &[Block], words: &[o_words::Word], last: &HashSet<String>) -> Fo
             scope.arrive(label, key);
         }
         if scope.runs() {
-            use_line(scope, b.line, &text, &mut found.uses);
+            let uses = use_line(scope, b.line, &text);
+            used.extend(uses.into_iter().map(|u| (name, b.line, u)));
             match word {
                 Some((label, OKey::Call)) => {
                     calls.entry(name).or_default().push(label);
-                    if last.contains(label) {
+                    if known.unsure.contains(label) {
+                        scope.stop();
+                        doubt.get_or_insert(b.line + 1);
+                    } else if known.last.contains(label) {
                         scope.leave();
                     }
                 }
@@ -110,39 +142,79 @@ fn pass(blocks: &[Block], words: &[o_words::Word], last: &HashSet<String>) -> Fo
                     None => {}
                 },
             }
+        } else if scope.stopped() {
+            tests(scope, &text);
         }
         match word {
             Some((_, OKey::EndSub)) => {
+                ended = b.line;
                 if let Some((label, scope)) = sub.take() {
                     if scope.comes_back() {
                         comes_back.insert(label);
+                    } else if scope.stopped() {
+                        found.known.unsure.insert(label.to_string());
                     } else {
-                        found.last.insert(label.to_string());
+                        found.known.last.insert(label.to_string());
                     }
-                    let unset = scope.finish().into_iter().map(|u| Unset {
-                        sub: Some(label.to_string()),
-                        ..u
-                    });
-                    found.unset.extend(unset);
+                    found.unset.extend(unset_in(label, scope));
                 }
             }
             Some((label, key)) => scope.nest(label, key, name.is_some()),
             None => {}
         }
     }
+    if let Some(stop) = found.stop {
+        // A line below can set a name for the next pass of a loop that is open here, or ask for it.
+        let mut open = sub.take();
+        for scope in open.iter_mut().map(|s| &mut s.1).chain([&mut main]) {
+            scope.stop();
+            let below = blocks.iter().filter(|b| b.line >= stop);
+            below.for_each(|b| tests(scope, &squeeze(&b.text)));
+        }
+        if let Some((label, scope)) = open {
+            found.unset.extend(unset_in(label, scope));
+        }
+        let subs = words.iter().filter(|w| w.2 == OKey::Sub && w.0 > ended);
+        found.known.unsure.extend(subs.map(|w| w.1.clone()));
+    }
+    found.stop = found.stop.into_iter().chain(doubt).min();
     // With two definitions of one label, it is not certain which one a call runs.
-    found.last.retain(|l| !comes_back.contains(l.as_str()));
+    let one_way = |l: &String| !comes_back.contains(l.as_str());
+    found.known.last.retain(one_way);
+    found.known.unsure.retain(one_way);
     // A subroutine that nothing here calls can get its names from somewhere else: a remapped code
     // sets them for it.
     let called = called(&calls);
     let runs = |u: &Unset| u.sub.as_deref().is_some_and(|s| called.contains(s));
     found.unset.retain(runs);
     found.unset.extend(main.finish());
+    let used = used.into_iter();
+    let used = used.filter(|(sub, ..)| sub.is_none_or(|s| called.contains(s)));
+    found.uses = used.map(|(_, line, u)| (line, u)).collect();
     found
 }
 
+/// The reads of a subroutine that have no value.
+fn unset_in(label: &str, scope: Scope) -> impl Iterator<Item = Unset> {
+    let sub = Some(label.to_string());
+    let unset = scope.finish().into_iter();
+    unset.map(move |u| Unset {
+        sub: sub.clone(),
+        ..u
+    })
+}
+
+/// Takes the names that a line asks for with EXISTS, when it is not certain that it runs.
+fn tests(scope: &mut Scope, text: &str) {
+    for u in uses(text) {
+        if let Use::Test(n) = u {
+            scope.test(&n);
+        }
+    }
+}
+
 /// Takes the uses of a line that runs.
-fn use_line(scope: &mut Scope, line: usize, text: &str, out: &mut Vec<(usize, Use)>) {
+fn use_line(scope: &mut Scope, line: usize, text: &str) -> Vec<Use> {
     let uses = uses(text);
     // The control reads all values of a line before it gives the new ones.
     let mut new: HashSet<&str> = HashSet::new();
@@ -157,7 +229,7 @@ fn use_line(scope: &mut Scope, line: usize, text: &str, out: &mut Vec<(usize, Us
         }
     }
     scope.give(new);
-    out.extend(uses.into_iter().map(|u| (line, u)));
+    uses
 }
 
 /// The subroutines that the main program calls, and the ones that these call.

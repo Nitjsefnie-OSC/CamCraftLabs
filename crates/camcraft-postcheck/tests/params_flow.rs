@@ -152,6 +152,66 @@ fn a_subroutine_that_cannot_be_followed_is_listed() {
     assert_eq!(lines(&label), (vec![], vec![5]));
     let end = format!("{head}M#1\n#1 = #<w>\no1 endsub\n");
     assert_eq!(lines(&end), (vec![], vec![6]));
+    // The lines above the stop are checked.
+    let above = format!("{head}#1 = #<w>\nM#1\n#1 = #<v>\no1 endsub\n");
+    assert_eq!(lines(&above), (vec![5], vec![7]));
+}
+
+#[test]
+fn a_name_of_a_loop_that_is_not_read_to_its_end_is_not_reported() {
+    for end in ["M#3", "M99"] {
+        let program = format!(
+            "o1 while [#1]\no2 if [#2]\nG1 X#<a> F1\no2 endif\n{end}\n#<a> = 1\no1 endwhile\nM2\n"
+        );
+        assert_eq!(lines(&program), (vec![], vec![6]), "{end}");
+    }
+    // Above the loop it is certain.
+    let above = "#1 = #<b>\no1 while [#1]\n#2 = #<a>\nM#3\n#<a> = 1\no1 endwhile\nM2\n";
+    assert_eq!(lines(above), (vec![1], vec![5]));
+    // The line that asks for the name is below the stop.
+    let asked = "o1 if [#1]\n#2 = #<a>\no1 endif\nM#3\n#4 = EXISTS[#<a>]\nM2\n";
+    assert_eq!(lines(asked), (vec![], vec![5]));
+}
+
+#[test]
+fn a_call_of_a_subroutine_that_is_not_read_is_not_certain_to_come_back() {
+    let subs = "M2\no1 sub\nM#5\no1 endsub\no2 sub\nM2\no2 endsub\n";
+    for line in ["#1 = #<b>", "#<_metric> = 1"] {
+        assert_eq!(
+            lines(&format!("o2 call\n{line}\n{subs}")),
+            (vec![], vec![2])
+        );
+        // Through another one, which is read.
+        let other = format!("o3 call\n{line}\nM2\no3 sub\no2 call\no3 endsub\n{subs}");
+        assert_eq!(lines(&other), (vec![], vec![2]));
+    }
+    // The O-words are not read below an M word from an expression in the main program.
+    let cut = "o1 call\n#1 = #<b>\nM#5\no2 if [#1]\no2 endif\nM2\no1 sub\nM2\no1 endsub\n";
+    assert_eq!(lines(cut), (vec![], vec![2]));
+    // The lines above the call, and a subroutine that can come back all the same.
+    let above = format!("#1 = #<a>\no2 call\n#1 = #<b>\n{subs}");
+    assert_eq!(lines(&above), (vec![1], vec![3]));
+    let back = "o3 sub\no4 if [#1]\no3 return\no4 endif\no2 call\no3 endsub\n";
+    let back = format!("{back}o3 call\n#1 = #<b>\n{subs}");
+    assert_eq!(lines(&back), (vec![8], vec![11]));
+    // A name that a line below the call sets, for the next pass of the loop.
+    let of_loop =
+        "o5 while [#1]\no6 if [#2]\n#3 = #<a>\no6 endif\no2 call\n#<a> = 1\no5 endwhile\n";
+    assert_eq!(lines(&format!("{of_loop}{subs}")), (vec![], vec![6]));
+}
+
+#[test]
+fn a_subroutine_that_is_not_called_has_no_finding_of_any_kind() {
+    let sub = "o1 sub\n#<_metric> = 1\no1 endsub\n";
+    assert_eq!(found(&format!("{sub}M2\n")), NONE);
+    assert_eq!(found(&format!("{sub}M2\no1 call\n")), NONE);
+    assert_eq!(found(&format!("{sub}o1 call\nM2\n")), [2]);
+}
+
+#[test]
+fn a_break_can_leave_an_if() {
+    let program = "o3 if [#1]\no3 break\n#2 = #<a>\no3 else\nM2\no3 endif\n#2 = #<b>\nM2\n";
+    assert_eq!(found(program), [7]);
 }
 
 #[test]

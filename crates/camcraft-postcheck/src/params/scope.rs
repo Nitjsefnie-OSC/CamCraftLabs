@@ -24,7 +24,7 @@ struct Open {
     /// Of an `if`: it has an `else`, and the control can come to the end of one of its branches.
     has_else: bool,
     live: bool,
-    /// Of a loop: a line that the control can come to leaves it, or starts its next pass.
+    /// A line that the control can come to leaves it, or starts the next pass of the loop.
     broken: bool,
     continued: bool,
 }
@@ -45,12 +45,25 @@ pub(super) struct Scope {
     dead: Option<usize>,
     /// A `return` that the control can come to.
     returned: bool,
+    /// From here on it is not certain which lines run: none of them is read.
+    stopped: bool,
 }
 
 impl Scope {
     /// Whether the control can come to the line.
     pub fn runs(&self) -> bool {
-        self.dead.is_none()
+        self.dead.is_none() && !self.stopped
+    }
+
+    pub fn stopped(&self) -> bool {
+        self.stopped
+    }
+
+    /// Reads no more lines. A name of an open loop is not certain: a line that is not read can set it
+    /// for the next pass.
+    pub fn stop(&mut self) {
+        self.stopped = true;
+        self.in_loop.clear();
     }
 
     /// Whether a call of this subroutine can come back, at its `endsub`.
@@ -151,7 +164,10 @@ impl Scope {
                 self.leave();
             }
             OKey::Break | OKey::Continue if self.runs() => {
-                if let Some(i) = self.find(label, &[OKey::Do, OKey::While]) {
+                // Tormach's page lets a break leave an `if` too.
+                let keys = [OKey::Do, OKey::While, OKey::If];
+                let keys = &keys[..if key == OKey::Break { 3 } else { 2 }];
+                if let Some(i) = self.find(label, keys) {
                     self.open[i].broken |= key == OKey::Break;
                     self.open[i].continued |= key == OKey::Continue;
                     self.leave();
@@ -170,7 +186,7 @@ impl Scope {
         if inside {
             // The control comes to the line below by another way, or not at all.
             let other_way = match key {
-                OKey::If => o.live || !o.has_else,
+                OKey::If => o.live || !o.has_else || o.broken,
                 OKey::Do => o.broken,
                 _ => true,
             };

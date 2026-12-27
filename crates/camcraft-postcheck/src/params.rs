@@ -3,6 +3,8 @@
 //! the argument of EXISTS. Scopes and names from the cited facts of each control; our own code
 //! (CamCraftLabs#663).
 
+use std::collections::HashSet;
+
 use camcraft_ncfacts::FactSet;
 use camcraft_nclint::token::Block;
 use serde::{Deserialize, Serialize};
@@ -78,9 +80,11 @@ fn covers(subject: &str, name: &str) -> bool {
     }
 }
 
-/// The first line from `from` on that uses a parameter.
-fn first_use(blocks: &[Block], from: usize) -> Option<usize> {
+/// The first line from `from` on that uses a parameter and is not one of `read`.
+fn first_use(blocks: &[Block], from: usize, read: &[(usize, Use)]) -> Option<usize> {
+    let read: HashSet<usize> = read.iter().map(|(line, _)| *line).collect();
     let below = blocks.iter().filter(|b| b.line >= from);
+    let below = below.filter(|b| !read.contains(&b.line));
     below
         .filter(|b| !uses(&squeeze(&b.text)).is_empty())
         .map(|b| b.line)
@@ -94,18 +98,18 @@ pub(crate) fn check(cx: &mut Ctx<'_>, blocks: &[Block]) {
         _ => None,
     });
     let rules: Vec<_> = rules.collect();
-    if rules.is_empty() || first_use(blocks, 0).is_none() {
+    if rules.is_empty() || first_use(blocks, 0, &[]).is_none() {
         return;
     }
     let mut found = match o_words::read(blocks) {
-        Ok((words, _)) => walk(blocks, &words),
+        Ok((words, end)) => walk(blocks, &words, end.is_some()),
         Err(line) => {
             let why = "parameters of the program not checked: this O-word cannot be followed";
             cx.report.skip(line, why);
             return;
         }
     };
-    if let Some(line) = found.stop.and_then(|l| first_use(blocks, l)) {
+    if let Some(line) = found.stop.and_then(|l| first_use(blocks, l, &found.uses)) {
         let why = "parameters not checked from this line: it is not certain that it runs";
         cx.report.skip(line, why);
     }
