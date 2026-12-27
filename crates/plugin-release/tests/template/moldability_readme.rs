@@ -1,7 +1,7 @@
 //! What the moldability plugin's README must say (CamCraftLabs#371). Original test.
 
 use super::part_rules::{mold_part_rules, texts};
-use super::{AT, read, read_root};
+use super::{AT, read};
 
 #[test]
 fn the_moldability_readme_has_what_the_issue_asks() {
@@ -28,11 +28,7 @@ fn the_moldability_readme_has_what_the_issue_asks() {
     for source in ["Mac App Store", "2.5.2", "from_addresses()", "0.52.0"] {
         assert!(readme.contains(source), "{source}");
     }
-    let manifest = read_root("crates/moldability-plugin/src/manifest.rs");
-    let min = manifest
-        .split_once("MIN_HOST_VERSION: &str = \"")
-        .and_then(|(_, rest)| rest.split('"').next())
-        .expect("MIN_HOST_VERSION");
+    let min = super::solidcraft_pin::solidcraft();
     assert!(
         readme.contains(&format!("You need SolidCraft {min} or later")),
         "{min}"

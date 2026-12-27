@@ -97,6 +97,7 @@ LANES: dict[str, Lane] = {
             "build-support/**",
             "tools/solidcraft-parts/**",
             "tools/step-reader/**",
+            "tools/solidcraft-cli/**",
         ],
         push=[
             ".github/workflows/ci.yml",
@@ -110,6 +111,7 @@ LANES: dict[str, Lane] = {
             "build-support/**",
             "tools/solidcraft-parts/**",
             "tools/step-reader/**",
+            "tools/solidcraft-cli/**",
         ],
     ),
     "machinability_web": Lane(
@@ -166,6 +168,7 @@ LANES: dict[str, Lane] = {
             "crates/plugin-release/**",
             "release/solidcraft-machinability/*.py",
             "release/solidcraft-make-parametric/**",
+            "tools/solidcraft-cli/**",
         ],
         push=[
             ".github/workflows/ci.yml",
@@ -180,6 +183,7 @@ LANES: dict[str, Lane] = {
             "crates/plugin-release/**",
             "release/solidcraft-machinability/*.py",
             "release/solidcraft-make-parametric/**",
+            "tools/solidcraft-cli/**",
         ],
     ),
     "mold_make": Lane(
@@ -195,6 +199,7 @@ LANES: dict[str, Lane] = {
             "build-support/**",
             "tools/mold-make/**",
             "tools/step-reader/**",
+            "tools/solidcraft-cli/**",
         ],
         push=[
         ],
@@ -220,6 +225,7 @@ LANES: dict[str, Lane] = {
             "release/solidcraft-moldability/**",
             "release/solidcraft-machinability/**",
             "tools/mold-parts/**",
+            "tools/solidcraft-cli/**",
         ],
         push=[
             ".github/workflows/ci.yml",
@@ -233,6 +239,7 @@ LANES: dict[str, Lane] = {
             "build-support/**",
             "release/solidcraft-moldability/**",
             "tools/mold-parts/**",
+            "tools/solidcraft-cli/**",
         ],
     ),
     "moldability_web": Lane(
@@ -366,6 +373,7 @@ LANES: dict[str, Lane] = {
             "crates/findings/**",
             "crates/plugin-release/**",
             "release/solidcraft-shop-recipes/**",
+            "tools/solidcraft-cli/**",
         ],
         push=[
             ".github/workflows/ci.yml",
@@ -377,6 +385,7 @@ LANES: dict[str, Lane] = {
             "crates/findings/**",
             "crates/plugin-release/**",
             "release/solidcraft-shop-recipes/**",
+            "tools/solidcraft-cli/**",
         ],
     ),
 }

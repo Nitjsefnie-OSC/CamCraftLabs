@@ -1,10 +1,8 @@
 //! A fix of several corners rounds the ones that fit and says which it left and why
-//! (CamCraftLabs#461). A `solid.fillet` that SolidCraft cannot build fails the whole run, without
-//! its panel updates, even when the plugin catches the error ("Refused calls poison the
-//! transaction", SolidCraft 0.60.2 `docs/plugin-runtime.md`). `timeline.add` of the same fillet
-//! does not: its reply has the error, and the plugin may delete the feature and go on. So the
-//! corners are tested that way, in smaller groups when they fail together, and `solid.fillet`
-//! then runs only on corners that were built.
+//! (CamCraftLabs#461). The corners are tested with `timeline.add`: its reply has the feature and
+//! SolidCraft's reason when it does not build, and the plugin deletes the feature and goes on
+//! (SolidCraft 0.74.0 `docs/plugin-runtime.md`). They are tested in smaller groups when they fail
+//! together, and `solid.fillet` then runs only on corners that were built.
 //! Provenance: our own code (docs/decisions/461-partial-corner-fix.md).
 
 use crate::fix;
@@ -26,9 +24,8 @@ pub fn test_feature(targets: &[Target], radius: f64, body: &str) -> Value {
 }
 
 /// The same fillet without the test's name. For a part in a moved component it is also the fix itself:
-/// a recorded feature has its points in the component's own coordinates on every SolidCraft, as the
-/// rating has them (placed.rs), and `solid.fillet` takes them in a plugin's call in those or in the
-/// design's, by its version (frame.rs, CamCraftLabs#1446).
+/// a recorded feature has its points in the component's own coordinates, as the rating has them
+/// (placed.rs), and `solid.fillet` takes them in the design's (frame.rs, CamCraftLabs#1446).
 pub fn feature(targets: &[Target], radius: f64, body: &str) -> Value {
     let fillet = fix::fillet(targets, radius, body);
     json!({"feature": {

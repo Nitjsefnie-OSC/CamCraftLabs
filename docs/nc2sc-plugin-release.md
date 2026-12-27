@@ -43,8 +43,8 @@ on the `main` of its repository, and any other source repository: the name is fi
    in `.github/workflows/plugin-release.yml`. CI then rehearses that release: it builds the package,
    runs the plugin's cases in SolidCraft headless, fills a copy of the release repository and writes
    the Workshop file. It keeps the result as the artifact `nc2sc-release-repo` and publishes nothing.
-3. After the review and the merge, with `gh` signed in to the owner's account, `solidcraft-cli` 0.67.0
-   or later and `wasm-tools` on `PATH`, Rust with the target `wasm32-unknown-unknown`, and Python 3.12
+3. After the review and the merge, with `gh` signed in to the owner's account, `solidcraft-cli` of the version
+   in `tools/solidcraft-cli/pin.env` and `wasm-tools` on `PATH`, Rust with the target `wasm32-unknown-unknown`, and Python 3.12
    or later:
 
 ```sh

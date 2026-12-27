@@ -23,17 +23,21 @@ The report is written again after each design, and the whole run ends within `se
 Commands run as argument lists, never through a shell. Original code.
 """
 import concurrent.futures
+import contextlib
 import glob
 import json
 import os
+import signal
 import subprocess
 import sys
+import threading
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "..", "..", "machinability-plugin", "ci"))
 import corpus_compare as cmp  # noqa: E402
+import corpus_memory  # noqa: E402
 import corpus_report  # noqa: E402
 import plugin_ci  # noqa: E402
 import plugin_sequences  # noqa: E402
@@ -61,6 +65,7 @@ class Runner:
         self.sc, self.installed, self.approval = sc, installed, approval
         self.folder, self.seconds, self.n = folder, seconds_per_run, 0
         self.until = until
+        self.stopped = False  # By the guard of corpus_memory.py, or by the system.
         os.makedirs(folder, exist_ok=True)
 
     def entry(self, name, params=None):
@@ -87,6 +92,7 @@ class Runner:
         if out and os.path.isfile(out):
             with open(out, encoding="utf-8") as f:
                 reply = json.load(f)
+        self.stopped = self.stopped or p.returncode == -signal.SIGKILL
         if p.returncode == 0:
             return reply, None
         error = reply.get("error") if isinstance(reply, dict) else None
@@ -314,6 +320,9 @@ def timed(run, name, source):
     except Exception as e:  # Any reply of another shape is this design's failure, not the run's end.
         why = f"{type(e).__name__}: {run.clean(e)}"
         row["failures"].append({**where(None), "step": "this script", "why": why})
+    if run.stopped and not row.get("not_opened"):
+        # Stopped with the parameter and also by hand, it would look like a limit of SolidCraft.
+        row["failures"].append({**where(None), "step": "memory", "why": "SolidCraft was stopped"})
     row["result"] = cmp.design_result(row)
     row["seconds"] = round(time.monotonic() - start, 1)
     print(f"{name}: {row['result']} in {row['seconds']} s", flush=True)
@@ -345,12 +354,14 @@ def main(argv):
 
     def one(job):
         k, name = job
-        until = min(end, time.monotonic() + config["seconds_per_design"])
-        run = Runner(sc, installed, approval, os.path.join(scratch, f"design-{k}"),
-                     config["seconds_per_run"], until)
-        return timed(run, name, os.path.join(repo, name))
+        with large if name in config.get("one_at_a_time", []) else contextlib.nullcontext():
+            until = min(end, time.monotonic() + config["seconds_per_design"])
+            run = Runner(sc, installed, approval, os.path.join(scratch, f"design-{k}"),
+                         config["seconds_per_run"], until)
+            return timed(run, name, os.path.join(repo, name))
 
-    rows = {}
+    rows, large = {}, threading.Lock()
+    corpus_memory.guard()
     with concurrent.futures.ThreadPoolExecutor(os.cpu_count() or 1) as pool:
         for done in concurrent.futures.as_completed([pool.submit(one, j) for j in enumerate(names)]):
             row = done.result()

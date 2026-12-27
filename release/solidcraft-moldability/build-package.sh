@@ -10,7 +10,7 @@
 # must have
 #   "id": "moldability",
 #   "updates": {"github": "mkinney/solidcraft-moldability"},
-#   "min_host_version": "0.49.0" or later,
+#   "min_host_version": the version of tools/solidcraft-cli/pin.env,
 # and a tests/ case for every entry (the workflow runs
 # `solidcraft-cli plugin test --require-cases` on the zip's files plus tests/).
 # package.sh may use cargo with the target wasm32-unknown-unknown, python3, and

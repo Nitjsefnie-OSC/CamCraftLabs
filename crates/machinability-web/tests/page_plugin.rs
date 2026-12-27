@@ -4,6 +4,7 @@
 
 const PAGE: &str = include_str!("../web/index.html");
 const README: &str = include_str!("../../../release/solidcraft-machinability/repo/README.md");
+const PIN: &str = include_str!("../../../tools/solidcraft-cli/pin.env");
 const INSTALL: &str = "https://github.com/mkinney/solidcraft-machinability#install-in-solidcraft";
 
 /// The text of `<section id="plugin">`.
@@ -26,7 +27,16 @@ fn the_plugin_section_links_the_readme_install_steps() {
         )),
         "{section}"
     );
+    // The released version's minimum, and that of the next one (CamCraftLabs#1338).
     assert!(section.contains("SolidCraft 0.60.2 or later"), "{section}");
+    let next = PIN
+        .lines()
+        .find_map(|l| l.strip_prefix("SOLIDCRAFT_VERSION="))
+        .unwrap_or_else(|| panic!("no version in pin.env"));
+    assert!(
+        section.contains(&format!("SolidCraft {next} or later")),
+        "{section}"
+    );
     assert!(
         // The site check (scripts/site/check_site.py) allows github.com, not solidcraft.io.
         section.contains(

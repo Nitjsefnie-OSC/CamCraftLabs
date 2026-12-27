@@ -6,6 +6,7 @@
 //! machinability and the moldability panel at once.
 //! Provenance: our own layout against SolidCraft's panel widgets (Apache-2.0), v0.60.2.
 
+pub mod host;
 pub mod layout;
 pub mod overview;
 pub mod page;

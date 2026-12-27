@@ -304,6 +304,18 @@ class Run(unittest.TestCase):
                 row = cc.timed(run, "a.sc", "a.sc")
         self.assertEqual(row["result"], "incomplete")
 
+    def test_a_design_whose_solidcraft_was_stopped_never_passes(self):
+        def check(run, _source, row):
+            self.good(row)
+            row["limits"].append({"step": "change", "why": run.call([])[1]})
+        ends = {"os.kill(os.getpid(), 9)": "fail", "sys.exit(1)": "pass"}
+        for end, result in ends.items():
+            with tempfile.TemporaryDirectory() as d, mock.patch.object(cc, "check", check), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                run = cc.Runner([sys.executable, "-c", f"import os, sys; {end}"], "p", "a", d, 60,
+                                time.monotonic() + 60)
+                self.assertEqual(cc.timed(run, "a.sc", "a.sc")["result"], result)
+
     def test_a_program_is_stopped_at_the_end_of_the_time(self):
         with tempfile.TemporaryDirectory() as d:
             run = cc.Runner([sys.executable, "-c", "import time; time.sleep(30)"], "p", "a", d, 60,

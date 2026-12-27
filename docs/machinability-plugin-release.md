@@ -249,8 +249,9 @@ By hand in the desktop app (SolidCraft 0.49 or later), for the update offer on t
 
 ## Limits
 
-- The release is tested with SolidCraft 0.60.2 (Linux, headless) and built with `wasm-tools` 1.243.0.
-  A newer one is a change of its `*_VERSION` and `*_SHA256` in `repo/ci/install-tools.sh`.
+- The release is tested with the SolidCraft of `tools/solidcraft-cli/pin.env` (Linux, headless) and built with `wasm-tools` 1.243.0.
+  Every plugin is tested with that one version, and it is the oldest that each plugin takes. A newer one is a
+  change of `pin.env`; the workflow `solidcraft-newest.yml` opens an issue with its lines (CamCraftLabs#1338).
 - The update dry run from `v0.1.0` to `v0.2.0` ran headless on 2026-12-11 with SolidCraft's command
   line 0.61.0 and passed: `v0.1.0` installed from its release URL and updated to 0.2.0, in scratch
   folders (CamCraftLabs#222, item 4).
