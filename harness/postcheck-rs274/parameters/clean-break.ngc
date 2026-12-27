@@ -1,0 +1,20 @@
+(Our own program: names with no value in lines below a break and a continue)
+G21 G17 G90 G94 G40 G49 G80
+G54
+T1 M6
+G43 H1
+S1000 M3
+G0 X0 Y0 Z5
+#<n> = 0
+o1 while [#<n> LT 3]
+#<n> = [#<n> + 1]
+o2 if [#<n> LT 2]
+o1 continue
+G1 X#<below_continue> F100
+o2 endif
+o1 break
+G1 Y#<below_break> F100
+o1 endwhile
+G1 X#<n> F100
+G0 Z50 M5
+M30

@@ -20,3 +20,10 @@ differ-number-last.ngc
 clean.ngc
 fault-same-line-read.ngc
 warn-same-line-other.ngc
+clean-return.ngc
+clean-break.ngc
+clean-not-called.ngc
+clean-end-in-sub.ngc
+fault-return-value.ngc
+fault-below-branch.ngc
+fault-continue-do.ngc

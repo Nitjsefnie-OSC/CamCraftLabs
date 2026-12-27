@@ -22,6 +22,9 @@ How the names are read:
   `rs274` gives no error for such a line, so it is a warning: the program goes on without the value that it needs.
 - A name with no `_` in front belongs to its subroutine or to the main program. A subroutine does not see
   the names of its caller, and its own names are gone when it returns.
+- Lines that the control does not come to are not read: below a `return`, an M2 or M30 in the same branch, or a
+  `break` or `continue` of its loop. When each branch of an `if` with an `else` ends so, the lines below the
+  `endif` are not read either. A call of a subroutine that always ends the program does not come back.
 - Each name is reported once in the main program and once in each subroutine, at its first read.
 
 Haas and FANUC have macro variables of another kind: not covered.
@@ -33,7 +36,8 @@ Haas and FANUC have macro variables of another kind: not covered.
 - **A name that only one branch sets.** It counts as set below the branch.
 - **A name in a loop that a line further down in the loop sets.** It can be for the next pass, so it is not reported.
 - **A name that the program asks for with `EXISTS`**, in that subroutine or main program.
-- **A subroutine that no line of the file calls.** A remapped code can set its names.
+- **A subroutine that no line that runs calls**: the call is missing, below the end of the program, or in another
+  subroutine that is not called. A remapped code can set its names.
 - **`#5602`**: the page of LinuxCNC allows it, and `rs274` refuses it.
 - **An index from an expression** (`#[#5 + 6000]`).
 - **The read-only numbers** (`#5420`): the facts do not say which numbers LinuxCNC refuses.
@@ -42,7 +46,7 @@ Haas and FANUC have macro variables of another kind: not covered.
 The report lists under "not checked":
 
 - the first line with a parameter below an M word from an expression (`M#1`) or an `M99`, or from a subroutine that is defined inside another one;
-- an O-word that cannot be followed: no parameter of the file is checked then;
+- an O-word that cannot be followed: no parameter of the file is checked then, or none from this line on when it is in a subroutine below the end of the program;
 - the first `M98`, when a name is read with no value: no fact says which names its subprogram sees.
 
 Text below the end of the program is not read, except a subroutine there.

@@ -238,7 +238,7 @@ fn the_harness_programs_have_the_findings_of_their_names() {
         PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../harness/postcheck-rs274/parameters");
     let list = std::fs::read_to_string(dir.join("list.txt")).expect("list");
     let names: Vec<&str> = list.lines().filter(|l| !l.starts_with('#')).collect();
-    assert_eq!(names.len(), 20);
+    assert_eq!(names.len(), 27);
     for name in names {
         let program = std::fs::read_to_string(dir.join(name)).expect("program");
         let all = report(LINUXCNC, &program).findings;

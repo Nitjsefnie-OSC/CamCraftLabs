@@ -13,6 +13,8 @@ summary: "Post checker: on LinuxCNC and PathPilot a local named parameter that i
 
 **Nothing when it is not certain.** In a loop, a name that a line further down in the same loop sets is not reported: it can be for the next pass. A name that the program asks for with `EXISTS` is not reported. A subroutine that nothing in the file calls is not reported: LinuxCNC p. 572 says that a remapped code sets local names for its subroutine. With an `M98` in the file the names are not checked, and the report says so.
 
+**Only lines that can run.** The first review found an error for a line below an unconditional `return`, and one in a subroutine that is only called below the M2. The walk now leaves out the lines below a `return`, `break`, `continue`, M2 or M30 up to the end of that branch or loop (LinuxCNC pp. 990 to 993), and a subroutine counts as called only when a line that runs calls it. An M word from an expression or an M99 stops the check in a branch or subroutine too, and the report says so.
+
 **This can pass a bad program** in the cases of the guide, under "What it does not see": the check follows the order of the lines and does not calculate which branch runs.
 
 **Read-only names on PathPilot are a warning.** Tormach's macro page says that each of them is read-only and names no alarm; the alarm is on a page for the plasma machine only. Each name has its own rule with its own fact. On LinuxCNC p. 911 names the alarm, and a test checks that each name in the rule has a fact that calls it read-only.
