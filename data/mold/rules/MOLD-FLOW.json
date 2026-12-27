@@ -6,11 +6,12 @@
   "processes": [
     "injection"
   ],
-  "source": "Rees and Catoen, Selecting Injection Molds: Weighing Cost versus Productivity (Hanser, 2006), Appendix 9 maximum L/t ratio; Pruner and Nesch, Understanding Injection Molds (Hanser, 2013), flow path to wall thickness ratio",
+  "source": "Rees and Catoen, Selecting Injection Molds: Weighing Cost versus Productivity (Hanser, 2006), Appendix 9 maximum L/t ratio; Pruner and Nesch, Understanding Injection Molds (Hanser, 2013), flow path to wall thickness ratio; M. Hansen, Plastics Molding: The Path of Least Resistance (Medical Design Briefs, December 2014), https://www.medicaldesignbriefs.com/component/content/article/21092, the ratios of the segments are added",
   "source_checked": true,
   "pages": [
     "217, 219",
-    "15"
+    "15",
+    "flow ratio, read 2026-12-27"
   ],
   "open": [
     "OPEN-FLOW-HAND"

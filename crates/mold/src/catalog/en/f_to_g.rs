@@ -118,7 +118,7 @@ pub const ENTRIES: Entries = &[
     ("gate.place", "{side} side, {at} mm"),
     ("gate.reason.by_user", "placed where the user asked (--gate-at); wall {t} mm there, the thickest candidate has {max} mm"),
     ("gate.reason.cosmetic", "its face is marked cosmetic, so the gate mark stays on it"),
-    ("gate.reason.flow", "longest flow path {flow} mm, {ratio}:1 on the {t} mm wall"),
+    ("gate.reason.flow", "the farthest point is {flow} mm away in a straight line, {ratio}:1 on the {t} mm wall"),
     // `{flow}` is `gate.reason.flow`.
     ("gate.reason.flow.no_limit", "{flow}; no source gives the material's flow ratio"),
     ("gate.reason.flow.over", "{flow}, above the material's {max}:1 (see MOLD-FLOW)"),

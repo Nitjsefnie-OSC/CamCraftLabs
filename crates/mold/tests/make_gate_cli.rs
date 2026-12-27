@@ -132,6 +132,37 @@ fn several_cavities_or_a_one_half_runner_refuse_the_gates_they_are_not_laid_out_
 }
 
 #[test]
+fn a_measured_ratio_is_taken_for_an_injection_mold_only() {
+    // CamCraftLabs#1471.
+    let file = data("parts/clean.brep.json");
+    let out = std::env::temp_dir().join(format!("camcraft-1471-{}.json", std::process::id()));
+    let out = out.to_string_lossy().to_string();
+    let run = |ratio: &str, process: &[&str]| {
+        let mut args = vec![file.as_str(), "--part-body", "clean", "--out", &out];
+        args.extend(["--measured-ratio", ratio]);
+        args.extend(process);
+        cli(&args)
+    };
+    run("60", &["--machine", "morgan-g100t"]).expect("made");
+    std::fs::remove_file(&out).expect("the script was written");
+    for bad in ["0", "-3", "far"] {
+        assert!(run(bad, &["--machine", "morgan-g100t"]).is_err(), "{bad}");
+    }
+    let gravity = [
+        "--process",
+        "gravity-permanent",
+        "--material",
+        "aluminium-a356",
+    ];
+    let e = run("60", &gravity).expect_err("gravity");
+    assert!(
+        e.contains("--measured-ratio is for an injection mold"),
+        "{e}"
+    );
+    assert!(!std::path::Path::new(&out).exists());
+}
+
+#[test]
 fn an_unknown_gate_type_or_a_gate_on_a_gravity_mold_is_refused() {
     assert_eq!(GateKind::parse("submarine"), Ok(GateKind::Tunnel));
     let e = GateKind::parse("banana").expect_err("unknown");

@@ -74,6 +74,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
             "--gate" => gate = Some(GateKind::parse(&val(a)?).map_err(|e| format!("--{e}"))?),
             "--gate-at" => gate_at = Some(GateChoice::parse(&val(a)?)?),
             "--cosmetic" => cosmetic_faces = faces(&val(a)?)?,
+            "--measured-ratio" => s.measured_ratio = Some(number(a, &val(a)?)?),
             "--runner" => runner = Some(val("--runner")?),
             "--runner-half" => runner_half = Some(val("--runner-half")?),
             "--cavities" => {
@@ -119,6 +120,9 @@ pub fn run(args: &[String]) -> Result<(), String> {
     }
     if (silicone || gravity) && (runner.is_some() || runner_half.is_some()) {
         return Err(t("cli.make.runner").into());
+    }
+    if s.measured_ratio.is_some() && process != "injection" {
+        return Err(t("cli.make.measured").into());
     }
     let run = crate::make_runner_shape::Runner::parse(runner.as_deref(), runner_half.as_deref())?;
     if gravity && mold_material.is_some() {

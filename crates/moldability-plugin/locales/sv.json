@@ -136,6 +136,7 @@
   "field.hinge_faces": {"from": "a8c3dee3", "text": "Plan yta på den tunna filmen, en för varje gångjärn"},
   "field.machine": {"from": "8dd1def5", "text": "Formsprutningsmaskin (Skapa form dimensionerar formen efter den)"},
   "field.material": {"from": "ea41873f", "text": "Material (en plast för formsprutning, HDPE eller LDPE för rotationsgjutning, en metall som gjutprocessen klarar, gummi för gummi)"},
+  "field.measured_ratio": {"from": "55ca1b41", "text": "Flytlängd delad med vägg som din egen provsprutning nådde, för Skapa form (0 = inte uppmätt)"},
   "field.parting": {"from": "dd9b7097", "text": "Delningsplanets höjd längs släppriktningen (-1 = detaljens lägsta punkt, eller överkanten av en rundad nedre kant)"},
   "field.process": {"from": "0a3d6d1a", "text": "Process"},
   "field.pull": {"from": "44fd298c", "text": "Släppriktning (den väg den rörliga formhalvan lämnar detaljen)"},

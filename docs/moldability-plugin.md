@@ -120,7 +120,10 @@ parts, with the results: [moldability-moldcraft.md](moldability-moldcraft.md).
   body with the saved settings and the injection machine chosen in the dialog (`machine`, section
   Mold; there is no default machine, as in the CLI; a gravity process takes none) and the gate
   type (`gate`, section Mold: edge by default, fan, tab or tunnel, or pin, which makes a
-  three-plate mold; `mold make --gate`, CamCraftLabs#577, CamCraftLabs#608). The panel shows
+  three-plate mold; `mold make --gate`, CamCraftLabs#577, CamCraftLabs#608). The field
+  `measured_ratio` (section Mold, 0 = not measured) is the flow length over wall that your own test
+  shot reached; MOLD-FLOW then uses it in place of the production limit (`mold make
+  --measured-ratio`, CamCraftLabs#1471; what it measures is in [mold.md](mold.md)). The panel shows
   the part check with the mold's findings after it (MOLD-SHOT, MOLD-CLAMP, MOLD-FLOW, MOLD-SIZE, or
   the casting feed checks). A fit finding that will fail refuses the mold with its text and
   nothing is changed; otherwise the commands of the CLI's script (without the offered draft) run

@@ -136,6 +136,7 @@
   "field.hinge_faces": {"from": "a8c3dee3", "text": "Face plane du voile mince, une par charnière"},
   "field.machine": {"from": "8dd1def5", "text": "Presse à injecter (Créer le moule dimensionne le moule pour elle)"},
   "field.material": {"from": "ea41873f", "text": "Matériau (un plastique pour l'injection, HDPE ou LDPE pour le rotomoulage, un métal que le procédé de coulée accepte, du caoutchouc pour le caoutchouc)"},
+  "field.measured_ratio": {"from": "55ca1b41", "text": "Longueur d'écoulement divisée par la paroi que votre propre injection d'essai a atteinte, pour Créer le moule (0 = non mesurée)"},
   "field.parting": {"from": "dd9b7097", "text": "Hauteur du plan de joint selon la direction de démoulage (-1 = point le plus bas de la pièce, ou le haut d'une arête inférieure arrondie)"},
   "field.process": {"from": "0a3d6d1a", "text": "Procédé"},
   "field.pull": {"from": "44fd298c", "text": "Direction de démoulage (le sens dans lequel la moitié mobile quitte la pièce)"},

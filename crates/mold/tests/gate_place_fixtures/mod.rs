@@ -93,6 +93,7 @@ pub fn input<'a>(
         depth: 1.0,
         wall: 2.0,
         flow_limit: limit,
+        measured: false,
         cosmetic,
         choice: None,
     }
