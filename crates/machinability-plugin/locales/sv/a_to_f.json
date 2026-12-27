@@ -117,6 +117,7 @@
   "error.jaws.badsetup": "planen har ingen uppspänning på sidan {setup}",
   "error.jaws.badsetup_text": "uppspänningen måste namnges efter sin sida, som ett ord",
   "error.jaws.badtype": "backarna måste vara plain, step, v eller soft",
+  "error.jaws.bends": "den ena mjuka backen skulle trycka mellan de två ställen där den andra trycker, och där är detaljen inte solid, så backarna kan böja den",
   "error.jaws.lowgrip": "backarna skulle bara röra {grip} mm av detaljens höjd, och inställningarna kräver ett grepp på {min} mm",
   "error.jaws.narrowstep": "trappbackar håller en detalj inte smalare än {min} mm, och denna är {gap} mm bred",
   "error.jaws.nooutline": "denna uppspänning lämnar inga två motstående sidor av detaljen som de mjuka backarna kan sluta sig mot: de är frästa, för små för greppet, eller en senare uppspänning fräser dem",

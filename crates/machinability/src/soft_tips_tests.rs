@@ -47,7 +47,7 @@ fn hold(one: &[Rect], other: &[Rect]) -> Result<Contact, f64> {
     let (one, other): (Vec<&Face>, Vec<&Face>) = (one.iter().collect(), other.iter().collect());
     // Nothing here lies opposite: only the tips can hold it.
     assert!(shared(&one, &other, AXES, &jaws).is_err());
-    between(&one, &other, AXES, &jaws)
+    between(&one, &other, AXES, &jaws).map(|(contact, _)| contact)
 }
 
 const Z: [f64; 2] = [0.0, 15.0];

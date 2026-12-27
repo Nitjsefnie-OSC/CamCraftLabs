@@ -140,6 +140,7 @@ const A_TO_O: Entries = &[
     ("error.jaws.badsetup", "the plan has no setup on the side {setup}"),
     ("error.jaws.badsetup_text", "the setup must be named by its side, as a word"),
     ("error.jaws.badtype", "the jaws must be plain, step, v or soft"),
+    ("error.jaws.bends", "one soft jaw would press between the two places where the other one presses, and the part is not solid there, so the jaws could bend it"),
     ("error.jaws.lowgrip", "the jaws would touch only {grip} mm of the height of the part, and the settings ask for a grip of {min} mm"),
     ("error.jaws.narrowstep", "step jaws hold a part no narrower than {min} mm, and this one is {gap} mm across"),
     ("error.jaws.nooutline", "this setup leaves no two opposite sides of the part for the soft jaws to close on: they are cut, too small for the grip, or a later setup cuts them"),

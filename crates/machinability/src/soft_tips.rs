@@ -2,13 +2,14 @@
 //! tooth on one soft jaw, half way between the tips of two teeth on the other. Nothing of the two
 //! sides lies opposite each other, and still the part does not turn: the one tip presses between
 //! the two, and each of these takes half of the force. Only for tips of the same width, as the teeth
-//! of a gear are: a channel with its base on one jaw and the thin ends of its two legs on the other
-//! would bend.
+//! of a gear are. Whether the part is solid between the three, so that it does not bend there, is
+//! for `soft_body` to say.
 //! Provenance: our own geometry; the balance of three parallel forces is school mechanics.
 
 use crate::brep::Face;
 use crate::jaws_geo::TOUCH;
 use crate::outline::FACING;
+use crate::soft_body::Three;
 use crate::soft_contact::{Contact, Reach};
 use crate::soft_places::{Axes, Flat, SAME, pieces, seen};
 
@@ -31,17 +32,18 @@ impl Tip {
 
 /// What the jaws touch when one side has a single tip, and the other side has two of the same width
 /// with the tip half way between them. The height is what all three tips have in one band, and the
-/// length is that of the jaw that touches less. The error is the height that counts, when it is less
-/// than the grip, and 0 when the tips do not lie so.
+/// length is that of the jaw that touches less. With it comes where the three tips are. The error is
+/// the height that counts, when it is less than the grip, and 0 when the tips do not lie so.
 pub(crate) fn between(
     one: &[&Face],
     other: &[&Face],
     axes: Axes,
     jaws: &Reach,
-) -> Result<Contact, f64> {
+) -> Result<(Contact, Three), f64> {
     let sides = seen(one, other, axes).map(tips);
-    let (tip, a, b) = match &sides {
-        [one, two] | [two, one] if one.len() == 1 && two.len() == 2 => (&one[0], &two[0], &two[1]),
+    let (tip, a, b, first) = match &sides {
+        [one, two] if one.len() == 1 && two.len() == 2 => (&one[0], &two[0], &two[1], true),
+        [two, one] if one.len() == 1 && two.len() == 2 => (&one[0], &two[0], &two[1], false),
         _ => return Err(0.0),
     };
     // The point half way between the two lies on the tip, and the tip lies in the gap between them.
@@ -66,12 +68,19 @@ pub(crate) fn between(
     if !jaws.enough(counts) {
         return Err(counts);
     }
-    Ok(Contact {
+    let contact = Contact {
         height,
         length,
         middle: half,
         top,
-    })
+    };
+    let three = Three {
+        tip: tip.middle(),
+        two: [a.middle(), b.middle()],
+        wide: most,
+        first,
+    };
+    Ok((contact, three))
 }
 
 /// The tips of a side, from one end of the jaws to the other.

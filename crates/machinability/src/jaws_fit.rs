@@ -15,6 +15,7 @@ use crate::pair;
 use crate::plan::Setup;
 use crate::settings::Settings;
 use crate::sizes::{face_reach, reach, square_to};
+use crate::soft_body;
 use crate::soft_contact;
 use crate::soft_places::SAME;
 use crate::soft_tips;
@@ -138,20 +139,28 @@ pub(crate) fn soft_jaws(
     } else {
         soft_contact::shared(&one, &other, [x, y, z], &jaws)
     };
-    // Where nothing lies opposite, one tip can still press half way between two (a gear with an odd
-    // number of teeth).
-    let held = opposite.or_else(|grip| match grip > SAME {
-        true => Err(grip),
-        false => soft_tips::between(&one, &other, [x, y, z], &jaws),
-    });
-    let held = held.map_err(|grip| {
+    let refusal = |grip| {
         let min = s.min_grip;
         if grip > SAME {
             Refusal::LowGrip { grip, min }
         } else {
             Refusal::Apart { min }
         }
-    })?;
+    };
+    let held = match opposite {
+        // Where nothing lies opposite, one tip can still press half way between two (a gear with an
+        // odd number of teeth), when the part is solid between the three.
+        Err(grip) if grip <= SAME => {
+            let three = soft_tips::between(&one, &other, [x, y, z], &jaws);
+            let (held, three) = three.map_err(refusal)?;
+            let band = [held.top - held.height, held.top];
+            if !soft_body::solid(&mesh, [x, y, z], (plus, gap), band, &three) {
+                return Err(Refusal::Bends);
+            }
+            held
+        }
+        opposite => opposite.map_err(refusal)?,
+    };
     // The top of the jaws is level with the top of what they hold, as in `level`.
     let bottom = held.top - sizes.jaw_h;
     let mut faces: Vec<usize> = one.iter().chain(&other).map(|f| f.id).collect();

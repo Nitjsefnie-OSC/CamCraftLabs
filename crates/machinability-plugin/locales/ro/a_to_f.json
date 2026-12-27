@@ -117,6 +117,7 @@
   "error.jaws.badsetup": "planul nu are nicio așezare pe partea {setup}",
   "error.jaws.badsetup_text": "așezarea trebuie numită după partea ei, ca cuvânt",
   "error.jaws.badtype": "bacurile trebuie să fie plain, step, v sau soft",
+  "error.jaws.bends": "un bac moale ar apăsa între cele două locuri în care apasă celălalt, iar acolo piesa nu este plină, deci bacurile ar putea să o îndoaie",
   "error.jaws.lowgrip": "bacurile ar atinge doar {grip} mm din înălțimea piesei, iar setările cer o prindere de {min} mm",
   "error.jaws.narrowstep": "bacurile cu trepte țin o piesă nu mai îngustă de {min} mm, iar aceasta are {gap} mm lățime",
   "error.jaws.nooutline": "această așezare nu lasă două laturi opuse ale piesei pe care bacurile moi să se închidă: sunt tăiate, prea mici pentru prindere, sau o așezare ulterioară le taie",

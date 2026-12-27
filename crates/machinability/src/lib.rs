@@ -108,6 +108,7 @@ mod slanted_end;
 pub mod slotfix;
 pub mod small;
 mod small_setup;
+mod soft_body;
 mod soft_contact;
 mod soft_places;
 mod soft_tips;
