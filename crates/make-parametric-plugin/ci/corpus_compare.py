@@ -6,6 +6,8 @@ SolidCraft 0.67.0's `document.inspect` and `inspect.measure`.
 import json
 
 TOLERANCE = 1e-6
+# Before the reason, when Apply is refused for a feature that does not build.
+FAILS = " fails: "
 
 
 def near(a, b, scale=0.0):
@@ -204,6 +206,15 @@ def refusal(run):
     except ValueError:
         return why
     return str(reply["error"]) if isinstance(reply, dict) and reply.get("error") else why
+
+
+def fails_alike(why, base, after, error):
+    """True when the numbers typed by hand fail as the refused Apply `why` says: the feature that it
+    names fails with the same words in the state `after`, or the typing is refused with them."""
+    said = refusal({"error": why})
+    if error:
+        return said.rsplit(FAILS, 1)[-1] in refusal({"error": error})
+    return any(f"`{n}`" in said and e in said for n, e in new_failures(base, after).items())
 
 
 def other_faults(base, mine, hand):

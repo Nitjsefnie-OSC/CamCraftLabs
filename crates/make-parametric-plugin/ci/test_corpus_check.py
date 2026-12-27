@@ -202,6 +202,24 @@ class ApplyAll(unittest.TestCase):
         good, _, bad, limits = self.go((moved, None), (typed, None), *[([], "refused")] * 3)
         self.assertEqual((good, limits, len(bad)), ([], [], 3))
 
+    def test_a_feature_that_also_fails_by_hand_is_a_limit_and_the_other_groups_go_on(self):
+        why = json.dumps({"error": "Make Parametric: command plugin.run failed: feature `T9` fails: no body"})
+
+        def typed(name, error):
+            replies = looks(100.0)
+            replies[1]["timeline"] = [{"name": name, "error": error}]
+            return replies, None
+        rest = [after(100.0)] * 3
+        good, _, bad, limits = self.go(([], why), ([], why), typed("T9", "no body"), *rest)
+        self.assertEqual((good, bad, [g for g, _ in limits]), (["b", "c"], [], ["a"]))
+        # Typed by hand it is refused with the same words.
+        _, _, bad, limits = self.go(([], why), ([], why), ([], '{"error": "no body"}'), *rest)
+        self.assertEqual((bad, [g for g, _ in limits]), ([], ["a"]))
+        # Another feature, another reason or none at all by hand: the plugin's fault.
+        for hand in (typed("T8", "no body"), typed("T9", "no face"), after(100.0), ([], "no answer")):
+            _, _, bad, limits = self.go(([], why), ([], why), hand, *rest)
+            self.assertEqual(([g for g, _ in bad], limits), (["a"], []))
+
     def test_the_groups_the_time_does_not_allow_are_counted(self):
         good, untried, bad, _ = self.go(([], "refused"), ([], "a is refused"))
         self.assertEqual((good, untried, bad), ([], ["b", "c"], [("a", "a is refused")]))

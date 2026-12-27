@@ -152,15 +152,18 @@ def change(changes):
             for k in range(0, len(items), MAX_CHANGES)]
 
 
-def by_hand_too(run, design, groups, after, save=None):
-    """The control of an Apply that changed the part to `after`: True when the inputs of `groups`
-    typed again with the values they have change it in the same way."""
+def by_hand_too(run, design, base, groups, why, after, save=None):
+    """The control of an Apply that changed the part to `after`, or (None) was refused for a feature
+    that fails: True when the inputs of `groups` typed again with the values they have do the same."""
+    if after is None and cmp.FAILS not in why:
+        return False
     steps = change(cmp.retyped(groups))
     tail = [{"command": "file.save_as", "params": {"path": save}}] if save else []
     results, error = run.steps(design, [*steps, *LOOK, *tail])
-    if error:
-        return False
-    return cmp.same_state(cmp.state(results[len(steps)], results[len(steps) + 1]), after)
+    typed = None if error else cmp.state(results[len(steps)], results[len(steps) + 1])
+    if after is None:
+        return cmp.fails_alike(why, base, typed, error)
+    return typed is not None and cmp.same_state(typed, after)
 
 
 def apply_all(run, design, base, groups, save, control):
@@ -175,7 +178,7 @@ def apply_all(run, design, base, groups, save, control):
         why, after = applied(run, design, base, groups, save)
         if why is None:
             return {**out, "good": list(groups)}
-        if after and by_hand_too(run, design, groups, after, control):
+        if after and by_hand_too(run, design, base, groups, why, after, control):
             return {**out, "good": list(groups), "limits": [(None, RETYPED + why)], "base": after,
                     "control": control}
         for k, g in enumerate(groups):
@@ -184,7 +187,7 @@ def apply_all(run, design, base, groups, save, control):
             reason, after = applied(run, design, base, trial)
             if reason is None:
                 out["good"].append(g)
-            elif after and by_hand_too(run, design, trial, after):
+            elif by_hand_too(run, design, base, trial, reason, after):
                 out["limits"].append((g, RETYPED + reason))
             else:
                 out["bad"].append((g, reason))
@@ -275,7 +278,7 @@ def check(run, source, row):
         row["button_ok"] = why is None
         ticked = [g for g in groups if g["ticked"]][:MAX_APPLY]
         if why:
-            hand = after and by_hand_too(run, design, ticked, after)
+            hand = by_hand_too(run, design, base, ticked, why, after)
             row["limits" if hand else "failures"].append(
                 {**where(None), "step": "apply the ticked groups", "why": RETYPED + why if hand else why})
     parametric, control = (os.path.join(run.folder, n) for n in ("parametric.sc", "control.sc"))
