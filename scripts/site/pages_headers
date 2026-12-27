@@ -34,6 +34,11 @@
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
+# The shared pictures at the site root (CamCraftLabs#1494), also named with their hash.
+/labs-*.svg
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
 # The translation previews (CamCraftLabs#768, scripts/site/docs_site.py): search engines must not show them in
 # place of the official docs. Each page also has <meta name="robots" content="noindex"> and a canonical link.
 /docs/*

@@ -75,8 +75,8 @@
 .labs-bar a { color: var(--labs-link); }
 .labs-brand { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 700; text-decoration: none; }
 .labs-bar .labs-brand { color: var(--labs-text); }
-.labs-logo { fill: currentColor; }
-.labs-logo .labs-flute { fill: none; stroke: var(--labs-card); stroke-width: 1.4; }
+/* The fox (CamCraftLabs#1494) takes 24 px of the row, so that the bar is as high as it was with the icon before it. */
+.labs-logo { display: block; flex: none; width: 28px; height: 28px; margin: -2px 0; }
 /* The links have a row of their own, in groups with a line between them (CamCraftLabs#1258). */
 .labs-tools { flex: 1 1 100%; }
 .labs-tools, .labs-tools ul { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; list-style: none; margin: 0; padding: 0; }
