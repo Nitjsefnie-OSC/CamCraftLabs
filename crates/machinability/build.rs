@@ -6,6 +6,8 @@
 mod collect;
 #[path = "../../build-support/locales.rs"]
 mod locales;
+#[path = "../../build-support/packed.rs"]
+mod packed;
 
 use std::path::PathBuf;
 
@@ -23,7 +25,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     )?;
     std::fs::write(
         out.join("locales.rs"),
-        locales::tables(&here.join("locales"))?,
+        packed::tables(&locales::read(&here.join("locales"))?, &out)?,
     )?;
     Ok(())
 }

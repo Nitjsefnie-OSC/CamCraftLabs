@@ -26,6 +26,9 @@ pub struct Kept {
     /// The rows of the findings and of the hints: (row id, text).
     pub findings: Vec<(String, String)>,
     pub hints: Vec<(String, String)>,
+    /// The advice of the tab Pour (pour.rs).
+    #[serde(default)]
+    pub pour: crate::pour::Shown,
     /// The lines of the tab All (CamCraftLabs#1415), which of them is chosen, and whether the
     /// details list every one. A panel of an older version has no lines.
     #[serde(default)]
@@ -54,6 +57,7 @@ impl Kept {
         let mut out = steps::cells(&self.steps.top(), &self.steps.lines());
         out.extend(report::status_after_fix(&self.status));
         out.extend(crate::overview::cells(self));
+        out.extend(panel::list_rows(crate::pour::BIND, &self.pour.rows()));
         let mold: Vec<String> = self.mold_told.iter().chain(&self.mold).cloned().collect();
         out.extend(panel::text_rows(MOLD, &mold));
         out
@@ -63,6 +67,11 @@ impl Kept {
 /// A kept panel from its file; none for an empty or unreadable one (an older version's).
 pub fn parse(bytes: &[u8]) -> Option<Kept> {
     serde_json::from_slice(bytes).ok()
+}
+
+/// The tab Pour without a check: which processes it is for.
+fn no_advice() -> Vec<(String, Cell)> {
+    panel::list_rows(crate::pour::BIND, &crate::pour::Shown::default().rows())
 }
 
 /// The panel after a check that did not finish: no rows of an old check; the top and the status
@@ -77,6 +86,7 @@ pub fn failed_cells(problem: &str, todo: &str) -> Vec<(String, Cell)> {
         .map(|t| (NONE_ROW.to_string(), t))
         .collect();
     out.extend(panel::list_rows(crate::overview::DETAILS, &lines));
+    out.extend(no_advice());
     out
 }
 
@@ -86,5 +96,6 @@ pub fn first_cells(mold: &[String]) -> Vec<(String, Cell)> {
     let (top, lines) = steps::first();
     let mut out = steps::cells(&top, &lines);
     out.extend(panel::text_rows(MOLD, mold));
+    out.extend(no_advice());
     out
 }

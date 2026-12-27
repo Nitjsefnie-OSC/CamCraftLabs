@@ -1,0 +1,41 @@
+# CamCraftLabs#1425: nc2sc and pdf2sc build their pages in their own repositories. This workflow looks four times an
+# hour whether one of them has published a newer page than https://labs.craftydevs.org shows. If so, it starts
+# labs-site.yml on main, which takes the page in and deploys the site as after a push. When nothing is new it ends in
+# a minute and builds nothing.
+#
+# A workflow of its own, not a `schedule` of labs-site.yml: a scheduled run there could replace a push run that waits
+# in its group, and the Cloudflare secrets stay with a push and a run by hand (scripts/workflows/pr_secrets.py).
+# The one right to write is `actions`, to start that workflow. No secret and no token of another repository.
+name: tool-pages
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: tool-pages
+  cancel-in-progress: false
+jobs:
+  look:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: write # starts labs-site.yml
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/site
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Is there a newer page than the site shows?
+        id: look
+        run: python3 -I scripts/site/tool_pages.py due https://labs.craftydevs.org/ "$GITHUB_OUTPUT"
+      - name: Deploy the site with it
+        if: steps.look.outputs.deploy == 'true'
+        run: gh workflow run labs-site.yml -R "$GITHUB_REPOSITORY" --ref main

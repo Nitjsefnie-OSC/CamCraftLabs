@@ -31,6 +31,9 @@ python3 -I "$here/build_site.py" --out "$out" --gh "$gh_json" --live "nclint-web
   --live "postcheck-web=$root/target/postcheck-web" \
   --live "formulas-web=$root/target/formulas-web" --live "machinability=$root/target/machinability-web" \
   --live "moldability=$root/target/moldability-web" --commit "$commit"
+# The pages of nc2sc and pdf2sc from their own repositories (CamCraftLabs#1425). TOOL_PAGES: options for a test
+# build (--stand-in in ci.yml); a deploy sets none.
+python3 -I "$here/tool_pages.py" take "$out" ${TOOL_PAGES:-}
 # The page of the SolidCraft plugins (CamCraftLabs#1258): <out>/plugins/, with the facts of their latest releases.
 python3 -I "$here/plugins_page.py" "$out" --commit "$commit" --gh "$gh_json"
 # The support-tiers page (CamCraftLabs#39) in its evaluation-site form: <out>/support/.
@@ -64,8 +67,7 @@ python3 -I "$here/check_site.py" "$out"
 # CamCraftLabs#997: every live web tool, plugin and docs language is on the home page.
 python3 -I "$here/home.py" --check "$out"
 python3 -I "$here/plugins_page.py" --check "$out"
-# The short addresses of external tools (/pdf2sc/) lead to the address of the registry, and nowhere else.
-python3 -I "$here/short_address.py" --check "$out"
+python3 -I "$here/tool_pages.py" --check "$out"
 python3 -I "$here/docs_check.py" "$out"
 python3 -I "$here/docs_full_check.py" "$out"
 python3 -I "$here/glossary_page.py" --check "$out"

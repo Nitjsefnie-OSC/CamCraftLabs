@@ -13,6 +13,8 @@
 # `search`  optional: the words that the titles of the tool's issues use. When work remains, the index links
 #           one GitHub search for open issues with these words in the title (CamCraftLabs#457). Default: `row`.
 #           A list finds the titles that hold any one of its entries.
+# `url` or `repo`  a tool of another repository: a link to its address, or its page served here (CamCraftLabs#1425).
+#           docs/tools/site-external-tools.md
 # The one-line description comes from the README row, so it stays true. A README row with no entry here
 # shows as a warning in the build log and is not listed.
 

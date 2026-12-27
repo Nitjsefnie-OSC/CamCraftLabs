@@ -22,6 +22,8 @@ toml = "0.8"
 [build-dependencies]
 # Reads the translated texts (locales/); the crate itself uses it already, so it is not new.
 serde_json = { workspace = true }
+# Packs the translated texts (CamCraftLabs#1435); the findings crate unpacks them with the same crate.
+miniz_oxide = { version = "0.9", default-features = false, features = ["with-alloc"] }
 
 [dev-dependencies]
 # Our own workspace crate (no new outside dependency): the published flat-floor scallop formula

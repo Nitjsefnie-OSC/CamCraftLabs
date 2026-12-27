@@ -23,7 +23,6 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))  # `python3 -I` drops the script folder from the path
 
 import home  # noqa: E402
-import short_address  # noqa: E402
 import tool_registry  # noqa: E402
 import sitelib as sl  # noqa: E402
 import status as stt  # noqa: E402
@@ -195,11 +194,12 @@ def compute_entries(readme: str, registry: dict, data: dict) -> list[dict]:
             entry = {"id": t["id"], "group": t["group"], "name": name, "desc": desc, "search": t.get("search", name), **({"url": tool_registry.external_url(t["url"])} if "url" in t else {})}
             entries.append(entry | stt.tool_status(t["issues"], data))
     for t in registry.get("tool", []):
-        if "url" in t and t.get("web") and t["row"] not in {n for n, _ in rows}:
+        if ("url" in t or "repo" in t) and t.get("web") and t["row"] not in {n for n, _ in rows}:
             entries.append({"id": t["id"], "group": t["group"], "name": t["row"],
-                            "desc": t["description"], "url": tool_registry.external_url(t["url"]),
-                            "search": t.get("search", t["row"])} | stt.tool_status(t["issues"], data))
-    for m in sorted(set(by_row) - {n for n, _ in rows} - {t["row"] for t in registry.get("tool", []) if "url" in t}):
+                            "desc": t["description"], "search": t.get("search", t["row"]),
+                            **({"url": tool_registry.external_url(t["url"])} if "url" in t else {})}
+                           | stt.tool_status(t["issues"], data))
+    for m in sorted(set(by_row) - {n for n, _ in rows} - {t["row"] for t in registry.get("tool", []) if "url" in t or "repo" in t}):
         print(f"build_site: warning: tools.toml entry {m!r} matches no README row", file=sys.stderr)
     return entries
 
@@ -233,7 +233,6 @@ def main(argv: list[str]) -> int:
     page = home.render(home.entries(), registry, statuses, data.get("releases", {}), home.docs(a.root),
                        data["repo"], commit, a.root)
     (a.out / "index.html").write_text(page, encoding="utf-8")
-    short_address.write(a.out, commit, registry)
     print(f"built {a.out}: {len(entries)} web tools")
     return 0
 

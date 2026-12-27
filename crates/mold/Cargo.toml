@@ -20,3 +20,5 @@ serde_json = "1"
 # The build script reads locales/*.json with the same crate (CamCraftLabs#1107).
 [build-dependencies]
 serde_json = "1"
+# Packs the translated texts (CamCraftLabs#1435); the findings crate unpacks them with the same crate.
+miniz_oxide = { version = "0.9", default-features = false, features = ["with-alloc"] }

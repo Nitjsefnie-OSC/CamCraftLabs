@@ -148,7 +148,7 @@ fn the_summary_and_findings_are_whole_sentences_with_no_empty_row() {
     for name in ["undercut", "draft", "boss", "clean"] {
         let bodies = ["Box".to_string()];
         let c = check(&part(name), &mold::Settings::default(), &bodies, &[]).expect("check");
-        for bind in ["summary", "step", "findings"] {
+        for bind in ["summary", "step", "findings", "pour"] {
             for (_, t) in table(&all_shown(&c.panel), bind).values() {
                 assert!(!t.trim().is_empty(), "{name} {bind}: empty row");
                 assert!(!t.ends_with("..."), "{name} {bind}: {t}");
@@ -229,7 +229,14 @@ fn the_declarations_bind_the_tables_the_cells_fill() {
         .collect();
     assert_eq!(
         binds,
-        ["/summary", "/step", "/overview", "/findings", "/mold"]
+        [
+            "/summary",
+            "/step",
+            "/overview",
+            "/findings",
+            "/mold",
+            "/pour"
+        ]
     );
     let findings = nodes
         .iter()
