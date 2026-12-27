@@ -196,8 +196,9 @@ pub const ENTRIES: Entries = &[
     ("thread.unified.secondary", "a secondary Unified size"),
     ("thread.unified.size", "thread '{spec}': {size} is not a Unified (UN) size"),
     // Room for the tool holder (CamCraftLabs#1294), as `hints.*`: `mill` or `drill`, one of `back`,
-    // `long` and `slim`, then `limit`. `{faces}` is `face 3` or `faces 3 and 5`.
-    ("tool_room.back", "Drill it from the other side: there the holder has room. Or use a longer drill."),
+    // `back_free`, `long` and `slim`, then `limit`. `{faces}` is `face 3` or `faces 3 and 5`.
+    ("tool_room.back", "From the other side a holder up to {wide} mm across has room when the drill sticks out as far. Drill it from there if your holder is no larger, or use a longer drill."),
+    ("tool_room.back_free", "Drill it from the other side: there nothing of the part is beside the holder. Or use a longer drill."),
     ("tool_room.drill", "Room for the tool holder ({faces}): the part beside this {d} mm hole is high. A holder more than {wide} mm across hits it when the drill sticks out {out} mm."),
     ("tool_room.limit", "(We say so under {limit} mm of room, our own limit. Measure your holder.)"),
     ("tool_room.long", "Use a longer drill or a slim holder, or move the hole away from the high part."),

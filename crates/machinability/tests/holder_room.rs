@@ -72,13 +72,36 @@ fn a_hole_at_the_foot_of_a_high_wall_hears_of_the_holder() {
         text.contains("this 5.0 mm hole is high. A holder more than 12.0 mm across hits it when the drill sticks out 50.0 mm."),
         "{text}"
     );
-    assert!(text.contains("Drill it from the other side"), "{text}");
+    assert!(
+        text.contains("there nothing of the part is beside the holder"),
+        "{text}"
+    );
     assert!(
         text.contains("under 20 mm of room, our own limit"),
         "{text}"
     );
     // Turned about the tool it is the same part.
     assert_eq!(told(&turned::turn(&b, 30.0)), Some(text));
+}
+
+/// The hole of `angle` 6 mm from the upper wall, with a wall below it `far` mm from its axis.
+fn between(far: f64) -> Brep {
+    let lower = strips(&[flat([34.0 + far, 60.0], 80.0, Cut::None)], 50.0);
+    both(angle(6.0, 80.0), lower, [0.0, 0.0, -80.0])
+}
+
+#[test]
+fn the_other_side_gives_its_room_and_not_that_the_holder_fits() {
+    // A holder of 30 mm hits both walls: the hint says how much room there is.
+    let text = told(&between(11.0)).expect("the hint");
+    assert!(
+        text.contains("From the other side a holder up to 22.0 mm across has room"),
+        "{text}"
+    );
+    assert!(text.contains("if your holder is no larger"), "{text}");
+    // As little room as here: no word of the other side.
+    let text = told(&between(9.0)).expect("the hint");
+    assert!(!text.contains("other side"), "{text}");
 }
 
 #[test]
@@ -139,9 +162,11 @@ fn common_parts_stay_silent() {
 #[test]
 fn every_language_keeps_the_sizes() {
     let (hole, corner) = (angle(6.0, 80.0), walled(2.0, 40.0));
+    let two = between(11.0);
     for tag in machinability::text::CATALOGS.others.iter().map(|o| o.0) {
         for (b, sizes) in [
             (&hole, ["5.0 mm", "12.0 mm", "50.0 mm", "20 mm"]),
+            (&two, ["5.0 mm", "12.0 mm", "22.0 mm", "20 mm"]),
             (&corner, ["6.0 mm", "10.0 mm", "24.0 mm", "20 mm"]),
         ] {
             let text = with_language(tag, || told(b)).expect("the hint");

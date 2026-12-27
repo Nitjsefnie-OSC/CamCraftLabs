@@ -53,8 +53,9 @@ struct Place {
     tool: f64,
     out: f64,
     near: f64,
-    /// A hole that can be drilled from the other side, where the holder has room.
-    back: bool,
+    /// How near the part is on the other side, for a hole that can be drilled from there with
+    /// `ROOM` or more; infinite when nothing stands there.
+    back: Option<f64>,
 }
 
 /// Adds the hint to each setup of `plan` with such a place; it names the tightest one.
@@ -101,7 +102,11 @@ fn text(places: &[Place]) -> Option<String> {
     let same = |a: f64, b: f64| (a - b).abs() < 0.05;
     let like = |p: &&Place| {
         let sizes = same(p.tool, first.tool) && same(p.near, first.near);
-        sizes && p.hole == first.hole && p.back == first.back
+        let back = match (p.back, first.back) {
+            (Some(a), Some(b)) => a == b || same(a, b),
+            (a, b) => a.is_none() && b.is_none(),
+        };
+        sizes && p.hole == first.hole && back
     };
     let mut faces: Vec<usize> = places
         .iter()
@@ -123,8 +128,9 @@ fn text(places: &[Place]) -> Option<String> {
         wide = f1(2.0 * first.near)
     );
     let fix = match (first.hole, first.back) {
-        (true, true) => t("tool_room.back").to_string(),
-        (true, false) => t("tool_room.long").to_string(),
+        (true, Some(r)) if r.is_finite() => tr!("tool_room.back", wide = f1(2.0 * r)),
+        (true, Some(_)) => t("tool_room.back_free").to_string(),
+        (true, None) => t("tool_room.long").to_string(),
         (false, _) => t("tool_room.slim").to_string(),
     };
     let limit = tr!("tool_room.limit", limit = 2.0 * ROOM);
@@ -141,10 +147,10 @@ fn place(brep: &Brep, mesh: &Mesh, g: &CylGroup, d: V, s: &Settings) -> Option<P
     }
     let near = room(mesh, g, d, out).filter(|r| *r < ROOM - 1e-6)?;
     let back = scale(d, -1.0);
-    let back = hole
-        && holes::is_through(brep, g)
-        && !mesh.blocked(start(g, back), back)
-        && beside(mesh, start(g, back), back, out) >= ROOM;
+    let open = hole && holes::is_through(brep, g) && !mesh.blocked(start(g, back), back);
+    let back = open
+        .then(|| beside(mesh, start(g, back), back, out))
+        .filter(|r| *r >= ROOM);
     Some(Place {
         faces: g.faces.clone(),
         hole,
