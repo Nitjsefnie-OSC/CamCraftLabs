@@ -85,6 +85,7 @@ pub mod pair;
 pub mod partpicture;
 pub mod pictures;
 pub mod plan;
+mod plate_stock;
 pub mod questions;
 mod radii;
 pub mod raygrid;
