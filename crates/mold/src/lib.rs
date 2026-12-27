@@ -24,7 +24,7 @@
 //! (CamCraftLabs#619) in `rubber`, `rubber_knife` and `rubber_part`; marked molded threads
 //! (CamCraftLabs#644) in `thread`; molded lettering (CamCraftLabs#620, MOLD-TEXT) in `text` and
 //! `text_find`; the air that a silicone mold traps (CamCraftLabs#961) in `air`, `air_columns`,
-//! `air_crowns`, `air_mesh` and `air_cli`; the texts of the findings (CamCraftLabs#711) in `catalog`.
+//! `air_crowns`, `air_mesh` and `air_cli`; the look at a finished silicone mold in `finished`; the texts of the findings (CamCraftLabs#711) in `catalog`.
 
 /// The rule files and the sketches, as build.rs collects them (CamCraftLabs#695).
 mod collected {
@@ -73,6 +73,9 @@ mod edge_normals;
 mod edge_normals_tests;
 pub mod epoxy;
 mod faceids;
+pub mod finished;
+pub mod finished_cli;
+pub mod finished_gap;
 pub mod fit;
 mod fit_checks;
 pub mod flow;

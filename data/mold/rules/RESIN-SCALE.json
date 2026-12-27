@@ -1,0 +1,22 @@
+{
+  "severity": "costly",
+  "title": "Master not scaled for the shrinkage",
+  "why": "The casting comes out smaller than the master by the shrinkage of the silicone and of the material, so the master must be that much larger than the part. A material that grows when it sets needs a smaller master.",
+  "numbers": "Scale of the master = 1 + s / 100 when the shrinkage s is a share of the casting's size, and 1 / (1 - s / 100) when it is a share of the mold's size; both are accepted. The scale is measured from the two volumes and from the lengths along X, Y and Z. The shrinkage is the user's own number.",
+  "processes": [
+    "resin-silicone",
+    "pewter-silicone"
+  ],
+  "source": "Own rule: arithmetic of the shrinkage that the user gives (CamCraftLabs#961)",
+  "source_checked": true,
+  "suggestions": [
+    {
+      "fix": "Scale the master from the part by the factor that the shrinkage asks for, and make the mold from it again.",
+      "trade_off": "A new master and a new mold."
+    },
+    {
+      "fix": "When the master has more on it than the part, such as a pouring stub, compare it without that.",
+      "trade_off": "One more file to save."
+    }
+  ]
+}
