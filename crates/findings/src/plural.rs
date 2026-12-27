@@ -5,8 +5,9 @@
 //! always hold the `de`, and [`counted`] drops it for a number that takes none. Russian says
 //! `1 гильза`, `2 гильзы` and `5 гильз`: [`form`] tells which of the four ids `x.one`, `x.few`,
 //! `x.many` and `x.other` a count takes, and only a language of [`has_forms`] keeps the `few`
-//! and `many` texts in its catalog.
-//! Provenance: our own code, after the public plural rules of Unicode CLDR for `fr`, `ro` and `ru`.
+//! and `many` texts in its catalog. Czech says `1 díra`, `2 díry` and `5 děr`, and `21 děr` too.
+//! Provenance: our own code, after the public plural rules of Unicode CLDR for `cs`, `fr`, `ro`
+//! and `ru`.
 
 use crate::catalog::Catalogs;
 use std::borrow::Cow;
@@ -23,7 +24,7 @@ pub enum Form {
 
 /// True when a language's counts take a `x.few` and a `x.many` text beside `x.one` and `x.other`.
 pub fn has_forms(language: &str) -> bool {
-    matches!(language, "ru")
+    matches!(language, "cs" | "ru")
 }
 
 /// The base of an id that is one of the forms of a counting text: `x.few` and `x.many` give `x`,
@@ -38,10 +39,17 @@ pub fn form_base<'a>(language: &str, id: &'a str) -> Option<&'a str> {
 
 /// The form of `n` in `language`. Russian takes one, few, many or other after the public plural
 /// rules of Unicode CLDR (`n % 10` is 1 and `n % 100` is not 11 for one; 2 to 4 and not 12 to
-/// 14 for few; the rest of the whole numbers is many); the other languages keep one and other.
-/// Provenance: our own code, after unicode.org's CLDR plural rules for `ru`.
+/// 14 for few; the rest of the whole numbers is many). Czech takes one for 1, few for 2 to 4 and
+/// many for the rest: CLDR calls that last one other and keeps many for fractions, but a count is
+/// a whole number, and so both languages have the same four ids. The other languages keep one and
+/// other. Provenance: our own code, after unicode.org's CLDR plural rules for `cs` and `ru`.
 pub fn form(language: &str, n: usize) -> Form {
     match language {
+        "cs" => match n {
+            1 => Form::One,
+            2..=4 => Form::Few,
+            _ => Form::Many,
+        },
         "ru" => {
             let (t, h) = (n % 10, n % 100);
             if t == 1 && h != 11 {
@@ -182,6 +190,17 @@ mod tests {
     }
 
     #[test]
+    fn czech_has_one_few_and_many() {
+        assert_eq!(form("cs", 1), Form::One);
+        for n in [2, 3, 4] {
+            assert_eq!(form("cs", n), Form::Few, "{n}");
+        }
+        for n in [0, 5, 11, 21, 22, 24, 101, 102] {
+            assert_eq!(form("cs", n), Form::Many, "{n}");
+        }
+    }
+
+    #[test]
     fn a_count_takes_the_text_of_its_form_and_a_partial_catalog_stays_readable() {
         const EN: Entries = &[("a.one", "one"), ("a.other", "other")];
         const ALL: Entries = &[
@@ -228,7 +247,7 @@ mod tests {
 
     #[test]
     fn only_a_forms_language_has_few_and_many_ids() {
-        assert!(has_forms("ru") && !has_forms("en") && !has_forms("de"));
+        assert!(has_forms("cs") && has_forms("ru") && !has_forms("en") && !has_forms("de"));
         assert_eq!(form_base("ru", "faces.few"), Some("faces"));
         assert_eq!(form_base("ru", "faces.many"), Some("faces"));
         assert_eq!(form_base("ru", "faces.one"), None);
