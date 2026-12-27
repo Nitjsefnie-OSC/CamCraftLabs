@@ -23,17 +23,20 @@ The report is written again after each design, and the whole run ends within `se
 Commands run as argument lists, never through a shell. Original code.
 """
 import concurrent.futures
+import contextlib
 import glob
 import json
 import os
 import subprocess
 import sys
+import threading
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "..", "..", "machinability-plugin", "ci"))
 import corpus_compare as cmp  # noqa: E402
+import corpus_memory  # noqa: E402
 import corpus_report  # noqa: E402
 import plugin_ci  # noqa: E402
 import plugin_sequences  # noqa: E402
@@ -345,12 +348,14 @@ def main(argv):
 
     def one(job):
         k, name = job
-        until = min(end, time.monotonic() + config["seconds_per_design"])
-        run = Runner(sc, installed, approval, os.path.join(scratch, f"design-{k}"),
-                     config["seconds_per_run"], until)
-        return timed(run, name, os.path.join(repo, name))
+        with large if name in config.get("one_at_a_time", []) else contextlib.nullcontext():
+            until = min(end, time.monotonic() + config["seconds_per_design"])
+            run = Runner(sc, installed, approval, os.path.join(scratch, f"design-{k}"),
+                         config["seconds_per_run"], until)
+            return timed(run, name, os.path.join(repo, name))
 
-    rows = {}
+    rows, large = {}, threading.Lock()
+    corpus_memory.guard()
     with concurrent.futures.ThreadPoolExecutor(os.cpu_count() or 1) as pool:
         for done in concurrent.futures.as_completed([pool.submit(one, j) for j in enumerate(names)]):
             row = done.result()

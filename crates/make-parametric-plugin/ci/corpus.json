@@ -15,6 +15,11 @@
   "seconds_per_run": 600,
   "seconds_per_design": 2400,
   "seconds_total": 9000,
+  "one_at_a_time_note": "The largest designs: never two of them side by side, so that they fit in the memory of the CI machine (ci/corpus_memory.py).",
+  "one_at_a_time": [
+    "assets/render/selene/models/SELENE-functional.solidcraft",
+    "assets/render/selene/source/SELENE-showcase.solidcraft"
+  ],
   "expected_note": "Designs that may have another result than `pass` or `nothing`, each for one reason: its result must be `result`, and each reason in its row must have the text `because` in it. Any other such design fails the run. `applied` is the least number of groups that must still be applied.",
   "expected": [
     {
