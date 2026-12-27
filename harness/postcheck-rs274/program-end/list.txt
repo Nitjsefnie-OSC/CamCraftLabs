@@ -1,0 +1,8 @@
+# Our own programs: cut-* have no program end, end-* have one.
+cut-no-end.ngc
+cut-first-percent.ngc
+cut-last-percent.ngc
+end-m2.ngc
+end-m30.ngc
+end-percent.ngc
+end-m30-first-percent.ngc

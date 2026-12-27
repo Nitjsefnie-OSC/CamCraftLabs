@@ -2,7 +2,10 @@
 //! machine moves, tool changes, work offsets, and lines that it does not evaluate
 //! (CamCraftLabs#663, the reviews of its pull request).
 
-use camcraft_postcheck::{Binding, Limits, Report, Severity, check};
+mod fragment;
+
+use camcraft_postcheck::{Binding, Limits, Report, Severity};
+use fragment::check;
 
 const HEAD: &str = "G20 G17 G90 G91.1 G94 G40 G49 G80\nG54\nT1 M6\nG43 H1\nS1000 M3\nG0 X0 Y0 Z1\n";
 

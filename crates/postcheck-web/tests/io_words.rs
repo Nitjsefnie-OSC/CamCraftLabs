@@ -6,7 +6,7 @@ use serde_json::{Value, json};
 #[test]
 fn missing_io_words_reach_the_page_with_lines_and_citations() {
     let r: Value =
-        serde_json::from_str(&check_json("linuxcnc", "", "M64\nM68 E0\n")).expect("json");
+        serde_json::from_str(&check_json("linuxcnc", "", "M64\nM68 E0\nM2\n")).expect("json");
     assert_eq!(r["errors"], 2);
     assert_eq!(r["findings"][0]["check"], "io-words");
     assert_eq!(r["findings"][0]["line"], 1);

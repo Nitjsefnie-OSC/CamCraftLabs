@@ -1,6 +1,9 @@
 //! Required I/O words: LinuxCNC 2.9.7 pp. 982–984 and Tormach 1100MX p. 21, via ncfacts.
 
-use camcraft_postcheck::{Binding, Category, Cite, Report, Severity, check};
+mod fragment;
+
+use camcraft_postcheck::{Binding, Category, Cite, Report, Severity};
+use fragment::check;
 
 fn run(control: &str, program: &str) -> Report {
     check(program, &Binding::builtin(control).expect("binding"), None).expect("check")

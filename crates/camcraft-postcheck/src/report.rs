@@ -27,11 +27,12 @@ pub enum Category {
     Rotation,
     IoWords,
     BlockWords,
+    ProgramEnd,
     SoftLimits,
 }
 
 impl Category {
-    pub const ALL: [Category; 17] = [
+    pub const ALL: [Category; 18] = [
         Category::ModalGroups,
         Category::MWords,
         Category::CannedCycles,
@@ -48,6 +49,7 @@ impl Category {
         Category::Rotation,
         Category::IoWords,
         Category::BlockWords,
+        Category::ProgramEnd,
         Category::SoftLimits,
     ];
 
@@ -69,6 +71,7 @@ impl Category {
             Category::Rotation => "rotation (G68)",
             Category::IoWords => "I/O words (M62 to M68)",
             Category::BlockWords => "words of G5, G5.1, G43.2 and M66",
+            Category::ProgramEnd => "end of the program",
             Category::SoftLimits => "soft limits",
         }
     }

@@ -3,7 +3,10 @@
 //! they are checked again. Also a cycle code alone in its block (CamCraftLabs#663, reviews of its
 //! pull request). Our own programs.
 
-use camcraft_postcheck::{Binding, Limits, Report, check};
+mod fragment;
+
+use camcraft_postcheck::{Binding, Limits, Report};
+use fragment::check;
 
 const HEAD: &str = "G20 G17 G90 G91.1 G94 G40 G49 G80\nG54\nT1 M6\nG43 H1\n";
 const ALL: [&str; 4] = [

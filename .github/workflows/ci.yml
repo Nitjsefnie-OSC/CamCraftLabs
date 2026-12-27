@@ -1529,6 +1529,11 @@ jobs:
       - name: LinuxCNC programs against rs274
         if: ${{ !cancelled() }}
         run: sh harness/postcheck-rs274/run.sh camcraft/crates/app/tests/golden/nc linuxcnc.txt out/linuxcnc linuxcnc -
+      - name: Our own programs with and without an end against rs274
+        if: ${{ !cancelled() }}
+        run: |
+          cd harness/postcheck-rs274/program-end
+          sh ../run.sh . list.txt "$GITHUB_WORKSPACE/out/program-end" linuxcnc -
       - name: Our own tool-number faults against rs274, both with tools 1 to 1000
         if: ${{ !cancelled() }}
         run: |

@@ -2,7 +2,10 @@
 //! with axis words (G43.1), and codes that the walk does not follow. None may be read as a move of
 //! the mode before it (CamCraftLabs#663, a review of its pull request).
 
-use camcraft_postcheck::{Binding, Limits, Report, Severity, check};
+mod fragment;
+
+use camcraft_postcheck::{Binding, Limits, Report, Severity};
+use fragment::check;
 
 /// No spindle start, and G80 is the active motion mode.
 const HEAD: &str = "G20 G17 G90 G91.1 G94 G40 G49 G80\nG54\nT1 M6\nG43 H1\n";

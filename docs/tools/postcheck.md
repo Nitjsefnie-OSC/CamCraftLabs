@@ -105,12 +105,14 @@ part of the [Labs site](../evaluation-site.md), which CI builds and deploys from
 | cutter compensation | G41 or G42 while it is on, its plane, a change of plane, codes refused while it is on, an arc as the lead-in or lead-out move | yes | yes | yes, but not G41 while it is on (a change of D or side in an arc is checked) | change of plane, codes refused, arcs |
 | rotation (G68) | while a G68 rotation in the plane is active: no G27 to G30, no change of the coordinate system (G52 to G59, G54.1, G92), no change of plane, no scaling (G51) or mirror image (G51.1) that starts; no G68 with scaling and cutter comp both on; an absolute first move after the G69 | not covered | not covered | change of plane, scaling | yes |
 | words of a block | G5: P and Q, I and J on the first of a series, never one of I and J alone; G5.1: I or J other than zero; both: X and Y only, in G17; G43.2: H or axis words, not both; M66: one input, a wait mode other than 0 with a time Q, and not for an analog input; a cycle with G0 to G3 in its block | the time Q of M66 | yes, except the cycle | not covered | the cycle: G74, G76, G84 and G85 |
+| end of the program | M2, M30 or M99, and a second `%` line after a first one ([guide](postcheck-program-end.md)) | end code (warning, own rule) | yes (`%`: warning) | end code (warning, own rule), `%` (warning) | end code |
 | soft limits | end points, arc extremes, hole depth and R plane against the travel; spindle and feed maximum | with `--limits` | with `--limits` | with `--limits` | with `--limits` |
 | I/O words (M62 to M68) | required words in the same block: P for M62–M65; P or E for M66; E and Q for M67/M68 | M64/M65 P only | yes | not covered | not covered |
 
 A category with no fact for the control is reported as "not covered" in every report, never
-checked by a guess. One own rule has no control fact and is only ever a warning: a feed move with
-the spindle stopped, once per tool, not for a tool that has probed (G38, G31).
+checked by a guess. Two own rules have no control fact and are only ever a warning: a feed move with
+the spindle stopped, once per tool, not for a tool that has probed (G38, G31), and a program with no
+end code on Haas and PathPilot.
 
 I/O findings use the check id `io-words` and cite each code's `requires_word` fact. LinuxCNC
 Documentation 2.9.7, pp. 982–984, supports all seven codes; the Tormach Programming 1100MX facts

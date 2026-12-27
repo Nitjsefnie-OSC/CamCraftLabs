@@ -3,6 +3,7 @@
 
 use serde::{Deserialize, Serialize};
 
+use crate::program_end::EndForm;
 use crate::{block_words::WordForm, m_words::MWordLimit, tool_number::ToolWord, words::WordRule};
 
 pub use crate::builtin::BUILTIN;
@@ -323,6 +324,12 @@ pub enum Rule {
     },
     /// No G68 while scaling (G51) and cutter radius compensation are both on.
     RotationInScaledComp { severity: Severity, fact: FactRef },
+    /// The end of the program: a code that ends it, or a closing percent line.
+    ProgramEnd {
+        form: EndForm,
+        severity: Severity,
+        fact: FactRef,
+    },
     /// The first move after the G69 that ends a rotation is absolute (G90).
     AbsoluteAfterRotation { severity: Severity, fact: FactRef },
 }
