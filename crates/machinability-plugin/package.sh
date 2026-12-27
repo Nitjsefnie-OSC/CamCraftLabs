@@ -57,7 +57,12 @@ done
 demo=machinability_demo
 if command -v solidcraft-cli >/dev/null 2>&1; then
   solidcraft-cli run "$root/tools/solidcraft-parts/$demo.json" --save "$out/tests/part-$demo.sc" >/dev/null
+  # The parts in a component that is turned and moved, for the fix-moved-* cases (CamCraftLabs#1446).
+  for part in sharp_corner deep_hole; do
+    solidcraft-cli run "$root/data/mold/check-part/scripts/in-moved-component.json" \
+      --in "$out/tests/$part.sc" --save "$out/tests/moved-$part.sc" --quiet
+  done
 else
-  echo "solidcraft-cli not on PATH: tests/part-$demo.sc not made, so the fix-*-demo cases cannot run" >&2
+  echo "solidcraft-cli not on PATH: tests/part-$demo.sc and tests/moved-*.sc not made, so the fix-*-demo and fix-moved-* cases cannot run" >&2
 fi
 echo "built $out"

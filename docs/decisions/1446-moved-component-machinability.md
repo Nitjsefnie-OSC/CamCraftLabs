@@ -56,6 +56,7 @@ what the recorded feature gives without them.
 
 **Cost to change.** The export is one function; the round is `partial::feature`. The rule for a
 copy is in `copies.rs` of the Machinability plugin, which both plugins use. The tests are the sequences `moved-component`, `moved-component-hole`,
-`moved-component-slot`, `two-moved-components` and `copy-beside` of Machinability, and
+`moved-component-slot`, `two-moved-components` and `copy-beside` of Machinability, its package cases
+`fix-moved-round`, `fix-moved-relief` and `fix-moved-shorten` (the release build runs them on 0.60.2), and
 `make-mold-moved-shrinkage` and the package cases `check-hinge-on-copy` and `check-hinge-beside-copy` of
 Moldability.
