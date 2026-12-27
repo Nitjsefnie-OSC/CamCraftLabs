@@ -85,6 +85,11 @@ pub(super) fn show(params: &Value) -> Result<Value, FixFailed> {
     Ok(jaws::reply(&drawn, &jaws::drawn(&drawn, &names), &line))
 }
 
+/// The components, their placements and the names of their own bodies.
+pub(super) fn components() -> Result<Value, PluginError> {
+    run("component.list", &json!({"compact": true, "bodies": true}))
+}
+
 /// Exports the bodies `parts` of the design to `file` in the work folder, by their names, always:
 /// SolidCraft then writes each one where it stands. Without names it writes a design with components
 /// as an assembly, each part in its component's own coordinates, and a moved part was read at its old
@@ -97,8 +102,7 @@ pub(super) fn export(file: &str, parts: &[String]) -> Result<(), PluginError> {
     let params = if parts.len() < 2 {
         named(parts)
     } else {
-        let list = run("component.list", &json!({"compact": true, "bodies": true}))?;
-        named(&own_and_copies(&list, parts.to_vec()).0)
+        named(&own_and_copies(&components()?, parts.to_vec()).0)
     };
     run("file.export_step", &params).map(|_| ())
 }

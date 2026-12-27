@@ -9,6 +9,7 @@ use super::{
     bodies, draw, fingerprint, invalid, keep, load, memory, remember, run, say, status, stored,
     token,
 };
+use crate::frame::{Frame, Place, of_body};
 use crate::options::{self, PANEL};
 use crate::saved::Button;
 use crate::text::{t, tf};
@@ -112,6 +113,8 @@ struct Prepared {
     design: Option<crate::intent::Intent>,
     /// The part's bodies only, without the fixture bodies of Show jaws (CamCraftLabs#1250).
     bodies: Vec<String>,
+    /// Where the part's component is, when it is moved or turned (CamCraftLabs#1446).
+    placed: Option<Frame>,
     /// The fix of the corners that fit.
     plan: crate::fix::Plan,
     /// The chosen corners the fix leaves as they are, and why.
@@ -175,11 +178,18 @@ fn prepare(params: &Value, from: &FixFrom) -> Result<Ready, PluginError> {
         let (reply, status) = crate::fix::refusal(plan.radius, &left);
         return Ok(Ready::Refused(refuse(reply, &status)?));
     }
+    // A place that SolidCraft does not say is taken as not moved: a test fillet that finds no edge
+    // there is refused, and the check after the fix compares the corners.
+    let placed = match of_body(&super::show_jaws::components()?, &bodies[0]) {
+        Place::Moved(frame) => Some(frame),
+        Place::Unmoved | Place::Unknown => None,
+    };
     Ok(Ready::Apply(Box::new(Prepared {
         s,
         used,
         design,
         bodies,
+        placed,
         plan,
         left,
     })))
@@ -197,8 +207,8 @@ fn take_back(command: &str, reply: &Value) -> Result<(), PluginError> {
 
 /// Tests one fillet of exactly `set` on the part `body` and takes it back: `None` when SolidCraft
 /// builds it, else its reason (partial.rs).
-fn attempt(set: &[Target], radius: f64, body: &str) -> Result<Option<String>, PluginError> {
-    let test = crate::partial::test_feature(set, radius, body);
+fn attempt(set: &[Target], radius: f64, p: &Prepared) -> Result<Option<String>, PluginError> {
+    let test = crate::partial::test_feature(set, radius, &p.bodies[0], p.placed.as_ref());
     let reply = run("timeline.add", &test)?;
     take_back("timeline.add", &reply)?;
     Ok(crate::partial::failed(&reply))
@@ -242,7 +252,7 @@ pub(super) fn fix(params: &Value, from: FixFrom) -> Result<Value, FixFailed> {
     control::progress(0.35, t("progress.testing"));
     let radius = p.plan.radius;
     let (rounded, refused) = crate::partial::most(&p.plan.targets, crate::partial::TRIES, |set| {
-        attempt(set, radius, &p.bodies[0])
+        attempt(set, radius, &p)
     })?;
     p.left.extend(refused);
     p.left.sort_by_key(|b| b.number);
@@ -253,8 +263,19 @@ pub(super) fn fix(params: &Value, from: FixFrom) -> Result<Value, FixFailed> {
     p.plan.targets = rounded;
     control::progress(0.45, t("progress.rounding"));
     // On the part's body alone, as its test: a fixture may share the corner's edge (onbody.rs).
-    let fillet = crate::fix::fillet(&p.plan.targets, radius, &p.bodies[0]);
-    let made = run("solid.fillet", &fillet)?;
+    let (targets, body) = (&p.plan.targets, &p.bodies[0]);
+    let made = match p.placed.as_ref() {
+        None => run("solid.fillet", &crate::fix::fillet(targets, radius, body))?,
+        moved => {
+            let feature = crate::partial::feature(targets, radius, body, moved);
+            let made = run("timeline.add", &feature)?;
+            if let Some(why) = crate::partial::failed(&made) {
+                take_back("timeline.add", &made)?;
+                return Err(unchanged(PluginError::Unsupported(why)));
+            }
+            made
+        }
+    };
     let (outcome, rated) = match checked(&p) {
         Ok(done) => done,
         Err(e @ PluginError::Cancelled) => return Err(e.into()),

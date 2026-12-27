@@ -23,6 +23,7 @@ pub mod failure;
 pub mod fix;
 pub mod fixarea;
 pub mod fixmore;
+pub mod frame;
 pub mod growroom;
 pub mod intent;
 pub mod jaws;

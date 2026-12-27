@@ -4,11 +4,12 @@
 //! world-coordinate face picks in plug-in host calls"): 0.60.2 to 0.62.0 look for them in the
 //! component's own coordinates. A plugin cannot read the version, and before 0.71 a command that
 //! fails ends the run, so [`Probe`] finds out with a command that works both ways.
+//! `timeline.add` takes a feature as the design file holds it, so always in the component's own
+//! coordinates (CamCraftLabs#1446). Both plugins use this module.
 //! Provenance: our own geometry; the placements are those of SolidCraft's documented command
 //! `component.list` (its schema: 4 by 4, column by column), and the coordinates of a plugin's
 //! commands are read in its source (`crates/engine/src/frames.rs`, Apache-2.0).
 
-use crate::direct::v3;
 use machinability::geom::{V, len, sub};
 use serde_json::{Value, json};
 use std::collections::BTreeSet;
@@ -77,6 +78,14 @@ impl Frame {
     }
 }
 
+/// A point or direction `[x, y, z]`.
+fn v3(v: &Value) -> Option<V> {
+    match v.as_array()?.as_slice() {
+        [x, y, z] => Some([x.as_f64()?, y.as_f64()?, z.as_f64()?]),
+        _ => None,
+    }
+}
+
 fn dot(a: V, b: V) -> f64 {
     a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
 }
@@ -108,7 +117,7 @@ pub fn of_body(list: &Value, name: &str) -> Place {
 }
 
 fn read(list: &Value, name: &str) -> Option<Frame> {
-    let mut id = crate::in_place::owning(list, name)?;
+    let mut id = crate::copies::owning(list, name)?;
     let components = list["components"].as_array()?;
     let pending = list["pending_moves"].as_array()?;
     let (mut frame, mut seen) = (Frame::DESIGN, BTreeSet::new());

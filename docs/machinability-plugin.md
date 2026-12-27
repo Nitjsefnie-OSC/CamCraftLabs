@@ -18,12 +18,12 @@ You need SolidCraft 0.60.2 or newer (desktop). The plugin's own README has the s
    - **Memory 512 MiB.** This is more than SolidCraft's default of 128 MiB, so the screen says how much the plugin asks for and what the default is. A rating needs more memory as the part gets more faces; CI measures the largest test parts at under half of this (see **Limits**). **Install** approves it for this exact package; an update asks again. Fuel stays at SolidCraft's default ceiling, 100,000,000,000.
 4. Choose **Install**.
 
-The plugin calls only these twenty-two SolidCraft commands. Only the Apply fix entries and **Show jaws** change the design's shape: each fix with one of the five commands marked "Fix", as one undo step, and **Show jaws** by drawing its `Fixture:` bodies, also as one undo step (CamCraftLabs#1085); `timeline.add` only tests a fillet and `timeline.delete` only takes back a fillet or a corner relief that the same run made; `storage.set` changes only the plugin's own data in the design, when you give a new pass/fail requirement or machining intent. None of the twenty-two is in a command group except `file.export_step`, so `file` stays the only group the plugin asks for:
+The plugin calls only these twenty-two SolidCraft commands. Only the Apply fix entries and **Show jaws** change the design's shape: each fix with one of the five commands marked "Fix", as one undo step, and **Show jaws** by drawing its `Fixture:` bodies, also as one undo step (CamCraftLabs#1085); `timeline.add` tests a fillet, and makes the one of a part in a moved component, and `timeline.delete` only takes back a fillet or a corner relief that the same run made; `storage.set` changes only the plugin's own data in the design, when you give a new pass/fail requirement or machining intent. None of the twenty-two is in a command group except `file.export_step`, so `file` stays the only group the plugin asks for:
 
 | Command | Why |
 |---|---|
 | `file.export_step` | Exports the part's bodies to the work folder as STEP, the file it rates. It names them, so the drawn jaws are left out (CamCraftLabs#1085, #1250) and a part in a moved or turned component is read where it stands (CamCraftLabs#1446) |
-| `component.list` | Tells the copies of a part from the part itself in a design with more than one body, so that a part that is placed twice is rated once (CamCraftLabs#1446) |
+| `component.list` | Tells the copies of a part from the part itself in a design with more than one body, so that a part that is placed twice is rated once; for **Fix corners** also where a part in a moved component is (CamCraftLabs#1446) |
 | `solid.box` | Show jaws: makes each jaw's blank box, before its cuts shape the jaw (CamCraftLabs#1085) |
 | `solid.combine` | Show jaws: trims the V jaws' blanks against a wedge, to leave the V groove (CamCraftLabs#1085) |
 | `solid.move` | Show jaws: turns each jaw blank and moves it into place round the part (CamCraftLabs#1085) |
@@ -39,7 +39,7 @@ The plugin calls only these twenty-two SolidCraft commands. Only the Apply fix e
 | `inspect.face_kernel_info` | Reads which feature made a small radius or a round outside edge, to change it there |
 | `timeline.inspect` | Reads that feature's type and fields: only a Fillet feature is changed |
 | `timeline.edit` | Fix: sets the Fillet feature's radius to the tool radius |
-| `timeline.add` | Tests a corner fix's fillet before it is made, to find the corners SolidCraft cannot round; each test is deleted again (CamCraftLabs#461) |
+| `timeline.add` | Tests a corner fix's fillet before it is made, to find the corners SolidCraft cannot round; each test is deleted again (CamCraftLabs#461). For a part in a moved or turned component it also makes the fillet (CamCraftLabs#1446) |
 | `timeline.delete` | Takes back what the same run made: each test fillet, and the fillet or the corner reliefs of a fix when the check after it fails; it deletes nothing else (CamCraftLabs#461, #1285) |
 | `timeline.redefine` | Fix: makes the Fillet feature of a round outside edge a Chamfer feature of the same edges (CamCraftLabs#573) |
 | `storage.get` | Reads the pass/fail requirement, the machining intent and the confirmed threads kept in the design (CamCraftLabs#398, #395, #396, #616) |
