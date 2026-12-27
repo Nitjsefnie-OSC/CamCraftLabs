@@ -5,7 +5,7 @@ summary: "Moldability exports the part's own bodies by name, so check, the fixes
 
 ## CamCraftLabs#1382 - parts in a moved component, copies, and the refusal text
 
-**Decided.** Five rules for the known limits that CamCraftLabs#1370 left open.
+**Decided.** Six rules for the known limits that CamCraftLabs#1370 left open.
 
 - The STEP export always names the part's bodies (`file.export_step` with `bodies`, in
   `component/design.rs`). SolidCraft then writes each body where it stands in the design. `check`,
@@ -27,6 +27,11 @@ summary: "Moldability exports the part's own bodies by name, so check, the fixes
   (`error.direct.unfit`), which names no moved component. The text that names a moved
   component (`error.direct.mesh`) stays only for the part whose component the placement
   says is moved or turned. Both send the user to Moldability itself, which checks such a part.
+- A finding's row names its bodies (`row_id.rs`): `<n>|<body>.<face>.<face>,<body>.<face>`, with `%`,
+  `|`, `,` and `.` in a name written as `%25`, `%7C`, `%2C` and `%2E`. Before, it had the body's place
+  in the list of the check. A row of the old form names no body of the design and is refused with
+  "check it again". For a caller the row stays an id to give back to `show`, so the reply's `schema`
+  stays 1.
 
 **Why.** Without `bodies`, SolidCraft writes a design with components as an assembly: each part in its
 component's own coordinates, with a transform beside it that our STEP reader does not apply. So the
@@ -55,7 +60,14 @@ is read from the list, not parsed from the name. A mesh that does not fit its fa
 other causes, such as a coarse mesh over a face or an open mesh, so one text for both
 cases named the wrong cause.
 
-**Dropped.** Refusing in `check` a part in a moved component and a design with a copy (the first form of
+A place in a list means a body only beside the very list that the check read. When `check` began to
+leave out the copies, the tab Fix still looked the place up in the list that has them, so after each
+check it took a copy for the next part. Measured on SolidCraft 0.68.0 with the plugin that CI built
+before this was fixed: the copy had no face of that number, `select.set` was refused, and the whole check
+failed.
+
+**Dropped.** Looking the place up in the right list at each caller: the next change of a list breaks it
+again. Refusing in `check` a part in a moved component and a design with a copy (the first form of
 this change): `check-part` sends the user to `check` for just these parts, and a lid with four equal
 clips could not be checked at all. Checking each copy where it stands, as one part (the second form):
 the false undercuts above. Checking each copy by itself: the same findings again for each one, except
@@ -70,7 +82,9 @@ the issue asks for a normal reply.
 `frame.rs`, the copies in `in_place.rs` (`owning`, `own_and_copies`), `report.rs` (`left_out`) and
 `component/part.rs`. When no SolidCraft before the change of the coordinates is supported, `Probe` can
 go. The texts are `fix.place`, `summary.copies`, `error.check_part.copy` and `error.direct.unfit` in the
-locales. The tests are the package cases `check-moved-component`, `check-turned-component`,
+locales. The row is in `row_id.rs`; its tests are
+`tests/row_id.rs` and the sequences `copies-around-another-part` and `copies-of-nested-components`. The
+other tests are the package cases `check-moved-component`, `check-turned-component`,
 `check-copy-design`, `check-copy-above`, `fix-draft-moved`, `fix-corners-moved`, `make-mold-moved`,
 `check-part-copy-named` and `check-part-copy-omitted`, and `tests/frame.rs`, `tests/copies.rs`,
 `tests/check_part.rs` and `tests/check_part_mesh.rs`.

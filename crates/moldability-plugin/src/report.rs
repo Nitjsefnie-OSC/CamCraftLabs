@@ -14,6 +14,7 @@ use serde_json::{Map, Value, json};
 use std::collections::BTreeMap;
 
 pub use crate::layout::{LAYOUT, PART_BUTTONS, TOP_BUTTONS, panel_declarations};
+pub use crate::row_id::parse_row;
 
 /// The most faces one finding's row selects (and names in its id).
 pub const MAX_ROW_FACES: usize = 32;
@@ -38,8 +39,8 @@ pub const PANEL_HEIGHT: f64 = 720.0;
 /// One finding's row id and the names of its faces.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Row {
-    /// `<n>|<b>.<i>,...`: the finding's number and the (body, `model.faces` index) of each face
-    /// SolidCraft has, at most [`MAX_ROW_FACES`].
+    /// The finding's number and the body name and `model.faces` index of each face SolidCraft
+    /// has, at most [`MAX_ROW_FACES`] (row_id.rs).
     pub id: String,
     pub faces: Vec<String>,
 }
@@ -73,43 +74,17 @@ pub fn rows_of(
                 .iter()
                 .map(|k| faces::label(sc, bodies, matched.get(*k).copied().flatten(), *k))
                 .collect();
-            let picks: Vec<String> = marked
+            let picks: Vec<(String, usize)> = marked
                 .iter()
                 .filter_map(|k| matched.get(*k).copied().flatten())
                 .filter_map(|j| sc.get(j))
+                .filter_map(|s| Some((bodies.get(s.body)?.clone(), s.index)))
                 .take(MAX_ROW_FACES)
-                .map(|s| format!("{}.{}", s.body, s.index))
                 .collect();
             Row {
-                id: format!("{}|{}", first + n + 1, picks.join(",")),
+                id: crate::row_id::show(&(first + n + 1).to_string(), &picks),
                 faces: names,
             }
-        })
-        .collect()
-}
-
-/// The (body, face index) pairs of a row id. A finding's second and later panel rows carry
-/// `|<k>` after the faces, which names no more faces.
-pub fn parse_row(row: &str) -> Result<Vec<(usize, usize)>, String> {
-    let bad = || tf("error.row", &[("row", &row)]);
-    let mut parts = row.split('|');
-    let n = parts.next().ok_or_else(bad)?;
-    n.parse::<usize>().map_err(|_| bad())?;
-    let picks = parts.next().ok_or_else(bad)?;
-    if let Some(k) = parts.next() {
-        k.parse::<usize>().map_err(|_| bad())?;
-    }
-    if parts.next().is_some() {
-        return Err(bad());
-    }
-    if picks.is_empty() {
-        return Ok(Vec::new());
-    }
-    picks
-        .split(',')
-        .map(|p| {
-            let (b, i) = p.split_once('.').ok_or_else(bad)?;
-            Ok((b.parse().map_err(|_| bad())?, i.parse().map_err(|_| bad())?))
         })
         .collect()
 }

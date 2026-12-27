@@ -41,6 +41,7 @@ pub mod pick;
 pub mod pour;
 pub mod reply;
 pub mod report;
+pub mod row_id;
 pub mod stale;
 pub mod steps;
 pub mod text;
@@ -204,7 +205,9 @@ pub fn check_brep(
     })
 }
 
-/// The `select.set` parameters for a finding's row, with the body names of the design.
+/// The `select.set` parameters for a finding's row. The row names its bodies; `bodies` are those
+/// that the design has now, in any order and with the copies or not: a body that is gone is refused
+/// here, because a command that SolidCraft refuses fails the whole call.
 pub fn select_params(row: &str, bodies: &[String]) -> Result<Value, String> {
     let picks = report::parse_row(row)?;
     if picks.is_empty() {
@@ -212,8 +215,10 @@ pub fn select_params(row: &str, bodies: &[String]) -> Result<Value, String> {
     }
     let items: Result<Vec<Value>, String> = picks
         .iter()
-        .map(|(b, i)| {
-            let body = bodies.get(*b).ok_or(t("error.design_changed"))?;
+        .map(|(body, i)| {
+            if !bodies.contains(body) {
+                return Err(t("error.design_changed").into());
+            }
             Ok(serde_json::json!({"type": "face", "body": body, "index": i}))
         })
         .collect();

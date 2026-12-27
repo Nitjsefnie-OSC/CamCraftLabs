@@ -34,6 +34,12 @@ pub(super) fn to_check() -> Result<(Vec<String>, Vec<String>), PluginError> {
     Ok(own_and_copies(&components()?, all))
 }
 
+/// The `select.set` parameters for a finding's `row`; the inner error says why it selects nothing.
+/// Each entry that goes from a finding to its body goes through here.
+pub(super) fn selection(row: &str) -> Result<Result<Value, String>, PluginError> {
+    Ok(crate::select_params(row, &parts()?))
+}
+
 /// `bodies` as STEP text, by way of the approved folder. The bodies are named, always: SolidCraft
 /// then writes each one where it stands in the design, also a part in a moved or turned component.
 /// Without names it writes the components of a design as an assembly, with each part in its

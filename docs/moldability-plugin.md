@@ -137,7 +137,8 @@ parts, with the results: [moldability-moldcraft.md](moldability-moldcraft.md).
   error.
 - The reply of `check` holds the whole result for a script or an agent: process, material, pull,
   parting, nominal wall, `rules` (rule id to count), `finding_count`, and each finding with its rule,
-  severity, text, faces, row id and point.
+  severity, text, faces, row id and point. The row id names the bodies of the faces (`src/row_id.rs`), so
+  a click finds the body also when the design has copies (CamCraftLabs#1382).
 
 ## check-part: the check another plugin calls
 

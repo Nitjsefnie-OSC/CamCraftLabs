@@ -266,9 +266,7 @@ fn show(params: &Value) -> Result<Value, PluginError> {
     if row == plugin_panel::overview::MORE_ROW {
         return step::more();
     }
-    // The row names the body by its place in the list of the check, without the fixture bodies (the
-    // jaws of Show jaws, CamCraftLabs#1250) and the copies, so the click looks it up there too.
-    let args = crate::select_params(row, &to_check()?.0);
+    let args = selection(row)?;
     // The details of the chosen line (CamCraftLabs#1415), when the work folder has the panel.
     let kept = match last {
         Some(_) => drawn::current()?.ok(),
@@ -379,7 +377,7 @@ mod make;
 mod panel;
 mod part;
 mod step;
-use design::{components, export, parts, placed, to_check};
+use design::{components, export, parts, placed, selection, to_check};
 use drawn::{draw, draw_kept, draw_over, keep, last_check, status, status_over};
 
 export!(Plugin);

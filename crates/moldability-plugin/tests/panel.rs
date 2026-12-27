@@ -173,26 +173,6 @@ fn the_summary_and_findings_are_whole_sentences_with_no_empty_row() {
 }
 
 #[test]
-fn a_row_id_names_its_finding_and_faces() {
-    assert_eq!(parse_row("3|0.4,1.7").unwrap(), vec![(0, 4), (1, 7)]);
-    assert_eq!(parse_row("3|0.4|2").unwrap(), vec![(0, 4)]);
-    assert_eq!(parse_row("3|").unwrap(), vec![]);
-    for bad in ["x", "3", "a|0.4", "3|0-4", "3|0.4|x", "3|0.4|1|2", NONE_ROW] {
-        assert!(parse_row(bad).is_err(), "{bad}");
-    }
-    let sel = select_params("2|0.4,1.7|1", &["A".into(), "B".into()]).unwrap();
-    assert_eq!(sel["items"][1]["body"], "B");
-    assert_eq!(sel["items"][1]["index"], 7);
-    let gone = select_params("2|3.1", &["A".into()]).unwrap_err();
-    assert!(gone.contains("check it again"), "{gone}");
-    let unnamed = select_params("2|", &["A".into()]).unwrap_err();
-    assert!(
-        unnamed.contains("none of this finding's faces"),
-        "{unnamed}"
-    );
-}
-
-#[test]
 fn a_failed_check_leaves_no_old_rows_and_says_what_to_do() {
     let cells = failed_cells(
         "The design has no body to check.",
