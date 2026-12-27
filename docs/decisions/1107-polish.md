@@ -17,7 +17,7 @@ The form, the checks and the review of a catalog are decided in [1107-moldabilit
 - *A filled value comes in the nominative*, after a noun or a colon ("dla materiału {material}"), as in Machinability. A count without forms in the English becomes "liczba …: {n}".
 - *Three words for the shop-terms test* (`tests/shop_words/mod.rs`): powierzchnia for a face, wypychacz for the pin where the glossary names the whole system, and the second stem of płaszczyzna.
 - *The checks of the Czech PR moved to `tests/catalog_words/mod.rs`*, so that the test of each language is only its word lists.
-- *The reads of item 4.* Three agents that did not translate read all 2445 texts beside the English, and a fourth read the 775 texts that warn or limit a second time. They corrected 43 texts and found no reversed warning or limit. `tests/polish.rs` holds the words and the main corrected meanings. All readers are models; no native speaker has read the catalogs, and they say so.
+- *The reads of item 4.* Three agents that did not translate read all 2445 texts beside the English, and a fourth read the 775 texts that warn or limit a second time. They corrected 44 texts and found no reversed warning or limit. `tests/polish.rs` holds the words and the main corrected meanings. All readers are models; no native speaker has read the catalogs, and they say so.
 
 **Why.** Machinability had to have Polish first (CamCraftLabs#1106), because a mold report shows its texts too. One word for one thing is what a reader can check in 2445 texts.
 

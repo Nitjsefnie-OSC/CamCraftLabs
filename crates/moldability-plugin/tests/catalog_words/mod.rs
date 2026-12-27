@@ -13,7 +13,8 @@ use std::path::Path;
 pub fn texts(lang: &str) -> Vec<(String, String, String)> {
     let mut out = Vec::new();
     for (name, english) in all_texts::all() {
-        let path = Path::new(env!("CARGO_MANIFEST_DIR")).join(format!("../{name}/locales/{lang}.json"));
+        let path =
+            Path::new(env!("CARGO_MANIFEST_DIR")).join(format!("../{name}/locales/{lang}.json"));
         let file = std::fs::read_to_string(path).expect("the catalog");
         let own: BTreeMap<String, Value> = serde_json::from_str(&file).expect("JSON");
         for (id, entry) in own.iter().filter(|(id, _)| !id.starts_with('_')) {

@@ -51,7 +51,10 @@ const NEVER: [(&str, &str); 10] = [
     ("przejście wykańczające", "a finish is the surface"),
     ("płytka skrawająca", "an insert of a mold is wkładka"),
     ("zamarz", "metal freezes: krzepnąć"),
-    ("pomniejszony o skurcz", "a scaled cavity is larger than the part"),
+    (
+        "pomniejszony o skurcz",
+        "a scaled cavity is larger than the part",
+    ),
 ];
 
 #[test]
@@ -75,7 +78,10 @@ const SAYS: [(&str, &str); 12] = [
     // The undercut is to be avoided, not the material.
     ("mold.rule.MOLD-STRIP.numbers", "podcięć najlepiej unikać"),
     // A factor names what it multiplies.
-    ("mold.rule.CAST-RISER.suggestions.f503eae0.fix", "1.2 x moduł"),
+    (
+        "mold.rule.CAST-RISER.suggestions.f503eae0.fix",
+        "1.2 x moduł",
+    ),
     // The rubber is harder, and no undercut.
     ("mold.rule.RUBBER-UNDERCUT.why", "twardsza guma"),
     // A coarse thread has a larger pitch, and is no thicker.
