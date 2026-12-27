@@ -50,6 +50,7 @@ async function readAll(dir) {
     const icon = icons[0][0].match(/href="([^"?]+)\?v=[0-9a-f]{12}"/)?.[1];
     assert.ok(icon, `${page}: the tab icon has no version`);
     for (const name of [logos[0][1], icon]) files.add(join(dir, dirname(page), name));
+    if (/http-equiv="refresh"/.test(html)) continue; // an old address: the browser goes on at once, to a page read here
     const policy = html.match(/http-equiv="Content-Security-Policy" content="([^"]*)"/)?.[1] ?? "";
     const own = html.match(/<html\b[^>]*?( data-labs-\w+)?>/)?.[1] ?? "";
     const kind = [policy, own, page.split("/").length, own === " data-labs-tool" ? page : ""].join("|");
