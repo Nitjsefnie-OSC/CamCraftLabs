@@ -16,6 +16,9 @@ summary: "Machinability names the part's bodies in its STEP export too, so a par
 - The round of a part in a moved or turned component is made with `timeline.add`, from the feature that
   its test already uses, with the points in the component's own coordinates. In a component that is not
   moved it stays a `solid.fillet`. `frame.rs` moves from the Moldability plugin to this one, and both use it.
+- Each cut of a corner relief names the part's body, also when it is the only one. Without a name,
+  SolidCraft 0.60.2 refuses the cut of a part in a component (measured in CI with
+  `fix-moved-relief`; 0.73.0 takes it).
 - `component.list` replaces `file.export` in the commands that the plugin asks for. It is read for a
   design with more than one body of the part, and before a round.
 - Moldability refuses a living hinge that is picked on a copy, before it saves the settings, and names
