@@ -37,7 +37,7 @@
       },
       "expect": {
         "applied": false,
-        "error": "This setup leaves no two opposite sides of the part for the soft jaws to close on: they are cut, too small for the grip, or a later setup cuts them."
+        "error": "The soft jaws would not press on the part opposite each other over at least 3 mm, so it could turn between them."
       }
     },
     {
