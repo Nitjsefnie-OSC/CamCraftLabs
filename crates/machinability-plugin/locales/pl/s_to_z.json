@@ -13,7 +13,7 @@
   "size.travel": "przesuw obrabiarki",
   "status.intent_changed": "Założenia obróbki projektu zmieniły się: naciśnij „Sprawdź część”, aby ich użyć.",
   "status.jaws": "Narysowano szczęki {kind}, strona {side}, na powierzchniach {faces}; chwyt: wys. {height} mm, dł. {length} mm.",
-  "status.jaws.soft": "Narysowano szczęki miękkie, strona {side}: warsztat wyfrezuje je pod część; chwyt: wys. {height} mm, dł. {length} mm.",
+  "status.jaws.soft": "Szczęki miękkie, strona {side}: warsztat musi je wyfrezować pod część; chwyt: wys. {height} mm, dł. {length} mm.",
   "status.make_it": "Strona „Wykonaj” jest gotowa. Aby ją wydrukować, otwórz {file} z folderu roboczego w przeglądarce.",
   "status.no_faces": "SolidCraft nie znalazł żadnej powierzchni tego wiersza; podają je jego miejsca.",
   "status.no_fix": "Brak automatycznej poprawki wybranej uwagi ({reason}); proponowane zmiany są w szczegółach wiersza.",

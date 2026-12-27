@@ -28,7 +28,7 @@ Polish PR adds.
 - *The reads of item 4 ran inside this PR.* Six agents translated; four that did not translate read every text beside
   the English, and were told to read the texts that warn or limit a second time (one of them did both in one read).
   They corrected 16 texts, some of them misleading, and found no reversed warning. The PR's author then read most of
-  the Polish and corrected 13 more. The catalogs say "not natively reviewed" until a native speaker reads them.
+  the Polish and corrected 14 more. The catalogs say "not natively reviewed" until a native speaker reads them.
 
 **Why.** Polish has the largest glossary of the languages that lacked a catalog after Czech.
 
