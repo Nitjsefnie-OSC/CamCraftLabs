@@ -83,6 +83,7 @@
   "error.gate": {"from": "6ec95a4c", "text": "Type de seuil d'injection : {reason}"},
   "error.hardness.process": {"from": "f02f6664", "text": "hardness: elle s'applique uniquement au procédé caoutchouc (mettez-la à 0)"},
   "error.hinge.unknown": {"from": "6dd1d8dc", "text": "hinge: {value} n'est pas l'une des valeurs none, pick"},
+  "error.hinge_faces.copy": {"from": "e1ba78e5", "text": "hinge_faces: {body} est une copie et n'est pas contrôlée ; sélectionnez la face plane du voile sur la pièce elle-même : {parts}"},
   "error.hinge_faces.gone": {"from": "49ea384d", "text": "une face marquée comme charnière intégrée n'est plus dans la conception ; ouvrez Paramètres et sélectionnez à nouveau la face plane du voile"},
   "error.hinge_faces.no_face": {"from": "f649cad3", "text": "hinge_faces: {body} n'a pas de face {index} ; sélectionnez à nouveau"},
   "error.hinge_faces.not_flat": {"from": "5042f21a", "text": "hinge_faces: une face sélectionnée n'est pas plane ; sélectionnez la face plane du voile"},

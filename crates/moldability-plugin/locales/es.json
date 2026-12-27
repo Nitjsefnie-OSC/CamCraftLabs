@@ -83,6 +83,7 @@
   "error.gate": {"from": "6ec95a4c", "text": "Tipo de entrada: {reason}"},
   "error.hardness.process": {"from": "f02f6664", "text": "hardness: solo se aplica al proceso de caucho (póngalo a 0)"},
   "error.hinge.unknown": {"from": "6dd1d8dc", "text": "hinge: {value} no es uno de none, pick"},
+  "error.hinge_faces.copy": {"from": "e1ba78e5", "text": "hinge_faces: {body} es una copia y no se comprueba; seleccione la cara plana de la membrana en la propia pieza: {parts}"},
   "error.hinge_faces.gone": {"from": "49ea384d", "text": "una cara marcada como bisagra integral ya no está en el diseño; abra Ajustes y seleccione de nuevo la cara plana de la membrana"},
   "error.hinge_faces.no_face": {"from": "f649cad3", "text": "hinge_faces: {body} no tiene la cara {index}; seleccione de nuevo"},
   "error.hinge_faces.not_flat": {"from": "5042f21a", "text": "hinge_faces: una cara seleccionada no es plana; seleccione la cara plana de la membrana"},

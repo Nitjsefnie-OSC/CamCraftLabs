@@ -1,0 +1,19 @@
+{
+  "entry": "check",
+  "description": "A living hinge picked on a copy of the part: a copy is not checked, so the refusal says to pick the face on the part itself, by its name (CamCraftLabs#1446).",
+  "design": "clean-copy-beside.sc",
+  "params": {
+    "hinge": "pick",
+    "hinge_faces": [
+      {
+        "type": "face",
+        "body": "Body1 (Part:2)",
+        "index": 0
+      }
+    ]
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "Body1 (Part:2) is a copy and is not checked; pick the flat face of the web on the part itself: Body1"
+  }
+}

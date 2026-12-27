@@ -1,7 +1,8 @@
 //! **Show jaws** (CamCraftLabs#1085): draws the vise jaws of the ways to hold round the part as
 //! fixture bodies (`Fixture: ...`), in one undo step; a second press takes the old ones out and
 //! draws new ones. The design's own bodies are exported without the fixtures, so the rating, the
-//! mass and the setup plan never count them (rated.rs leaves them out of the fingerprint too).
+//! mass and the setup plan never count them (rated.rs leaves them out of the fingerprint too), and
+//! by their names, so that each is read where it stands (CamCraftLabs#1446).
 //! The rules are jaws.rs, tested natively; the commands are `machinability::jaws_script`.
 //! Provenance: our own code against SolidCraft's plugin contract (wit/plugin.wit, world
 //! `machinability`), v0.60.2.
@@ -10,6 +11,7 @@ use super::apply::FixFailed;
 use super::craft::plugin::types::PluginError;
 use super::craft::plugin::{files, ui};
 use super::{bodies, invalid, run, status, stored};
+use crate::copies::own_and_copies;
 use crate::options::PANEL;
 use crate::text::tf;
 use crate::{STEP_FILE, WORK_GRANT, jaws};
@@ -54,7 +56,7 @@ pub(super) fn show(params: &Value) -> Result<Value, FixFailed> {
         .unwrap_or_else(|| json!({}));
     let (s, _, _) = super::intent::settings(&values).map_err(undrawn)?;
     let sizes = Sizes::load().map_err(|e| undrawn(invalid("jaws", e)))?;
-    export(STEP_FILE, &all, &parts).map_err(undrawn)?;
+    export(STEP_FILE, &parts).map_err(undrawn)?;
     let text = crate::step_from_bytes(files::read_file(WORK_GRANT, STEP_FILE).map_err(undrawn)?);
     // Too large: the words and the advice of the rating (`rate_within`), in the user's language.
     let brep: Brep = read_capped(&text, DEFLECTION, MAX_TRIANGLES).map_err(|e| {
@@ -83,16 +85,22 @@ pub(super) fn show(params: &Value) -> Result<Value, FixFailed> {
     Ok(jaws::reply(&drawn, &jaws::drawn(&drawn, &names), &line))
 }
 
-/// Exports the part to `file` in the work folder: the bodies `parts` of a design that also has
-/// fixtures in `all`, else the whole design.
-pub(super) fn export(file: &str, all: &[String], parts: &[String]) -> Result<(), PluginError> {
+/// Exports the bodies `parts` of the design to `file` in the work folder, by their names, always:
+/// SolidCraft then writes each one where it stands. Without names it writes a design with components
+/// as an assembly, each part in its component's own coordinates, and a moved part was read at its old
+/// place (CamCraftLabs#1446). A copy is the same part again: it is left out, as an assembly has each
+/// part once.
+pub(super) fn export(file: &str, parts: &[String]) -> Result<(), PluginError> {
     let path = format!("grant:{WORK_GRANT}/{file}");
-    if parts.len() < all.len() {
-        run("file.export", &json!({"bodies": parts, "path": path}))?;
+    let named = |bodies: &[String]| json!({"bodies": bodies, "path": path});
+    // One body is no copy of another one: SolidCraft is not asked.
+    let params = if parts.len() < 2 {
+        named(parts)
     } else {
-        run("file.export_step", &json!({"path": path}))?;
-    }
-    Ok(())
+        let list = run("component.list", &json!({"compact": true, "bodies": true}))?;
+        named(&own_and_copies(&list, parts.to_vec()).0)
+    };
+    run("file.export_step", &params).map(|_| ())
 }
 
 /// Runs the script as one undo step, resolving each asked body name to the name SolidCraft gave

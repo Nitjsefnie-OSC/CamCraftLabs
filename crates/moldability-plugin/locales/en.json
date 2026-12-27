@@ -81,6 +81,7 @@
   "error.gate": "Gate type: {reason}",
   "error.hardness.process": "hardness: it applies to the rubber process only (set it to 0)",
   "error.hinge.unknown": "hinge: {value} is not one of none, pick",
+  "error.hinge_faces.copy": "hinge_faces: {body} is a copy and is not checked; pick the flat face of the web on the part itself: {parts}",
   "error.hinge_faces.gone": "a face marked as a living hinge is not in the design any more; open Settings and pick the flat face of the web again",
   "error.hinge_faces.no_face": "hinge_faces: {body} has no face {index}; pick again",
   "error.hinge_faces.not_flat": "hinge_faces: a picked face is not flat; pick the flat face of the web",

@@ -16,6 +16,7 @@
 
 pub mod agent;
 pub mod clean;
+pub mod copies;
 pub mod details;
 pub mod faces;
 pub mod failure;

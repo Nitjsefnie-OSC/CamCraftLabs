@@ -63,7 +63,7 @@ pub(super) fn relieve(params: &Value, of: Of, o: Options) -> Result<Value, FixFa
         return Err(unchanged(why));
     }
     control::progress(0.1, t("progress.exporting"));
-    let text = export(STEP_FILE, &all, &parts).map_err(unchanged)?;
+    let text = export(STEP_FILE, &parts).map_err(unchanged)?;
     control::progress(0.25, t("progress.finding_corners"));
     let unsupported = |e: String| unchanged(PluginError::Unsupported(e));
     let start = rules::start(&text, &s, &model_faces(&parts)).map_err(unsupported)?;
@@ -116,7 +116,7 @@ pub(super) fn relieve(params: &Value, of: Of, o: Options) -> Result<Value, FixFa
         }
     }
     control::progress(0.55, t("progress.checking_again"));
-    let after = export(crate::fix::FIXED_FILE, &all, &parts)?;
+    let after = export(crate::fix::FIXED_FILE, &parts)?;
     let outcome = match rules::check(&start, &plan.reliefs, &after) {
         Ok(outcome) => outcome,
         Err(why) => {

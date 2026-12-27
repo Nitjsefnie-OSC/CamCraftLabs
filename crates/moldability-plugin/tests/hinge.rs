@@ -3,7 +3,7 @@
 //! measurements against their limits in the panel and the reply, and a mark after an edit.
 
 use machinability::brep::Brep;
-use moldability_plugin::hinge::{mark, wanted, with_marks};
+use moldability_plugin::hinge::{mark, not_on_a_copy, wanted, with_marks};
 use moldability_plugin::options::{check_schema, settings, settings_to_save};
 use moldability_plugin::pick::Pick;
 use moldability_plugin::report::summary_lines;
@@ -222,4 +222,25 @@ fn make_mold_checks_the_part_with_the_marked_hinge() {
     assert_eq!(plan(&m)["hinges"].as_array().map(Vec::len), Some(1));
     assert!(plan(&m)["rules"].get("MOLD-WALL").is_none());
     assert_eq!(plan(&[])["rules"]["MOLD-WALL"], 1);
+}
+
+/// CamCraftLabs#1446: a check leaves the copies out, so a hinge on one is on no face it has.
+#[test]
+fn a_hinge_picked_on_a_copy_is_refused_with_the_part_to_pick_it_on() {
+    let on = |body: &str| json!({"hinge_faces": [{"type": "face", "body": body, "index": 3}]});
+    let names = |all: &[&str]| all.iter().map(ToString::to_string).collect::<Vec<_>>();
+    let (own, copies) = (names(&["Strip"]), names(&["Strip (Part:2)"]));
+    assert_eq!(not_on_a_copy(&on("Strip"), &own, &copies), Ok(()));
+    assert_eq!(not_on_a_copy(&json!({}), &own, &copies), Ok(()));
+    // A click in the panel marks no face: it uses the saved marks.
+    let click = json!({"panel": "moldability", "event": "press"});
+    assert_eq!(not_on_a_copy(&click, &own, &copies), Ok(()));
+    let e = not_on_a_copy(&on("Strip (Part:2)"), &own, &copies).expect_err("a copy");
+    assert!(e.contains("Strip (Part:2) is a copy"), "{e}");
+    assert!(e.ends_with("on the part itself: Strip"), "{e}");
+    // Without a copy in the design no name is taken for one.
+    assert_eq!(not_on_a_copy(&on("Strip (Part:2)"), &own, &[]), Ok(()));
+    let many = names(&["A", "B", "C", "D", "E", "F"]);
+    let e = not_on_a_copy(&on("Strip (Part:2)"), &many, &copies).expect_err("a copy");
+    assert!(e.ends_with(": A, B, C, D, E, ..."), "{e}");
 }

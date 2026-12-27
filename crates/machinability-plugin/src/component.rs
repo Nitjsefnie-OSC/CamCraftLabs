@@ -193,13 +193,12 @@ fn rate_run(params: &Value, updated: bool) -> Result<(Value, crate::Rated), Plug
     }
     control::progress(0.05, t("progress.reading"));
     // The jaws and other fixtures (CamCraftLabs#1085) are not the part.
-    let all = bodies()?;
-    let bodies = machinability::jaws::parts(&all);
+    let bodies = machinability::jaws::parts(&bodies()?);
     if bodies.is_empty() {
         return Err(PluginError::Unsupported(t("error.no_body").into()));
     }
     control::progress(0.1, t("progress.exporting"));
-    show_jaws::export(crate::STEP_FILE, &all, &bodies)?;
+    show_jaws::export(crate::STEP_FILE, &bodies)?;
     let text = crate::step_from_bytes(files::read_file(crate::WORK_GRANT, crate::STEP_FILE)?);
     control::progress(0.2, t("progress.naming"));
     // Naming is best effort: a body SolidCraft cannot list keeps `face <n>`; the log says why.

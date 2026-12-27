@@ -22,8 +22,8 @@ pub const MAX_ROW_FACES: usize = 32;
 /// usual length is shown whole (CamCraftLabs#564); the limit only stops a list of hundreds of
 /// faces from filling the panel. The reply has the whole text.
 pub const SENTENCE_ROWS: usize = 8;
-/// The most copies that the details name; the reply has them all.
-const MAX_NAMED_COPIES: usize = 5;
+/// The most bodies that one sentence names; the reply has them all.
+const MAX_NAMED: usize = 5;
 /// The text id of the panel's title. SolidCraft's header puts the plugin's name before it, so it
 /// is not the name again (CamCraftLabs#564).
 pub const PANEL_TITLE: &str = "panel.title";
@@ -215,6 +215,16 @@ pub fn summary_lines(c: &mold::Check, bodies: &[String], faces: usize) -> Vec<St
         .collect()
 }
 
+/// The first of `names`, for a sentence.
+pub(crate) fn few(names: &[String]) -> String {
+    let (some, more) = names.split_at(names.len().min(MAX_NAMED));
+    let mut out = some.join(", ");
+    if !more.is_empty() {
+        out.push_str(", ...");
+    }
+    out
+}
+
 /// Says in the reply and in the panel's details which `copies` of a component the check left out
 /// (CamCraftLabs#1382).
 pub fn left_out(checked: &mut crate::Checked, copies: &[String]) {
@@ -222,12 +232,10 @@ pub fn left_out(checked: &mut crate::Checked, copies: &[String]) {
     if copies.is_empty() {
         return;
     }
-    let (some, more) = copies.split_at(copies.len().min(MAX_NAMED_COPIES));
-    let mut names = some.join(", ");
-    if !more.is_empty() {
-        names.push_str(", ...");
-    }
-    let text = tf("summary.copies", &[("n", &copies.len()), ("names", &names)]);
+    let text = tf(
+        "summary.copies",
+        &[("n", &copies.len()), ("names", &few(copies))],
+    );
     checked.panel.details.extend(sentence(&text));
 }
 

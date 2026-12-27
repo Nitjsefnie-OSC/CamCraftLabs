@@ -83,6 +83,7 @@
   "error.gate": {"from": "6ec95a4c", "text": "浇口类型：{reason}"},
   "error.hardness.process": {"from": "f02f6664", "text": "hardness：仅适用于橡胶工艺（请设为 0）"},
   "error.hinge.unknown": {"from": "6dd1d8dc", "text": "hinge：{value} 不是 none、pick 之一"},
+  "error.hinge_faces.copy": {"from": "e1ba78e5", "text": "hinge_faces：{body} 是副本，不会检查；请在零件本身上拾取薄片的平面：{parts}"},
   "error.hinge_faces.gone": {"from": "49ea384d", "text": "标记为活动铰链的某个面已不在设计中；请打开“设置”，重新拾取薄片的平面"},
   "error.hinge_faces.no_face": {"from": "f649cad3", "text": "hinge_faces：{body} 没有面 {index}；请重新拾取"},
   "error.hinge_faces.not_flat": {"from": "5042f21a", "text": "hinge_faces：拾取的某个面不是平面；请拾取薄片的平面"},

@@ -83,6 +83,7 @@
   "error.gate": {"from": "6ec95a4c", "text": "ゲートの種類：{reason}"},
   "error.hardness.process": {"from": "f02f6664", "text": "hardness: ゴム成形の工法にのみ適用されます（0 にしてください）"},
   "error.hinge.unknown": {"from": "6dd1d8dc", "text": "hinge: {value} は none, pick のいずれでもありません"},
+  "error.hinge_faces.copy": {"from": "e1ba78e5", "text": "hinge_faces: {body} はコピーのため検査しません。部品そのものの薄肉部の平らな面を選択してください：{parts}"},
   "error.hinge_faces.gone": {"from": "49ea384d", "text": "インテグラルヒンジとして指定した面が、設計にもうありません。設定を開き、薄肉部の平らな面をもう一度選択してください"},
   "error.hinge_faces.no_face": {"from": "f649cad3", "text": "hinge_faces: {body} に面 {index} はありません。もう一度選択してください"},
   "error.hinge_faces.not_flat": {"from": "5042f21a", "text": "hinge_faces: 選択した面が平らではありません。薄肉部の平らな面を選択してください"},
