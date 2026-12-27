@@ -40,14 +40,7 @@ fn a_threading_move_needs_its_lead_and_an_axis() {
                 one(severity, &format!("{code} with no axis word")),
                 "{control}"
             );
-            for good in [
-                "Z-5 K1",
-                "X1 Z-5 K1",
-                "Z[#1] K#2",
-                "X1 K1",
-                "A9 K1",
-                "Z-5 K1\nM8\nX1 K2",
-            ] {
+            for good in ["Z-5 K1", "X1 Z-5 K1", "X1 K1", "A9 K1", "Z-5 K1\nM8\nX1 K2"] {
                 assert_eq!(found(control, &format!("{code} {good}")), [], "{control}");
             }
         }
@@ -74,6 +67,64 @@ fn each_later_block_of_a_thread_needs_its_own_lead() {
     }
 }
 
+/// A later block is a move of the thread with a word of any axis letter, not only X, Y and Z.
+#[test]
+fn a_later_block_needs_its_lead_with_each_axis_letter() {
+    for (control, severity) in [(LINUXCNC, Severity::Error), (PATHPILOT, Severity::Warning)] {
+        for code in ["G33", "G33.1"] {
+            for axis in ["X", "Y", "Z", "A", "B", "C", "U", "V", "W"] {
+                for first in ["Z-5 K1".to_string(), format!("{axis}1 K1")] {
+                    let body = format!("{code} {first}\n{axis}2");
+                    assert_eq!(
+                        found(control, &body),
+                        one(severity, &format!("move in {code} with no K word")),
+                        "{control} {body}"
+                    );
+                    let good = format!("{body} K1");
+                    assert_eq!(found(control, &good), [], "{control} {good}");
+                }
+            }
+            // No move of the thread: another mode, or a code that takes the axis words itself.
+            for other in ["G0 A2", "G1 A2", "G92 A2", "G10 L2 P1 A0", "G28 A2"] {
+                let body = format!("{code} A1 K1\n{other}");
+                assert_eq!(found(control, &body), [], "{control} {body}");
+            }
+        }
+    }
+}
+
+/// A block with `#` or `[` is not evaluated: it has no finding, also with a word missing, and the
+/// report lists it.
+#[test]
+fn a_block_with_an_expression_is_listed_and_not_checked() {
+    for control in [LINUXCNC, PATHPILOT] {
+        let b = Binding::builtin(control).expect("binding");
+        for body in [
+            "G33 Z[1-2] K1",
+            "G33 Z[1-2]",
+            "G33.1 K[1]",
+            "G33 Z-1 K1\nZ[1-3]",
+            "G33 Z-1 K1\nA[1]",
+            "M61 Q[2]",
+            "M61 Q[0-1]",
+            "G53 Z[1]",
+            "#1=2\nM61 Q#1",
+            "#1=2\nG33 Z#1",
+        ] {
+            let program = format!("{HEAD}{body}\n");
+            let r = check(&program, &b, None).expect("check");
+            assert_eq!(r.findings, [], "{control} {body}");
+            let last = r.skipped.last().map(|s| (s.line, s.reason.as_str()));
+            let line = program.lines().count();
+            assert_eq!(
+                last,
+                Some((line, "macro statement, not evaluated")),
+                "{control} {body}"
+            );
+        }
+    }
+}
+
 #[test]
 fn m61_needs_a_tool_number_that_is_not_negative() {
     for control in [LINUXCNC, PATHPILOT] {
@@ -85,7 +136,7 @@ fn m61_needs_a_tool_number_that_is_not_negative() {
             found(control, "M61 Q-1"),
             one(Severity::Error, "M61 Q-1 is below 0")
         );
-        for good in ["M61 Q0", "M61 Q7", "M61 Q#1"] {
+        for good in ["M61 Q0", "M61 Q7"] {
             assert_eq!(found(control, good), [], "{control} {good}");
         }
     }
@@ -108,7 +159,7 @@ fn g53_and_g52_need_an_axis_word() {
                 "{control} {bare}"
             );
         }
-        for good in ["G53 X0", "G53 G0 Z0", "G0 G53 A0", "G53 Z[#1]"] {
+        for good in ["G53 X0", "G53 G0 Z0", "G0 G53 A0"] {
             assert_eq!(found(control, good), [], "{control} {good}");
         }
     }
@@ -151,6 +202,9 @@ fn the_harness_programs_have_their_findings() {
         return;
     };
     assert_eq!(faults, [8, 9, 10, 11, 12, 13, 14, 16, 18, 20]);
+    // A later block of the thread with each of the nine axis letters, in G33 and in G33.1.
+    let axes: Vec<usize> = (9..=17).chain(20..=28).collect();
+    assert_eq!(lines("faults-axes.ngc"), Some(axes));
     assert_eq!(lines("clean.ngc"), Some(Vec::new()));
     // A G53 with G0 or G1 and no axis word: rs274 takes it, and the page asks for the word.
     assert_eq!(lines("warn-g53.ngc"), Some(vec![8, 9]));

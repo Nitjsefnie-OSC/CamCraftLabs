@@ -20,6 +20,7 @@ A rigid tap with no lead, or an M61 with no tool number, stops the control in th
 G33 Z-10 K1.5
 Z-20            <- error: move in G33 with no K word
 Z-20 K1.5       <- correct
+A90             <- error: a word of any of X, Y, Z, A, B, C, U, V and W is a move
 ```
 
 **Why some are warnings.** The PathPilot words of G33 and G33.1 are on the page of the lathe, and this
@@ -33,8 +34,14 @@ Haas and FANUC: not covered.
 
 - A K of 0: `rs274` takes it.
 - An M61 with a fraction (`M61 Q1.5`): no fact refuses it, and `rs274` takes it.
-- A value from an expression (`M61 Q#1`): the word is there, and its value is not known.
-- A block after a call, or in an O-word branch or loop: the motion mode is not known there, and the report lists the line.
+- **A block with `#` or `[`.** No rule on this page evaluates such a block, not even for a word that is
+  missing: `G33 Z#1` with no K has no finding, and `M61 Q#1` has none. The report lists the line as
+  "macro statement, not evaluated".
+- A block after a call, or in an O-word branch or loop: the motion mode is not known there. The report
+  lists the call and each line of the branch or loop. After a call it lists a block with X, Y or Z, but
+  not one with only A, B, C, U, V or W.
+- The spindle at a thread block with no X, Y or Z (`G33 A1 K1` after M5), and the motion mode at a G53
+  block with no X, Y or Z (`G53 A1` while G33 is on).
 - Whether the speed times the lead is more than the axis can do.
 
 ## Compare with rs274
@@ -44,6 +51,7 @@ cd harness/postcheck-rs274/needed-words
 sh ../run.sh . list.txt out/needed-words-1 linuxcnc -
 ```
 
-These are our own programs: `faults.ngc` has faults that both report, `clean.ngc` has none, and
+These are our own programs: `faults.ngc` has faults that both report, `faults-axes.ngc` has a later
+block of a thread with no K for each of the nine axis letters, `clean.ngc` has no fault, and
 `warn-g53.ngc` has the G53 blocks that get a warning here and no error in `rs274`. It needs Docker; the `postcheck_lane` job of
 CI runs it.

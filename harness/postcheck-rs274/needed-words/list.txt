@@ -2,4 +2,5 @@
 # warn-*: a warning here, and no error in rs274.
 clean.ngc
 faults.ngc
+faults-axes.ngc
 warn-g53.ngc

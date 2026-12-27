@@ -6,6 +6,7 @@
 use camcraft_nclint::token::{Block, Code, parse_code};
 use serde::{Deserialize, Serialize};
 
+use crate::axis_word::names_axis;
 use crate::binding::Rule;
 use crate::known::{Mode, has_geometry, is_setting};
 use crate::run::{Ctx, fmt_num};
@@ -127,8 +128,12 @@ pub(crate) fn check(cx: &mut Ctx<'_>, b: &Block, fx: &Effects) {
 }
 
 /// Checks a block that moves in `mode` with no code of its own against each rule that holds for
-/// every move of the mode.
-pub(crate) fn check_later_move(cx: &mut Ctx<'_>, b: &Block, mode: Code) {
+/// every move of the mode. A word of any of the nine axis letters makes the block a move, so this
+/// stands before the part of the walk that follows X, Y and Z only.
+pub(crate) fn check_later_move(cx: &mut Ctx<'_>, b: &Block, mode: Code, fx: &Effects) {
+    if fx.motion_code.is_some() || !names_axis(b) {
+        return;
+    }
     let hits: Vec<(&Rule, String)> = cx
         .rules()
         .filter_map(|(r, codes)| match r {
@@ -140,6 +145,12 @@ pub(crate) fn check_later_move(cx: &mut Ctx<'_>, b: &Block, mode: Code) {
             _ => None,
         })
         .collect();
+    if !hits.is_empty() && (fx.unread.is_some() || fx.skip) {
+        // The axis word may belong to the other code, and then the block is no move of the mode.
+        let why = "axis word with a code that this checker does not follow: words not checked";
+        cx.report.skip(b.line, why);
+        return;
+    }
     for (r, fault) in hits {
         let msg = format!("move in {}{} {fault}", mode.0, fmt_num(mode.1));
         cx.emit(r, "block-words", b.line, msg);
