@@ -4,8 +4,8 @@
 use serde::{Deserialize, Serialize};
 
 use crate::{
-    block_words::WordForm, g_codes::GCodeSet, m_words::MWordLimit, program_end::EndForm,
-    tool_number::ToolWord, words::WordRule,
+    block_words::WordForm, g_codes::GCodeSet, m_words::MWordLimit, o_words::OForm,
+    program_end::EndForm, tool_number::ToolWord, words::WordRule,
 };
 
 pub use crate::builtin::BUILTIN;
@@ -335,6 +335,12 @@ pub enum Rule {
     /// The end of the program: a code that ends it, or a closing percent line.
     ProgramEnd {
         form: EndForm,
+        severity: Severity,
+        fact: FactRef,
+    },
+    /// An O-word with one of these keywords does not have this fault.
+    OWords {
+        form: OForm,
         severity: Severity,
         fact: FactRef,
     },

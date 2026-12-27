@@ -1,0 +1,18 @@
+# Our own programs: each fault-* has one O-word error, the others have none.
+fault-endsub.ngc
+fault-return.ngc
+fault-elseif.ngc
+fault-else.ngc
+fault-endif.ngc
+fault-endwhile.ngc
+fault-endrepeat.ngc
+fault-break.ngc
+fault-continue.ngc
+fault-label-endif.ngc
+fault-used-if.ngc
+fault-used-while.ngc
+fault-used-repeat.ngc
+clean.ngc
+warn-label-in-two-subs.ngc
+warn-call-first.ngc
+open-continue-in-repeat.ngc

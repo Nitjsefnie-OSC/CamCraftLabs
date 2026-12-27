@@ -1,0 +1,1 @@
+- Check the structure of O-word subroutines, branches and loops on LinuxCNC and PathPilot: an end, `else`, `break`, `continue` or `return` with no open block of its label, and a branch or loop with a used label (errors); a block with no end, other reuse of a label, and a call above the definition (warnings).

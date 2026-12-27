@@ -1,0 +1,10 @@
+(Our own program: an else with no if)
+G21 G17 G90 G94 G40 G49 G80
+G54
+T1 M6
+G43 H1
+S1000 M3
+G0 X0 Y0 Z5
+o10 else
+G0 Z50 M5
+M30
