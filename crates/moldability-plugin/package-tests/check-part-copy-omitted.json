@@ -1,0 +1,9 @@
+{
+  "entry": "check-part",
+  "description": "A design with a copy and no `bodies`: the copy is left out, the part under its own name is checked, and the reply names what was left out (CamCraftLabs#1382).",
+  "design": "half-pipe-copy-turned.sc",
+  "params": {"process": "injection", "material": "pp", "pull": "+z"},
+  "expect": {
+    "reply": {"result": {"schema": 1, "checked": true, "bodies_left_out": ["Pipe (Part:2)"]}}
+  }
+}

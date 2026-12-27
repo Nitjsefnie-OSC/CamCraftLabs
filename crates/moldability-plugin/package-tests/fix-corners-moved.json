@@ -1,0 +1,9 @@
+{
+  "entry": "fix-corners",
+  "description": "The open box in a component that is turned and moved: its corners are rounded where the part stands (CamCraftLabs#1382).",
+  "design": "draft-moved.sc",
+  "params": {},
+  "expect": {
+    "reply": {"result": {"applied": true, "left_of_this_kind": 0}}
+  }
+}

@@ -8,7 +8,7 @@ use super::craft::plugin::types::PluginError;
 use super::craft::plugin::{control, log, ui};
 use super::drawn::{current, draw_kept, status};
 use super::{
-    checked, complete, export, fingerprint, hinge_marks, invalid, limits, parts, run, say,
+    checked, complete, export, fingerprint, hinge_marks, invalid, limits, parts, placed, run, say,
     settings_for, step, token, values_for, with_pick,
 };
 use crate::fix::{self, Kind};
@@ -82,11 +82,12 @@ pub(super) fn fix(params: &Value, kind: Kind) -> Result<Value, PluginError> {
     // The steps to go on from: of this shape, checked with the same settings.
     let old = current()?.ok().filter(|k| k.values == values);
     control::progress(0.1, t("progress.checking"));
-    let text = export()?;
+    let text = export(&bodies)?;
     // The second check uses the memory of the first again: WebAssembly memory never shrinks, so
     // asked again it would look used up.
     let memory = limits::memory();
-    let before = checked(&text, &s, &marks, &bodies, memory)?.check;
+    let named = (bodies.as_slice(), &[][..]);
+    let before = checked(&text, &s, &marks, named, memory)?.check;
     let brep = machinability_web::step::read(&text).map_err(PluginError::Unsupported)?;
     let plan = match fix::plan(&before, &brep, kind, finding) {
         Ok(plan) => plan,
@@ -94,11 +95,16 @@ pub(super) fn fix(params: &Value, kind: Kind) -> Result<Value, PluginError> {
     };
     drop((brep, text));
     control::progress(0.4, t("progress.changing"));
+    let placed = match placed(&bodies[0])? {
+        Ok(placed) => placed,
+        Err(why) => return refuse(why),
+    };
     let mut made = Vec::new();
     for (command, args) in &plan.commands {
         // On the part's body alone, as its test: a fixture body may share the corner's edge or a
         // face with the part (machinability_plugin::onbody, CamCraftLabs#1305).
-        let params = machinability_plugin::onbody::on_body(command, args, &bodies[0]);
+        let args = placed.params(command, args);
+        let params = machinability_plugin::onbody::on_body(command, &args, &bodies[0]);
         match run(command, &params) {
             Ok(reply) => made.push(reply),
             Err(PluginError::CommandFailed(c)) => {
@@ -109,7 +115,7 @@ pub(super) fn fix(params: &Value, kind: Kind) -> Result<Value, PluginError> {
         }
     }
     control::progress(0.6, t("progress.checking_again"));
-    let after = export().and_then(|text| checked(&text, &s, &marks, &bodies, memory));
+    let after = export(&bodies).and_then(|text| checked(&text, &s, &marks, named, memory));
     let mut after = match after {
         Ok(after) => after,
         Err(e @ PluginError::Cancelled) => return Err(e),

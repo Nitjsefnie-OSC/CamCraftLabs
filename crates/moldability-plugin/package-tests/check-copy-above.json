@@ -1,0 +1,9 @@
+{
+  "entry": "check",
+  "description": "The open box and a copy of it 60 mm higher: the same findings as for the box alone, and no undercut because one hides the other (CamCraftLabs#1382).",
+  "design": "draft-copy-above.sc",
+  "params": {},
+  "expect": {
+    "reply": {"result": {"finding_count": 3, "rules": {"MOLD-DRAFT": 2, "MOLD-CORNER": 1}, "bodies_left_out": ["Body1 (Part:2)"]}}
+  }
+}

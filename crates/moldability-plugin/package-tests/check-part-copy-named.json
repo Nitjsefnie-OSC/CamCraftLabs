@@ -1,0 +1,9 @@
+{
+  "entry": "check-part",
+  "description": "A copy asked for by name: SolidCraft has no mesh of a copy, so the reply says so and the caller's run goes on (CamCraftLabs#1382).",
+  "design": "half-pipe-copy-turned.sc",
+  "params": {"process": "injection", "material": "pp", "pull": "+z", "bodies": ["Pipe (Part:2)"]},
+  "expect": {
+    "reply": {"result": {"schema": 1, "checked": false, "error": "The body `Pipe (Part:2)` is a copy: SolidCraft has no mesh of a copy, so it cannot be checked; ask for the part under its own name.", "what_to_do": "Check the part in Moldability itself: Moldability on the Inspect tab."}}
+  }
+}

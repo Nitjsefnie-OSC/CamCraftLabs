@@ -1,0 +1,9 @@
+{
+  "entry": "check",
+  "description": "The open box in a component that is turned and moved: the same findings as in its place (CamCraftLabs#1382).",
+  "design": "draft-moved.sc",
+  "params": {},
+  "expect": {
+    "reply": {"result": {"finding_count": 3, "rules": {"MOLD-DRAFT": 2, "MOLD-CORNER": 1}}}
+  }
+}

@@ -1,7 +1,7 @@
 //! `check-part` for other plugins (CamCraftLabs#1228): its parameters, the part read from
 //! SolidCraft's lists, and what it refuses. The real host runs it in package-tests/check-part-*.json.
 
-use moldability_plugin::check_part::{check, chosen, draft_used, shorten, wanted};
+use moldability_plugin::check_part::{at_most, check, chosen, draft_used, shorten, wanted};
 use moldability_plugin::direct::{Listed, brep};
 use moldability_plugin::mesh_size::chord;
 use serde_json::{Value, json};
@@ -68,6 +68,20 @@ fn a_mesh_that_does_not_fit_the_faces_is_refused() {
     assert!(brep(&[(other_order, 0.1)]).is_err());
 }
 
+/// CamCraftLabs#1382: a mesh that does not fit its faces is refused with its own text; the
+/// refusal names a moved component only when the placement says so, before the brep is read.
+#[test]
+fn the_refusal_of_a_mesh_that_does_not_fit_names_no_moved_component() {
+    let mut moved = block();
+    for p in moved.mesh["positions"].as_array_mut().expect("positions") {
+        p[0] = json!(p[0].as_f64().expect("x") + 5.0);
+    }
+    let err = brep(&[(moved, 0.1)]).expect_err("refused");
+    assert_eq!(err, moldability_plugin::text::t("error.direct.unfit"));
+    assert_ne!(err, moldability_plugin::text::t("error.direct.mesh"));
+    assert!(!err.contains("moved"), "{err}");
+}
+
 #[test]
 fn the_parting_is_an_exact_coordinate() {
     let parting = |p: Value| wanted(&p).map(|w| w.settings.parting);
@@ -93,8 +107,11 @@ fn only_bodies_of_the_design_are_checked() {
     assert_eq!(chosen(&["B".into()], design()), Ok(vec!["B".to_string()]));
     assert!(chosen(&["C".into()], design()).unwrap_err().contains("`C`"));
     assert!(chosen(&[], Vec::new()).is_err());
+    // The limit counts what is checked, so one part placed 65 times is not refused by it.
     let many: Vec<String> = (0..65).map(|i| i.to_string()).collect();
-    assert!(chosen(&[], many).unwrap_err().contains("65"));
+    assert_eq!(chosen(&[], many.clone()), Ok(many));
+    assert_eq!(at_most(64), Ok(()));
+    assert!(at_most(65).unwrap_err().contains("65"));
 }
 
 #[test]

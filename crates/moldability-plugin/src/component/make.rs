@@ -10,8 +10,8 @@ use super::craft::plugin::types::PluginError;
 use super::craft::plugin::{control, log};
 use super::drawn::{draw_kept, status};
 use super::{
-    complete, export, fingerprint, hinge_marks, limits, model_faces, parts, run, say, settings_for,
-    token, values_for, with_pick,
+    complete, export, fingerprint, hinge_marks, limits, model_faces, parts, placed, run, say,
+    settings_for, token, values_for, with_pick,
 };
 use crate::text::{t, tf};
 use crate::{make_mold, options};
@@ -33,7 +33,7 @@ pub(super) fn entry(params: &Value) -> Result<Value, PluginError> {
     }
     let (token_before, shape_before) = (token()?, fingerprint());
     control::progress(0.1, t("progress.planning"));
-    let text = export()?;
+    let text = export(&bodies)?;
     let gate = options::gate(&values);
     let mut planned = match make_mold::plan_within(
         &text,
@@ -59,9 +59,14 @@ pub(super) fn entry(params: &Value) -> Result<Value, PluginError> {
         return Ok(refused);
     }
     control::progress(0.4, t("progress.making"));
+    // The shrinkage scales the part itself; every other command makes the mold in the design.
+    let placed = match placed(&bodies[0])? {
+        Ok(placed) => placed,
+        Err(why) => return refuse(why),
+    };
     let mut made = Vec::new();
     for (command, args) in &planned.commands {
-        match run(command, args) {
+        match run(command, &placed.params(command, args)) {
             Ok(r) => made.push(r),
             Err(PluginError::CommandFailed(c)) => {
                 take_back(&made)?;
