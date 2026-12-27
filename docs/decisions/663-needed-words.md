@@ -9,7 +9,7 @@ summary: "Post checker: on LinuxCNC a G33 or G33.1 with no K (in each block of t
 
 **Why.** The facts were in `data/ncfacts` and no rule used them. A rigid tap with no lead passed.
 
-**K in each block.** The page asks for K and does not speak of later blocks. LinuxCNC `rs274` refuses a later block of a G33 or a G33.1 with no K ("K word missing"), so the checker does too. A later block is one with a word of any of the nine axis letters: `A2` after `G33 A1 K1` needs its K as `Z-2` does (`faults-axes.ngc` in the harness).
+**K in each block.** The page asks for K and does not speak of later blocks. LinuxCNC `rs274` refuses a later block of a G33 or a G33.1 with no K ("K word missing"), so the checker does too. A later block is one with a word of any of the nine axis letters: `A2` after `G33 A1 K1` needs its K as `Z-2` does. `rs274` confirms X, Y, Z, A, B and C (`faults-axes.ngc` in the harness). Its standalone program has no U, V or W axis and refuses the letter, so for those three the same rule stands without a run that confirms it.
 
 **Any axis letter for G33 and G33.1.** The page names X, Y and Z. `rs274` takes `G33 A1 K1`, so one of the nine axis letters is enough, as for G92.
 

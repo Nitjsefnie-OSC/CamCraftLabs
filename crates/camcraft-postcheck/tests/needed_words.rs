@@ -202,8 +202,9 @@ fn the_harness_programs_have_their_findings() {
         return;
     };
     assert_eq!(faults, [8, 9, 10, 11, 12, 13, 14, 16, 18, 20]);
-    // A later block of the thread with each of the nine axis letters, in G33 and in G33.1.
-    let axes: Vec<usize> = (9..=17).chain(20..=28).collect();
+    // A later block of the thread with each axis letter that rs274 reads (not U, V, W),
+    // in G33 and in G33.1.
+    let axes: Vec<usize> = (9..=14).chain(17..=22).collect();
     assert_eq!(lines("faults-axes.ngc"), Some(axes));
     assert_eq!(lines("clean.ngc"), Some(Vec::new()));
     // A G53 with G0 or G1 and no axis word: rs274 takes it, and the page asks for the word.

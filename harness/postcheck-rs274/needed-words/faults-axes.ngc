@@ -1,4 +1,4 @@
-(Our own program: later blocks of a thread with no K, one for each axis letter)
+(Our own program: later blocks of a thread with no K, one for each axis letter that rs274 reads)
 G21 G17 G90 G94 G40 G49 G80
 G54
 T1 M6
@@ -9,9 +9,6 @@ G33 A1 K1
 A2
 B3
 C4
-U5
-V6
-W7
 X8
 Y9
 Z-10
@@ -20,9 +17,6 @@ G33.1 A12 K1
 A13
 B14
 C15
-U16
-V17
-W18
 X19
 Y20
 Z-21

@@ -23,6 +23,10 @@ Z-20 K1.5       <- correct
 A90             <- error: a word of any of X, Y, Z, A, B, C, U, V and W is a move
 ```
 
+`rs274` says "K word missing" for a later block with X, Y, Z, A, B or C. It could not settle U, V and W:
+the standalone `rs274` has no such axes and refuses the letter itself. For them the error rests on the
+page, which asks for the K, and on the other six letters.
+
 **Why some are warnings.** The PathPilot words of G33 and G33.1 are on the page of the lathe, and this
 checker reads mill programs. `G0 G53` with no axis word is against the page, but `rs274` takes it. It
 refuses a G53 alone, also when G0 is on. For PathPilot the page asks for the word and does not say
@@ -52,6 +56,6 @@ sh ../run.sh . list.txt out/needed-words-1 linuxcnc -
 ```
 
 These are our own programs: `faults.ngc` has faults that both report, `faults-axes.ngc` has a later
-block of a thread with no K for each of the nine axis letters, `clean.ngc` has no fault, and
+block of a thread with no K for each of X, Y, Z, A, B and C, `clean.ngc` has no fault, and
 `warn-g53.ngc` has the G53 blocks that get a warning here and no error in `rs274`. It needs Docker; the `postcheck_lane` job of
 CI runs it.
