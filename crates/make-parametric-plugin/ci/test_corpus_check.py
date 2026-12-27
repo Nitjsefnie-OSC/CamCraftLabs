@@ -202,24 +202,6 @@ class ApplyAll(unittest.TestCase):
         good, _, bad, limits = self.go((moved, None), (typed, None), *[([], "refused")] * 3)
         self.assertEqual((good, limits, len(bad)), ([], [], 3))
 
-    def test_a_feature_that_also_fails_by_hand_is_a_limit_and_the_other_groups_go_on(self):
-        why = json.dumps({"error": "Make Parametric: command plugin.run failed: feature `T9` fails: no body"})
-
-        def typed(name, error):
-            replies = looks(100.0)
-            replies[1]["timeline"] = [{"name": name, "error": error}]
-            return replies, None
-        rest = [after(100.0)] * 3
-        good, _, bad, limits = self.go(([], why), ([], why), typed("T9", "no body"), *rest)
-        self.assertEqual((good, bad, [g for g, _ in limits]), (["b", "c"], [], ["a"]))
-        # Typed by hand it is refused with the same words.
-        _, _, bad, limits = self.go(([], why), ([], why), ([], '{"error": "no body"}'), *rest)
-        self.assertEqual((bad, [g for g, _ in limits]), ([], ["a"]))
-        # Another feature, another reason or none at all by hand: the plugin's fault.
-        for hand in (typed("T8", "no body"), typed("T9", "no face"), after(100.0), ([], "no answer")):
-            _, _, bad, limits = self.go(([], why), ([], why), hand, *rest)
-            self.assertEqual(([g for g, _ in bad], limits), (["a"], []))
-
     def test_the_groups_the_time_does_not_allow_are_counted(self):
         good, untried, bad, _ = self.go(([], "refused"), ([], "a is refused"))
         self.assertEqual((good, untried, bad), ([], ["b", "c"], [("a", "a is refused")]))
@@ -321,6 +303,18 @@ class Run(unittest.TestCase):
             with contextlib.redirect_stdout(io.StringIO()):
                 row = cc.timed(run, "a.sc", "a.sc")
         self.assertEqual(row["result"], "incomplete")
+
+    def test_a_design_whose_solidcraft_was_stopped_never_passes(self):
+        def check(run, _source, row):
+            self.good(row)
+            row["limits"].append({"step": "change", "why": run.call([])[1]})
+        ends = {"os.kill(os.getpid(), 9)": "fail", "sys.exit(1)": "pass"}
+        for end, result in ends.items():
+            with tempfile.TemporaryDirectory() as d, mock.patch.object(cc, "check", check), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                run = cc.Runner([sys.executable, "-c", f"import os, sys; {end}"], "p", "a", d, 60,
+                                time.monotonic() + 60)
+                self.assertEqual(cc.timed(run, "a.sc", "a.sc")["result"], result)
 
     def test_a_program_is_stopped_at_the_end_of_the_time(self):
         with tempfile.TemporaryDirectory() as d:

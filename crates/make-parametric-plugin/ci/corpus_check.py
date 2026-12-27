@@ -27,6 +27,7 @@ import contextlib
 import glob
 import json
 import os
+import signal
 import subprocess
 import sys
 import threading
@@ -64,6 +65,7 @@ class Runner:
         self.sc, self.installed, self.approval = sc, installed, approval
         self.folder, self.seconds, self.n = folder, seconds_per_run, 0
         self.until = until
+        self.stopped = False  # By the guard of corpus_memory.py, or by the system.
         os.makedirs(folder, exist_ok=True)
 
     def entry(self, name, params=None):
@@ -90,6 +92,7 @@ class Runner:
         if out and os.path.isfile(out):
             with open(out, encoding="utf-8") as f:
                 reply = json.load(f)
+        self.stopped = self.stopped or p.returncode == -signal.SIGKILL
         if p.returncode == 0:
             return reply, None
         error = reply.get("error") if isinstance(reply, dict) else None
@@ -152,18 +155,15 @@ def change(changes):
             for k in range(0, len(items), MAX_CHANGES)]
 
 
-def by_hand_too(run, design, base, groups, why, after, save=None):
-    """The control of an Apply that changed the part to `after`, or (None) was refused for a feature
-    that fails: True when the inputs of `groups` typed again with the values they have do the same."""
-    if after is None and cmp.FAILS not in why:
-        return False
+def by_hand_too(run, design, groups, after, save=None):
+    """The control of an Apply that changed the part to `after`: True when the inputs of `groups`
+    typed again with the values they have change it in the same way."""
     steps = change(cmp.retyped(groups))
     tail = [{"command": "file.save_as", "params": {"path": save}}] if save else []
     results, error = run.steps(design, [*steps, *LOOK, *tail])
-    typed = None if error else cmp.state(results[len(steps)], results[len(steps) + 1])
-    if after is None:
-        return cmp.fails_alike(why, base, typed, error)
-    return typed is not None and cmp.same_state(typed, after)
+    if error:
+        return False
+    return cmp.same_state(cmp.state(results[len(steps)], results[len(steps) + 1]), after)
 
 
 def apply_all(run, design, base, groups, save, control):
@@ -178,7 +178,7 @@ def apply_all(run, design, base, groups, save, control):
         why, after = applied(run, design, base, groups, save)
         if why is None:
             return {**out, "good": list(groups)}
-        if after and by_hand_too(run, design, base, groups, why, after, control):
+        if after and by_hand_too(run, design, groups, after, control):
             return {**out, "good": list(groups), "limits": [(None, RETYPED + why)], "base": after,
                     "control": control}
         for k, g in enumerate(groups):
@@ -187,7 +187,7 @@ def apply_all(run, design, base, groups, save, control):
             reason, after = applied(run, design, base, trial)
             if reason is None:
                 out["good"].append(g)
-            elif by_hand_too(run, design, base, trial, reason, after):
+            elif after and by_hand_too(run, design, trial, after):
                 out["limits"].append((g, RETYPED + reason))
             else:
                 out["bad"].append((g, reason))
@@ -278,7 +278,7 @@ def check(run, source, row):
         row["button_ok"] = why is None
         ticked = [g for g in groups if g["ticked"]][:MAX_APPLY]
         if why:
-            hand = by_hand_too(run, design, base, ticked, why, after)
+            hand = after and by_hand_too(run, design, ticked, after)
             row["limits" if hand else "failures"].append(
                 {**where(None), "step": "apply the ticked groups", "why": RETYPED + why if hand else why})
     parametric, control = (os.path.join(run.folder, n) for n in ("parametric.sc", "control.sc"))
@@ -320,6 +320,9 @@ def timed(run, name, source):
     except Exception as e:  # Any reply of another shape is this design's failure, not the run's end.
         why = f"{type(e).__name__}: {run.clean(e)}"
         row["failures"].append({**where(None), "step": "this script", "why": why})
+    if run.stopped and not row.get("not_opened"):
+        # Stopped with the parameter and also by hand, it would look like a limit of SolidCraft.
+        row["failures"].append({**where(None), "step": "memory", "why": "SolidCraft was stopped"})
     row["result"] = cmp.design_result(row)
     row["seconds"] = round(time.monotonic() - start, 1)
     print(f"{name}: {row['result']} in {row['seconds']} s", flush=True)
