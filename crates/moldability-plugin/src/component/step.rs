@@ -67,6 +67,17 @@ pub(super) fn fix() -> Result<Value, PluginError> {
     apply::fix(&json!({"panel": PANEL, "event": "press"}), kind)
 }
 
+/// A click on line `k` of the advice for the pour: it opens or closes, and nothing is selected.
+pub(super) fn pour(k: usize) -> Result<Value, PluginError> {
+    let mut panel = match current()? {
+        Ok(panel) => panel,
+        Err(line) => return refuse(line),
+    };
+    let open = panel.pour.press(k);
+    draw_kept(&panel, &token()?, fingerprint())?;
+    Ok(json!({"selected": null, "pour": k + 1, "open": open}))
+}
+
 /// **Show all** (CamCraftLabs#1415): the details of the tab All list the findings of every line.
 pub(super) fn show_all() -> Result<Value, PluginError> {
     let mut panel = match current()? {

@@ -1,0 +1,43 @@
+/* The shared top bar on a page taken from another repository (tool_pages.py, CamCraftLabs#1425). Our own style.
+   The page keeps its own look; topbar.py loads this after the page's style and labs-bar.css. */
+
+/* The pages of nc2sc and pdf2sc name their colours alike. Here these names get the Labs palette, so that the page
+   follows the light or dark choice of the bar. With more contrast asked for, the page's own colours stay. */
+@supports (color: light-dark(#000, #fff)) {
+  @media not (prefers-contrast: more) {
+    html[data-labs-tool] {
+      --text: var(--labs-text); --soft: var(--labs-muted); --back: var(--labs-bg); --panel: var(--labs-card);
+      --line: var(--labs-border); --edge: var(--labs-field-border); --accent: var(--labs-accent);
+      --good: var(--labs-privacy-border); --look: var(--labs-note-border);
+      --bad: light-dark(#b3261e, #ff8a80); --on-accent: light-dark(#ffffff, #10151c); --desk: light-dark(#dfe4ea, #0c0e11);
+    }
+  }
+}
+
+/* The page's rules for every button and picture do not reach into the bar. */
+html[data-labs-tool] .labs-bar { position: relative; margin: 0; }
+html[data-labs-tool] .labs-bar button { min-height: 0; }
+html[data-labs-tool] .labs-bar .labs-menu { padding: 0.2rem 0.7rem; }
+html[data-labs-tool] .labs-bar .labs-theme { padding: 0.2rem; }
+html[data-labs-tool] .labs-bar .labs-logo { stroke: none; }
+
+/* On a phone, and while a drawing is open, the links fold into the Tools button. The open list lies over the page and
+   does not push the work area away. */
+@media (max-width: 48rem) {
+  html[data-labs-tool].labs-js .labs-bar.labs-open .labs-tools {
+    position: absolute; z-index: 20; top: 100%; left: 0; right: 0; padding: 0.6rem; max-height: 75vh; overflow-y: auto;
+    background: var(--labs-card); border-bottom: 1px solid var(--labs-border); box-shadow: 0 6px 12px #0004;
+  }
+}
+/* pdf2sc makes its drawing as high as the window (9rem less); the row of the menu comes off that. */
+@media (min-width: 62rem) {
+  html[data-labs-tool] main.working #view { height: calc(100vh - 12rem); }
+}
+@media (min-width: 48.01rem) {
+  html[data-labs-tool].labs-js:has(main.working) .labs-menu { display: inline-block; }
+  html[data-labs-tool].labs-js:has(main.working) .labs-bar:not(.labs-open) .labs-tools { display: none; }
+  html[data-labs-tool].labs-js:has(main.working) .labs-bar.labs-open .labs-tools {
+    position: absolute; z-index: 20; top: 100%; left: 0; right: 0; padding: 0.6rem 1rem; clip-path: none;
+    background: var(--labs-card); border-bottom: 1px solid var(--labs-border); box-shadow: 0 6px 12px #0004;
+  }
+}

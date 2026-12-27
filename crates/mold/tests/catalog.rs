@@ -42,9 +42,9 @@ fn pending() -> BTreeSet<String> {
 }
 
 /// What reads as words but is no text, as (file, literal): the angle of a SolidCraft step, a
-/// path in a serde attribute, the name of a body that a later step of the script asks for, and the
-/// commands that the page shows as code.
-const NOT_TEXT: [(&str, &str); 19] = [
+/// path in a serde attribute, the name of a body that a later step of the script asks for, the id
+/// of a video, and the commands that the page shows as code.
+const NOT_TEXT: [(&str, &str); 22] = [
     ("check.rs", "Option::is_none"),
     ("check.rs", "Vec::is_empty"),
     ("data.rs", "read 20"),     // Citation metadata marker, not display text.
@@ -59,6 +59,9 @@ const NOT_TEXT: [(&str, &str); 19] = [
     ("page.rs", "<code>mold make</code>"),
     ("page.rs", "<code>mold make --process</code>"),
     ("page.rs", "<code>--machine</code>"),
+    ("pour.rs", "IrS_-NalXt0"),
+    ("pour.rs", "Gt_eLBkGRSc"),
+    ("pour.rs", "XrIK-8stoiE"),
     // Markers that rules.rs matches in the data: the start of an own rule's source, a page
     // cited by section, and the date a web page was read.
     ("rules.rs", "Own rule"),
