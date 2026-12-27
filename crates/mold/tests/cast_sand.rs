@@ -10,10 +10,13 @@ mod cut_box;
 
 use cut_box::{P, brep, cut_box, face};
 use findings::{Finding, Severity};
-use machinability::brep::Brep;
+use machinability::brep::{Brep, Face};
+use machinability::geom::Mesh;
 use machinability::reader;
 use mold::Settings;
+use mold::cast_sand::{Place, places};
 use mold::check::Check;
+use mold::sample::Field;
 use std::f64::consts::PI;
 
 const RULE: &str = "CAST-THIN-SAND";
@@ -146,6 +149,79 @@ fn a_blind_slot_and_a_round_gap_are_thin_sand() {
     assert_eq!(f.len(), 1, "{f:?}");
     assert!(f[0].what.contains("is 6.0 mm thick"), "{}", f[0].what);
     assert!(f[0].what.contains("at least 12."), "{}", f[0].what);
+}
+
+/// The faces in the plane `x` as one face, as a CAD part has them.
+fn one_wall(part: Brep, x: f64) -> Brep {
+    let flat = |f: &Face| f.vertices.iter().all(|p| (p[0] - x).abs() < 1e-9);
+    let (wall, mut rest): (Vec<Face>, Vec<Face>) = part.faces.into_iter().partition(flat);
+    let (mut vertices, mut triangles) = (Vec::new(), Vec::new());
+    for f in wall {
+        let from = vertices.len();
+        vertices.extend(f.vertices);
+        triangles.extend(f.triangles.into_iter().map(|t| t.map(|k| k + from)));
+    }
+    rest.push(face(0, vertices, triangles));
+    for (id, f) in rest.iter_mut().enumerate() {
+        f.id = id;
+    }
+    brep(rest)
+}
+
+fn places_of(part: &Brep) -> Vec<Place> {
+    let mesh = Mesh::from_brep(part);
+    places(&mesh, &Field::compute(&mesh, 2.0), 0.9)
+}
+
+/// A block `long` along Y with a gap `sand` wide in it, which is `deep` mm wider for `open` mm
+/// in the middle. The wall on the other side is one face.
+fn gap_with_opening(sand: f64, long: f64, open: f64, deep: f64) -> Brep {
+    let (a, b) = ((long - open) / 2.0, (long + open) / 2.0);
+    let (near, all) = (12.0 + sand, 24.0 + sand);
+    let cuts = [
+        ([12.0, 0.0, 10.0], [near, a, 40.0]),
+        ([12.0, a, 10.0], [near + deep, b, 40.0]),
+        ([12.0, b, 10.0], [near, long, 40.0]),
+    ];
+    one_wall(cut_box([all, long, 40.0], &cuts), 12.0)
+}
+
+#[test]
+fn two_gaps_along_one_wall_are_two_places() {
+    // The last two parts are long, so their samples are farther apart than the sand is thick.
+    for (sand, long, open, deep) in [
+        (6.0, 100.0, 40.0, 12.0),
+        (6.0, 100.0, 12.0, 12.0),
+        (2.0, 500.0, 40.0, 12.0),
+        (2.0, 500.0, 3.0, 3.0),
+    ] {
+        let all = places_of(&gap_with_opening(sand, long, open, deep));
+        let name = format!("{sand} mm, {open} open: {all:?}");
+        assert_eq!(all.len(), 2, "{name}");
+        let mut y: Vec<f64> = all.iter().map(|p| p.at[1]).collect();
+        y.sort_by(f64::total_cmp);
+        assert!(y[0] < (long - open) / 2.0, "{name}");
+        assert!(y[1] > (long + open) / 2.0, "{name}");
+        assert!(all.iter().all(|p| (p.sand - sand).abs() < 0.01), "{name}");
+    }
+}
+
+#[test]
+fn one_gap_is_one_place_however_its_walls_are_cut() {
+    // Four pieces of wall on each side of a gap, also with samples far apart.
+    for (sand, long) in [(6.0, 120.0), (2.0, 500.0)] {
+        let cuts: Vec<(P, P)> = (0..4)
+            .map(|k| {
+                let y = |k: usize| long * k as f64 / 4.0;
+                ([12.0, y(k), 10.0], [12.0 + sand, y(k + 1), 40.0])
+            })
+            .collect();
+        let all = places_of(&cut_box([24.0 + sand, long, 40.0], &cuts));
+        assert_eq!(all.len(), 1, "{sand} mm: {all:?}");
+        assert_eq!(all[0].faces.len(), 8, "{sand} mm: {all:?}");
+    }
+    let all = places_of(&round_gap(15.0, 21.0, 33.0));
+    assert_eq!(all.len(), 1, "a round gap: {all:?}");
 }
 
 #[test]

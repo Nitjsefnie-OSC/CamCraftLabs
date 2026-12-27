@@ -9,7 +9,7 @@ use crate::catalog::{f1, faces_near, t, tr};
 use crate::hit::{Hit, HitSpec, face_list, hit, p3};
 use crate::rules::Rules;
 use crate::sample::Field;
-use crate::topo::{cluster, middle};
+use crate::topo::middle;
 use findings::{Confidence, Suggestion};
 use machinability::geom::{Mesh, V, add, cross, dot, len, scale, sub, unit};
 use std::collections::{BTreeMap, BTreeSet};
@@ -27,6 +27,9 @@ const CLOSED_MM: f64 = 1.0;
 const ROUND: usize = 8;
 /// Where the gap goes on it is at most this many times as wide (our own choice).
 const SAME_GAP: f64 = 1.5;
+/// Samples next to each other are at most about this many spacings apart: each is somewhere in
+/// its own cube, and the cubes touch.
+const NEXT: f64 = 2.5;
 /// The finding names at most this many places beside the narrowest one.
 const OTHERS: usize = 3;
 
@@ -35,7 +38,8 @@ const OTHERS: usize = 3;
 pub struct Place {
     /// The least thickness of the sand, in mm.
     pub sand: f64,
-    /// The thinner one of the two metal sections there, in mm.
+    /// The thinner one of the two metal sections at `at`, in mm: near an edge a section measures
+    /// less than the metal is thick.
     pub metal: f64,
     pub faces: Vec<usize>,
     /// A point in the sand, near the middle of the place.
@@ -48,6 +52,15 @@ struct Gap {
     sand: f64,
     metal: f64,
     at: V,
+    /// The direction across the gap.
+    n: V,
+}
+
+/// The width of the free space at `q` along `n`, when a face ends it on both sides.
+fn width(mesh: &Mesh, q: V, n: V) -> Option<f64> {
+    let (a, _) = mesh.hit(q, n)?;
+    let (b, _) = mesh.hit(q, scale(n, -1.0))?;
+    Some(a + b)
 }
 
 /// True when the gap round `at` goes on by its own width to every side, along two faces square
@@ -69,12 +82,56 @@ fn goes_on(mesh: &Mesh, at: V, n: V, sand: f64) -> bool {
             return false;
         }
         let q = add(at, scale(way, sand));
-        let to = |d: V| mesh.hit(q, d).map(|(d, _)| d);
-        match (to(n), to(scale(n, -1.0))) {
-            (Some(a), Some(b)) => a + b <= SAME_GAP * sand,
-            _ => false,
-        }
+        width(mesh, q, n).is_some_and(|w| w <= SAME_GAP * sand)
     })
+}
+
+/// True when two gaps are the same thin sand. No metal is between them, and they are near
+/// enough: each goes on by its own width ([`goes_on`]), so two gaps with an opening between
+/// them are farther apart than the sum of their widths. Samples may be farther apart than that,
+/// and then the sand on the way between them has to be thin too.
+fn same_sand(mesh: &Mesh, a: &Gap, b: &Gap, spacing: f64) -> bool {
+    let way = sub(b.at, a.at);
+    let far = len(way);
+    let both = a.sand + b.sand;
+    if far > both.max(NEXT * spacing) {
+        return false;
+    }
+    if far <= 1e-6 {
+        return true;
+    }
+    let to = scale(way, 1.0 / far);
+    if mesh.hit(a.at, to).is_some_and(|(d, _)| d < far) {
+        return false;
+    }
+    let least = a.sand.min(b.sand);
+    let steps = (far / least).ceil() as usize;
+    far <= both
+        || (1..steps).all(|k| {
+            let q = add(a.at, scale(way, k as f64 / steps as f64));
+            width(mesh, q, a.n).is_some_and(|w| w <= SAME_GAP * a.sand.max(b.sand))
+        })
+}
+
+/// The gaps in groups, one for each connected piece of thin sand. A gap that is in a group is
+/// not looked at again, so the rays stay few.
+fn connected(mesh: &Mesh, gaps: Vec<Gap>, spacing: f64) -> Vec<Vec<Gap>> {
+    let mut left = gaps;
+    let mut out = Vec::new();
+    while let Some(first) = left.pop() {
+        let mut group = vec![first];
+        let mut next = 0;
+        while let Some(g) = group.get(next) {
+            let (same, other): (Vec<Gap>, Vec<Gap>) = left
+                .into_iter()
+                .partition(|b| same_sand(mesh, g, b, spacing));
+            left = other;
+            group.extend(same);
+            next += 1;
+        }
+        out.push(group);
+    }
+    out
 }
 
 /// The places where the sand is thinner than `share` of the metal on each side, the narrowest
@@ -108,23 +165,14 @@ pub fn places(mesh: &Mesh, field: &Field, share: f64) -> Vec<Place> {
             sand,
             metal,
             at,
+            n: s.n,
         })
     };
-    let mut pairs: BTreeMap<(usize, usize), Vec<Gap>> = BTreeMap::new();
-    for g in (0..field.samples.len()).filter_map(gap) {
-        pairs.entry(g.faces).or_default().push(g);
-    }
-    // Pairs with a face in common are one place, such as the halves of a round gap.
-    let pairs: Vec<((usize, usize), Vec<Gap>)> = pairs.into_iter().collect();
-    let shares = |i: usize, j: usize| {
-        let (a, b) = (pairs[i].0, pairs[j].0);
-        a.0 == b.0 || a.0 == b.1 || a.1 == b.0 || a.1 == b.1
-    };
-    let mut out: Vec<Place> = cluster(pairs.len(), shares)
+    let gaps = (0..field.samples.len()).filter_map(gap).collect();
+    let mut out: Vec<Place> = connected(mesh, gaps, field.spacing)
         .into_iter()
-        .filter_map(|group| {
-            let all: Vec<&Gap> = group.iter().flat_map(|&k| &pairs[k].1).collect();
-            let least = all.iter().min_by(|a, b| a.sand.total_cmp(&b.sand))?;
+        .filter_map(|all| {
+            let least = all.iter().map(|g| g.sand).fold(f64::INFINITY, f64::min);
             let centre = middle(&all.iter().map(|g| g.at).collect::<Vec<_>>());
             let near = all.iter().min_by(|a, b| {
                 let off = |g: &Gap| len(sub(g.at, centre));
@@ -132,16 +180,21 @@ pub fn places(mesh: &Mesh, field: &Field, share: f64) -> Vec<Place> {
             })?;
             let faces: BTreeSet<usize> = all.iter().flat_map(|g| [g.faces.0, g.faces.1]).collect();
             Some(Place {
-                sand: least.sand,
-                metal: least.metal,
+                sand: least,
+                metal: near.metal,
                 faces: faces.into_iter().collect(),
                 at: near.at,
             })
         })
         .collect();
-    // To a hundredth of a mm, so that equal gaps keep the order of their faces.
+    // To a hundredth of a mm, so that equal gaps keep the order of their faces and places.
     let key = |p: &Place| (p.sand * 100.0).round() as i64;
-    out.sort_by(|a, b| key(a).cmp(&key(b)).then_with(|| a.faces.cmp(&b.faces)));
+    out.sort_by(|a, b| {
+        key(a).cmp(&key(b)).then_with(|| {
+            let at = |p: &Place| p.at.map(|x| (x * 100.0).round() as i64);
+            a.faces.cmp(&b.faces).then_with(|| at(a).cmp(&at(b)))
+        })
+    });
     out
 }
 
