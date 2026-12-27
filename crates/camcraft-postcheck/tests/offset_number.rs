@@ -2,7 +2,10 @@
 //! the range of coordinate systems that the control's fact gives is refused (CamCraftLabs#663). Our
 //! own programs.
 
-use camcraft_postcheck::{Binding, Category, Report, check};
+mod fragment;
+
+use camcraft_postcheck::{Binding, Category, Report};
+use fragment::check;
 
 const HEAD: &str = "G21 G17 G90 G94 G40 G49 G80\nG54\nT1 M6\nG43 H1\nS1000 M3\nG0 X0 Y0 Z5\n";
 /// The line of the first block after [`HEAD`].

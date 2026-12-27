@@ -2,6 +2,7 @@
 //! format (CamCraftLabs#663).
 
 use crate::binding::{FactRef, Rule, Severity};
+use crate::program_end::EndForm;
 
 impl Rule {
     /// The cited fact of the rule.
@@ -38,6 +39,10 @@ impl Rule {
             | Rule::AxisWordRequired { codes, .. } => codes,
             Rule::GCodes { set, .. } => set.listed(),
             Rule::Word { word, .. } => &word.codes,
+            Rule::ProgramEnd {
+                form: EndForm::Code { codes, .. },
+                ..
+            } => codes,
             Rule::ToolNumber { tool, .. } => &tool.codes,
             _ => &[],
         }
@@ -98,6 +103,7 @@ impl Rule {
             | Rule::CompChangeInArc { fact, severity }
             | Rule::CodeInRotation { fact, severity, .. }
             | Rule::PlaneInRotation { fact, severity, .. }
+            | Rule::ProgramEnd { fact, severity, .. }
             | Rule::RotationInScaledComp { fact, severity }
             | Rule::AbsoluteAfterRotation { fact, severity } => (fact, *severity),
         }
@@ -156,6 +162,7 @@ impl Rule {
             | Rule::CompArc { .. }
             | Rule::CompChangeInArc { .. } => C::CutterComp,
             Rule::BlockWords { .. } => C::BlockWords,
+            Rule::ProgramEnd { .. } => C::ProgramEnd,
             Rule::CodeInRotation { .. }
             | Rule::PlaneInRotation { .. }
             | Rule::RotationInScaledComp { .. }

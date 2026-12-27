@@ -2,7 +2,10 @@
 //! fact says so, and are listed as not checked where none does (CamCraftLabs#663, a review of its
 //! pull request).
 
-use camcraft_postcheck::{Binding, Limits, Report, check};
+mod fragment;
+
+use camcraft_postcheck::{Binding, Limits, Report};
+use fragment::check;
 
 const HEAD: &str = "G90 G91.1 G94 G40 G49 G80\nG54\nT1 M6\nG43 H1\nS1000 M3\nG0 X0 Y0 Z0\n";
 /// The controls with a fact that a cycle follows the plane.

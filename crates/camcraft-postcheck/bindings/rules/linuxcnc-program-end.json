@@ -1,0 +1,7 @@
+{
+  "control": "linuxcnc",
+  "rules": [
+    {"check": "program-end", "form": {"code": {"codes": ["M2", "M30", "M99"], "percent_pair": true}}, "severity": "error", "fact": {"subject": "file-structure", "qualifier": "", "predicate": "note", "object": "no start indicator; use M2/M30 or matching % lines", "source": "LinuxCNC Documentation (PDF)", "page": 908}},
+    {"check": "program-end", "form": "closing_percent", "severity": "warning", "fact": {"subject": "file-structure", "qualifier": "", "predicate": "alarm_if", "object": "opening % line lacks a closing % line", "source": "LinuxCNC Documentation (PDF)", "page": 908}}
+  ]
+}

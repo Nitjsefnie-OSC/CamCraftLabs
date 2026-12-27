@@ -2,7 +2,10 @@
 //! "not checked" line where it has none, and a correct contour is clean (CamCraftLabs#663). Our own
 //! programs.
 
-use camcraft_postcheck::{Binding, Category, Report, Severity, binding::BUILTIN, check};
+mod fragment;
+
+use camcraft_postcheck::{Binding, Category, Report, Severity, binding::BUILTIN};
+use fragment::check;
 
 const HEAD: &str =
     "G21 G17 G90 G91.1 G94 G40 G49 G80\nG54\nT1 M6\nG43 H1\nS1000 M3\nG0 X0 Y0 Z5\nG1 Z-1 F50\n";
