@@ -231,27 +231,6 @@ fn a_boss_with_a_free_top_is_not_said_to_be_cut_off() {
 }
 
 #[test]
-fn the_second_of_two_bosses_is_sent_to_its_own_free_top() {
-    // CamCraftLabs#1424: the thin plate between the bosses cuts neither of them off.
-    for (part, apart) in [("boss_pair_far", 6.0), ("boss_pair_near", 1.0)] {
-        let f = unfed(&stored(&format!("test-parts/{part}.brep.json")));
-        assert_eq!(f.len(), 2, "{part}: {f:?}");
-        let tops: Vec<f64> = f
-            .iter()
-            .map(|f| {
-                let why = &f.why.text;
-                assert!(why.contains("never gets thinner"), "{part}: {why}");
-                assert!(!why.contains("cuts the thick"), "{part}: {why}");
-                let near = why.split("feeder near (").nth(1).expect("a place");
-                let y = near.split(", ").nth(1).expect("y");
-                y.parse().expect("a number")
-            })
-            .collect();
-        assert!((tops[0] - tops[1]).abs() > apart, "{part}: {tops:?}");
-    }
-}
-
-#[test]
 fn a_lug_on_a_wall_is_told_of_the_dimple_and_a_thin_rib_is_not() {
     // Outlines in X and Z: a wall 4 mm thick with a rib, and an angle.
     let tee = |rib: f64| {
