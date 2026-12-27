@@ -96,16 +96,19 @@ def page_place(rel: Path) -> tuple[int, str, bool]:
 def render(rel: Path, tools: list[Entry], template: Template | None = None) -> str:
     """The bar of the page at REL (a path below the site root). Every link is relative to the page,
     so the site works at any address. The current tool has aria-current: "page" on its own page,
-    "true" on a page below it (the machinability examples)."""
+    "true" on a page below it (the machinability examples). Its name also stands beside the button of
+    the folded list (CamCraftLabs#1457)."""
     depth, here_tool, is_index = page_place(rel)
     up = "../" * depth
     items = []
+    here = ""
     for key, name in MENU.items():
         rows = []
         for tool in (t for t in tools if t.group == key):
             current = ""
             if tool.id == here_tool:
                 current = ' aria-current="page"' if is_index else ' aria-current="true"'
+                here = f'<span class="labs-here"><span class="labs-unseen">Open now: </span>{escape(tool.label)}</span>\n'
             href = tool.id if tool.id.startswith("https://") else f"{up}{tool.id}/"
             title = f' title="{escape(tool.title, quote=True)}"' if tool.title else ""
             rows.append(f'<li><a href="{escape(href, quote=True)}"{current}{title}>{escape(tool.label)}</a></li>')
@@ -115,6 +118,7 @@ def render(rel: Path, tools: list[Entry], template: Template | None = None) -> s
     return (template or partial()).substitute(
         home=up or "./",
         home_current=' aria-current="page"' if rel.as_posix() == "index.html" else "",
+        here=here,
         tools="\n".join(items),
         repo=REPO_URL,
     )

@@ -401,6 +401,15 @@ jobs:
           name: plugins-screenshots
           path: ${{ runner.temp }}/plugins
           if-no-files-found: ignore
+      # CamCraftLabs#1457: the top bar on each page it links to, at four widths, two zooms and with larger text.
+      - name: The top bar in headless Chrome (the tools in view where they fit, the open one marked, nothing cut off)
+        run: node scripts/site/topbar-test.mjs target/site "$RUNNER_TEMP/topbar"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: topbar-screenshots
+          path: ${{ runner.temp }}/topbar
+          if-no-files-found: ignore
       # CamCraftLabs#1425: the pages of nc2sc and pdf2sc at their address here, with the headers of Pages.
       - name: The pages of nc2sc and pdf2sc in headless Chrome (open, save, open again, the menu, a phone)
         run: node scripts/site/tool-pages-test.mjs target/pages "$RUNNER_TEMP/tool-pages"
