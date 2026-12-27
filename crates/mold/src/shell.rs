@@ -10,11 +10,11 @@ use crate::finished::{Body, TOUCH_MM, touching};
 use crate::hit::{HitSpec, hit};
 use crate::rules::Rules;
 use crate::sample::spacing_at;
-use crate::settings::label;
+use crate::settings::{direction, label};
 use crate::shell_hook::{Hook, held_area, hook};
 use crate::shell_points::points;
 use findings::{Finding, Report};
-use machinability::geom::{Mesh, Sample, V, dot, len, unit};
+use machinability::geom::{Mesh, Sample, V, dot};
 use serde::Serialize;
 use std::collections::BTreeMap;
 
@@ -207,13 +207,17 @@ pub fn shell(rules: &Rules, silicone: &[Body], halves: &[Half]) -> Result<Shell,
         if on.is_empty() {
             return Err(tr!("shell.apart", file = own.name));
         }
-        let given = half.pull.filter(|p| len(*p) > 0.0).map(unit);
-        let pull = given.unwrap_or_else(|| best(own, &on, &silicone, later));
+        // Only a half without a pull gets one from here: a given pull with no direction is refused.
+        let pull = match half.pull {
+            None => best(own, &on, &silicone, later),
+            Some(p) => direction(p)
+                .ok_or_else(|| tr!("settings.direction.zero", text = format!("{p:?}")))?,
+        };
         let (straight_pct, straight) = straight(&on, pull);
         out.push(Off {
             name: own.name.into(),
             pull,
-            chosen: given.is_none(),
+            chosen: half.pull.is_none(),
             contact_mm2: on.iter().map(|p| p.w).sum(),
             straight_pct,
             straight,

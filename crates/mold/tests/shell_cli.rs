@@ -57,6 +57,9 @@ fn the_command_prints_what_it_measured() {
         text.contains("[RESIN-SHELL]") && !text.contains('{'),
         "{text}"
     );
+    // The square of the length is infinite, but the direction is plain: +Z, not the free -Z.
+    let long = [&both[..], &["--pull", "0,0,1e308"]].concat();
+    assert_eq!(run(&long).expect("text"), text);
     let json = run(&[&up[..], &["--format", "json"]].concat()).expect("json");
     let v: serde_json::Value = serde_json::from_str(&json).expect("JSON");
     assert_eq!(v["halves"][0]["pull"][2], 1.0);
@@ -75,6 +78,10 @@ fn the_command_prints_what_it_measured() {
             "xml",
         ),
         (&["--shell"], "--shell needs a value"),
+        (
+            &["--silicone", &skin, "--shell", &tray, "--pull", "0,0,0"],
+            "0,0,0",
+        ),
     ] {
         let e = run(args).expect_err("refused");
         assert!(e.contains(want), "{args:?}: {e}");

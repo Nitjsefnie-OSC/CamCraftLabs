@@ -341,17 +341,22 @@ fn the_order_of_the_halves_decides() {
 #[test]
 fn what_cannot_be_measured_is_refused() {
     let rules = mold::rules::rules().expect("rules");
-    let run = |b: Brep| {
+    let run = |b: Brep, pull: Option<P>| {
         let half = Half {
             body: body("tray.step", b),
-            pull: None,
+            pull,
         };
         shell(&rules, &[body("skin.step", silicone())], &[half]).expect_err("refused")
     };
-    let e = run(moved(cut_box(TRAY, &[ROOM]), [200.0, 0.0, 0.0]));
+    let e = run(moved(cut_box(TRAY, &[ROOM]), [200.0, 0.0, 0.0]), None);
     assert!(e.contains("tray.step does not lie on the silicone"), "{e}");
     let mut open = cut_box(TRAY, &[ROOM]);
     open.faces.truncate(9);
-    let e = run(open);
+    let e = run(open, None);
     assert!(e.contains("tray.step is not one closed surface"), "{e}");
+    // A given pull without a direction is not the same as no pull.
+    for pull in [[0.0; 3], [0.0, 0.0, f64::INFINITY], [f64::NAN, 0.0, 1.0]] {
+        let e = run(cut_box(TRAY, &[ROOM]), Some(pull));
+        assert!(e.contains(&format!("{pull:?}")), "{e}");
+    }
 }
