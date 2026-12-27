@@ -8,7 +8,8 @@ allowed to use .htaccess for FileInfo, as a shared host allows it).
 A labs folder served at /camcraft/labs/ holds scripts/site/htaccess-redirect as its .htaccess. Every
 old address (the folder with and without its slash, a tool, a tool's examples, a page) must answer
 301 to the same path under https://labs.craftydevs.org/, and an address outside the labs folder
-must not be redirected. Needs docker; exit 1 on a failed check.
+must not be redirected. Needs docker; exit 1 on a failed check, or when docker fails: then its own
+message is printed. Only the download of the image is tried again (CamCraftLabs#1489).
 """
 
 import re
@@ -27,6 +28,7 @@ sys.path.insert(0, str(HERE))
 import redirect_check as rc  # noqa: E402
 
 IMAGE = "httpd:2.4"
+PULL_WAITS = (15, 60)  # seconds before the second and the third download
 NEW = "https://labs.craftydevs.org/"
 PATHS = [".", "machinability/", "machinability/examples/", "machinability/examples/sharp_corner.html",
          "machinability/style.css", "support/", "nclint-web/"]
@@ -42,8 +44,38 @@ def allow_fileinfo(conf: str) -> str:
     return new
 
 
-def docker(*args: str) -> str:
-    return subprocess.run(["docker", *args], check=True, capture_output=True, text=True).stdout.strip()
+class DockerError(RuntimeError):
+    """Docker failed: the command and what docker said."""
+
+
+def docker(*args: str, timeout: float = 120) -> str:
+    try:
+        done = subprocess.run(["docker", *args], capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired as e:
+        raise DockerError(f"docker {args[0]}: no end after {timeout:g} s") from e
+    if done.returncode != 0:
+        said = done.stderr.strip() or done.stdout.strip() or "no message"
+        raise DockerError(f"docker {args[0]}: exit {done.returncode}: {said}")
+    return done.stdout.strip()
+
+
+def fetch_image(sleep=time.sleep) -> None:
+    """Download IMAGE unless it is here. One failed download turned main red (CamCraftLabs#1489), so it
+    is tried again after each of PULL_WAITS; the last failure is raised."""
+    try:
+        docker("image", "inspect", IMAGE)
+        return
+    except DockerError:
+        pass  # not here yet
+    for wait in (*PULL_WAITS, None):
+        try:
+            docker("pull", "--quiet", IMAGE, timeout=300)
+            return
+        except DockerError as e:
+            if wait is None:
+                raise
+            print(f"redirect_apache: {e}; again in {wait} s", file=sys.stderr, flush=True)
+            sleep(wait)
 
 
 def status_of(url: str) -> int:
@@ -57,7 +89,10 @@ def status_of(url: str) -> int:
         return 0
 
 
-def main() -> int:
+def check() -> int:
+    if shutil.which("docker") is None:
+        raise DockerError("there is no docker on this machine")
+    fetch_image()
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         labs = root / "htdocs" / "camcraft" / "labs"
@@ -67,9 +102,9 @@ def main() -> int:
         (root / "htdocs" / "camcraft" / "status" / "index.html").write_text("status")
         shutil.copyfile(HERE / "htaccess-redirect", labs / ".htaccess")
         conf = root / "httpd.conf"
-        conf.write_text(allow_fileinfo(docker("run", "--rm", IMAGE, "cat", "/usr/local/apache2/conf/httpd.conf")))
+        conf.write_text(allow_fileinfo(docker("run", "--rm", "--pull=never", IMAGE, "cat", "/usr/local/apache2/conf/httpd.conf")))
         cid = docker(
-            "run", "-d", "--rm", "-p", "127.0.0.1::80",
+            "run", "-d", "--rm", "--pull=never", "-p", "127.0.0.1::80",
             "-v", f"{conf}:/usr/local/apache2/conf/httpd.conf:ro",
             "-v", f"{root / 'htdocs'}:/usr/local/apache2/htdocs:ro",
             IMAGE,
@@ -98,6 +133,14 @@ def main() -> int:
         print(f"redirect_apache: {b}", file=sys.stderr)
     print("redirect_apache: " + ("FAILED" if bad else "ok"))
     return 1 if bad else 0
+
+
+def main() -> int:
+    try:
+        return check()
+    except DockerError as e:
+        print(f"redirect_apache: the redirect was not tested: {e}", file=sys.stderr)
+        return 1
 
 
 if __name__ == "__main__":
