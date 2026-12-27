@@ -23,7 +23,10 @@ fn run(control: &str, text: &str) -> Report {
     let b = Binding::builtin(control).expect("binding");
     let json = r#"{"units":"in","source":"t","z":[-1,0.5]}"#;
     let l = Limits::from_json(json).expect("limits");
-    check(&format!("{HEAD}{text}\n"), &b, Some(&l)).expect("check")
+    let mut r = check(&format!("{HEAD}{text}\n"), &b, Some(&l)).expect("check");
+    // A code that the control does not have is its own finding (tests/g_codes.rs).
+    r.findings.retain(|f| f.check != "g-codes");
+    r
 }
 
 fn ids(r: &Report) -> Vec<&'static str> {

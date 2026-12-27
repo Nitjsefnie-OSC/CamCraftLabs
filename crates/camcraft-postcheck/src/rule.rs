@@ -37,6 +37,7 @@ impl Rule {
             | Rule::CodeInRotation { codes, .. }
             | Rule::PlaneInRotation { codes, .. }
             | Rule::AxisWordRequired { codes, .. } => codes,
+            Rule::GCodes { set, .. } => set.listed(),
             Rule::Word { word, .. } => &word.codes,
             Rule::ProgramEnd {
                 form: EndForm::Code { codes, .. },
@@ -51,6 +52,7 @@ impl Rule {
         match self {
             Rule::IoWords { fact, severity, .. }
             | Rule::ModalGroup { fact, severity, .. }
+            | Rule::GCodes { fact, severity, .. }
             | Rule::MWords { fact, severity, .. }
             | Rule::CycleWords { fact, severity, .. }
             | Rule::PeckPositive { fact, severity, .. }
@@ -113,6 +115,7 @@ impl Rule {
         match self {
             Rule::IoWords { .. } => C::IoWords,
             Rule::ModalGroup { .. } => C::ModalGroups,
+            Rule::GCodes { .. } => C::GCodes,
             Rule::MWords { .. } => C::MWords,
             Rule::CycleWords { .. }
             | Rule::PeckPositive { .. }

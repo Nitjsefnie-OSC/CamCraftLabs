@@ -37,3 +37,7 @@ sh ../run.sh . list.txt out/program-end-1 linuxcnc -
 
 These are our own programs: each `cut-*` has no end, each `end-*` has one. It needs Docker; the
 `postcheck_lane` job of CI runs it.
+
+At the end of a program with no end, `rs274` prints its message again and again and never stops. The
+runner `lane/nc-sim-rs274.sh` therefore keeps the first message only (`lane/rs274-end.awk`), and gives
+each program 300 seconds at most.

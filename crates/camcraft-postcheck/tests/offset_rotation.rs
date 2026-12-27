@@ -21,7 +21,10 @@ fn run(control: &str, text: &str) -> Report {
     let b = Binding::builtin(control).expect("binding");
     let json = r#"{"units":"in","source":"t","x":[-10,10],"y":[-5,5],"z":[-1,0.5]}"#;
     let l = Limits::from_json(json).expect("limits");
-    check(&format!("{HEAD}{text}\n"), &b, Some(&l)).expect("check")
+    let mut r = check(&format!("{HEAD}{text}\n"), &b, Some(&l)).expect("check");
+    // A code that the control does not have is its own finding (tests/g_codes.rs).
+    r.findings.retain(|f| f.check != "g-codes");
+    r
 }
 
 /// Whether a move past the Y limit after `text` is listed because of a rotated offset. If it is

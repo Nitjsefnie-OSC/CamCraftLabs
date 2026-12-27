@@ -1544,6 +1544,11 @@ jobs:
         run: |
           cd harness/postcheck-rs274/m-words
           sh ../run.sh . list.txt "$GITHUB_WORKSPACE/out/m-words" linuxcnc -
+      - name: Our own G codes that LinuxCNC does not have, against rs274
+        if: ${{ !cancelled() }}
+        run: |
+          cd harness/postcheck-rs274/g-codes
+          sh ../run.sh . list.txt "$GITHUB_WORKSPACE/out/g-codes" linuxcnc -
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

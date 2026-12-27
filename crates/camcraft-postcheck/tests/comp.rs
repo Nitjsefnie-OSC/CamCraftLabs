@@ -18,7 +18,10 @@ const FANUC: &str = "fanuc-0if-mc";
 
 fn after_head(control: &str, body: &str) -> Report {
     let b = Binding::builtin(control).expect("binding");
-    check(&format!("{HEAD}{body}"), &b, None).expect("check")
+    let mut r = check(&format!("{HEAD}{body}"), &b, None).expect("check");
+    // A code that the control does not have is its own finding (tests/g_codes.rs).
+    r.findings.retain(|f| f.check != "g-codes");
+    r
 }
 
 /// `(line of the body, check)` of each finding.
