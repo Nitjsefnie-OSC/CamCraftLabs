@@ -1,11 +1,11 @@
 ---
 issue: 663
-summary: "Post checker: on LinuxCNC and PathPilot a local named parameter that is read with no value set above it is an error; a value for a read-only name is an error on LinuxCNC and a warning on PathPilot; on LinuxCNC a value for an INI entry, EXISTS with another argument than one name, and a parameter number outside 1 to 5602 are errors"
+summary: "Post checker: on LinuxCNC and PathPilot a local named parameter that is read with no value set above it is an error, and a warning when its own line sets it first; a value for a read-only name is an error on LinuxCNC and a warning on PathPilot; on LinuxCNC EXISTS with an expression and a parameter number outside 1 to 5602 are errors, and EXISTS with a number and a value for an INI entry are warnings"
 ---
 
 ## CamCraftLabs#663 - Post checker: numbered and named parameters
 
-**Decided.** A new rule kind, `parameters`, in a new category "parameters (#5, #<name>)". A rule names one of five faults. Guide: [postcheck-parameters.md](../tools/postcheck-parameters.md).
+**Decided.** A new rule kind, `parameters`, in a new category "parameters (#5, #<name>)". A rule names one of seven faults. Guide: [postcheck-parameters.md](../tools/postcheck-parameters.md).
 
 **Why.** The checker listed a line with a parameter as "not evaluated" and said nothing about a name that has no value. Both controls stop at such a line, and the facts were in `data/ncfacts` with no rule that used them.
 
@@ -17,7 +17,9 @@ summary: "Post checker: on LinuxCNC and PathPilot a local named parameter that i
 
 **Read-only names on PathPilot are a warning.** Tormach's macro page says that each of them is read-only and names no alarm; the alarm is on a page for the plasma machine only. Each name has its own rule with its own fact. On LinuxCNC p. 911 names the alarm, and a test checks that each name in the rule has a fact that calls it read-only.
 
-**The last number.** LinuxCNC p. 912 gives 1 to 5602. Tormach's pages give 5399, 5428 and 10,320: no rule.
+**A warning where `rs274` gives no error.** The pages name an alarm for a name with no value, for `EXISTS` with a number and for a value for an INI entry. `rs274`, run as an external program in the CI lane, runs `#<n> = [#<n> + 1]` with no `#<n>` above it, `EXISTS[#5]`, and `#<_ini[emc]version> = 1` (it has no INI file there). These three are warnings. The result is used for PathPilot only in the first case, where it makes the finding weaker.
+
+**The last number.** LinuxCNC p. 912 gives 1 to 5602. `rs274` refuses 5602 too. The rule keeps the number of the page, because each finding cites it: a program that uses `#5602` passes here and stops there. Tormach's pages give 5399, 5428 and 10,320: no rule.
 
 **Dropped.** Read-only numbers (`#5420`): no LinuxCNC fact says which numbers it refuses.
 

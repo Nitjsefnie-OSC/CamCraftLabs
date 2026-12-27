@@ -8,15 +8,18 @@ this before the program runs. CamCraftLabs#663; the decision is in
 | Reported | LinuxCNC (Documentation 2.9.7) | PathPilot (Tormach pages) |
 |---|---|---|
 | a local name (`#<width>`) that is read, and no line above gives it a value | error, p. 914 | error, Programming - 1100MX, p. 23 |
+| a local name that its own line sets first and then reads (`#<n> = [#<n> + 1]`), with no value above | warning, p. 912 | warning, Programming - 1100MX, p. 23 |
 | a value for a read-only name (`#<_metric> = 1`) | error, p. 911 | warning, Macro Programming, pp. 1 and 2 |
-| a value for an entry of the INI file (`#<_ini[section]name> = 1`) | error, p. 918 | not covered |
-| `EXISTS` with a number or an expression (`EXISTS[#5]`) | error, p. 920 | not covered |
+| a value for an entry of the INI file (`#<_ini[section]name> = 1`) | warning, p. 918 | not covered |
+| `EXISTS` with an expression (`EXISTS[#<n> + 1]`) | error, p. 920 | not covered |
+| `EXISTS` with a numbered parameter (`EXISTS[#5]`) | warning, p. 920 | not covered |
 | a parameter number below 1 or above 5602 | error, p. 912 | not covered: the pages do not agree about the last number |
 
 How the names are read:
 
 - `#<Wide Cut>` and `#<widecut>` are one name.
 - A line reads all its values before it gives new ones: `#<n> = [#<n> + 1]` needs a value for `#<n>` above it.
+  `rs274` gives no error for such a line, so it is a warning: the program goes on without the value that it needs.
 - A name with no `_` in front belongs to its subroutine or to the main program. A subroutine does not see
   the names of its caller, and its own names are gone when it returns.
 - Each name is reported once in the main program and once in each subroutine, at its first read.
@@ -31,6 +34,7 @@ Haas and FANUC have macro variables of another kind: not covered.
 - **A name in a loop that a line further down in the loop sets.** It can be for the next pass, so it is not reported.
 - **A name that the program asks for with `EXISTS`**, in that subroutine or main program.
 - **A subroutine that no line of the file calls.** A remapped code can set its names.
+- **`#5602`**: the page of LinuxCNC allows it, and `rs274` refuses it.
 - **An index from an expression** (`#[#5 + 6000]`).
 - **The read-only numbers** (`#5420`): the facts do not say which numbers LinuxCNC refuses.
 - **On PathPilot**, a read-only name that Tormach's page does not list.
@@ -52,5 +56,7 @@ cd harness/postcheck-rs274/parameters
 sh ../run.sh . list.txt out/parameters-1 linuxcnc -
 ```
 
-These are our own programs: each `fault-*` has one error, the others have none. It needs Docker; the
-`postcheck_lane` job of CI runs it.
+These are our own programs. `fault-*`: both report the same line as an error; `rs274` can add messages for
+the lines after it. `warn-*`: a warning here, and no error in `rs274`. `differ-*`: only `rs274` refuses it.
+`rs274` runs there with no INI file, so it does not show what a machine does with an INI entry. It needs
+Docker; the `postcheck_lane` job of CI runs it.

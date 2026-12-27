@@ -15,17 +15,26 @@ use crate::flow::squeeze;
 use crate::o_words::{self, OKey};
 use crate::run::Ctx;
 
+mod read;
+
+use read::{Param, Use, uses};
+
 /// What a rule reports.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case", deny_unknown_fields)]
 pub enum ParamForm {
     /// A local name is read, and no line before it in its subroutine or main program sets it.
     NotSet,
+    /// The same, but the line gives it a value to the left of the read: the control reads the value
+    /// from before the line, and there is none.
+    NotSetBefore,
     /// The program gives a value to one of these names (lower case, with no `#<` and `>`).
     ReadOnly { names: Vec<String> },
     /// The program gives a value to an entry of the INI file (`#<_ini[section]name>`).
     IniSet,
-    /// EXISTS has another argument than one name.
+    /// EXISTS has a numbered parameter as its argument.
+    ExistsNumber,
+    /// EXISTS has another argument than one parameter.
     ExistsArgument,
     /// The number of a parameter is outside these limits.
     Number { min: u64, max: u64 },
@@ -68,74 +77,14 @@ fn covers(subject: &str, name: &str) -> bool {
     }
 }
 
-/// A parameter as the program writes it.
-#[derive(Debug, Clone, PartialEq, Eq)]
-enum Param {
-    Name(String),
-    Number(u64),
-}
-
-/// One use of a parameter in a line.
-#[derive(Debug, PartialEq, Eq)]
-enum Use {
-    Read(Param),
-    Set(Param),
-    /// EXISTS with one name.
-    Test(String),
-    /// EXISTS with anything else.
-    BadTest,
-}
-
-/// The uses of parameters in a squeezed line, from left to right.
-fn uses(text: &str) -> Vec<Use> {
-    let mut out = Vec::new();
-    let mut depth = 0i32;
-    let mut at = 0;
-    while let Some(c) = text[at..].chars().next() {
-        if let Some(arg) = text[at..].strip_prefix("EXISTS[") {
-            let name = arg.strip_prefix("#<").and_then(|a| a.split_once('>'));
-            let (used, len) = match name {
-                // Two characters before the name and two after it.
-                Some((n, after)) if after.starts_with(']') => {
-                    (Use::Test(n.to_ascii_lowercase()), n.len() + 4)
-                }
-                _ => (Use::BadTest, arg.find(']').map_or(arg.len(), |i| i + 1)),
-            };
-            out.push(used);
-            at += "EXISTS[".len() + len;
-            continue;
-        }
-        depth += i32::from(c == '[') - i32::from(c == ']');
-        let indirect = text[..at].ends_with('#');
-        at += c.len_utf8();
-        if c != '#' {
-            continue;
-        }
-        let body = &text[at..];
-        let (param, len) = if let Some(name) = body.strip_prefix('<') {
-            let Some((n, _)) = name.split_once('>') else {
-                return out;
-            };
-            (Param::Name(n.to_ascii_lowercase()), n.len() + 2)
-        } else {
-            let end = body.find(|c: char| !c.is_ascii_digit());
-            let digits = &body[..end.unwrap_or(body.len())];
-            if digits.is_empty() {
-                continue;
-            }
-            // A number with more digits than fit is above each limit.
-            let number = digits.parse().unwrap_or(u64::MAX);
-            (Param::Number(number), digits.len())
-        };
-        at += len;
-        let set = depth == 0 && !indirect && text[at..].starts_with('=');
-        out.push(if set {
-            Use::Set(param)
-        } else {
-            Use::Read(param)
-        });
-    }
-    out
+/// A read of a local name that has no value.
+struct Unset {
+    line: usize,
+    name: String,
+    /// The line sets the name to the left of the read.
+    set_in_line: bool,
+    /// The subroutine, if it is in one.
+    sub: Option<String>,
 }
 
 /// The local names of the main program, or of one call of a subroutine.
@@ -143,17 +92,17 @@ fn uses(text: &str) -> Vec<Use> {
 struct Scope {
     set: HashSet<String>,
     tested: HashSet<String>,
-    /// Reads of a name with no value, with their line.
-    unset: Vec<(usize, String)>,
+    /// Reads of a name with no value.
+    unset: Vec<Unset>,
     /// The same inside a loop: a line further down in it may set the name before its next pass.
-    in_loop: Vec<(usize, String)>,
+    in_loop: Vec<Unset>,
     /// The open loops: their label, and whether it is a `do`.
     loops: Vec<(String, bool)>,
     branches: usize,
 }
 
 impl Scope {
-    fn read(&mut self, line: usize, name: &str) {
+    fn read(&mut self, line: usize, name: &str, set_in_line: bool) {
         if self.set.contains(name) {
             return;
         }
@@ -162,7 +111,12 @@ impl Scope {
         } else {
             &mut self.in_loop
         };
-        list.push((line, name.to_string()));
+        list.push(Unset {
+            line,
+            name: name.to_string(),
+            set_in_line,
+            sub: None,
+        });
     }
 
     fn close_loop(&mut self, label: &str) {
@@ -171,7 +125,7 @@ impl Scope {
         }
         if self.loops.is_empty() {
             let set = &self.set;
-            let left = self.in_loop.drain(..).filter(|(_, n)| !set.contains(n));
+            let left = self.in_loop.drain(..).filter(|u| !set.contains(&u.name));
             self.unset.extend(left);
         }
     }
@@ -193,12 +147,12 @@ impl Scope {
 
     /// The first read of each name that has no value. A name that EXISTS asks for is not one: the
     /// program knows that it can be missing.
-    fn finish(mut self) -> Vec<(usize, String)> {
+    fn finish(mut self) -> Vec<Unset> {
         self.loops.clear();
         self.close_loop("");
         let mut seen = self.tested;
-        self.unset.sort_by_key(|u| u.0);
-        self.unset.retain(|(_, n)| seen.insert(n.clone()));
+        self.unset.sort_by_key(|u| u.line);
+        self.unset.retain(|u| seen.insert(u.name.clone()));
         self.unset
     }
 }
@@ -208,8 +162,7 @@ impl Scope {
 struct Found {
     /// Each use in a line that the program can come to.
     uses: Vec<(usize, Use)>,
-    /// Reads of a local name with no value: line, name, and the subroutine.
-    unset: Vec<(usize, String, Option<String>)>,
+    unset: Vec<Unset>,
     /// The line from which the parameters are not read.
     stop: Option<usize>,
 }
@@ -246,20 +199,20 @@ fn walk(blocks: &[Block], words: &[o_words::Word]) -> Found {
         }
         let text = squeeze(&b.text);
         let scope = sub.as_mut().map_or(&mut main, |s| &mut s.1);
-        // The control reads all values of a line before it gives the new ones.
         let uses = uses(&text);
+        // The control reads all values of a line before it gives the new ones.
+        let mut new: HashSet<&str> = HashSet::new();
         for u in &uses {
             match u {
-                Use::Read(Param::Name(n)) if !n.starts_with('_') => scope.read(b.line, n),
+                Use::Read(Param::Name(n)) if !n.starts_with('_') => {
+                    scope.read(b.line, n, new.contains(n.as_str()));
+                }
+                Use::Set(Param::Name(n)) => drop(new.insert(n)),
                 Use::Test(n) => drop(scope.tested.insert(n.clone())),
                 _ => {}
             }
         }
-        for u in &uses {
-            if let Use::Set(Param::Name(n)) = u {
-                scope.set.insert(n.clone());
-            }
-        }
+        scope.set.extend(new.into_iter().map(String::from));
         found.uses.extend(uses.into_iter().map(|u| (b.line, u)));
         match word {
             Some((_, OKey::EndSub)) => {
@@ -267,7 +220,10 @@ fn walk(blocks: &[Block], words: &[o_words::Word]) -> Found {
                 // remapped code sets them for it.
                 if let Some((label, scope)) = sub.take().filter(|s| called.contains(&*s.0)) {
                     let unset = scope.finish().into_iter();
-                    let of_sub = unset.map(|(line, n)| (line, n, Some(label.clone())));
+                    let of_sub = unset.map(|u| Unset {
+                        sub: Some(label.clone()),
+                        ..u
+                    });
                     found.unset.extend(of_sub);
                 }
             }
@@ -285,8 +241,7 @@ fn walk(blocks: &[Block], words: &[o_words::Word]) -> Found {
             None => {}
         }
     }
-    let of_main = main.finish().into_iter().map(|(line, n)| (line, n, None));
-    found.unset.extend(of_main);
+    found.unset.extend(main.finish());
     found
 }
 
@@ -329,22 +284,36 @@ pub(crate) fn check(cx: &mut Ctx<'_>, blocks: &[Block]) {
         cx.report.skip(b.line, why);
     }
     for (rule, form) in rules {
-        if *form == ParamForm::NotSet {
-            for (line, name, sub) in &found.unset {
-                let place = match sub {
-                    Some(o) => format!("in o{o}, which does not see the names of its caller"),
-                    None => "in the main program".to_string(),
-                };
-                let msg = format!("#<{name}> has no value: no line above sets it {place}");
-                cx.emit(rule, "parameters", *line, msg);
+        for u in &found.unset {
+            if let Some(msg) = no_value(form, u) {
+                cx.emit(rule, "parameters", u.line, msg);
             }
-            continue;
         }
         for (line, used) in &found.uses {
             if let Some(msg) = fault(form, used) {
                 cx.emit(rule, "parameters", *line, msg);
             }
         }
+    }
+}
+
+/// The fault of a read of a name with no value, if it is the one that the rule reports.
+fn no_value(form: &ParamForm, u: &Unset) -> Option<String> {
+    let name = &u.name;
+    match form {
+        ParamForm::NotSetBefore if u.set_in_line => Some(format!(
+            "#<{name}> has no value before this line, which reads it before it gives the new value"
+        )),
+        ParamForm::NotSet if !u.set_in_line => {
+            let place = match &u.sub {
+                Some(o) => format!("in o{o}, which does not see the names of its caller"),
+                None => "in the main program".to_string(),
+            };
+            Some(format!(
+                "#<{name}> has no value: no line above sets it {place}"
+            ))
+        }
+        _ => None,
     }
 }
 
@@ -357,7 +326,7 @@ fn fault(form: &ParamForm, used: &Use) -> Option<String> {
         (ParamForm::IniSet, Use::Set(Param::Name(n))) if n.starts_with("_ini[") => Some(format!(
             "#<{n}> is an entry of the INI file: a program cannot give it a value"
         )),
-        (ParamForm::ExistsArgument, Use::BadTest) => {
+        (ParamForm::ExistsNumber, Use::TestNumber) | (ParamForm::ExistsArgument, Use::BadTest) => {
             Some("EXISTS takes one named parameter: EXISTS[#<name>]".to_string())
         }
         (

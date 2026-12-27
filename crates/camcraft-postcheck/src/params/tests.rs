@@ -19,7 +19,7 @@ fn uses_of_a_line() {
     assert_eq!(line("#[#<i>+1] = 2"), [Use::Read(name("i"))]);
     assert_eq!(
         line("o1 if [EXISTS[#<x>] AND EXISTS[#5]]"),
-        [Use::Test("x".into()), Use::BadTest]
+        [Use::Test("x".into()), Use::TestNumber]
     );
     assert_eq!(line("#<_ini[a]b>=1"), [Use::Set(name("_ini[a]b"))]);
     assert_eq!(line("G1 X#<é> Y#<open"), [Use::Read(name("é"))]);

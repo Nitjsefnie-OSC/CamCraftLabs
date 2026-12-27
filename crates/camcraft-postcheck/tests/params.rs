@@ -50,8 +50,7 @@ fn a_name_needs_a_value_above_its_first_use() {
     assert_eq!(both("G1 X#<w> F100\nM30\n"), [1]);
     assert_eq!(both("G1 X#<w> F100\n#<w> = 4\nG1 Y#<w>\nM30\n"), [1]);
     // A line reads all its values before it gives new ones.
-    assert_eq!(both("#<w> = [#<w> + 1]\nM30\n"), [1]);
-    assert_eq!(both("#<a> = 1 #<b> = #<a>\nM30\n"), [1]);
+    assert_eq!(both("G1 X#<w> #<w> = 4\nM30\n"), [1]);
     assert_eq!(both("#[#<i> + 100] = 2\n##<k> = 2\nM30\n"), [1, 2]);
     // Capitals and spaces do not count, and a name is reported once.
     assert_eq!(both("#<Wide Cut> = 4\nG1 X#<widecut> F100\nM30\n"), NONE);
@@ -61,6 +60,18 @@ fn a_name_needs_a_value_above_its_first_use() {
         text,
         "#<w> has no value: no line above sets it in the main program"
     );
+}
+
+#[test]
+fn a_name_that_its_own_line_sets_first_is_a_warning() {
+    for line in ["#<w> = [#<w> + 1]", "#<w> = 1 #<b> = #<w>"] {
+        for control in [LINUXCNC, PATHPILOT] {
+            let one = found(control, &format!("{line}\nG1 X#<w>\nM30\n"));
+            assert_eq!(one.len(), 1, "{line}: {one:?}");
+            assert_eq!((one[0].0, one[0].1), (1, false), "{line}");
+            assert_eq!(found(control, &format!("#<w> = 1\n{line}\nM30\n")), []);
+        }
+    }
 }
 
 #[test]
@@ -163,17 +174,20 @@ fn read_only_names() {
 
 #[test]
 fn numbers_and_exists_on_linuxcnc() {
-    for line in [
-        "#5603 = 1",
-        "G1 X#0",
-        "#1 = [#99999999999999999999999 + 1]",
-        "o1 repeat [EXISTS[#5]]\no1 endrepeat",
-        "#1 = EXISTS[#<w> + 1]",
-        "#1 = EXISTS[5",
+    for (line, error) in [
+        ("#5603 = 1", true),
+        ("G1 X#0", true),
+        ("#1 = [#99999999999999999999999 + 1]", true),
+        // rs274 takes a number here; the page says that it is an error.
+        ("o1 repeat [EXISTS[#5]]\no1 endrepeat", false),
+        ("#1 = EXISTS[#5 + 1]", true),
+        ("#1 = EXISTS[#<w> + 1]", true),
+        ("#1 = EXISTS[5", true),
     ] {
         let program = format!("{line}\nM30\n");
         let errors = found(LINUXCNC, &program);
         assert_eq!(errors.len(), 1, "{line}: {errors:?}");
+        assert_eq!(errors[0].1, error, "{line}");
         assert_eq!(found(PATHPILOT, &program), [], "{line}");
     }
     assert_eq!(found(LINUXCNC, "#1 = #5602\n#5602 = 2\nM30\n"), []);
@@ -224,13 +238,17 @@ fn the_harness_programs_have_the_findings_of_their_names() {
         PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../harness/postcheck-rs274/parameters");
     let list = std::fs::read_to_string(dir.join("list.txt")).expect("list");
     let names: Vec<&str> = list.lines().filter(|l| !l.starts_with('#')).collect();
-    assert!(names.len() >= 18);
+    assert_eq!(names.len(), 20);
     for name in names {
         let program = std::fs::read_to_string(dir.join(name)).expect("program");
-        let errors = report(LINUXCNC, &program).findings;
-        let ours = errors.iter().filter(|f| f.check == "parameters").count();
-        let want = usize::from(name.starts_with("fault-"));
-        assert_eq!((ours, errors.len()), (want, want), "{name}: {errors:?}");
+        let all = report(LINUXCNC, &program).findings;
+        let ours: Vec<bool> = found(LINUXCNC, &program).iter().map(|f| f.1).collect();
+        let want = match name.split('-').next() {
+            Some("fault") => vec![true],
+            Some("warn") => vec![false],
+            _ => vec![],
+        };
+        assert_eq!((&ours, all.len()), (&want, want.len()), "{name}: {all:?}");
     }
 }
 
