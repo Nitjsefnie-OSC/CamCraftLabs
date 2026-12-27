@@ -208,13 +208,15 @@ fn export_report(params: &Value) -> Result<Value, PluginError> {
 fn run_check(params: &Value) -> Result<crate::Checked, PluginError> {
     let params = &with_pick(params)?;
     let s = settings_for(params)?;
+    // Before the settings are saved: a hinge on a copy must not stay in them.
+    let (bodies, copies) = to_check()?;
+    hinge::not_on_a_copy(params, &bodies, &copies).map_err(|e| invalid("hinge_faces", e))?;
     let marks = hinge_marks(params)?;
     if let Some(save) = options::settings_to_save(params) {
         user_storage::set("settings", &save.to_string())?;
         user_storage::set(hinge::KEY, &json!(marks).to_string())?;
     }
     control::progress(0.05, t("progress.reading"));
-    let (bodies, copies) = to_check()?;
     if bodies.is_empty() {
         return Err(PluginError::Unsupported(t("error.no_body").into()));
     }

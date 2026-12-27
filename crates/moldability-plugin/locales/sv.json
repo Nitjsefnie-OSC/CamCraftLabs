@@ -83,6 +83,7 @@
   "error.gate": {"from": "6ec95a4c", "text": "Intagstyp: {reason}"},
   "error.hardness.process": {"from": "f02f6664", "text": "hardness: det gäller endast gummiprocessen (sätt det till 0)"},
   "error.hinge.unknown": {"from": "6dd1d8dc", "text": "hinge: {value} är inte något av none, pick"},
+  "error.hinge_faces.copy": {"from": "e1ba78e5", "text": "hinge_faces: {body} är en kopia och kontrolleras inte; välj filmens plana yta på själva detaljen: {parts}"},
   "error.hinge_faces.gone": {"from": "49ea384d", "text": "en yta som markerats som filmgångjärn finns inte längre i konstruktionen; öppna Inställningar och välj filmens plana yta igen"},
   "error.hinge_faces.no_face": {"from": "f649cad3", "text": "hinge_faces: {body} har ingen yta {index}; välj igen"},
   "error.hinge_faces.not_flat": {"from": "5042f21a", "text": "hinge_faces: en vald yta är inte plan; välj filmens plana yta"},

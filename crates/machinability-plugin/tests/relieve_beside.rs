@@ -30,7 +30,7 @@ fn past(shape: Shape) -> f64 {
 
 /// The part with each point of its hole moved by `to`.
 fn moved(p: &Start, to: impl Fn(V) -> V) -> Brep {
-    let mut brep = p.brep.clone();
+    let mut brep = p.part.brep.clone();
     let hole: Vec<_> = brep
         .faces
         .iter_mut()

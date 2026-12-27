@@ -25,13 +25,11 @@ pub(super) fn make(params: &Value) -> Result<Value, PluginError> {
     user_storage::set(KEY, &kept.to_string())?;
     let (mut reply, rated) = rate_run(&json!({ "panel": PANEL }), false)?;
     control::progress(0.6, t("progress.make_it"));
-    let step = files::read_file(crate::WORK_GRANT, crate::STEP_FILE)?;
-    let step = crate::step_from_bytes(step);
     let name = match machinability::jaws::parts(&bodies()?).as_slice() {
         [one] => one.clone(),
         _ => t("report.design").to_string(),
     };
-    let sheet = make_it::sheet(&step, &name, &rated.settings, &answers)
+    let sheet = make_it::sheet_of(&rated.brep, &name, &rated.settings, &answers)
         .map_err(PluginError::Unsupported)?;
     files::write_file(crate::WORK_GRANT, FILE, make_it::html(&sheet).as_bytes())?;
     let now = token()?;

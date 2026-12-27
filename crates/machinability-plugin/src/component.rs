@@ -199,8 +199,7 @@ fn rate_run(params: &Value, updated: bool) -> Result<(Value, crate::Rated), Plug
         return Err(PluginError::Unsupported(t("error.no_body").into()));
     }
     control::progress(0.1, t("progress.exporting"));
-    show_jaws::export(crate::STEP_FILE, &all, &bodies)?;
-    let text = crate::step_from_bytes(files::read_file(crate::WORK_GRANT, crate::STEP_FILE)?);
+    let part = read::part(crate::STEP_FILE, &all, &bodies)?.map_err(PluginError::Unsupported)?;
     control::progress(0.2, t("progress.naming"));
     // Naming is best effort: a body SolidCraft cannot list keeps `face <n>`; the log says why.
     let model_faces: Vec<Value> = bodies
@@ -215,12 +214,11 @@ fn rate_run(params: &Value, updated: bool) -> Result<(Value, crate::Rated), Plug
         })
         .collect();
     control::progress(0.3, t("progress.checking"));
-    let mut rated = crate::rate_within(&text, &s, &bodies, &model_faces, Some(memory()))
+    let mut rated = crate::rate_part(part, &s, &bodies, &model_faces, Some(memory()))
         .map_err(PluginError::Unsupported)?;
     // The intent's row goes under the score, above the requirement's (#396).
     crate::requirement::add(&mut rated, requirement.as_deref());
     crate::intent::add(&mut rated, used, design.as_ref());
-    drop(text);
     let now = token()?;
     tapped::keep(&now, &rated.analysis)?; // what Confirm threads confirms (#616)
     let resting = rated.model.steps.as_ref().map(|s| s.resting());
@@ -354,6 +352,7 @@ mod intent;
 mod limits;
 mod make_it;
 mod panel;
+mod read;
 mod relieve;
 mod requirement;
 mod show_jaws;

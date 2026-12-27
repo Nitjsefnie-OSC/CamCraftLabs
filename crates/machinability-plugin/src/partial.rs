@@ -20,10 +20,19 @@ pub const TRIES: usize = 40;
 /// `solid.fillet` makes, as the design file holds it (SolidCraft 0.60.2
 /// `crates/doc/src/document.rs`, `Fillet`).
 pub fn test_feature(targets: &[Target], radius: f64, body: &str) -> Value {
+    let mut out = feature(targets, radius, body);
+    out["feature"]["name"] = json!("Machinability corner test");
+    out
+}
+
+/// The same fillet without the test's name. For a part in a moved component it is also the fix itself:
+/// a recorded feature has its points in the component's own coordinates on every SolidCraft, as the
+/// rating has them (placed.rs), and `solid.fillet` takes them in a plugin's call in those or in the
+/// design's, by its version (frame.rs, CamCraftLabs#1446).
+pub fn feature(targets: &[Target], radius: f64, body: &str) -> Value {
     let fillet = fix::fillet(targets, radius, body);
     json!({"feature": {
         "type": "fillet",
-        "name": "Machinability corner test",
         "edges": fillet["edges"],
         "body": fillet["body"],
         "radius": radius.to_string(),

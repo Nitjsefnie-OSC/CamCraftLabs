@@ -1,0 +1,15 @@
+{
+  "description": "CamCraftLabs#1446: a hole of no common drill size, in a component that lies on its side and is moved, gets the next smaller and the next larger drill, to the volumes of the part in its place.",
+  "design": "odd_hole.sc",
+  "steps": [
+    {"command": "component.create", "params": {"name": "Part", "parent": "root", "activate": false}},
+    {"command": "component.move_bodies", "params": {"bodies": ["Body1"], "component": "Part"}},
+    {"command": "occurrence.move", "params": {"occurrence": "Part", "axis": [1, 0, 0], "angle": "90 deg", "move_grounded": true}},
+    {"command": "occurrence.move", "params": {"occurrence": "Part", "translate": [100, 0, 50], "move_grounded": true}},
+    {"entry": "fix-finding", "params": {"action": "smaller-drill", "directions": "6", "tool_min_radius": 1, "near": [100, -6.93, 50]}, "expect": {"applied": true, "action": "smaller-drill"}},
+    {"command": "inspect.measure", "params": {}, "expect": {"body_count": 1, "total": {"volume_mm3": 19962.889}}},
+    {"command": "edit.undo"},
+    {"entry": "fix-finding", "params": {"action": "larger-drill", "directions": "6", "tool_min_radius": 1, "near": [100, -6.93, 50]}, "expect": {"applied": true, "action": "larger-drill"}},
+    {"command": "inspect.measure", "params": {}, "expect": {"body_count": 1, "total": {"volume_mm3": 19950.101}}}
+  ]
+}

@@ -265,6 +265,7 @@
   "fix.not_here": "{fix}: nu aici ({why}).",
   "fix.nothing_changed": "nu s-a modificat nimic",
   "fix.others_fail": "modificarea face ca alte operații să eșueze: {features}",
+  "fix.place": "Poziția componentei piesei nu a putut fi citită. Dacă ați mutat-o, capturați-i poziția în SolidCraft, apoi încercați din nou.",
   "fix.rounded.one": "Racordat {n} colț cu R{radius}. {score}",
   "fix.rounded.other": "Racordate {n} de colțuri cu R{radius}. {score}",
   "fix.rounded_some.one": "Colțuri racordate cu R{radius}: {corners} din {all}; {left}, păstrat cum era. {score}",

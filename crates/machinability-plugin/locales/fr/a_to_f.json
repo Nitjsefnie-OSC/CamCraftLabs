@@ -265,6 +265,7 @@
   "fix.not_here": "{fix} : pas ici ({why}).",
   "fix.nothing_changed": "rien n'a été modifié",
   "fix.others_fail": "la modification fait échouer d'autres fonctions : {features}",
+  "fix.place": "La position du composant de la pièce n'a pas pu être lue. Si vous l'avez déplacé, capturez sa position dans SolidCraft, puis réessayez.",
   "fix.rounded.one": "{n} coin arrondi avec R{radius}. {score}",
   "fix.rounded.other": "{n} coins arrondis avec R{radius}. {score}",
   "fix.rounded_some.one": "Coins arrondis avec R{radius} : {corners} sur {all} ; {left}, laissé tel quel. {score}",

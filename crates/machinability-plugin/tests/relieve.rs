@@ -88,7 +88,7 @@ fn a_square_part_fits_every_relieved_pocket_with_its_gap() {
             let mesh = block(&after);
             for t in targets(&p) {
                 let up = got.reliefs[0].axis;
-                let least = gap(&p.brep, &mesh, &t, up)
+                let least = gap(&p.part.brep, &mesh, &t, up)
                     .unwrap_or_else(|| panic!("{name} {shape:?}: overlap at {:?}", t.at));
                 assert!(
                     (least - GAP).abs() < 2e-3,
@@ -111,12 +111,12 @@ fn the_same_square_part_does_not_fit_a_rounded_pocket() {
         std::fs::read_to_string(p).expect("read")
     };
     let p = relieve::start(&read("solidcraft"), &settings(""), &[]).expect("start");
-    let sharp = block(&p.brep);
+    let sharp = block(&p.part.brep);
     let round = block(&machinability_web::step::read(&read("fixed")).expect("fixed"));
     for t in targets(&p) {
-        let as_drawn = gap(&p.brep, &sharp, &t, [0.0, 0.0, 1.0]).expect("no overlap");
+        let as_drawn = gap(&p.part.brep, &sharp, &t, [0.0, 0.0, 1.0]).expect("no overlap");
         assert!((as_drawn - GAP).abs() < 1e-6);
-        assert_eq!(gap(&p.brep, &round, &t, [0.0, 0.0, 1.0]), None);
+        assert_eq!(gap(&p.part.brep, &round, &t, [0.0, 0.0, 1.0]), None);
     }
 }
 
@@ -130,13 +130,13 @@ fn a_relief_goes_through_the_corner_point() {
         let mut cut = Vec::new();
         for r in &got.reliefs {
             assert!((r.radius - 3.9).abs() < 1e-9 && (r.depth - 8.0).abs() < 1e-6);
-            let c = relief::corner_point(&p.brep, r).expect("corner");
+            let c = relief::corner_point(&p.part.brep, r).expect("corner");
             let d = machinability::geom::sub(c, r.base);
             let flat = machinability::geom::sub(d, scale(r.axis, dot(d, r.axis)));
             assert!((machinability::geom::len(flat) - r.radius).abs() < 1e-6);
             if shape == Shape::Side {
                 // The whole wall only touches the round: it is a tangent at the corner.
-                assert!(dot(flat, p.brep.faces[r.walls[0]].normal).abs() < 1e-6);
+                assert!(dot(flat, p.part.brep.faces[r.walls[0]].normal).abs() < 1e-6);
                 cut.push(r.walls[0]);
             }
         }
@@ -208,11 +208,12 @@ fn a_relief_that_does_not_suit_the_corner_is_left_with_its_reason() {
     // A corner of 100 degrees.
     let mut open = all.clone();
     open[0].angle = 100_f64.to_radians();
-    let got = relief::plan_targets(&p.brep, &open, &o, &p.s).expect("plan");
+    let got = relief::plan_targets(&p.part.brep, &open, &o, &p.s).expect("plan");
     assert_eq!(got.reliefs.len(), 3);
     assert!(whys(&got).contains("100.0 deg"), "{}", whys(&got));
     // The floor seals: every corner of the pocket ends on it.
     let floor = p
+        .part
         .brep
         .faces
         .iter()
@@ -223,7 +224,7 @@ fn a_relief_that_does_not_suit_the_corner_is_left_with_its_reason() {
         seal_faces: vec![floor],
         ..p.s.clone()
     };
-    let got = relief::plan_targets(&p.brep, &all, &o, &s).expect("plan");
+    let got = relief::plan_targets(&p.part.brep, &all, &o, &s).expect("plan");
     assert_eq!(got.left.len(), 4);
     assert!(whys(&got).contains(&format!("face {floor} seals")));
     // A face that is no wall of the corner, and a tool that comes from below only.
@@ -236,7 +237,7 @@ fn a_relief_that_does_not_suit_the_corner_is_left_with_its_reason() {
         directions: vec![[0.0, 0.0, -1.0]],
         ..p.s.clone()
     };
-    let got = relief::plan_targets(&p.brep, &all, &o, &below).expect("plan");
+    let got = relief::plan_targets(&p.part.brep, &all, &o, &below).expect("plan");
     assert!(
         whys(&got).contains("stands over the relief"),
         "{}",
@@ -264,7 +265,7 @@ fn a_change_that_is_not_the_relief_is_refused() {
 fn a_face_named_as_a_seal_gets_no_relief() {
     let p = start("turned");
     let face = |i: usize, name: &str| {
-        let f = &p.brep.faces[i];
+        let f = &p.part.brep.faces[i];
         json!({"index": i, "name": name, "surface_type": "plane", "area": f.area,
                "centroid": machinability_plugin::faces::centroid(f), "plane_normal": f.normal})
     };
@@ -274,7 +275,7 @@ fn a_face_named_as_a_seal_gets_no_relief() {
         ("Gasket face", true),
         ("Wall", false),
     ] {
-        let faces: Vec<Value> = (0..p.brep.faces.len())
+        let faces: Vec<Value> = (0..p.part.brep.faces.len())
             .map(|i| face(i, if i == floor { name } else { "" }))
             .collect();
         let again =
@@ -295,8 +296,8 @@ fn an_open_slot_is_no_closed_pocket() {
     for (name, corners) in [("turned", Some(4)), ("open_slot", None)] {
         let p = start(name);
         let t = &targets(&p)[0];
-        let edge = cornerwall::edge_at(&p.brep, &t.faces, t.at).expect("edge");
-        let all = cornerwall::closed_alike(&p.brep, edge);
+        let edge = cornerwall::edge_at(&p.part.brep, &t.faces, t.at).expect("edge");
+        let all = cornerwall::closed_alike(&p.part.brep, edge);
         assert_eq!(all.map(|c| c.len()), corners, "{name}");
     }
 }

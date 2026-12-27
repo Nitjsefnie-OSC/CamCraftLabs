@@ -167,6 +167,24 @@ impl Jaws {
         self.frame.x
     }
 
+    /// The same jaws round a part that is placed in a design: `axes` are the axes of the part's own
+    /// coordinates there and `origin` is their origin (CamCraftLabs#1446).
+    pub fn moved(&self, axes: [crate::geom::V; 3], origin: crate::geom::V) -> Jaws {
+        let turn = |d: crate::geom::V| -> crate::geom::V {
+            [0, 1, 2].map(|k| (0..3).map(|i| axes[i][k] * d[i]).sum())
+        };
+        let f = &self.frame;
+        Jaws {
+            frame: Frame {
+                origin: crate::geom::add(turn(f.origin), origin),
+                x: turn(f.x),
+                y: turn(f.y),
+                z: turn(f.z),
+            },
+            ..self.clone()
+        }
+    }
+
     /// The middle of the lower edge of the fixed jaw's face, which touches the part.
     pub fn middle(&self) -> crate::geom::V {
         self.frame.origin

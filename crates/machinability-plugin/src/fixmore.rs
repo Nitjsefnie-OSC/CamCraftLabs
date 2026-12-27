@@ -5,6 +5,7 @@
 //! changes nothing) when the finding is still there or the volume is not the fix's.
 //! Provenance: our own code on the machinability crate's holefix module.
 
+use crate::placed::Part;
 use crate::text::{field_error, t, tf};
 use machinability::Analysis;
 use machinability::Settings;
@@ -92,6 +93,28 @@ pub fn which(params: &Value) -> Result<Which, String> {
 /// The finding number `which` names among the findings of `rules`. A hole's finding is near a
 /// point on its axis.
 pub fn number(a: &Analysis, brep: &Brep, which: &Which, rules: &[&str]) -> Result<usize, String> {
+    nearest(a, brep, which, rules, |_, p| p)
+}
+
+/// [`number`] for a part that is rated in its own axes: `near` is a point of the design.
+pub fn number_in(
+    a: &Analysis,
+    part: &Part,
+    which: &Which,
+    rules: &[&str],
+) -> Result<usize, String> {
+    nearest(a, &part.brep, which, rules, |face, p| {
+        part.point_in(face, p)
+    })
+}
+
+fn nearest(
+    a: &Analysis,
+    brep: &Brep,
+    which: &Which,
+    rules: &[&str],
+    inside: impl Fn(Option<usize>, V) -> V,
+) -> Result<usize, String> {
     let p = match which {
         Which::Number(n) => return Ok(*n),
         Which::Near(p) => *p,
@@ -106,6 +129,7 @@ pub fn number(a: &Analysis, brep: &Brep, which: &Which, rules: &[&str]) -> Resul
             .first()
             .and_then(|k| brep.faces.get(*k))
             .and_then(|face| face.axis.filter(|_| f.rule_id.starts_with("MACH-HOLE")));
+        let p = inside(m.faces.first().copied(), p);
         let d = match axis {
             Some(x) => len(cross(sub(p, m.at), machinability::geom::unit(x))),
             None => len(sub(p, m.at)),
@@ -250,14 +274,25 @@ pub fn check(
 ) -> Result<Outcome, String> {
     let after_brep = machinability_web::step::read(after_text)
         .map_err(|x| tf("fix.unreadable", &[("reason", &x)]))?;
-    let after = machinability::analyze("design", &after_brep, s)?;
+    check_part(e, before_brep, before, &after_brep, s)
+}
+
+/// [`check`] for a part that is read.
+pub fn check_part(
+    e: &Edit,
+    before_brep: &Brep,
+    before: &Analysis,
+    after_brep: &Brep,
+    s: &Settings,
+) -> Result<Outcome, String> {
+    let after = machinability::analyze("design", after_brep, s)?;
     let grown = after.volume - before.volume;
     holefix::accept(
         e,
         before,
         &after,
         grown,
-        crate::fix::slack(before_brep, &after_brep),
+        crate::fix::slack(before_brep, after_brep),
     )
 }
 

@@ -83,6 +83,7 @@
   "error.gate": {"from": "6ec95a4c", "text": "게이트 종류: {reason}"},
   "error.hardness.process": {"from": "f02f6664", "text": "hardness: 고무 공정에만 적용됩니다 (0으로 설정하세요)"},
   "error.hinge.unknown": {"from": "6dd1d8dc", "text": "hinge: {value}은(는) none, pick 중 하나가 아닙니다"},
+  "error.hinge_faces.copy": {"from": "e1ba78e5", "text": "hinge_faces: {body}: 복사본이므로 검사하지 않습니다; 부품 자체에서 살의 평평한 면을 고르세요: {parts}"},
   "error.hinge_faces.gone": {"from": "49ea384d", "text": "리빙 힌지로 표시된 면이 더 이상 설계에 없습니다; 설정을 열고 살의 평평한 면을 다시 고르세요"},
   "error.hinge_faces.no_face": {"from": "f649cad3", "text": "hinge_faces: {body}에 면 {index}이(가) 없습니다; 다시 고르세요"},
   "error.hinge_faces.not_flat": {"from": "5042f21a", "text": "hinge_faces: 고른 면이 평평하지 않습니다; 살의 평평한 면을 고르세요"},

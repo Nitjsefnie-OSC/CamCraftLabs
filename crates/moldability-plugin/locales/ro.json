@@ -83,6 +83,7 @@
   "error.gate": {"from": "6ec95a4c", "text": "Tip de dig: {reason}"},
   "error.hardness.process": {"from": "f02f6664", "text": "hardness: se aplică numai procesului pentru cauciuc (puneți 0)"},
   "error.hinge.unknown": {"from": "6dd1d8dc", "text": "hinge: {value} nu este una dintre valorile none, pick"},
+  "error.hinge_faces.copy": {"from": "e1ba78e5", "text": "hinge_faces: {body} este o copie și nu se verifică; alegeți fața plată a membranei pe piesa însăși: {parts}"},
   "error.hinge_faces.gone": {"from": "49ea384d", "text": "o față marcată ca balama flexibilă nu mai este în proiect; deschideți Setări și alegeți din nou fața plată a membranei"},
   "error.hinge_faces.no_face": {"from": "f649cad3", "text": "hinge_faces: {body} nu are fața {index}; alegeți din nou"},
   "error.hinge_faces.not_flat": {"from": "5042f21a", "text": "hinge_faces: o față aleasă nu este plată; alegeți fața plată a membranei"},

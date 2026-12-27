@@ -65,7 +65,7 @@ fn nothing_square_keeps_the_round_first() {
         ("square_key", Settings::default()),
         ("turned", small),
     ] {
-        let brep = start(name).brep;
+        let brep = start(name).part.brep;
         for (told, want) in [(None, true), (Some(true), true), (Some(false), false)] {
             let s = Settings {
                 square_fit: told,
@@ -105,7 +105,7 @@ fn the_intent_no_reaches_the_settings_and_its_reply_stays_true_or_false() {
 #[test]
 fn a_relief_without_room_is_not_the_first_advice() {
     let p = start("near_wall");
-    let narrow = stretched(&p.brep, [1.0, 0.2, 3.5]);
+    let narrow = stretched(&p.part.brep, [1.0, 0.2, 3.5]);
     for told in [None, Some(true)] {
         let s = Settings {
             square_fit: told,
@@ -117,7 +117,7 @@ fn a_relief_without_room_is_not_the_first_advice() {
         assert!(first.iter().all(|f| !f), "{told:?}: {first:?}");
     }
     // As deep, and as wide as it was: there is room, and the relief is first.
-    let deep = stretched(&p.brep, [1.0, 1.0, 3.5]);
+    let deep = stretched(&p.part.brep, [1.0, 1.0, 3.5]);
     let (list, first) = rated(&deep, &Settings::default());
     assert_eq!(first.len(), 4);
     for (k, first) in first.iter().enumerate() {
@@ -189,7 +189,7 @@ fn the_wall_factor_of_the_material_counts_once() {
                 ..Settings::default()
             };
             for by in [[0.7, 0.6, 0.6], [0.7, 0.7, 0.6], [1.0, 0.8, 1.0], [1.2; 3]] {
-                let (list, first) = rated(&stretched(&p.brep, by), &s);
+                let (list, first) = rated(&stretched(&p.part.brep, by), &s);
                 assert_eq!(list.len(), 2 * first.len(), "{name} {material} {by:?}");
                 for (two, first) in list.chunks(2).zip(first) {
                     let ok = two.iter().any(|o| o.ok);
@@ -204,14 +204,14 @@ fn the_wall_factor_of_the_material_counts_once() {
 #[test]
 fn a_seal_face_that_the_part_does_not_have_is_refused() {
     let mut p = start("turned");
-    let last = p.brep.faces.len() - 1;
+    let last = p.part.brep.faces.len() - 1;
     let o = Options::new(Shape::Diagonal);
     p.s.seal_faces = vec![last];
     assert_eq!(plan(&p, o).reliefs.len() + plan(&p, o).left.len(), 4);
     for bad in [last + 1, 999] {
         p.s.seal_faces = vec![last, bad];
         let pick = machinability::fix::Pick::All;
-        let e = relief::plan(&p.brep, &p.before, &pick, &o, &p.s).expect_err("refused");
+        let e = relief::plan(&p.part.brep, &p.before, &pick, &o, &p.s).expect_err("refused");
         assert_eq!(e, format!("seal_faces: the part has no face {bad}"));
     }
 }

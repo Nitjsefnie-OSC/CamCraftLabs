@@ -8,6 +8,7 @@ use crate::panel::{WIDTH, wrap};
 use crate::report::Cell;
 use crate::text::{t, tf};
 use machinability::Settings;
+use machinability::brep::Brep;
 use machinability::worksheet::{self, Answers, Sheet, page, words};
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
@@ -88,9 +89,13 @@ pub fn few(n: usize) -> Result<(), String> {
 
 /// The page of the exported design, with the settings that its rating used.
 pub fn sheet(step: &str, name: &str, s: &Settings, a: &Answers) -> Result<Sheet, String> {
-    let brep = crate::read(step)?;
+    sheet_of(&crate::read(step)?, name, s, a)
+}
+
+/// [`sheet`] for a part that is read.
+pub fn sheet_of(brep: &Brep, name: &str, s: &Settings, a: &Answers) -> Result<Sheet, String> {
     few(brep.faces.len())?;
-    worksheet::make(name, &brep, s, a)
+    worksheet::make(name, brep, s, a)
 }
 
 /// The page to print.

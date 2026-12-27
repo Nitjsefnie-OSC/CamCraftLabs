@@ -265,6 +265,7 @@
   "fix.not_here": "{fix}: hier niet ({why}).",
   "fix.nothing_changed": "er is niets gewijzigd",
   "fix.others_fail": "door de bewerking mislukken andere kenmerken: {features}",
+  "fix.place": "De plaats van de component van het werkstuk kon niet worden gelezen. Als u die hebt verplaatst, leg de positie dan vast in SolidCraft en probeer het opnieuw.",
   "fix.rounded.one": "{n} hoek afgerond met R{radius}. {score}",
   "fix.rounded.other": "{n} hoeken afgerond met R{radius}. {score}",
   "fix.rounded_some.one": "{corners} van {all} hoeken afgerond met R{radius}; {left}, bleef zoals die was. {score}",

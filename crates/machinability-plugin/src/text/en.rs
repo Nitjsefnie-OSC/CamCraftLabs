@@ -293,6 +293,7 @@ const A_TO_O: Entries = &[
     ("fix.not_here", "{fix}: not here ({why})."),
     ("fix.nothing_changed", "nothing was changed"),
     ("fix.others_fail", "the edit makes other features fail: {features}"),
+    ("fix.place", "The place of the part's component could not be read. If you moved it, capture its position in SolidCraft, then try again."),
     ("fix.rounded.one", "Rounded {n} corner with R{radius}. {score}"),
     ("fix.rounded.other", "Rounded {n} corners with R{radius}. {score}"),
     ("fix.rounded_some.one", "Rounded {corners} of {all} corners with R{radius}; {left}, kept as it was. {score}"),

@@ -265,6 +265,7 @@
   "fix.not_here": "{fix}: 여기에는 적용할 수 없음({why}).",
   "fix.nothing_changed": "아무것도 변경되지 않았습니다",
   "fix.others_fail": "이 편집으로 다른 피처가 실패합니다: {features}",
+  "fix.place": "부품의 컴포넌트 위치를 읽을 수 없습니다. 컴포넌트를 옮겼다면 SolidCraft에서 그 위치를 캡처한 다음 다시 시도하세요.",
   "fix.rounded.one": "코너 {n}개를 R{radius}로 둥글게 깎았습니다. {score}",
   "fix.rounded.other": "코너 {n}개를 R{radius}로 둥글게 깎았습니다. {score}",
   "fix.rounded_some.one": "코너 {all}개 중 {corners}개를 R{radius}로 둥글게 깎았습니다. 그대로 둔 코너: {left}. {score}",

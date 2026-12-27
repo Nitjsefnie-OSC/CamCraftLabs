@@ -87,4 +87,7 @@ solidcraft-cli run "$root/data/mold/check-part/scripts/on-its-side.json" \
   --in "$out/tests/draft.sc" --save "$out/tests/draft-on-its-side.sc" --quiet
 solidcraft-cli run "$root/data/mold/check-part/scripts/copy-above.json" \
   --in "$out/tests/draft.sc" --save "$out/tests/draft-copy-above.sc" --quiet
+# A hinge picked on a copy of the part, and on the part itself (CamCraftLabs#1446).
+solidcraft-cli run "$root/data/mold/check-part/scripts/copy-beside.json" \
+  --in "$out/tests/clean.sc" --save "$out/tests/clean-copy-beside.sc" --quiet
 echo "built $out"

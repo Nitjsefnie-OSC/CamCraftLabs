@@ -83,6 +83,7 @@
   "error.gate": {"from": "6ec95a4c", "text": "Type aanspuiting: {reason}"},
   "error.hardness.process": {"from": "f02f6664", "text": "hardness: dit geldt alleen voor het rubberproces (zet het op 0)"},
   "error.hinge.unknown": {"from": "6dd1d8dc", "text": "hinge: {value} is niet een van none, pick"},
+  "error.hinge_faces.copy": {"from": "e1ba78e5", "text": "hinge_faces: {body} is een kopie en wordt niet gecontroleerd; kies het platte vlak van de dunne brug op het werkstuk zelf: {parts}"},
   "error.hinge_faces.gone": {"from": "49ea384d", "text": "een vlak dat als filmscharnier is gemarkeerd, zit niet meer in het ontwerp; open Instellingen en kies het platte vlak van de dunne brug opnieuw"},
   "error.hinge_faces.no_face": {"from": "f649cad3", "text": "hinge_faces: {body} heeft geen vlak {index}; kies opnieuw"},
   "error.hinge_faces.not_flat": {"from": "5042f21a", "text": "hinge_faces: een gekozen vlak is niet plat; kies het platte vlak van de dunne brug"},
