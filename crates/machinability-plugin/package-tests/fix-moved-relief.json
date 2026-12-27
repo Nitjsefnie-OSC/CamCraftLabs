@@ -1,6 +1,6 @@
 {
   "entry": "fix",
-  "description": "CamCraftLabs#1446: the corners of sharp_corner in a component that is turned and moved are relieved where the part stands, to the volume of fix-relief-sharp-corner.",
+  "description": "CamCraftLabs#1446: the corners of sharp_corner in a component that lies on its side and is moved are relieved where the part stands, to the volume of fix-relief-sharp-corner.",
   "design": "moved-sharp_corner.sc",
   "params": {
     "shape": "diagonal"

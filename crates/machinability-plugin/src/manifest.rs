@@ -24,15 +24,15 @@ pub const MIN_HOST_VERSION: &str = "0.60.2";
 /// `timeline.inspect`. **Show jaws** (CamCraftLabs#1085) draws the fixture bodies of the jaws:
 /// `solid.box`, `solid.cylinder`, `solid.combine`, `solid.move`, `solid.remove` and
 /// `appearance.assign`. `component.list` tells the copies of a part from the part itself, so that
-/// the export names each part once, and says where a moved part is (CamCraftLabs#1446). None of these is in a command group (SolidCraft 0.60.2 `plugin.rs`
+/// each part is rated once, and says where a moved part is (CamCraftLabs#1446). None of these is in a command group (SolidCraft 0.60.2 `plugin.rs`
 /// `command_group`), so `file` stays the only group asked for. `view.fit` frames the faces a
 /// click in the panel selects (CamCraftLabs#309): SolidCraft applies a run's last `view.fit`
 /// after the run (its `docs/plugins.md`, "View commands"). `storage.get` and `storage.set` read
 /// and write the plugin's own data in the open design, the pass/fail requirement
 /// (CamCraftLabs#398, `storage@0.1`) and the machining intent (CamCraftLabs#396); they are in no
 /// command group either, and reach no other plugin's data.
-/// `timeline.add` tests a corner fix's fillet, and makes it for a part in a moved component
-/// (CamCraftLabs#1446), and `timeline.delete` only takes back a
+/// `timeline.add` tests a corner fix's fillet, and makes it, or an offset of the walls, for a part in
+/// a moved component (CamCraftLabs#1446), and `timeline.delete` only takes back a
 /// fillet or the reliefs that the same run made: each test, and the fix when the check after it
 /// fails (CamCraftLabs#461, partial.rs; CamCraftLabs#1285). `timeline.redefine` turns the Fillet feature of a round outside
 /// edge into a Chamfer feature of the same edges (CamCraftLabs#573); it is in no command group

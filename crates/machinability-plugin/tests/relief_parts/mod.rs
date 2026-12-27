@@ -31,10 +31,10 @@ pub fn start(name: &str) -> Start {
 }
 
 pub fn plan(p: &Start, o: Options) -> Plan {
-    relief::plan(&p.brep, &p.before, &Pick::All, &o, &p.s).expect("plan")
+    relief::plan(&p.part.brep, &p.before, &Pick::All, &o, &p.s).expect("plan")
 }
 
 #[allow(dead_code)] // relieve_words.rs has no use for it
 pub fn targets(p: &Start) -> Vec<Target> {
-    core_fix::targets(&p.brep, &p.before, SHARP_CORNER, &Pick::All).expect("targets")
+    core_fix::targets(&p.part.brep, &p.before, SHARP_CORNER, &Pick::All).expect("targets")
 }

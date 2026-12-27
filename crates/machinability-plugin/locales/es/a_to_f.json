@@ -265,6 +265,7 @@
   "fix.not_here": "{fix}: aquí no ({why}).",
   "fix.nothing_changed": "no se ha cambiado nada",
   "fix.others_fail": "la edición hace que fallen otras características: {features}",
+  "fix.place": "No se ha podido leer la posición del componente de la pieza. Si lo ha movido, capture su posición en SolidCraft y vuelva a intentarlo.",
   "fix.rounded.one": "Se ha redondeado {n} esquina con R{radius}. {score}",
   "fix.rounded.other": "Se han redondeado {n} esquinas con R{radius}. {score}",
   "fix.rounded_some.one": "Esquinas redondeadas con R{radius}: {corners} de {all}; {left}, se ha dejado como estaba. {score}",

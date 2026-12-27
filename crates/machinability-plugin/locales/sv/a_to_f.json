@@ -265,6 +265,7 @@
   "fix.not_here": "{fix}: inte här ({why}).",
   "fix.nothing_changed": "inget ändrades",
   "fix.others_fail": "ändringen får andra funktioner att misslyckas: {features}",
+  "fix.place": "Läget för detaljens komponent kunde inte läsas. Om du har flyttat den, fånga dess position i SolidCraft och försök igen.",
   "fix.rounded.one": "Avrundade {n} hörn med R{radius}. {score}",
   "fix.rounded.other": "Avrundade {n} hörn med R{radius}. {score}",
   "fix.rounded_some.one": "Avrundade {corners} av {all} hörn med R{radius}; {left}, lämnades som det var. {score}",

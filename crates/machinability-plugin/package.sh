@@ -47,8 +47,9 @@ cargo run -q -p machinability-plugin --bin machinability-plugin-manifest --locke
 cp "$here"/package-tests/*.json "$out/tests/"
 # The designs the cases open, saved by SolidCraft (tools/solidcraft-parts): the clean test part,
 # the two parts with sharp inside corners for the Apply fix cases (CamCraftLabs#264), and the
-# deep hole and the slot with sketched radii for the hole and radius fixes (CamCraftLabs#312).
-for part in clean sharp_corner slot_plate deep_hole deep_slot; do
+# deep hole and the slot with sketched radii for the hole and radius fixes (CamCraftLabs#312), and
+# the hole of no common drill size (CamCraftLabs#1446).
+for part in clean sharp_corner slot_plate deep_hole deep_slot odd_hole; do
   cp "$root/tools/solidcraft-parts/designs/$part.sc" "$out/tests/$part.sc"
 done
 # The demo part of CamCraftLabs#267, which the fix-*-demo cases open, is made here from its
@@ -57,9 +58,10 @@ done
 demo=machinability_demo
 if command -v solidcraft-cli >/dev/null 2>&1; then
   solidcraft-cli run "$root/tools/solidcraft-parts/$demo.json" --save "$out/tests/part-$demo.sc" >/dev/null
-  # The parts in a component that is turned and moved, for the fix-moved-* cases (CamCraftLabs#1446).
-  for part in sharp_corner deep_hole; do
-    solidcraft-cli run "$root/data/mold/check-part/scripts/in-moved-component.json" \
+  # The parts in a component that lies on its side and is moved, for the fix-moved-* cases
+  # (CamCraftLabs#1446).
+  for part in sharp_corner deep_hole deep_slot odd_hole; do
+    solidcraft-cli run "$here/designs/on-its-side.json" \
       --in "$out/tests/$part.sc" --save "$out/tests/moved-$part.sc" --quiet
   done
 else

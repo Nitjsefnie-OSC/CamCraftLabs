@@ -5,13 +5,13 @@
 //! Unlike the round, this fix takes a design with several bodies: a key may stand in its pocket.
 //! Provenance: our own code against SolidCraft's WIT (Apache-2.0), v0.60.2.
 
-use super::apply::{FixFailed, FixFrom, export, model_faces, refuse, row_pick, show_fixed};
+use super::apply::{FixFailed, FixFrom, model_faces, refuse, row_pick, show_fixed};
 use super::craft::plugin::control;
 use super::craft::plugin::types::PluginError;
-use super::{bodies, invalid, memory, run, stored};
+use super::{bodies, invalid, memory, read, run, stored};
 use crate::fixmore::{self, Which};
 use crate::relieve as rules;
-use crate::text::t;
+use crate::text::{t, tf};
 use crate::{STEP_FILE, options};
 use machinability::fix::{Pick, SHARP_CORNER};
 use machinability::relief::{self, Options};
@@ -63,11 +63,10 @@ pub(super) fn relieve(params: &Value, of: Of, o: Options) -> Result<Value, FixFa
         return Err(unchanged(why));
     }
     control::progress(0.1, t("progress.exporting"));
-    let text = export(STEP_FILE, &parts).map_err(unchanged)?;
+    let part = read::to_fix(STEP_FILE, &all, &parts).map_err(unchanged)?;
     control::progress(0.25, t("progress.finding_corners"));
     let unsupported = |e: String| unchanged(PluginError::Unsupported(e));
-    let start = rules::start(&text, &s, &model_faces(&parts)).map_err(unsupported)?;
-    drop(text);
+    let start = rules::start_part(part, &s, &model_faces(&parts)).map_err(unsupported)?;
     let nothing = |status: String| {
         let reply = json!({"applied": false, "corners": 0, "status": status});
         refuse(reply, &status).map_err(unchanged)
@@ -75,14 +74,14 @@ pub(super) fn relieve(params: &Value, of: Of, o: Options) -> Result<Value, FixFa
     let pick = match (pick, &of) {
         (Some(pick), _) => pick,
         (None, Of::Which(w)) => {
-            match fixmore::number(&start.before, &start.brep, w, &[SHARP_CORNER]) {
+            match fixmore::number_in(&start.before, &start.part, w, &[SHARP_CORNER]) {
                 Ok(n) => Pick::Numbers(vec![n]),
                 Err(why) => return nothing(why),
             }
         }
         (None, Of::Fix(_)) => Pick::All,
     };
-    let mut plan = match relief::plan(&start.brep, &start.before, &pick, &o, &start.s) {
+    let mut plan = match relief::plan(&start.part.brep, &start.before, &pick, &o, &start.s) {
         Ok(plan) => plan,
         // The chosen row has another rule: the panel says so, as for the round (apply.rs).
         Err(e) => match crate::fix::no_fix_status(&e)
@@ -93,8 +92,10 @@ pub(super) fn relieve(params: &Value, of: Of, o: Options) -> Result<Value, FixFa
         },
     };
     rules::cap(&mut plan);
+    // Where the part stands: for the commands, and for the words.
+    let placed = rules::in_design(&plan, &start);
     if plan.reliefs.is_empty() {
-        let (reply, status) = rules::refusal(&plan.left, o.shape);
+        let (reply, status) = rules::refusal(&placed.left, o.shape);
         return refuse(reply, &status).map_err(unchanged);
     }
     // With several bodies each cut names its own, so that a key in the pocket stays whole.
@@ -102,8 +103,13 @@ pub(super) fn relieve(params: &Value, of: Of, o: Options) -> Result<Value, FixFa
         1 => None,
         _ => Some(run("inspect.measure", &json!({})).map_err(unchanged)?),
     };
+    let shape = match &measured {
+        None => None,
+        Some(_) => Some(start.part.in_design()),
+    };
+    let shape = shape.as_ref().unwrap_or(&start.part.brep);
     let commands =
-        relief::commands(&start.brep, &plan.reliefs, measured.as_ref()).map_err(unsupported)?;
+        relief::commands(shape, &placed.reliefs, measured.as_ref()).map_err(unsupported)?;
     control::progress(0.4, t("progress.relieving"));
     let mut made = Vec::new();
     for c in &commands {
@@ -121,9 +127,17 @@ pub(super) fn relieve(params: &Value, of: Of, o: Options) -> Result<Value, FixFa
         }
     }
     control::progress(0.55, t("progress.checking_again"));
-    let after = export(crate::fix::FIXED_FILE, &parts)?;
-    let outcome = match rules::check(&start, &plan.reliefs, &after) {
-        Ok(outcome) => outcome,
+    let after = read::part(crate::fix::FIXED_FILE, &all, &parts)?;
+    let checked = after
+        .map_err(|e| tf("fix.unreadable", &[("reason", &e)]))
+        .and_then(|after| {
+            Ok((
+                rules::check_part(&start, &plan.reliefs, &after.brep)?,
+                after,
+            ))
+        });
+    let (outcome, after) = match checked {
+        Ok(done) => done,
         Err(why) => {
             take_back(&made)?;
             return Err(unsupported(why));
@@ -131,10 +145,10 @@ pub(super) fn relieve(params: &Value, of: Of, o: Options) -> Result<Value, FixFa
     };
     drop(start);
     control::progress(0.75, t("progress.rating_again"));
-    let rated = crate::rate_within(&after, &s, &parts, &model_faces(&parts), Some(memory()))
+    let rated = crate::rate_part(after, &s, &parts, &model_faces(&parts), Some(memory()))
         .map_err(PluginError::Unsupported)?;
-    let reply = rules::reply(&outcome, &plan, o.shape);
-    let status = rules::status(&outcome, &plan);
+    let reply = rules::reply(&outcome, &placed, o.shape);
+    let status = rules::status(&outcome, &placed);
     let more = !plan.left.is_empty() || !outcome.new.is_empty();
     Ok(show_fixed(
         rated,

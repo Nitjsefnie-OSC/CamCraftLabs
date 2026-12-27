@@ -265,6 +265,7 @@
   "fix.not_here": "{fix}: nicht hier ({why}).",
   "fix.nothing_changed": "es wurde nichts geändert",
   "fix.others_fail": "die Änderung lässt andere Merkmale fehlschlagen: {features}",
+  "fix.place": "Die Lage der Komponente des Bauteils konnte nicht gelesen werden. Wenn Sie sie verschoben haben, erfassen Sie ihre Position in SolidCraft und versuchen Sie es erneut.",
   "fix.rounded.one": "{n} Ecke mit R{radius} verrundet. {score}",
   "fix.rounded.other": "{n} Ecken mit R{radius} verrundet. {score}",
   "fix.rounded_some.one": "{corners} von {all} Ecken mit R{radius} verrundet; {left}, unverändert gelassen. {score}",

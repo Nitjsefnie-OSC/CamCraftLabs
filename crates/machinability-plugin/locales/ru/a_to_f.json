@@ -269,6 +269,7 @@
   "fix.not_here": "{fix}: не здесь ({why}).",
   "fix.nothing_changed": "ничего не изменено",
   "fix.others_fail": "правка заставляет другие элементы не сработать: {features}",
+  "fix.place": "Не удалось прочитать положение компонента детали. Если вы его переместили, зафиксируйте его положение в SolidCraft и повторите попытку.",
   "fix.rounded.few": "Скруглено {n} угла при R{radius}. {score}",
   "fix.rounded.many": "Скруглено {n} углов при R{radius}. {score}",
   "fix.rounded.one": "Скруглён {n} угол при R{radius}. {score}",

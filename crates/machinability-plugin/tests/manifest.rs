@@ -11,12 +11,13 @@ fn m() -> Value {
 }
 
 /// The designs package.sh copies into the package's tests/ folder.
-const PACKAGED: [&str; 5] = [
+const PACKAGED: [&str; 6] = [
     "clean.sc",
     "sharp_corner.sc",
     "slot_plate.sc",
     "deep_hole.sc",
     "deep_slot.sc",
+    "odd_hole.sc",
 ];
 
 fn entries() -> Vec<String> {

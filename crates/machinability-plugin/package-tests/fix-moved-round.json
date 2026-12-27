@@ -1,6 +1,6 @@
 {
   "entry": "fix",
-  "description": "CamCraftLabs#1446: sharp_corner in a component that is turned and moved: its 4 corners are rounded where the part stands, to the volume of fix-all-sharp-corner.",
+  "description": "CamCraftLabs#1446: sharp_corner in a component that lies on its side and is moved: its 4 corners are rounded where the part stands, to the volume of fix-all-sharp-corner.",
   "design": "moved-sharp_corner.sc",
   "params": {
     "directions": "6",

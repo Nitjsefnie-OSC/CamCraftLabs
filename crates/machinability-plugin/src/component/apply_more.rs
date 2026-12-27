@@ -6,17 +6,18 @@
 //! the panel. Split from component.rs to keep each file short.
 //! Provenance: our own code against SolidCraft's WIT (Apache-2.0), v0.60.2.
 
-use super::apply::{FixFailed, FixFrom, export, refuse};
+use super::apply::{FixFailed, FixFrom, refuse, take_back};
 use super::craft::plugin::types::PluginError;
 use super::craft::plugin::{control, log, user_storage};
+use super::read;
 use super::relieve::{Of, relieve};
 use super::{
     bodies, draw, fingerprint, invalid, keep, memory, remember, run, say, shown, stored, token,
 };
 use crate::fixmore::{self, Planned, Which};
 use crate::options;
+use crate::placed::Part;
 use crate::text::{t, tf};
-use machinability::brep::Brep;
 use machinability::chamferfix::{self, Bevel};
 use machinability::holefix::{self, Action, Edit, Round};
 use machinability::relief::Options;
@@ -57,10 +58,10 @@ type Made = Result<(Value, Value), String>;
 
 /// The feature that made the first of `faces` that SolidCraft finds: the `made_by` of
 /// `inspect.face_kernel_info` and that feature's `timeline.inspect`, or why there is none.
-fn made_by(faces: &[usize], brep: &Brep, body: &str) -> Result<Made, PluginError> {
+fn made_by(faces: &[usize], part: &Part, body: &str) -> Result<Made, PluginError> {
     let listed = run("model.faces", &json!({ "body": body }))?;
     let sc = crate::faces::parse_model_faces(0, &listed);
-    let matched = crate::faces::match_faces(brep, &sc);
+    let matched = crate::faces::match_part(part, &sc);
     let Some(face) = faces
         .iter()
         .find_map(|k| matched.get(*k).copied().flatten())
@@ -81,9 +82,9 @@ fn made_by(faces: &[usize], brep: &Brep, body: &str) -> Result<Made, PluginError
 }
 
 /// The `timeline.edit` of the Fillet feature that made radius `r`, or why there is none.
-fn fillet_edit(r: &Round, brep: &Brep, body: &str) -> Result<Result<Edit, String>, PluginError> {
+fn fillet_edit(r: &Round, part: &Part, body: &str) -> Result<Result<Edit, String>, PluginError> {
     Ok(
-        made_by(&r.faces, brep, body)?.and_then(|(made, inspected)| {
+        made_by(&r.faces, part, body)?.and_then(|(made, inspected)| {
             fixmore::fillet_feature(&made, &inspected)
                 .map(|(id, name)| holefix::round_edit(r, &id, &name))
         }),
@@ -92,9 +93,9 @@ fn fillet_edit(r: &Round, brep: &Brep, body: &str) -> Result<Result<Edit, String
 
 /// The `timeline.redefine` that makes the Fillet feature of round edge `b` a Chamfer feature of
 /// the same edges (CamCraftLabs#573), or why it cannot.
-fn chamfer_edit(b: &Bevel, brep: &Brep, body: &str) -> Result<Result<Edit, String>, PluginError> {
+fn chamfer_edit(b: &Bevel, part: &Part, body: &str) -> Result<Result<Edit, String>, PluginError> {
     Ok(
-        made_by(&b.faces, brep, body)?.and_then(|(made, inspected)| {
+        made_by(&b.faces, part, body)?.and_then(|(made, inspected)| {
             let (id, name) = fixmore::fillet_feature(&made, &inspected)?;
             let params = fixmore::chamfer_params(&inspected, &name)?;
             Ok(chamferfix::bevel_edit(b, &id, &name, &params))
@@ -144,7 +145,8 @@ pub(super) fn fix_more(params: &Value, from: Option<Action>) -> Result<Value, Fi
         super::intent::settings(&options::merged(&saved, params)).map_err(unchanged)?;
     // The part's bodies only: a design with the jaws of Show jaws drawn is one body still
     // (CamCraftLabs#1250), and the export leaves the fixture bodies out too.
-    let bodies = machinability::jaws::parts(&bodies().map_err(unchanged)?);
+    let all = bodies().map_err(unchanged)?;
+    let bodies = machinability::jaws::parts(&all);
     if bodies.len() != 1 {
         return Err(unchanged(PluginError::Unsupported(tf(
             "error.one_body",
@@ -152,25 +154,23 @@ pub(super) fn fix_more(params: &Value, from: Option<Action>) -> Result<Value, Fi
         ))));
     }
     control::progress(0.1, t("progress.exporting"));
-    let text = export(crate::STEP_FILE, &bodies).map_err(unchanged)?;
+    let part = read::to_fix(crate::STEP_FILE, &all, &bodies).map_err(unchanged)?;
     control::progress(0.25, t("progress.finding_place"));
-    let brep =
-        machinability_web::step::read(&text).map_err(|e| unchanged(PluginError::Unsupported(e)))?;
-    drop(text);
-    let before = machinability::analyze("design", &brep, &s)
+    let brep = &part.brep;
+    let before = machinability::analyze("design", brep, &s)
         .map_err(|e| unchanged(PluginError::Unsupported(e)))?;
-    let n = match fixmore::number(&before, &brep, &which, act.rules()) {
+    let n = match fixmore::number_in(&before, &part, &which, act.rules()) {
         Ok(n) => n,
         Err(why) => return refused(act, None, &why),
     };
-    let edit = match fixmore::plan(&brep, &before, n, act, &s) {
+    let edit = match fixmore::plan(brep, &before, n, act, &s) {
         Err(why) => return refused(act, Some(n), &why),
         Ok(Planned::Edit(e)) => *e,
-        Ok(Planned::Round(r)) => match fillet_edit(&r, &brep, &bodies[0]).map_err(unchanged)? {
+        Ok(Planned::Round(r)) => match fillet_edit(&r, &part, &bodies[0]).map_err(unchanged)? {
             Ok(e) => e,
             Err(why) => return refused(act, Some(n), &why),
         },
-        Ok(Planned::Bevel(b)) => match chamfer_edit(&b, &brep, &bodies[0]).map_err(unchanged)? {
+        Ok(Planned::Bevel(b)) => match chamfer_edit(&b, &part, &bodies[0]).map_err(unchanged)? {
             Ok(e) => e,
             Err(why) => return refused(act, Some(n), &why),
         },
@@ -180,8 +180,16 @@ pub(super) fn fix_more(params: &Value, from: Option<Action>) -> Result<Value, Fi
         let name = c["command"].as_str().unwrap_or_default();
         // On the part's body alone: a fixture that touches it stays whole (onbody.rs).
         let params = crate::onbody::on_body(name, &c["params"], &bodies[0]);
-        match run(name, &params) {
+        let (name, params) = part.command(name, &params);
+        match run(&name, &params) {
             Ok(reply) => {
+                // An added feature that does not compute is no error of the command.
+                if name == "timeline.add"
+                    && let Some(why) = crate::partial::failed(&reply)
+                {
+                    take_back(&name, &reply)?;
+                    return refused(act, Some(n), &why);
+                }
                 if let Some(why) = fixmore::failing(&reply) {
                     return Err(PluginError::Unsupported(why).into());
                 }
@@ -198,16 +206,16 @@ pub(super) fn fix_more(params: &Value, from: Option<Action>) -> Result<Value, Fi
         }
     }
     control::progress(0.55, t("progress.checking_again"));
-    let after = export(crate::fix::FIXED_FILE, &bodies)?;
-    let outcome =
-        fixmore::check(&edit, &brep, &before, &after, &s).map_err(PluginError::Unsupported)?;
-    drop((brep, before));
+    let after = read::fixed(&all, &bodies)?;
+    let outcome = fixmore::check_part(&edit, brep, &before, &after.brep, &s)
+        .map_err(PluginError::Unsupported)?;
+    drop((part, before));
     control::progress(0.75, t("progress.rating_again"));
     let model_faces: Vec<Value> = bodies
         .iter()
         .map(|b| run("model.faces", &json!({ "body": b })).unwrap_or(Value::Null))
         .collect();
-    let mut rated = crate::rate_within(&after, &s, &bodies, &model_faces, Some(memory()))
+    let mut rated = crate::rate_part(after, &s, &bodies, &model_faces, Some(memory()))
         .map_err(PluginError::Unsupported)?;
     // As the corner fix (apply.rs): the requirement's verdict, best effort.
     crate::requirement::add_read(&mut rated, super::requirement::current());

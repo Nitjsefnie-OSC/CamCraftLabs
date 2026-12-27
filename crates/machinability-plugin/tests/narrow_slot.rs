@@ -165,7 +165,7 @@ fn a_corner_across_the_slot_is_not_the_rounded_one() {
 /// SolidCraft answers a `timeline.add` fillet it cannot build with an `error` in the reply.
 #[test]
 fn a_test_fillet_is_solidcrafts_fillet_feature_and_its_reply_is_read() {
-    let test = partial::test_feature(&corners(2), 3.9, "Part", None);
+    let test = partial::test_feature(&corners(2), 3.9, "Part");
     assert_eq!(test["feature"]["body"], "Part");
     assert_eq!(test["feature"]["type"], "fillet");
     assert_eq!(test["feature"]["radius"], "3.9");
@@ -264,34 +264,13 @@ fn a_fix_that_solidcraft_refuses_whole_stops_and_changes_nothing() {
     assert_eq!(gone.unwrap_err(), "stopped");
 }
 
-/// CamCraftLabs#1446: `timeline.add` takes a feature as the design file holds it, with its points in the
-/// component's own coordinates. This one is turned a quarter turn about Z and then moved 100 mm in X:
-/// (x, y, z) goes to (100 - y, x, z).
+/// CamCraftLabs#1446: for a part in a moved component the tested feature is also the fix.
 #[test]
-fn a_fillet_in_a_moved_component_has_its_points_in_the_component() {
-    use machinability_plugin::frame::{Place, of_body};
-    let list = json!({"components": [
-        {"id": 0, "parent": null, "bodies": [], "occurrences": []},
-        {"id": 1, "parent": 0, "bodies": ["Part"], "occurrences": [{"id": 11, "parent": 0,
-            "transform": [[0, 1, 0, 0], [-1, 0, 0, 0], [0, 0, 1, 0], [100, 0, 0, 1]]}]}
-    ], "pending_moves": []});
-    let Place::Moved(frame) = of_body(&list, "Part") else {
-        panic!("not moved");
-    };
-    let here = partial::feature(&corners(2), 3.9, "Part", None);
-    let there = partial::feature(&corners(2), 3.9, "Part", Some(&frame));
-    let points = |v: &serde_json::Value| -> Vec<[f64; 3]> {
-        serde_json::from_value(v["feature"]["edges"].clone()).expect("points")
-    };
-    let back: Vec<[f64; 3]> = points(&there)
-        .iter()
-        .map(|[x, y, z]| [100.0 - y, *x, *z])
-        .collect();
-    assert_eq!(back, points(&here));
-    assert_eq!(there["feature"]["body"], "Part");
-    assert_eq!(there["feature"]["radius"], here["feature"]["radius"]);
+fn the_tested_fillet_is_the_one_that_is_made() {
+    let made = partial::feature(&corners(2), 3.9, "Part");
+    let test = partial::test_feature(&corners(2), 3.9, "Part");
+    assert_eq!(test["feature"]["edges"], made["feature"]["edges"]);
+    assert_eq!(made["feature"]["body"], "Part");
     // The test has a name that says what it is; the fix gets SolidCraft's own.
-    let test = partial::test_feature(&corners(2), 3.9, "Part", Some(&frame));
-    assert_eq!(test["feature"]["edges"], there["feature"]["edges"]);
-    assert!(test["feature"]["name"].is_string() && there["feature"].get("name").is_none());
+    assert!(test["feature"]["name"].is_string() && made["feature"].get("name").is_none());
 }

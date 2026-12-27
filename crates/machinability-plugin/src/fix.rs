@@ -112,7 +112,11 @@ pub fn no_fix_status(plan_error: &str) -> Option<String> {
 
 /// Reads the exported design, rates it and finds the corners the pick takes.
 pub fn plan(step_text: &str, s: &Settings, pick: &Pick, radius: f64) -> Result<Plan, String> {
-    let brep = machinability_web::step::read(step_text)?;
+    plan_part(machinability_web::step::read(step_text)?, s, pick, radius)
+}
+
+/// [`plan`] for a part that is read.
+pub fn plan_part(brep: Brep, s: &Settings, pick: &Pick, radius: f64) -> Result<Plan, String> {
     let before = machinability::analyze("design", &brep, s)?;
     let targets = fix::targets(&brep, &before, fix::SHARP_CORNER, pick)?;
     Ok(Plan {
@@ -142,9 +146,14 @@ pub fn slack(before: &Brep, after: &Brep) -> f64 {
 pub fn check(p: &Plan, after_text: &str, s: &Settings) -> Result<Outcome, String> {
     let after_brep = machinability_web::step::read(after_text)
         .map_err(|e| tf("fix.unreadable", &[("reason", &e)]))?;
-    let after = machinability::analyze("design", &after_brep, s)?;
+    check_part(p, &after_brep, s)
+}
+
+/// [`check`] for a part that is read.
+pub fn check_part(p: &Plan, after_brep: &Brep, s: &Settings) -> Result<Outcome, String> {
+    let after = machinability::analyze("design", after_brep, s)?;
     let o = fix::compare(&p.before, &after, &p.targets, p.radius);
-    fix::accept(&o, &p.targets, slack(&p.brep, &after_brep))
+    fix::accept(&o, &p.targets, slack(&p.brep, after_brep))
         .map_err(|e| e.replace(fix::nothing_written(), t("fix.nothing_changed")))?;
     Ok(o)
 }

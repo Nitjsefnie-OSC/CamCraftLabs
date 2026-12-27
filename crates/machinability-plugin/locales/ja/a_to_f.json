@@ -265,6 +265,7 @@
   "fix.not_here": "{fix}: ここでは不可（{why}）。",
   "fix.nothing_changed": "何も変更されていません",
   "fix.others_fail": "この編集を行うと他のフィーチャーがエラーになります: {features}",
+  "fix.place": "部品のコンポーネントの位置を読み取れませんでした。移動した場合は、SolidCraft でその位置をキャプチャしてから、もう一度実行してください。",
   "fix.rounded.one": "{n}か所のコーナーにR{radius}の丸みを付けました。{score}",
   "fix.rounded.other": "{n}か所のコーナーにR{radius}の丸みを付けました。{score}",
   "fix.rounded_some.one": "{all}か所中{corners}か所のコーナーにR{radius}の丸みを付けました。{left}。残りのコーナーは元のままです。{score}",

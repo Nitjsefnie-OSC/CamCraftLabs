@@ -7,6 +7,7 @@
 //! Provenance: our own code.
 
 use crate::faces::{self, ScFace};
+use crate::placed::Part;
 use crate::text::{field_error, t, tf, tn};
 use machinability::brep::Brep;
 use machinability::fix::Outcome;
@@ -75,7 +76,7 @@ pub fn sealing(brep: &Brep, sc: &[ScFace], matched: &[Option<usize>]) -> Vec<usi
 
 /// The design before the fix.
 pub struct Start {
-    pub brep: Brep,
+    pub part: Part,
     pub before: Analysis,
     /// The settings, with the faces that seal.
     pub s: Settings,
@@ -84,16 +85,40 @@ pub struct Start {
 /// Reads the exported design and rates it; `model_faces` are the `model.faces` replies.
 pub fn start(step_text: &str, s: &Settings, model_faces: &[Value]) -> Result<Start, String> {
     let brep = machinability_web::step::read(step_text)?;
+    start_part(Part::still(brep), s, model_faces)
+}
+
+/// [`start`] for a part that is read.
+pub fn start_part(part: Part, s: &Settings, model_faces: &[Value]) -> Result<Start, String> {
     let sc: Vec<ScFace> = model_faces
         .iter()
         .enumerate()
         .flat_map(|(b, reply)| faces::parse_model_faces(b, reply))
         .collect();
-    let matched = faces::match_faces(&brep, &sc);
+    let matched = faces::match_part(&part, &sc);
     let mut s = s.clone();
-    s.seal_faces.extend(sealing(&brep, &sc, &matched));
-    let before = machinability::analyze("design", &brep, &s)?;
-    Ok(Start { brep, before, s })
+    s.seal_faces.extend(sealing(&part.brep, &sc, &matched));
+    let before = machinability::analyze("design", &part.brep, &s)?;
+    Ok(Start { part, before, s })
+}
+
+/// `plan` with its points where the part stands in the design, for the commands and the reply.
+pub fn in_design(plan: &relief::Plan, p: &Start) -> relief::Plan {
+    let mut out = plan.clone();
+    for r in &mut out.reliefs {
+        let face = r.walls.first().copied();
+        for at in [&mut r.at, &mut r.base] {
+            *at = p.part.out(face, *at);
+        }
+        r.axis = p.part.turn(face, r.axis);
+    }
+    for l in &mut out.left {
+        let mark = l.number.checked_sub(1).and_then(|n| p.before.marks.get(n));
+        l.at = p
+            .part
+            .out(mark.and_then(|m| m.faces.first().copied()), l.at);
+    }
+    out
 }
 
 /// Leaves the corners after the first [`MOST`] for another call.
@@ -112,13 +137,18 @@ pub fn cap(plan: &mut relief::Plan) {
 pub fn check(p: &Start, reliefs: &[Relief], after_text: &str) -> Result<Outcome, String> {
     let brep = machinability_web::step::read(after_text)
         .map_err(|e| tf("fix.unreadable", &[("reason", &e)]))?;
-    let after = machinability::analyze("design", &brep, &p.s)?;
+    check_part(p, reliefs, &brep)
+}
+
+/// [`check`] for a part that is read.
+pub fn check_part(p: &Start, reliefs: &[Relief], brep: &Brep) -> Result<Outcome, String> {
+    let after = machinability::analyze("design", brep, &p.s)?;
     relief::accept(
-        (&p.brep, &p.before),
-        (&brep, &after),
+        (&p.part.brep, &p.before),
+        (brep, &after),
         reliefs,
         &p.s,
-        crate::fix::slack(&p.brep, &brep),
+        crate::fix::slack(&p.part.brep, brep),
         t("fix.nothing_changed"),
     )
 }

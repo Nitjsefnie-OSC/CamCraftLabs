@@ -1,13 +1,13 @@
 {
   "entry": "fix-finding",
-  "description": "CamCraftLabs#1446: the D4 x 24 hole of deep_hole in a component that is turned and moved is shortened where the part stands, to the volume of the sequence moved-component-hole.",
+  "description": "CamCraftLabs#1446: the D4 x 24 hole of deep_hole in a component that lies on its side and is moved is shortened where the part stands, to the volume of the sequence moved-component-hole.",
   "design": "moved-deep_hole.sc",
   "params": {
     "action": "shorten",
     "near": [
       100,
-      0,
-      30
+      -30,
+      50
     ],
     "directions": "6",
     "tool_min_radius": 1

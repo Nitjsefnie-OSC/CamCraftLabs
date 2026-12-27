@@ -37,6 +37,7 @@ pub mod overview;
 pub mod page;
 pub mod panel;
 pub mod partial;
+pub mod placed;
 pub mod rated;
 pub mod relieve;
 pub mod report;
@@ -110,7 +111,7 @@ pub fn body_names(reply: &Value) -> Vec<String> {
 }
 
 /// The solids of the STEP text that SolidCraft exported.
-fn read(step_text: &str) -> Result<Brep, String> {
+pub(crate) fn read(step_text: &str) -> Result<Brep, String> {
     read_capped(step_text, DEFLECTION, MAX_TRIANGLES).map_err(|e| match e {
         ReadError::TooLarge { most } => tf("error.too_large", &[("most", &most)]),
         ReadError::Other(e) => e,
@@ -145,9 +146,27 @@ pub fn rate_within(
     model_faces: &[Value],
     memory: Option<Memory>,
 ) -> Result<Rated, String> {
-    let brep = read(step_text)?;
+    rate_part(
+        placed::Part::still(read(step_text)?),
+        s,
+        bodies,
+        model_faces,
+        memory,
+    )
+}
+
+/// [`rate_within`] for a part that is read: it is rated in its own axes, and its faces are named and
+/// its findings have their points where it stands in the design (CamCraftLabs#1446).
+pub fn rate_part(
+    part: placed::Part,
+    s: &machinability::Settings,
+    bodies: &[String],
+    model_faces: &[Value],
+    memory: Option<Memory>,
+) -> Result<Rated, String> {
+    let brep = &part.brep;
     if let Some(m) = memory {
-        failure::check_memory(failure::memory_need(&brep, s), m.free, m.limit)?;
+        failure::check_memory(failure::memory_need(brep, s), m.free, m.limit)?;
     }
     let name = match bodies {
         [one] => one.clone(),
@@ -158,14 +177,14 @@ pub fn rate_within(
         .enumerate()
         .flat_map(|(b, reply)| faces::parse_model_faces(b, reply))
         .collect();
-    let matched = faces::match_faces(&brep, &sc);
+    let matched = faces::match_part(&part, &sc);
     // A hole whose face names a thread is checked as that thread (CamCraftLabs#616).
     let mut s = s.clone();
-    s.hole_threads.extend(tapped::named(&brep, &sc, &matched));
+    s.hole_threads.extend(tapped::named(brep, &sc, &matched));
     // No corner relief on a face whose name says that it seals (CamCraftLabs#1285).
-    s.seal_faces.extend(relieve::sealing(&brep, &sc, &matched));
+    s.seal_faces.extend(relieve::sealing(brep, &sc, &matched));
     let s = &s;
-    let analysis = machinability::analyze(&name, &brep, s)?;
+    let analysis = machinability::analyze(&name, brep, s)?;
     let (names, ids) = report::rows(&analysis, &sc, &matched, bodies);
     let mut reply = report::reply(&analysis, &names, bodies);
     // Each finding's panel row id, so a caller can click it (`show`, the fix buttons) as the
@@ -174,7 +193,7 @@ pub fn rate_within(
         for (i, (f, id)) in list.iter_mut().zip(&ids).enumerate() {
             f["row"] = Value::String(id.clone());
             if let Some(m) = analysis.marks.get(i) {
-                f["at"] = serde_json::json!(m.at);
+                f["at"] = serde_json::json!(part.out(m.faces.first().copied(), m.at));
             }
         }
     }
@@ -187,16 +206,16 @@ pub fn rate_within(
     reply["faces"] = brep.faces.len().into();
     // The hole and radius fixes of each finding (CamCraftLabs#312), so a caller sees what
     // each would do before it asks for one, and the panel's fix area says it on a row click.
-    let offers = machinability::holefix::offers(&brep, &analysis, s);
+    let offers = machinability::holefix::offers(brep, &analysis, s);
     // The reply format and each finding's fix calls, for agents (CamCraftLabs#395).
     agent::add(&mut reply, &offers);
     reply["fixes"] = serde_json::json!(offers);
     let radius = machinability::fix::default_radius(s);
-    let (_, mut model) = report::cells(&analysis, &brep, bodies, &ids, radius);
+    let (_, mut model) = report::cells(&analysis, brep, bodies, &ids, radius);
     model.fixes = fixmore::fix_lines(&offers);
     let rating = steps::make::Rating {
         analysis: &analysis,
-        brep: &brep,
+        brep,
         ids: &ids,
         offers: &offers,
         one_body: bodies.len() == 1,
@@ -226,7 +245,7 @@ pub fn rate_within(
         cells,
         model,
         report,
-        brep,
+        brep: part.brep,
         settings: s.clone(),
     };
     // The tap drill proposals and the checked threads (CamCraftLabs#616).

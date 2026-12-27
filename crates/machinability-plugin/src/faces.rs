@@ -4,6 +4,7 @@
 //! Provenance: our own matching; the `model.faces` reply is SolidCraft's documented command
 //! (its `docs/plugins.md` and the command's schema).
 
+use crate::placed::Part;
 use crate::text::{t, tf};
 use machinability::brep::{Brep, Face};
 use machinability::geom::{V, add, cross, dot, len, scale, sub};
@@ -89,8 +90,8 @@ fn kinds_agree(ours: &str, theirs: &str) -> bool {
 
 /// How far apart two faces are, or none when they cannot be the same face: the distance of the
 /// centroids in mm, when the kind agrees, the areas agree to 2 % (and 0.01 mm²), a plane's normal
-/// agrees and a cylinder's radius agrees.
-fn cost(ours: &Face, c: V, sc: &ScFace, size: f64) -> Option<f64> {
+/// agrees and a cylinder's radius agrees. `c` and `normal` of our face are in the design.
+fn cost(ours: &Face, (c, normal): (V, V), sc: &ScFace, size: f64) -> Option<f64> {
     if !kinds_agree(&ours.kind, &sc.kind) {
         return None;
     }
@@ -99,7 +100,7 @@ fn cost(ours: &Face, c: V, sc: &ScFace, size: f64) -> Option<f64> {
     }
     if ours.kind == "plane"
         && let Some(n) = sc.normal
-        && dot(n, ours.normal) < 0.999
+        && dot(n, normal) < 0.999
     {
         return None;
     }
@@ -116,13 +117,28 @@ fn cost(ours: &Face, c: V, sc: &ScFace, size: f64) -> Option<f64> {
 /// For each face of the analysis (`brep.faces`, in order), the SolidCraft face it is (an index
 /// into `sc`), or none. One to one: the closest pairs are taken first.
 pub fn match_faces(brep: &Brep, sc: &[ScFace]) -> Vec<Option<usize>> {
+    matched(brep, sc, |_, at| at)
+}
+
+/// [`match_faces`] for a part that is rated in its own axes: SolidCraft's faces are in the design.
+pub fn match_part(part: &Part, sc: &[ScFace]) -> Vec<Option<usize>> {
+    matched(&part.brep, sc, |i, (c, n)| {
+        (part.out(Some(i), c), part.turn(Some(i), n))
+    })
+}
+
+fn matched(
+    brep: &Brep,
+    sc: &[ScFace],
+    placed: impl Fn(usize, (V, V)) -> (V, V),
+) -> Vec<Option<usize>> {
     let (lo, hi) = brep.bbox();
     let size = len(sub(hi, lo)).max(1.0);
     let mut pairs: Vec<(f64, usize, usize)> = Vec::new();
     for (i, f) in brep.faces.iter().enumerate() {
-        let c = centroid(f);
+        let at = placed(i, (centroid(f), f.normal));
         for (j, s) in sc.iter().enumerate() {
-            if let Some(d) = cost(f, c, s, size) {
+            if let Some(d) = cost(f, at, s, size) {
                 pairs.push((d, i, j));
             }
         }
