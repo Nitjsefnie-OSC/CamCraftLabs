@@ -9,6 +9,10 @@ A labs folder served at /camcraft/labs/ holds scripts/site/htaccess-redirect as 
 old address (the folder with and without its slash, a tool, a tool's examples, a page) must answer
 301 to the same path under https://labs.craftydevs.org/, and an address outside the labs folder
 must not be redirected. Needs docker; exit 1 on a failed check.
+
+The image download is a step of its own (docker pull) that is tried again after a wait, and every
+docker failure prints what docker said, so the log says why a run failed (CamCraftLabs#1489). A
+wrong redirect is never retried: the checks below fail at once, as before.
 """
 
 import re
@@ -27,6 +31,8 @@ sys.path.insert(0, str(HERE))
 import redirect_check as rc  # noqa: E402
 
 IMAGE = "httpd:2.4"
+PULL_TRIES = 4  # the download is tried again after a wait; a host that never answers still fails
+PULL_WAIT = 15  # seconds between tries
 NEW = "https://labs.craftydevs.org/"
 PATHS = [".", "machinability/", "machinability/examples/", "machinability/examples/sharp_corner.html",
          "machinability/style.css", "support/", "nclint-web/"]
@@ -42,8 +48,41 @@ def allow_fileinfo(conf: str) -> str:
     return new
 
 
-def docker(*args: str) -> str:
-    return subprocess.run(["docker", *args], check=True, capture_output=True, text=True).stdout.strip()
+def _report(args: tuple[str, ...], proc: subprocess.CompletedProcess) -> None:
+    """Print what docker said when a docker command failed (CamCraftLabs#1489)."""
+    print(f"docker {' '.join(args)}: exit {proc.returncode}", file=sys.stderr)
+    for text in (proc.stdout, proc.stderr):
+        text = (text or "").strip()
+        if text:
+            print(text, file=sys.stderr)
+
+
+def docker(*args: str, runner=subprocess.run) -> str:
+    proc = runner(["docker", *args])
+    if proc.returncode != 0:
+        _report(args, proc)
+        raise RuntimeError(f"docker {args[0]} failed with exit {proc.returncode} (what docker said is above)")
+    return proc.stdout.strip()
+
+
+def pull_image(tries: int = PULL_TRIES, wait: int = PULL_WAIT, runner=subprocess.run,
+               sleep=time.sleep) -> None:
+    """The download of the image, a step of its own, tried again after a wait (CamCraftLabs#1489).
+
+    Only the download is retried: the docker daemon or the registry may be briefly unable to start
+    or deliver the image. A pull that keeps failing ends with an error, so the redirect stays
+    untested and the job is red, as before.
+    """
+    for attempt in range(1, tries + 1):
+        proc = runner(["docker", "pull", IMAGE])
+        if proc.returncode == 0:
+            return
+        _report(("pull", IMAGE), proc)
+        if attempt < tries:
+            print(f"redirect_apache: docker pull {IMAGE} failed (exit {proc.returncode}); "
+                  f"try {attempt + 1}/{tries} after {wait}s", file=sys.stderr)
+            sleep(wait)
+    raise RuntimeError(f"docker pull {IMAGE} failed {tries} times; the redirect stays untested")
 
 
 def status_of(url: str) -> int:
@@ -58,6 +97,7 @@ def status_of(url: str) -> int:
 
 
 def main() -> int:
+    pull_image()
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         labs = root / "htdocs" / "camcraft" / "labs"
@@ -101,4 +141,8 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except RuntimeError as e:
+        print(f"redirect_apache: {e}", file=sys.stderr)
+        sys.exit(1)

@@ -7,7 +7,9 @@ No outside network: the checks talk to a server on 127.0.0.1. The redirect in a 
 CI (scripts/site/redirect_apache.py, the `site` job), as it needs docker.
 """
 
+import contextlib
 import http.server
+import io
 import re
 import subprocess
 import sys
@@ -313,6 +315,73 @@ class SwitchTests(unittest.TestCase):
         self.assertEqual(set(paths), want)
         self.assertIn("SITE_URL: https://craftydevs.org/camcraft/labs/", self.redirect)
         self.assertIn(f"LABS_URL: {NEW}", self.redirect)
+
+
+class PullRetryTests(unittest.TestCase):
+    """CamCraftLabs#1489: the image download is its own step, tried again after a wait, and every
+    docker failure prints what docker said."""
+
+    @staticmethod
+    def _proc(code: int, out: str = "", err: str = "") -> subprocess.CompletedProcess:
+        return subprocess.CompletedProcess(args=["docker"], returncode=code, stdout=out, stderr=err)
+
+    def test_the_download_is_tried_again_after_a_wait(self):
+        calls = []
+        waited = []
+
+        def runner(cmd):
+            calls.append(cmd)
+            return self._proc(0 if len(calls) == 3 else 125, err="docker daemon is starting")
+
+        redirect_apache.pull_image(tries=4, wait=7, runner=runner, sleep=waited.append)
+        self.assertEqual(calls, [["docker", "pull", redirect_apache.IMAGE]] * 3)
+        self.assertEqual(waited, [7, 7])
+
+    def test_a_download_that_never_works_ends_with_an_error(self):
+        calls = []
+
+        def runner(cmd):
+            calls.append(cmd)
+            return self._proc(125, err="Unable to find image")
+
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            with self.assertRaises(RuntimeError):
+                redirect_apache.pull_image(tries=3, wait=1, runner=runner, sleep=lambda _s: None)
+        self.assertEqual(len(calls), 3)
+        said = err.getvalue()
+        self.assertIn("Unable to find image", said)
+        self.assertIn("exit 125", said)
+        self.assertIn("docker pull", said)
+
+    def test_a_docker_failure_prints_what_docker_said(self):
+        def runner(cmd):
+            return self._proc(1, out="", err="unknown shorthand flag: 'z' in -z")
+
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            with self.assertRaises(RuntimeError):
+                redirect_apache.docker("run", "-z", redirect_apache.IMAGE, runner=runner)
+        said = err.getvalue()
+        self.assertIn("unknown shorthand flag", said)
+        self.assertIn("exit 1", said)
+        self.assertIn("docker run", said)
+
+    def test_a_good_docker_run_returns_its_output_and_says_nothing(self):
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            out = redirect_apache.docker("run", "--rm", redirect_apache.IMAGE, "cat", "file",
+                                         runner=lambda cmd: self._proc(0, out="  conf text\n"))
+        self.assertEqual(out, "conf text")
+        self.assertEqual(err.getvalue(), "")
+
+    def test_a_wrong_redirect_is_not_tried_again(self):
+        # Only the download is retried. The checks talk to the server once each (rc.moved without
+        # --retry), so a wrong redirect fails at once, as before.
+        src = (HERE / "redirect_apache.py").read_text(encoding="utf-8")
+        body = src[src.index("def main"):]
+        self.assertNotIn("--retry", body)
+        self.assertIn("pull_image()", body)
 
 
 if __name__ == "__main__":
