@@ -21,8 +21,12 @@ takes the newest good one in at each build of the site. How a new page gets
 live: [site-deploy.md](../site-deploy.md), "Pages of other repositories".
 
 The page gets the shared top bar and `labs-tool.css`
-(scripts/site/tool_pages.css), which gives the bar its colours there. On a phone,
-and while a drawing is open, the menu opens over the page and does not move it.
+(scripts/site/tool_pages.css), which gives the bar its colours there. Where
+the links fold up, the menu opens over the page and does not move it.
+While a drawing is open (`main.working`), the page's `#view` ends in the window:
+topbar.js measures where it begins, so a new page may have more or less above
+it. Where less than 40 % of the window is left, the page scrolls instead.
+scripts/site/drawing-room.mjs, a part of tool-pages-test.mjs, checks this.
 Nothing else of the page is changed.
 
 To look at one on your own machine, with a page file that you downloaded:
@@ -32,5 +36,8 @@ To look at one on your own machine, with a page file that you downloaded:
 
 The top bar puts external tools and translations before support. The docs
 index marks translations as the current page; nested docs mark the section.
-The existing phone layout folds the links into the Tools button with JavaScript
-and wraps them without JavaScript.
+The links stand in the bar on one or two lines. Only where they need more (a
+phone) does scripts/site/topbar.js fold them into the All tools button, with the
+name of the open tool beside it (CamCraftLabs#1457). It measures the links, so a
+new tool needs no new width. Without JavaScript they wrap.
+scripts/site/topbar-test.mjs checks this on each page of the bar.

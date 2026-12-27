@@ -11,10 +11,11 @@ import { mkdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { extname, join, normalize, resolve, sep } from "node:path";
 import { close, connect, findChrome, launch, sleep } from "../../crates/machinability-web/web/chrome.mjs";
+import { drawingRoom } from "./drawing-room.mjs";
 
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".mjs": "text/javascript",
   ".wasm": "application/wasm", ".svg": "image/svg+xml", ".pdf": "application/pdf", ".json": "application/json" };
-const BAR = 64; // px: one row of the menu
+const BAR = 88; // px: the folded menu, its button on a line of its own (CamCraftLabs#1457)
 
 // The rules of a _headers file, applied in file order as Pages does: "! Name" takes a header away again.
 export function headersFor(text, path) {
@@ -81,6 +82,7 @@ async function hands(browser, base, out, log) {
   h.click = (selector) => run(`document.querySelector(${JSON.stringify(selector)}).click()`);
   h.size = (width, height) => api.send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: width < 600 });
   h.box = (selector) => run(`(({ top, bottom, height }) => ({ top, bottom, height }))(document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect())`);
+  h.frames = () => run("new Promise((ok) => { let n = 6; const next = () => (n-- ? requestAnimationFrame(next) : ok()); next(); })");
   h.open = async (tool) => {
     await api.send("Page.navigate", { url: `${base}${tool}/` });
     await h.says("Ready.");
@@ -163,6 +165,7 @@ const TOOLS = {
     await h.click("#example");
     await h.until(shown, "the example opens");
     await h.picture("pdf2sc");
+    await h.frames();
     const view = await h.box("#view");
     assert.ok(view.top >= 0 && view.bottom <= 900, `the drawing is not whole in the window: ${JSON.stringify(view)}`);
     // The words above it are the tool's own and may get longer: the drawing gives way, down to a narrow desktop window.
@@ -183,6 +186,7 @@ const TOOLS = {
     assert.ok(small.bottom <= 844, `the drawing is not whole on a phone: ${JSON.stringify(small)}`);
     await h.picture("pdf2sc-phone-work");
     await h.size(1280, 900);
+    await drawingRoom(h);
     await h.click('[data-step="3"]');
     const work = await h.saved("#save-work", "drawing.pdf2sc.json");
     assert.match(JSON.parse(work).drawing.sha256, /^[0-9a-f]{64}$/);

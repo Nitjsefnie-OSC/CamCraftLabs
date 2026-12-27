@@ -44,18 +44,22 @@ fn sheet_holes(directions: &str) -> Analysis {
 #[test]
 fn the_settings_of_the_rating_decide_the_jaws() {
     // CamCraftLabs#1273: on this part the plan has no pair of faces for plain jaws with top
-    // only — the ways to hold name soft jaws on its top setup (#1294) — but plain jaws on its
-    // right with six sides, so the button must use the settings the rating uses: the design's
-    // intent over the plugin's settings, the merge of `rate` (CamCraftLabs#395).
+    // only, and no soft jaws either: its two sides share no length along the jaws, so the ways to
+    // hold name none (#1294). With six sides it has plain jaws on its right, so the button must
+    // use the settings the rating uses: the design's intent over the plugin's settings, the merge
+    // of `rate` (CamCraftLabs#395).
     let top = sheet_holes("3axis");
-    assert_eq!(pick(&top, &json!({})), Ok((0, JawType::Soft)));
+    assert_eq!(
+        pick(&top, &json!({})),
+        Err(t("error.jaws.noway").to_string())
+    );
     let six = sheet_holes("6");
     assert_eq!(pick(&six, &json!({})), Ok((2, JawType::Plain)));
     assert_eq!(six.setup_plan[2].side, "right");
 
     // The settings say six sides, the design's intent says top only: the intent wins, as it
-    // does for the rating. The button picks the soft jaws of the top setup and refuses to draw
-    // them: the two sides they would press on, faces 1 and 24, share no length along the jaws.
+    // does for the rating. The button has no jaws to suggest, and soft jaws that a script asks for
+    // are refused: the two sides they would press on, faces 1 and 24, share no length.
     let kept = Intent {
         machine: Some("3axis".to_string()),
         ..Default::default()
@@ -66,7 +70,8 @@ fn the_settings_of_the_rating_decide_the_jaws() {
         env!("CARGO_MANIFEST_DIR")
     );
     let (brep, a) = machinability::analyze_with_brep(&path, &s).expect("analyze");
-    assert_eq!(pick(&a, &json!({})), Ok((0, JawType::Soft)));
+    assert_eq!(pick(&a, &json!({})), Err(t("error.jaws.noway").to_string()));
+    assert_eq!(pick(&a, &json!({"jaws": "soft"})), Ok((0, JawType::Soft)));
     match draw(&brep, 0, JawType::Soft, &s, &sizes(), &a) {
         Ok(j) => panic!("jaws that turn the part: {:?}, {}", j.faces, j.grip_length),
         Err(e) => assert_eq!(

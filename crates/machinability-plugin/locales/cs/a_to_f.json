@@ -269,6 +269,7 @@
   "fix.not_here": "{fix}: zde ne ({why}).",
   "fix.nothing_changed": "nic se nezměnilo",
   "fix.others_fail": "úprava způsobí selhání jiných prvků: {features}",
+  "fix.place": "Polohu komponenty součásti se nepodařilo načíst. Pokud jste komponentu přesunuli, zachyťte její polohu v SolidCraft a zkuste to znovu.",
   "fix.rounded.few": "Zaobleny {n} rohy s R{radius}. {score}",
   "fix.rounded.many": "Zaobleno {n} rohů s R{radius}. {score}",
   "fix.rounded.one": "Zaoblen {n} roh s R{radius}. {score}",

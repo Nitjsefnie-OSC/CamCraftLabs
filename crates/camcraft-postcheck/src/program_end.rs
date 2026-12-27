@@ -37,23 +37,42 @@ fn is_mark(b: &Block) -> bool {
     b.is_percent || b.text.trim_start_matches('\u{feff}').starts_with('%')
 }
 
-/// A block with only a program number: a new program starts here.
+/// The block starts with a program number: a new program starts here.
 fn is_number(b: &Block) -> bool {
     !b.is_macro
-        && b.words.iter().any(|w| w.letter == 'O')
-        && b.words.iter().all(|w| matches!(w.letter, 'O' | 'N'))
+        && b.words
+            .iter()
+            .find(|w| w.letter != 'N')
+            .is_some_and(|w| w.letter == 'O')
+}
+
+/// The text with nothing between `[` and `]` or `<` and `>`: expressions, printed text and names hold
+/// no M word that runs.
+fn outside_brackets(text: &str) -> String {
+    let mut depth = 0usize;
+    let mut out = String::with_capacity(text.len());
+    for c in text.chars() {
+        if matches!(c, ']' | '>') {
+            depth = depth.saturating_sub(1);
+        }
+        if depth == 0 {
+            out.push(c);
+        }
+        if matches!(c, '[' | '<') {
+            depth += 1;
+        }
+    }
+    out
 }
 
 /// The block ends the program, or it may: an M word with an expression, or an end code in a line
 /// that is not evaluated.
 fn may_end(b: &Block, codes: &[Code]) -> bool {
-    if b.codes('M').any(|c| codes.contains(&c)) {
-        return true;
-    }
     if !b.is_macro && b.format_issues.is_empty() {
-        return false;
+        return b.codes('M').any(|c| codes.contains(&c));
     }
-    let text = squeeze(&b.text);
+    // The words of any other line are not certain: `o<m30> call` has an M30 in its name.
+    let text = outside_brackets(&squeeze(&b.text));
     let ends = |rest: &str| {
         let digits = rest.find(|c: char| !c.is_ascii_digit());
         let number = &rest[..digits.unwrap_or(rest.len())];
@@ -62,7 +81,13 @@ fn may_end(b: &Block, codes: &[Code]) -> bool {
                 .parse::<i64>()
                 .is_ok_and(|n| codes.contains(&m(n.saturating_mul(10))))
     };
-    text.split('M').skip(1).any(ends)
+    text.match_indices('M').any(|(at, _)| {
+        // An M after two letters is a part of a longer word (`PRM`). One letter can be an address with
+        // no number (`X M30`), and `THEN M30` has lost its space.
+        let before = &text[..at];
+        let letters = before.chars().rev().take_while(char::is_ascii_alphabetic);
+        (letters.count() < 2 || before.ends_with("THEN")) && ends(&text[at + 1..])
+    })
 }
 
 /// Nothing runs past this block, so it can be the last one: a jump, or the end of a subroutine
@@ -84,7 +109,11 @@ fn open_ends(blocks: &[Block], codes: &[Code]) -> Vec<usize> {
         if is_number(b) {
             out.extend(open(last.take(), ended));
             ended = false;
-        } else if b.is_macro || !b.words.is_empty() || !b.format_issues.is_empty() {
+            if b.words.iter().all(|w| matches!(w.letter, 'O' | 'N')) {
+                continue;
+            }
+        }
+        if b.is_macro || !b.words.is_empty() || !b.format_issues.is_empty() {
             last = Some(b);
             ended |= may_end(b, codes);
         }
