@@ -36,6 +36,12 @@ pub struct Saved {
     spindle: Spindle,
     transforms: Transforms,
     frame: JobFrame,
+    tool_offset: u32,
+}
+
+/// A code of the tool length offset group: G43 and its forms, G44 and G49.
+fn sets_tool_offset(c: Code) -> bool {
+    c.0 == 'G' && matches!(c.1, 430..=449 | 490)
 }
 
 /// A mode after a restore. One that the program had not set at the save goes back to the default of
@@ -51,9 +57,16 @@ fn back<T: Copy + PartialEq>(now: Mode<T>, saved: Mode<T>) -> Mode<T> {
 impl State {
     /// Applies M70 to M73, after the spindle codes and before the G codes of the block.
     pub(crate) fn save_or_restore(&mut self, b: &Block) {
-        if !self.saves_state {
-            return;
+        if self.saves_state {
+            self.saved_codes(b);
         }
+        // A tool change can be a program of the machine that sets the offset.
+        if b.has_code(m(60)) || b.codes('G').any(sets_tool_offset) {
+            self.tool_offset += 1;
+        }
+    }
+
+    fn saved_codes(&mut self, b: &Block) {
         let mut codes = b.codes('M').filter(|c| (700..=730).contains(&c.1));
         let Some(c) = codes.next() else {
             return;
@@ -101,6 +114,7 @@ impl State {
             spindle: self.spindle,
             transforms: self.transforms,
             frame: self.frame,
+            tool_offset: self.tool_offset,
         }
     }
 
@@ -115,11 +129,12 @@ impl State {
                 self.units = back(self.units, other);
             }
         }
-        if self.offset != s.offset || self.transforms != s.transforms {
+        // The tool offset comes back too, and it can be one of X, Y and Z (G43.1 X10).
+        let same_offset = self.tool_offset == s.tool_offset;
+        self.tool_offset = s.tool_offset;
+        if !same_offset || self.offset != s.offset || self.transforms != s.transforms {
             self.pos = [None; 3];
         }
-        // The tool length offset can come back too, and the walk does not keep which one it was.
-        self.pos[2] = None;
         self.offset = back(self.offset, s.offset);
         self.transforms = self.transforms.merge(s.transforms);
         self.frame.select_again(&s.frame);

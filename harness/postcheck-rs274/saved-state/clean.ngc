@@ -68,13 +68,23 @@ M70
 G55
 M72
 G2 X15 Y5 I0 J5
-(G97 is back: a feed move with the spindle stopped is allowed)
-M5
+(G97 is back: the flag is 1, and 0 in G96, where rs274 cannot divide by it)
 M70
 G96 S100
 M72
-G1 X16
-M3
+G1 X[16/#<_spindle_rpm_mode>]
+(the tool offset is back: X10 is X20 with no offset, and the same for Y)
+G49
+M70
+G43.1 X10
+G0 X10 Y0
+M72
+G2 X25 Y5 I0 J5
+M70
+G43.1 Y10
+G0 X0 Y10
+M72
+G2 X5 Y25 I0 J5
 (M73 saves too)
 M73
 G93

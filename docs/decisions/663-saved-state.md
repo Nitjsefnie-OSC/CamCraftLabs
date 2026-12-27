@@ -9,7 +9,9 @@ summary: "Post checker: on LinuxCNC and PathPilot the walk follows M70 to M73, s
 
 **Why.** The walk did not read these codes. After `M70`, `G91`, `M72` it went on in G91: it gave an error for a correct arc, and it could pass a wrong one. An M72 with nothing saved also passed.
 
-**Which modes come back.** The facts say that the motion mode does not. For each mode that the checker brings back, the harness has a move that is right, or wrong, only when that mode came back. `rs274` gives the same errors on the same programs. Two parts of a restore are not compared, and the checker takes neither as known: the tool length offset and compensation that was on.
+**Which modes come back.** The facts say that the motion mode does not. For each mode that the checker brings back, the harness has a move that is right, or wrong, only when that mode came back. `rs274` gives the same errors on the same programs. For G96 and G97 it is a division by the flag `#<_spindle_rpm_mode>`, because `rs274` takes a feed move in G96 with the spindle stopped.
+
+**The tool offset comes back too.** It can be one of X, Y or Z (`G43.1 X10`), and the walk does not keep its value. So it counts the lines that set the offset or may have set it. When the count at the M72 is not that of the save, no position is known, and an arc is listed instead of passed.
 
 **When it is not certain, no finding.** A save in one arm of a branch, two of these codes in one block, a mode with no value at the save, and compensation that was on at the save and has changed all give "not known".
 

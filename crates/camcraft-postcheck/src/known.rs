@@ -109,6 +109,7 @@ impl State {
         self.feed_switched = false;
         self.length_pending = false;
         self.saved = Mode::Unknown;
+        self.tool_offset += 1;
         self.transforms.forget();
         self.frame.forget();
         self.forget_moves();
@@ -283,6 +284,11 @@ impl State {
             pos,
             cycle,
             saved: self.saved.merge(ran.saved),
+            tool_offset: if self.tool_offset == ran.tool_offset {
+                self.tool_offset
+            } else {
+                self.tool_offset.max(ran.tool_offset) + 1
+            },
             transforms: self.transforms.merge(ran.transforms),
             frame: self.frame.merge(ran.frame),
             ..self.clone()

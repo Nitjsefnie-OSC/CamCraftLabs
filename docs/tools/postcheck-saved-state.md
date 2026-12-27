@@ -32,7 +32,9 @@ Haas and FANUC use these M codes for other things, or not at all: not covered.
 
 ## What it does not see
 
-- The Z position after an M72, until the next absolute Z move: the tool length offset can come back too.
+- The position after an M72, until the next absolute move, when a line since the save set the tool offset
+  (G43, G43.1, G49, M6) or may have set it (a call). The offset comes back too, and it can be one of X, Y or Z. An
+  arc from such a position is listed as not checked.
 - Cutter compensation that was on at the save and is different at the M72: whether it is on is not known then.
 - A mode that the program had not set before the save, and that it changed after it: the default of the control
   is not known.
@@ -47,4 +49,5 @@ sh ../run.sh . list.txt out/saved-state-1 linuxcnc -
 ```
 
 These are our own programs. `clean.ngc` has moves that are right only when the modes came back, and `faults.ngc`
-has moves that are wrong for the same reason. It needs Docker; the `postcheck_lane` job of CI runs it.
+has moves that are wrong for the same reason. `differ-not-followed.ngc` has three errors of `rs274` in blocks that
+the checker lists. It needs Docker; the `postcheck_lane` job of CI runs it.

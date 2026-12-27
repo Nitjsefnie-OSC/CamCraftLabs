@@ -147,6 +147,8 @@ pub struct State {
     pub(crate) dynamic_comp: bool,
     /// The control has a fact that M72 restores the modes that M70 or M73 saved.
     pub(crate) saves_state: bool,
+    /// How often a line has set the tool offset, or may have: the same number is the same offset.
+    pub(crate) tool_offset: u32,
     /// The modes saved at this call level.
     pub(crate) saved: Mode<Saved>,
 }

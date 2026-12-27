@@ -114,6 +114,32 @@ fn the_faults_of_a_restored_mode_are_found() {
     );
 }
 
+/// The tool offset can be one of X, Y or Z. When it has changed since the save, no position is known
+/// after the restore, and an arc is listed instead of passed.
+#[test]
+fn a_restored_tool_offset_leaves_no_position() {
+    let listed = |body: &str| {
+        let r = run(LINUXCNC, &format!("{HEAD}{body}\n"));
+        assert_eq!(r.findings, [], "{body}");
+        r.skipped.iter().any(|s| s.reason.contains("unknown XY"))
+    };
+    for (set, to, arc) in [
+        ("G43.1 X10", "G0 X10 Y0", "G2 X15 Y5 I5 J0"),
+        ("G43.1 Y10", "G0 X0 Y10", "G2 X5 Y15 I0 J5"),
+        ("G43.2 X10", "G0 X10 Y0", "G2 X15 Y5 I5 J0"),
+        ("G43 H2", "G0 X10 Y0", "G2 X15 Y5 I0 J5"),
+        ("T2 M6", "G0 X10 Y0", "G2 X15 Y5 I0 J5"),
+        ("o9 call", "G0 X10 Y0", "G2 X15 Y5 I0 J5"),
+        ("o1 if [#1]\nG49\no1 endif", "G0 X10 Y0", "G2 X15 Y5 I0 J5"),
+    ] {
+        let p = format!("G49\nM70\n{set}\n{to}\nM72\n{arc}");
+        assert!(listed(&p), "{p}");
+    }
+    // The offset is that of the save, also after a second restore.
+    let p = format!("M70\nG49\nM72\nG0 X10 Y0\nM72\n{ARC}");
+    assert!(!listed(&p));
+}
+
 #[test]
 fn the_motion_mode_does_not_come_back() {
     // G1 stays on, so the last block is a feed move, and it has no feed.
@@ -160,9 +186,10 @@ fn the_harness_programs_have_their_findings() {
         eprintln!("skipped: no harness programs");
         return;
     };
-    assert_eq!(faults, [10, 14, 21, 28, 35, 43, 48]);
-    // Our own warning: a feed move in G97 with the spindle stopped, which rs274 takes.
-    assert_eq!(lines("clean.ngc"), Some(vec![76]));
+    assert_eq!(faults, [10, 14, 21, 28, 35, 39]);
+    assert_eq!(lines("clean.ngc"), Some(Vec::new()));
+    // rs274 has three errors here; the checker lists the lines.
+    assert_eq!(lines("differ-not-followed.ngc"), Some(Vec::new()));
     assert_eq!(lines("spindle.ngc"), Some(vec![21]));
     assert_eq!(lines("sub.ngc"), Some(vec![3]));
 }
