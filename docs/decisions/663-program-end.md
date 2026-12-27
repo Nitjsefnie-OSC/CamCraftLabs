@@ -21,6 +21,6 @@ summary: "Post checker: a program with no M2, M30 or M99 is an error on LinuxCNC
 
 **Tests of fragments.** Most older tests check a part of a program, which has no end. Their helper `tests/fragment` leaves out this finding; no assertion changed.
 
-**The rs274 runner.** `rs274` repeats its message at the end of such a file for ever, so one cut-off program stopped the whole comparison. The runner now ends its output at the first message, and stops `rs274` after 300 seconds.
+**The rs274 runner.** `rs274` repeats its message at the end of such a file for ever, so one cut-off program stopped the whole comparison. The runner now ends its output at the first message and stops `rs274` there; a program gets 300 seconds at most.
 
 **Cost to change.** One module, and one rule file for each of three controls. The report has one more category: at fold-in, an addition.
