@@ -13,6 +13,7 @@
 //! - A tapered plate with a wall along one side: the grip is what both jaws touch, the edge of the
 //!   plate, and not the height of the wall.
 //! - `sheet_holes_bad`: its two sides share no length along the jaws: the refusal `NoOutline`.
+//! - Lugs on the two sides, at one place or at different places: `soft_jaws_lugs.rs`.
 
 #[path = "common/shapes.rs"]
 mod shapes;
@@ -109,9 +110,12 @@ fn the_soft_jaws_close_on_the_sides_that_stay() {
     assert_eq!(j.kind, JawType::Soft);
     assert!(j.grip_height >= s.min_grip, "{}", j.grip_height);
     assert_eq!(j.faces, [1, 5], "the faces the jaws press on");
-    // Both jaws touch all 30 mm of the height, and share 56.16 mm of the length.
-    assert!((j.grip_height - 30.0).abs() < 1e-3, "{}", j.grip_height);
-    assert!((j.grip_length - 56.16).abs() < 1e-2, "{}", j.grip_length);
+    // The top of the part slants down to both ends, so the height that both jaws touch is not the
+    // 30 mm of the part: cut by hand from the corners of the two faces, 14.2 mm over 32.62 mm. On
+    // slanted sides the length may be short by a step of 0.25 mm at each end, and is never long.
+    assert!((j.grip_height - 14.2).abs() < 0.1, "{}", j.grip_height);
+    let length = 32.62 - 0.5..=32.62 + 0.01;
+    assert!(length.contains(&j.grip_length), "{}", j.grip_length);
     assert!(jaws::overlap(&b, &j).is_none(), "the jaws clear the part");
 }
 
