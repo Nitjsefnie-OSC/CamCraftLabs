@@ -1,0 +1,1 @@
+- Report a cut-off program also when a print line, a name or a longer word in it holds an M (`DPRNT[DIAM#100[43]]`, `#<m30>`, `PRM[3201]`), and when its program number shares the block with other words (`O2000 G90`).
