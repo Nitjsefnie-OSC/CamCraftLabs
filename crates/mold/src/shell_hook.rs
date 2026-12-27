@@ -7,6 +7,7 @@
 //! sideways until nothing of the moving body is under it any more.
 
 use crate::finished::TOUCH_MM;
+use crate::shell_room::{LIFT_MM, climbing_room, room};
 use machinability::geom::{Mesh, Sample, Tri, V, add, cross, dot, len, scale, sub, unit};
 use serde::Serialize;
 use std::collections::BTreeSet;
@@ -14,8 +15,6 @@ use std::f64::consts::TAU;
 
 /// The ways to the side that are tried.
 const SIDES: usize = 32;
-/// A point is lifted this far off the surface it may lie on, mm.
-const LIFT_MM: f64 = 1e-3;
 /// The way to the side grows by this share of itself, and by no less than half of [`TOUCH_MM`].
 const GROW: f64 = 0.1;
 /// Halvings between the last covered place and the first free one.
@@ -23,12 +22,15 @@ const HALVINGS: usize = 12;
 /// The points on the sides of a triangle are about this far apart, mm, and no more than so many.
 const RIM_MM: f64 = 2.0;
 const RIM_MOST: f64 = 16.0;
+/// So far inside the triangle, mm, or halfway to its middle: nearer to the end of a groove that
+/// narrows, the lifted point is already in its roof.
+const IN_MM: f64 = 0.01;
 /// One of these points is kept in each cube of this side, mm, or of this share of the body's length:
 /// a fine mesh has far more sides than the answer needs.
 const CUBE_MM: f64 = 0.5;
 const CUBE_SHARE: f64 = 0.005;
-/// The most surfaces that a way to the side leaves before it gives up.
-const LEAVES: usize = 8;
+/// The most points round the deepest one that are looked at again.
+const CLOSE: usize = 400;
 
 /// Where one body reaches over another.
 #[derive(Debug, Clone, PartialEq, Serialize)]
@@ -46,23 +48,6 @@ pub struct Hook {
 /// True when the moving body lies under `p`.
 fn covered(moving: &Mesh, p: V, down: V) -> bool {
     moving.hit(p, down).is_some()
-}
-
-/// How far a point can go from `p` along `side` before it runs into the moving body. A surface that
-/// it leaves from inside does not stop it: two meshes of one round surface cross each other.
-fn room(moving: &Mesh, p: V, side: V) -> f64 {
-    let (mut from, mut gone) = (p, 0.0);
-    for _ in 0..LEAVES {
-        let Some((t, i)) = moving.hit(from, side) else {
-            return f64::INFINITY;
-        };
-        if moving.tris.get(i).is_none_or(|t| dot(t.n, side) < 0.0) {
-            return gone + t;
-        }
-        gone += t + LIFT_MM;
-        from = add(p, scale(side, gone));
-    }
-    gone
 }
 
 /// The least way to a side where nothing of the moving body is under the point, not longer than
@@ -101,24 +86,45 @@ fn loose(moving: &Mesh, p: V, down: V, sides: &[V]) -> bool {
 
 /// The way of `p` to the nearest free place, over all sides. The search ends at a way of `enough`
 /// or less.
-fn depth(moving: &Mesh, p: V, down: V, sides: &[V], enough: f64) -> f64 {
+///
+/// A way that climbs, or that goes through the moving body, counts only when it ends where the
+/// staying body is, over or under the edge: else it leads through the outside of the moving body,
+/// and what hangs on the staying body does not go there.
+fn depth(moving: &Mesh, still: &Mesh, p: V, pull: V, sides: &[V], enough: f64) -> f64 {
+    let down = scale(pull, -1.0);
     // Past the moving body every place is free.
     let past = 2.0 * len(sub(moving.hi, moving.lo)) + len(sub(p, moving.lo));
-    let least = |open: bool| {
-        let mut best = f64::INFINITY;
+    let home = |s: V, r: f64| {
+        // Just before the edge or just past it: the two bodies may end there together.
+        let mut near = [r + TOUCH_MM, (r - TOUCH_MM).max(0.0)].into_iter();
+        near.any(|r| {
+            let q = add(p, scale(s, r));
+            still.blocked(q, down) || still.blocked(q, pull)
+        })
+    };
+    let least = |mut best: f64, room: &dyn Fn(V) -> f64, anywhere: bool| {
         for s in sides {
-            let room = if open { room(moving, p, *s) } else { past };
-            let most = best.min(room).min(past);
-            best = way(moving, p, down, *s, most).map_or(best, |r| r.min(best));
             if best <= enough {
                 break;
             }
+            let most = best.min(room(*s)).min(past);
+            let r = way(moving, p, down, *s, most).filter(|r| anywhere || home(*s, *r));
+            best = r.map_or(best, |r| r.min(best));
         }
         best
     };
-    let open = least(true);
-    // A ledge that rises toward its edge closes every side: then the way over the edge counts.
-    if open.is_finite() { open } else { least(false) }
+    let open = least(f64::INFINITY, &|s| room(moving, p, s), true);
+    let open = least(open, &|s| climbing_room(moving, p, s, pull), false);
+    if open.is_finite() {
+        return open;
+    }
+    // Every side is closed, as in a barb steeper than a ledge: then the way over its edge counts.
+    let through = least(f64::INFINITY, &|_| past, false);
+    if through.is_finite() {
+        through
+    } else {
+        least(f64::INFINITY, &|_| past, true)
+    }
 }
 
 /// Points on the sides of a triangle, a little inside it, with no surface of their own: the farthest
@@ -134,7 +140,7 @@ fn rim(t: &Tri) -> impl Iterator<Item = Sample> {
     along.map(move |p| {
         let way = sub(middle, p);
         Sample {
-            p: add(p, scale(way, LIFT_MM / len(way).max(LIFT_MM))),
+            p: add(p, scale(way, (IN_MM / len(way)).min(0.5))),
             n: t.n,
             face: t.face,
             w: 0.0,
@@ -142,14 +148,22 @@ fn rim(t: &Tri) -> impl Iterator<Item = Sample> {
     })
 }
 
-/// The [`rim`] points of the triangles that look against `pull`, one in each cube.
-fn rims(still: &Mesh, pull: V) -> Vec<Sample> {
-    let cube = (CUBE_SHARE * len(sub(still.hi, still.lo))).max(CUBE_MM);
-    let mut seen: BTreeSet<[i64; 3]> = BTreeSet::new();
-    let own = still.tris.iter().filter(|t| dot(t.n, pull) < 0.0);
+/// The [`rim`] points of the triangles that look against `pull`.
+fn all_rims(still: &Mesh, pull: V) -> impl Iterator<Item = Sample> {
+    let own = still.tris.iter().filter(move |t| dot(t.n, pull) < 0.0);
     own.flat_map(rim)
-        .filter(|s| seen.insert(s.p.map(|x| (x / cube).floor() as i64)))
-        .collect()
+}
+
+/// The side of the cubes for [`rims`], mm.
+fn cube(still: &Mesh) -> f64 {
+    (CUBE_SHARE * len(sub(still.hi, still.lo))).max(CUBE_MM)
+}
+
+/// One of [`all_rims`] in each cube.
+fn rims(still: &Mesh, pull: V) -> impl Iterator<Item = Sample> {
+    let cube = cube(still);
+    let mut seen: BTreeSet<[i64; 3]> = BTreeSet::new();
+    all_rims(still, pull).filter(move |s| seen.insert(s.p.map(|x| (x / cube).floor() as i64)))
 }
 
 /// The face of the moving body right under `p`.
@@ -191,7 +205,7 @@ pub fn held_area(moving: &Mesh, still: &[Sample], pull: V) -> f64 {
 /// What of the body `still`, with the points on it, holds the body `moving` along `pull`. A hook of
 /// [`TOUCH_MM`] or less is not told from the meshes and gives None.
 pub fn hook(moving: &Mesh, still: (&Mesh, &[Sample]), pull: V) -> Option<Hook> {
-    let (sides, down) = (sides(pull), scale(pull, -1.0));
+    let sides = sides(pull);
     let mut area = 0.0;
     let mut deepest: Option<(f64, V, Option<usize>)> = None;
     let mut faces: BTreeSet<usize> = BTreeSet::new();
@@ -204,9 +218,24 @@ pub fn hook(moving: &Mesh, still: (&Mesh, &[Sample]), pull: V) -> Option<Hook> {
         let face = face_under(moving, p, pull);
         faces.extend(face);
         let most = deepest.map_or(0.0, |(d, ..)| d);
-        let d = depth(moving, p, down, &sides, most);
+        let d = depth(moving, still.0, p, pull, &sides, most);
         if d > most {
             deepest = Some((d, s.p, face));
+        }
+    }
+    // The corner that reaches farthest may share its cube with a point that was kept instead.
+    if let Some((_, at, _)) = deepest {
+        let near = 2.0 * cube(still.0);
+        let close = all_rims(still.0, pull).filter(|s| len(sub(s.p, at)) < near);
+        for s in close.take(CLOSE) {
+            let most = deepest.map_or(0.0, |(d, ..)| d);
+            let Some(p) = held(moving, &s, pull, &sides) else {
+                continue;
+            };
+            let d = depth(moving, still.0, p, pull, &sides, most);
+            if d > most {
+                deepest = Some((d, s.p, face_under(moving, p, pull)));
+            }
         }
     }
     let (depth_mm, at, first) = deepest.filter(|(d, ..)| *d > TOUCH_MM)?;

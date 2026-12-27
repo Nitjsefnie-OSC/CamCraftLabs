@@ -4,52 +4,18 @@
 
 #[path = "support/cut_box.rs"]
 mod cut_box;
+#[path = "support/shells.rs"]
+mod shells;
 
 use cut_box::{P, brep, cut_box, face};
 use machinability::brep::Brep;
-use mold::finished::Body;
-use mold::shell::{Half, Off, RULE, Shell, shell};
+use mold::shell::{Half, shell};
+use shells::{body, depth, look, moved, near};
 use std::f64::consts::PI;
 
-fn moved(mut b: Brep, by: P) -> Brep {
-    for p in b.faces.iter_mut().flat_map(|f| f.vertices.iter_mut()) {
-        *p = [p[0] + by[0], p[1] + by[1], p[2] + by[2]];
-    }
-    b
-}
-
-fn body(name: &str, brep: Brep) -> Body {
-    Body {
-        name: name.into(),
-        brep,
-    }
-}
-
-fn look(silicone: Brep, halves: Vec<(&str, Brep, Option<P>)>) -> Shell {
-    let halves: Vec<Half> = halves
-        .into_iter()
-        .map(|(name, b, pull)| Half {
-            body: body(name, b),
-            pull,
-        })
-        .collect();
-    let rules = mold::rules::rules().expect("rules");
-    let s = shell(&rules, &[body("skin", silicone)], &halves).expect("a shell");
-    for one in &s.report.findings {
-        one.validate().expect("a whole finding");
-        assert_eq!(one.rule_id, RULE);
-    }
-    s
-}
-
-/// The one thing in the way of a half: its depth.
-fn depth(off: &Off) -> f64 {
-    assert_eq!(off.in_way.len(), 1, "{off:?}");
-    off.in_way[0].hook.depth_mm
-}
-
-fn near(got: f64, want: f64, within: f64) {
-    assert!((got - want).abs() <= within, "{got}, not {want}");
+/// A bar of 30 mm.
+fn bar(outline: &[[f64; 2]]) -> Brep {
+    shells::bar(outline, 30.0)
 }
 
 const DOWN: P = [0.0, 0.0, -1.0];
@@ -113,35 +79,6 @@ fn a_rib_in_a_groove_of_the_silicone_holds_the_tray() {
             Some("3.0 mm in the way, measured to the side")
         );
     }
-}
-
-/// A closed solid with this outline (x, z), from y = 0 to 30.
-fn bar(outline: &[[f64; 2]]) -> Brep {
-    let n = outline.len();
-    let at = |[x, z]: [f64; 2], y: f64| [x, y, z];
-    let mut faces: Vec<_> = (0..n)
-        .map(|k| {
-            let (p, q) = (outline[k], outline[(k + 1) % n]);
-            let v = vec![at(p, 0.0), at(q, 0.0), at(q, 30.0), at(p, 30.0)];
-            face(k, v, vec![[0, 2, 1], [0, 3, 2]])
-        })
-        .collect();
-    // The two ends as fans: the outline is convex.
-    let fan = |turn: bool| -> Vec<[usize; 3]> {
-        let one = |k: usize| if turn { [0, k + 1, k] } else { [0, k, k + 1] };
-        (1..n - 1).map(one).collect()
-    };
-    faces.push(face(
-        n,
-        outline.iter().map(|p| at(*p, 0.0)).collect(),
-        fan(false),
-    ));
-    faces.push(face(
-        n + 1,
-        outline.iter().map(|p| at(*p, 30.0)).collect(),
-        fan(true),
-    ));
-    brep(faces)
 }
 
 #[test]
