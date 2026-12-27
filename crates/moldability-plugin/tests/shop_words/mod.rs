@@ -4,7 +4,7 @@
 //! Provenance: our own list.
 
 /// Language, term, and the start of the word in lower case.
-const WORDS: [(&str, &str, &str); 26] = [
+const WORDS: [(&str, &str, &str); 28] = [
     // The molding sense of senses/<tag>.json.
     ("es", "gate", "entrada"),
     ("es", "undercut", "contrasalida"),
@@ -42,6 +42,10 @@ const WORDS: [(&str, &str, &str); 26] = [
     ("pl", "face", "powierzchn"),
     ("pl", "ejector", "wypychacz"),
     ("pl", "plane", "płaszczyź"),
+    // Hungarian: the draft of a wall is the word of the Machinability catalog, where the glossary has
+    // the CAD command; its ejector is the whole system, and the plugin names the pin.
+    ("hu", "draft", "oldalferdeség"),
+    ("hu", "ejector", "kidob"),
 ];
 
 /// The words of `lang` for `term` that the glossary does not have.
