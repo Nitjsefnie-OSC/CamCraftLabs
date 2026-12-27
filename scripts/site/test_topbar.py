@@ -246,6 +246,23 @@ class TopBarUnitTests(unittest.TestCase):
         for want in ("Switch to ${", "aria-expanded", "localStorage", "prefers-color-scheme"):
             self.assertIn(want, js)
 
+    def test_the_links_fold_by_measure_and_the_open_tool_stands_beside_the_button(self):
+        """CamCraftLabs#1457: no width in the style folds them; topbar-test.mjs looks at the result in a browser."""
+        tools = tb.web_tools()
+        index = tb.render(Path("index.html"), tools)
+        self.assertRegex(index, r'aria-controls="labs-tools">All tools<svg [^>]*aria-hidden="true"')
+        self.assertNotIn("labs-here", index)
+        for page, name in (("pdf2sc/index.html", "pdf2sc"), ("machinability/examples/p1.html", "machinability"),
+                           ("docs/glossary/index.html", "glossary"), ("docs/guide/index.html", "translations")):
+            pick = tb.render(Path(page), tools).split('<div class="labs-pick">')[1].split("</div>")[0]
+            self.assertIn('id="labs-menu"', pick)
+            self.assertIn(f'<span class="labs-here"><span class="labs-unseen">Open now: </span>{name}</span>', pick)
+        for name in ("topbar.css", "tool_pages.css"):
+            css = (HERE / name).read_text(encoding="utf-8")
+            for block in re.findall(r"@media[^{]*width[^{]*\{(.*?)\n\}", css, re.S):
+                self.assertNotRegex(block, r"labs-(tools|fold|group)|display:", name)
+        self.assertIn("node scripts/site/topbar-test.mjs target/site", (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8"))
+
     def test_build_script_adds_the_bar_before_the_versions_and_checks_it(self):
         script = (HERE / "build.sh").read_text(encoding="utf-8")
         add = script.index('topbar.py" "$out"')
