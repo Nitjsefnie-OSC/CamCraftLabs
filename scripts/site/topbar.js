@@ -1,6 +1,7 @@
 // Shared Labs top bar (CamCraftLabs#427): layout idea from common site headers; our own code.
 // A plain blocking script in <head>: it sets the saved theme before the page is drawn (no flash of
-// the other theme), then wires the theme button and the narrow-screen Tools button. With no saved
+// the other theme), then folds the tool links where they do not fit (CamCraftLabs#1457) and wires the
+// theme button and the All tools button. With no saved
 // choice the page follows the system setting (prefers-color-scheme). The key is the one of
 // machinability web (CamCraftLabs#270), so one choice holds on every page and that page's own
 // Auto/Light/Dark group agrees with the bar.
@@ -60,12 +61,35 @@
     bar.classList.toggle("labs-open", open);
   }
 
+  // The links fold into the All tools button only where they need more than two lines. They are measured,
+  // so a new tool, larger text or zoom needs no other number here. A bar that folded stays so until the
+  // window changes: the shorter page may lose its scroll bar, and the room of that must not unfold it again.
+  const LINES = 2;
+  let foldedAt = 0;
+  function fit(bar, menu, list) {
+    if (window.innerWidth !== foldedAt) {
+      list.classList.remove("labs-folded"); // the list as it stands unfolded, not drawn before the next line
+      const lines = new Set([...list.querySelectorAll("a")].map((a) => Math.round(a.getBoundingClientRect().top)));
+      const fold = lines.size > LINES;
+      foldedAt = fold ? window.innerWidth : 0;
+      if (!fold) setOpen(menu, bar, false);
+      list.classList.toggle("labs-folded", fold);
+      bar.classList.toggle("labs-fold", fold);
+    }
+    // For a page that makes its work area as high as the window (tool_pages.css).
+    root.style.setProperty("--labs-bar-height", `${Math.ceil(bar.getBoundingClientRect().height)}px`);
+  }
+
   function wire() {
     const bar = document.getElementById("labs-bar");
     const theme = document.getElementById("labs-theme");
     const menu = document.getElementById("labs-menu");
     if (theme) theme.addEventListener("click", toggle);
-    if (menu && bar) {
+    const list = document.getElementById("labs-tools");
+    if (menu && bar && list) {
+      fit(bar, menu, list);
+      // In the next frame, not in the observer: folding changes the size that it observes.
+      new ResizeObserver(() => requestAnimationFrame(() => fit(bar, menu, list))).observe(bar);
       menu.addEventListener("click", () => setOpen(menu, bar, menu.getAttribute("aria-expanded") !== "true"));
       bar.addEventListener("keydown", (e) => {
         if (e.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
@@ -79,6 +103,15 @@
 
   media.addEventListener("change", label);
   window.addEventListener("themechange", label);
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wire);
-  else wire();
+  // As soon as the whole bar is read (something follows it), so it is not first drawn unfolded.
+  const reading = new MutationObserver(() => document.getElementById("labs-bar")?.nextSibling && start());
+  function start() {
+    reading.disconnect();
+    document.removeEventListener("DOMContentLoaded", start);
+    wire();
+  }
+  if (document.readyState === "loading") {
+    reading.observe(document, { childList: true, subtree: true });
+    document.addEventListener("DOMContentLoaded", start);
+  } else start();
 })();
