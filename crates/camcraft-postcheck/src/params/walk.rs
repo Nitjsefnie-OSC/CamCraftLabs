@@ -16,8 +16,9 @@ use crate::o_words::{self, OKey};
 const MAX_OPEN: usize = 1000;
 
 /// A subroutine can end the program for the lines below its call, also through a subroutine further
-/// down. Each pass finds one more step of such a chain; a longer chain counts as one that comes back.
-const MAX_PASSES: usize = 8;
+/// down. Each pass finds one more step of such a chain. LinuxCNC runs 10 calls inside each other
+/// (Documentation 2.9.7, p. 990); a program that needs more passes than these is not checked.
+const MAX_PASSES: usize = 12;
 
 /// What the walk of a program found.
 #[derive(Default)]
@@ -63,6 +64,13 @@ pub(super) fn walk(blocks: &[Block], words: &[o_words::Word], cut: bool) -> Foun
         }
         known = found.known;
         found = pass(&known);
+    }
+    if found.known != known {
+        // It is not certain which calls come back, so no line is certain to run.
+        return Found {
+            stop: Some(0),
+            ..Found::default()
+        };
     }
     found
 }

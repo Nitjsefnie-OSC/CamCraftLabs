@@ -49,11 +49,13 @@ The report lists under "not checked":
 - the first line with a parameter below an M word from an expression (`M#1`) or an `M99`, or from a subroutine that is defined inside another one;
 - the first line with a parameter below the call of a subroutine that was not read to its end for one of these
   reasons, or that is defined below such an M word: it is not certain that the call comes back;
+- the first line with a parameter in the file, when more than 10 calls inside each other end in a subroutine that
+  ends the program or that was not read to its end: no parameter is checked then. LinuxCNC runs 10 at most;
 - an O-word that cannot be followed: no parameter of the file is checked then, or none from this line on when it is in a subroutine below the end of the program;
 - the first `M98`, when a name is read with no value: no fact says which names its subprogram sees.
 
-A name in a loop that is open at such a line is not reported, and a subroutine that only lines below it call is
-not checked.
+A name in a loop that is open at such a line is not reported. A subroutine that only lines below it call is not
+checked: when no line with a parameter is below it, the report lists the first call there.
 
 Text below the end of the program is not read, except a subroutine there.
 

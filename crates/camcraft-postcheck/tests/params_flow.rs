@@ -200,6 +200,39 @@ fn a_call_of_a_subroutine_that_is_not_read_is_not_certain_to_come_back() {
     assert_eq!(lines(&format!("{of_loop}{subs}")), (vec![], vec![6]));
 }
 
+/// `o1` calls `o2`, and so on to the last one, which has this line.
+fn chain(calls: usize, last: &str) -> String {
+    let subs = (1..calls).map(|i| format!("o{i} sub\no{} call\no{i} endsub\n", i + 1));
+    let subs: String = subs.collect();
+    format!("o1 call\n#1 = #<b>\nM2\n{subs}o{calls} sub\n{last}\no{calls} endsub\n")
+}
+
+#[test]
+fn a_long_chain_of_calls_is_followed_or_listed() {
+    // The control runs 10 calls inside each other.
+    for calls in 1..=10 {
+        assert_eq!(found(&chain(calls, "M2")), NONE, "{calls}");
+        assert_eq!(found(&chain(calls, "G4 P1")), [2], "{calls}");
+        assert_eq!(lines(&chain(calls, "M#3")), (vec![], vec![2]), "{calls}");
+    }
+    for calls in [11, 12, 13, 14, 40] {
+        for last in ["M2", "M#3"] {
+            assert_eq!(lines(&chain(calls, last)).0, NONE, "{calls} {last}");
+        }
+        assert_eq!(found(&chain(calls, "G4 P1")), [2], "{calls}");
+    }
+    assert_eq!(lines(&chain(40, "M2")), (vec![], vec![2]));
+}
+
+#[test]
+fn a_call_below_the_stop_is_listed_for_the_parameters_of_its_subroutine() {
+    let program = |line: &str| format!("o1 sub\n{line}\no1 endsub\nM#7\no1 call\nM2\n");
+    assert_eq!(lines(&program("#1 = #<a>")), (vec![], vec![5]));
+    // All parameters of the program are checked.
+    let read = format!("#2 = 1\n{}", program("G4 P1"));
+    assert_eq!(lines(&read), (vec![], vec![]));
+}
+
 #[test]
 fn a_subroutine_that_is_not_called_has_no_finding_of_any_kind() {
     let sub = "o1 sub\n#<_metric> = 1\no1 endsub\n";
@@ -225,6 +258,7 @@ fn many_blocks_and_calls_take_a_short_time() {
     }
     assert_eq!(lines(&deep).1.len(), 1);
     chain.push_str("o30000 sub\n#1 = #<w>\nM2\no30000 endsub\n");
-    assert_eq!(found(&chain), [90_001]);
+    // Too long to follow: the first line with a parameter is listed.
+    assert_eq!(lines(&chain), (vec![], vec![90_001]));
     assert!(start.elapsed() < Duration::from_secs(20));
 }

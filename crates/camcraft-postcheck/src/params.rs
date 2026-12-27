@@ -10,7 +10,7 @@ use camcraft_nclint::token::Block;
 use serde::{Deserialize, Serialize};
 
 use crate::binding::Rule;
-use crate::flow::squeeze;
+use crate::flow::{o_key, squeeze};
 use crate::o_words;
 use crate::run::Ctx;
 
@@ -91,6 +91,20 @@ fn first_use(blocks: &[Block], from: usize, read: &[(usize, Use)]) -> Option<usi
         .next()
 }
 
+/// The first line from `from` on with a parameter that is not checked. When there is none, but a
+/// line above has one, it is the first call: it can run a subroutine from above.
+fn first_not_read(blocks: &[Block], from: usize, read: &[(usize, Use)]) -> Option<usize> {
+    first_use(blocks, 0, read)?;
+    let call = |b: &&Block| {
+        let text = squeeze(&b.text);
+        let word = text.strip_prefix('O').filter(|_| b.is_macro);
+        word.and_then(o_key)
+            .is_some_and(|(_, key)| key.eq_ignore_ascii_case("call"))
+    };
+    let mut below = blocks.iter().filter(|b| b.line >= from);
+    first_use(blocks, from, read).or_else(|| below.find(call).map(|b| b.line))
+}
+
 /// Checks the parameters of a program. A fault with no rule of the control is not reported.
 pub(crate) fn check(cx: &mut Ctx<'_>, blocks: &[Block]) {
     let rules = cx.rules().filter_map(|(r, _)| match r {
@@ -109,7 +123,10 @@ pub(crate) fn check(cx: &mut Ctx<'_>, blocks: &[Block]) {
             return;
         }
     };
-    if let Some(line) = found.stop.and_then(|l| first_use(blocks, l, &found.uses)) {
+    if let Some(line) = found
+        .stop
+        .and_then(|l| first_not_read(blocks, l, &found.uses))
+    {
         let why = "parameters not checked from this line: it is not certain that it runs";
         cx.report.skip(line, why);
     }
