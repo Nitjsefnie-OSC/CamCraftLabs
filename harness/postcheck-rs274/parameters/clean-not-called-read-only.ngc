@@ -1,0 +1,13 @@
+(Our own program: a value for a read-only name in a subroutine that no line calls)
+G21 G17 G90 G94 G40 G49 G80
+G54
+T1 M6
+G43 H1
+S1000 M3
+G0 X0 Y0 Z5
+o100 sub
+#<_metric> = 1
+o100 endsub
+G1 X1 F100
+G0 Z50 M5
+M30

@@ -29,12 +29,13 @@ pub enum Category {
     IoWords,
     BlockWords,
     OWords,
+    Parameters,
     ProgramEnd,
     SoftLimits,
 }
 
 impl Category {
-    pub const ALL: [Category; 20] = [
+    pub const ALL: [Category; 21] = [
         Category::ModalGroups,
         Category::GCodes,
         Category::MWords,
@@ -53,6 +54,7 @@ impl Category {
         Category::IoWords,
         Category::BlockWords,
         Category::OWords,
+        Category::Parameters,
         Category::ProgramEnd,
         Category::SoftLimits,
     ];
@@ -77,6 +79,7 @@ impl Category {
             Category::IoWords => "I/O words (M62 to M68)",
             Category::BlockWords => "words of G5, G5.1, G43.2 and M66",
             Category::OWords => "O-word subroutines, branches and loops",
+            Category::Parameters => "parameters (#5, #<name>)",
             Category::ProgramEnd => "end of the program",
             Category::SoftLimits => "soft limits",
         }
