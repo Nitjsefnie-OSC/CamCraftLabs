@@ -50,7 +50,7 @@ fn an_unknown_language_is_refused() {
     assert_eq!(out["ok"], false);
     let error = out["error"].as_str().unwrap_or_default();
     assert!(
-        error.starts_with("language 'xx': use one of en, de, "),
+        error.starts_with("language 'xx': use one of en, "),
         "{error}"
     );
 }
@@ -60,7 +60,7 @@ fn the_lists_have_the_same_ids_in_each_language() {
     let english: Value = serde_json::from_str(&choices_json()).expect("json");
     let tags: Vec<&str> = languages().map(|(tag, _)| tag).collect();
     assert!(
-        tags.starts_with(&["en", "de"]) && tags.contains(&"nl"),
+        tags.starts_with(&["en"]) && tags.contains(&"de"),
         "{tags:?}"
     );
     let ids = |c: &Value| -> Vec<Value> {

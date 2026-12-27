@@ -239,7 +239,7 @@ pub fn analyze(file: &str, brep: &Brep, s: &Settings) -> Result<Analysis, String
     crate::advice::add(&rules, (brep, &mesh), s, seen, &mut hits);
     // The one tight spot (CamCraftLabs#1292) is silent beside some findings, so it comes last.
     let part = (brep, &mesh, &acc);
-    crate::one_tool::add(&mut setup_hints, part, &setup_plan, &hits, s);
+    hints::add_after_findings(&mut setup_hints, part, &setup_plan, &hits, s)?;
     for h in &mut hits {
         h.finding.location.file = Some(file.to_string());
     }
