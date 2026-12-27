@@ -9,7 +9,8 @@ import camcraft_terms  # noqa: E402
 import termbase as tb  # noqa: E402
 
 AGENT_FILE = re.compile(r'^([a-z]{2}(?:-CN)?)-products-agent\.tsv$')
-SOURCE = re.compile(r'^agent claude-[a-z]+-\d+(-\d+)* \d{4}-\d{2}-\d{2}$')
+# the tag names the model that gave the word (CamCraftLabs#1430: not only claude models write rows)
+SOURCE = re.compile(r'^agent [a-z0-9][a-z0-9-]* \d{4}-\d{2}-\d{2}$')
 
 
 def files():
@@ -37,6 +38,22 @@ class ProductAgentTerms(unittest.TestCase):
                 self.assertIn(c['confidence'], {'agent', 'agent-doubt'}, name)
                 self.assertTrue(c['native_term'] and len(c['native_term']) <= 60, name + ': a term, not a text')
                 self.assertNotRegex(c['native_term'], r'[?|;]|^\s|\s$', name)
+
+    def test_a_word_in_another_script_has_no_english_left_in_it(self):
+        """Half a translation (`円弧 milling`) is no word. Short codes (EDM, CNC, 3D) may stay in Latin letters."""
+        for lang in ('ar', 'bg', 'hi', 'ja', 'ko', 'ru', 'uk', 'zh-CN'):
+            for c in self.files[lang]:
+                self.assertNotRegex(c['native_term'], r'[A-Za-z]{4,}', lang + ' ' + c['term'])
+
+    def test_circular_milling_is_built_on_the_word_for_milling(self):
+        """The first words for it held stems that no such language has (fi `fyyläys`, nl `vraaien`) (CamCraftLabs#1430)."""
+        stems = {'bg': 'фрезоване', 'cs': 'frézování', 'da': 'fræsning', 'fi': 'jyrsintä', 'hu': 'marás', 'ja': 'フライス加工',
+                 'ko': '밀링', 'nl': 'frezen', 'no': 'fresing', 'ro': 'frezare', 'sv': 'fräsning', 'tr': 'frezeleme', 'zh-CN': '铣削'}
+        for lang, stem in stems.items():
+            word = next(c['native_term'] for c in self.files[lang] if c['term'] == 'circular milling')
+            self.assertIn(stem, word, lang)
+            own = {r['native_term'] for r in tb.language_rows(tb.GLOSSARY, lang) if r['term'] == 'milling'}
+            self.assertIn(stem, own, lang + ': the stem is the glossary\'s own word')
 
     def test_one_word_for_two_product_terms_is_said_in_a_note(self):
         """German `Speiser` is both riser and feeder. A translator must see that, or two terms read as one."""

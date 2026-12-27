@@ -2,7 +2,10 @@
 //! offset has one, no position is checked (CamCraftLabs#663, reviews of its pull request). Our own
 //! programs.
 
-use camcraft_postcheck::{Binding, Limits, Report, check};
+mod fragment;
+
+use camcraft_postcheck::{Binding, Limits, Report};
+use fragment::check;
 
 const HEAD: &str =
     "G20 G17 G90 G91.1 G94 G40 G49 G80\nG54\nT1 M6\nG43 H1\nS500 M3\nG0 X0 Y0 Z0.4\n";
@@ -18,7 +21,10 @@ fn run(control: &str, text: &str) -> Report {
     let b = Binding::builtin(control).expect("binding");
     let json = r#"{"units":"in","source":"t","x":[-10,10],"y":[-5,5],"z":[-1,0.5]}"#;
     let l = Limits::from_json(json).expect("limits");
-    check(&format!("{HEAD}{text}\n"), &b, Some(&l)).expect("check")
+    let mut r = check(&format!("{HEAD}{text}\n"), &b, Some(&l)).expect("check");
+    // A code that the control does not have is its own finding (tests/g_codes.rs).
+    r.findings.retain(|f| f.check != "g-codes");
+    r
 }
 
 /// Whether a move past the Y limit after `text` is listed because of a rotated offset. If it is

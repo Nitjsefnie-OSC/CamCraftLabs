@@ -263,3 +263,14 @@ fn a_fix_that_solidcraft_refuses_whole_stops_and_changes_nothing() {
     let gone = partial::most(&corners(3), TRIES, |_| Err::<Option<String>, _>("stopped"));
     assert_eq!(gone.unwrap_err(), "stopped");
 }
+
+/// CamCraftLabs#1446: for a part in a moved component the tested feature is also the fix.
+#[test]
+fn the_tested_fillet_is_the_one_that_is_made() {
+    let made = partial::feature(&corners(2), 3.9, "Part");
+    let test = partial::test_feature(&corners(2), 3.9, "Part");
+    assert_eq!(test["feature"]["edges"], made["feature"]["edges"]);
+    assert_eq!(made["feature"]["body"], "Part");
+    // The test has a name that says what it is; the fix gets SolidCraft's own.
+    assert!(test["feature"]["name"].is_string() && made["feature"].get("name").is_none());
+}

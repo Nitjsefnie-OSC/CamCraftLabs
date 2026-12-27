@@ -4,11 +4,12 @@
 //! world-coordinate face picks in plug-in host calls"): 0.60.2 to 0.62.0 look for them in the
 //! component's own coordinates. A plugin cannot read the version, and before 0.71 a command that
 //! fails ends the run, so [`Probe`] finds out with a command that works both ways.
+//! `timeline.add` takes a feature as the design file holds it, so always in the component's own
+//! coordinates; the Machinability plugin uses that and needs no probe (placed.rs, CamCraftLabs#1446).
 //! Provenance: our own geometry; the placements are those of SolidCraft's documented command
 //! `component.list` (its schema: 4 by 4, column by column), and the coordinates of a plugin's
 //! commands are read in its source (`crates/engine/src/frames.rs`, Apache-2.0).
 
-use crate::direct::v3;
 use machinability::geom::{V, len, sub};
 use serde_json::{Value, json};
 use std::collections::BTreeSet;
@@ -21,7 +22,8 @@ pub struct Frame {
 }
 
 impl Frame {
-    const DESIGN: Frame = Frame {
+    /// The design's own coordinates.
+    pub const DESIGN: Frame = Frame {
         axes: [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]],
         origin: [0.0; 3],
     };
@@ -48,12 +50,12 @@ impl Frame {
     }
 
     /// The direction `d` of the component, in the design.
-    fn turn(&self, d: V) -> V {
+    pub fn turn(&self, d: V) -> V {
         [0, 1, 2].map(|k| (0..3).map(|i| self.axes[i][k] * d[i]).sum())
     }
 
     /// The point `p` of the component, in the design.
-    fn out(&self, p: V) -> V {
+    pub fn out(&self, p: V) -> V {
         let t = self.turn(p);
         [0, 1, 2].map(|k| t[k] + self.origin[k])
     }
@@ -68,12 +70,43 @@ impl Frame {
         self.dir_in(sub(p, self.origin))
     }
 
+    /// The direction `d` of the design in the component, not rounded.
+    pub fn exact_dir_in(&self, d: V) -> V {
+        self.axes.map(|a| dot(a, d))
+    }
+
+    /// The point `p` of the design in the component, not rounded.
+    pub fn exact_in(&self, p: V) -> V {
+        self.exact_dir_in(sub(p, self.origin))
+    }
+
+    /// The three axes of the component and its origin, in the design.
+    pub fn parts(&self) -> ([V; 3], V) {
+        (self.axes, self.origin)
+    }
+
+    /// The same placement for a part that lies `by` further in its own coordinates.
+    pub fn seen_from(&self, by: V) -> Frame {
+        Frame {
+            axes: self.axes,
+            origin: sub(self.origin, self.turn(by)),
+        }
+    }
+
     /// `self` with what is placed in it by `inner`.
     fn then(&self, inner: &Frame) -> Frame {
         Frame {
             axes: inner.axes.map(|a| self.turn(a)),
             origin: self.out(inner.origin),
         }
+    }
+}
+
+/// A point or direction `[x, y, z]`.
+pub(crate) fn v3(v: &Value) -> Option<V> {
+    match v.as_array()?.as_slice() {
+        [x, y, z] => Some([x.as_f64()?, y.as_f64()?, z.as_f64()?]),
+        _ => None,
     }
 }
 
@@ -100,32 +133,36 @@ pub enum Place {
 /// Where the body `name` is placed, from the reply `list` of `component.list` with `compact` and
 /// `bodies`.
 pub fn of_body(list: &Value, name: &str) -> Place {
-    match read(list, name) {
-        None => Place::Unknown,
-        Some(Frame::DESIGN) => Place::Unmoved,
-        Some(frame) => Place::Moved(frame),
+    match captured(list, name) {
+        None | Some((_, true)) => Place::Unknown,
+        Some((Frame::DESIGN, _)) => Place::Unmoved,
+        Some((frame, _)) => Place::Moved(frame),
     }
 }
 
-fn read(list: &Value, name: &str) -> Option<Frame> {
-    let mut id = crate::in_place::owning(list, name)?;
+/// The captured placement of the body `name`, and whether a move that is not captured comes on top of
+/// it: SolidCraft shows the part there, and its commands work on the captured one. None when the list
+/// does not say.
+pub fn captured(list: &Value, name: &str) -> Option<(Frame, bool)> {
+    let mut id = crate::copies::owning(list, name)?;
     let components = list["components"].as_array()?;
     let pending = list["pending_moves"].as_array()?;
-    let (mut frame, mut seen) = (Frame::DESIGN, BTreeSet::new());
+    let (mut frame, mut seen, mut on_top) = (Frame::DESIGN, BTreeSet::new(), false);
     // The design itself, 0, has no placement.
     while id != 0 {
         let own = components.iter().find(|c| c["id"] == id)?;
         // A body under its own name is at the first placement of its component.
         let placed = own["occurrences"].get(0)?;
-        if !seen.insert(id) || pending.contains(&placed["id"]) {
+        if !seen.insert(id) {
             return None;
         }
+        on_top |= pending.contains(&placed["id"]);
         if !placed["transform"].is_null() {
             frame = Frame::read(&placed["transform"])?.then(&frame);
         }
         id = placed["parent"].as_u64()?;
     }
-    Some(frame)
+    Some((frame, on_top))
 }
 
 /// The parameters of a fix's or a mold's `command` on the part, with its points and directions in

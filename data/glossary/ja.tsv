@@ -40,12 +40,12 @@ rank	term	meaning	language	native_term	source	confidence	note
 38	turning	lathe work, where the part spins and a fixed tool cuts it	ja			needs book source	not covered by IATE or TERMIUM
 39	bore	to enlarge a hole precisely with a single-point tool, or such a hole	ja			needs book source	not covered by IATE or TERMIUM
 40	tabs	CAM: small bridges left to hold cut-out parts in place (also UI: page tabs)	ja			no source found	book pass: no source found (as rank 14)
-41	index	to rotate the work to a fixed angle	ja			no source found	book pass: no source found (DEJ for index (only 指数); kb for 割出し; no hit in a cited manual)
+41	index	to rotate the work to a fixed angle and lock it	ja			no source found	book pass: no source found (DEJ for index (only 指数); kb for 割出し; no hit in a cited manual)
 42	rest	material left by an earlier tool (as in rest machining)	ja			no source found	book pass: no source found (DEJ (only 残留 residual); kb for 残り加工; nothing)
 43	travel	how far an axis can move	ja			needs book source	not covered by IATE or TERMIUM
 44	pocket	closed recess cut down into a face; also the operation that clears it	ja			needs book source	not covered by IATE or TERMIUM
 45	roll	rolling the tool around a corner; also roll rotation of the view or a ball	ja			needs book source	not covered by IATE or TERMIUM
-46	spline	smooth curve through control points; also a toothed shaft	ja			needs book source	not covered by IATE or TERMIUM
+46	spline	smooth curve through control points (CAD); in machining, a toothed shaft that carries gears or clutches: the two senses have different words in most languages	ja			needs book source	not covered by IATE or TERMIUM
 47	taper	conical shape or spindle/holder cone; in wire EDM, the tilt of the wire	ja			needs book source	not covered by IATE or TERMIUM
 48	rapid	fastest non-cutting move (G0)	ja			needs book source	not covered by IATE or TERMIUM
 49	flute	helical groove on a cutter that forms a cutting edge and carries chips out	ja			needs book source	not covered by IATE or TERMIUM
@@ -170,7 +170,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 168	bend	curved fold in sheet metal	ja			needs book source	not covered by IATE or TERMIUM
 169	toolpath	the computed path the tool centre or tip follows	ja			needs book source	not covered by IATE or TERMIUM
 170	job	a set of setups and operations for one part	ja			no source found	book pass: no source found (DEJ for job; only 仕事 / 製造番号; no CAM-job sense)
-171	rotary	rotary axis or table that turns the work	ja			needs book source	not covered by IATE or TERMIUM
+171	rotary	an axis (A, B or C) that turns the work or the tool; the table that carries the work is a rotary table	ja			needs book source	not covered by IATE or TERMIUM
 172	assembly	design made of several placed parts	ja			needs book source	not covered by IATE or TERMIUM
 173	op	short for operation	ja			needs book source	not covered by IATE or TERMIUM
 174	exit	how the tool leaves the material	ja			needs book source	not covered by IATE or TERMIUM

@@ -20,7 +20,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 39	bore	to enlarge a hole precisely with a single-point tool, or such a hole	ko	구멍	SolidCraft assets/locales/ko.json@080669c39 shaft_spline.pick_bore	medium	partial catalog; catalog varies; also: 내경 (1) / 보어 (1)
 44	pocket	closed recess cut down into a face; also the operation that clears it	ko	포켓	SolidCraft assets/locales/ko.json@080669c39 sheet.dxf_profile.role.pockets	medium	partial catalog
 45	roll	rolling the tool around a corner; also roll rotation of the view or a ball	ko	롤	SolidCraft assets/locales/ko.json@080669c39 ui.view_angles_roll	medium	partial catalog
-46	spline	smooth curve through control points; also a toothed shaft	ko	스플라인	SolidCraft assets/locales/ko.json@080669c39 ui.spline	medium	partial catalog
+46	spline	smooth curve through control points (CAD); in machining, a toothed shaft that carries gears or clutches: the two senses have different words in most languages	ko	스플라인	SolidCraft assets/locales/ko.json@080669c39 ui.spline	medium	partial catalog
 47	taper	conical shape or spindle/holder cone; in wire EDM, the tilt of the wire	ko	테이퍼	SolidCraft assets/locales/ko.json@080669c39 ui.taper_angle	medium	partial catalog
 50	square	at 90 degrees; to make square	ko	직각	SolidCraft assets/locales/ko.json@080669c39 thread.end_square	medium	partial catalog; catalog varies; also: 수직 (8)
 51	boss	raised cylindrical or block feature standing off a face, often for a screw or pin	ko	보스	SolidCraft assets/locales/ko.json@080669c39 cmd.plastic_boss	medium	partial catalog

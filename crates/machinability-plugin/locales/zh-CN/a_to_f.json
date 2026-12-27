@@ -265,6 +265,7 @@
   "fix.not_here": "{fix}：此处不适用（{why}）。",
   "fix.nothing_changed": "未做任何更改",
   "fix.others_fail": "该编辑导致其他特征失败：{features}",
+  "fix.place": "无法读取零件所在组件的位置。如果您移动过它，请在 SolidCraft 中捕获其位置，然后重试。",
   "fix.rounded.one": "已用 R{radius} 对 {n} 个拐角倒圆角。{score}",
   "fix.rounded.other": "已用 R{radius} 对 {n} 个拐角倒圆角。{score}",
   "fix.rounded_some.one": "已用 R{radius} 对 {all} 个拐角中的 {corners} 个倒圆角；{left}，保持原样。{score}",

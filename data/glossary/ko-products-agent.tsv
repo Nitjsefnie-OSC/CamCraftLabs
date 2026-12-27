@@ -170,3 +170,4 @@ rank	term	meaning	language	native_term	source	confidence	note
 566	threading point	place where the wire is threaded to start a cut	ko	와이어 결선 위치	agent claude-opus-5-5 2026-12-19	agent-doubt	the place where the wire is threaded
 567	ruled surface	surface made of straight lines joining two curves	ko	룰드 서피스	agent claude-opus-5-5 2026-12-19	agent	also: 선직면
 568	floating plate	middle plate of a three-plate mold: the fixed side of the cavity, which parts from the sprue plate to free the runner	ko	플로팅 플레이트	agent claude-opus-5-5 2026-12-19	agent-doubt	describes the plate; also: 중간판
+569	circular milling	removing material by moving a rotating cutter in a circular path, for example to mill a hole wider than the cutter	ko	원호 밀링	agent qwen4 2026-12-26	agent-doubt	the model is not sure the shop says it

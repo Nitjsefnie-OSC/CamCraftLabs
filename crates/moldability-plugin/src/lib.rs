@@ -24,7 +24,6 @@ pub mod direct;
 pub mod failure;
 pub mod fix;
 mod fix_out;
-pub mod frame;
 pub mod hinge;
 pub mod hints;
 pub mod in_place;
@@ -51,6 +50,7 @@ mod component;
 
 use kept::Kept;
 use machinability::brep::Brep;
+pub use machinability_plugin::frame;
 use machinability_plugin::{Memory, faces};
 use machinability_web::step::{DEFLECTION, MAX_TRIANGLES, ReadError, read_capped};
 use plugin_panel::Cell;

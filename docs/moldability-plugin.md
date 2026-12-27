@@ -36,7 +36,7 @@ parts, with the results: [moldability-moldcraft.md](moldability-moldcraft.md).
   as one part with it they would hide each other from the pull. The details and the reply
   (`bodies_left_out`) name the copies. The fixes and Make mold take a design with one body and count
   the copies too (CamCraftLabs#1382).
-- **Points of a fix in a moved component** (`src/frame.rs`, CamCraftLabs#1382). SolidCraft 0.60.2 to
+- **Points of a fix in a moved component** (`frame.rs` of the machinability plugin, which both use, CamCraftLabs#1382). SolidCraft 0.60.2 to
   0.62.0 look for the points of a plugin's command in the component's own coordinates, a later one
   (seen in the source of 0.67.1 and 0.68.0) in those of the design. So before a fix or Make mold
   changes a part in a moved component, the plugin scales it once, measures which coordinates were

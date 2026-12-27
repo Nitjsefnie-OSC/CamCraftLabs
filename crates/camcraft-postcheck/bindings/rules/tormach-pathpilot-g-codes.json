@@ -1,0 +1,14 @@
+{
+  "control": "tormach-pathpilot",
+  "rules": [
+    {"check": "g-codes", "set": {"these": ["G8"]}, "severity": "warning", "fact": {"subject": "G08", "qualifier": "", "predicate": "note", "object": "radius mode not used or supported in PathPilot", "source": "Tormach Knowledge Base: Programming - 1100MX", "page": 4}},
+    {"check": "g-codes", "set": {"these": ["G9"]}, "severity": "warning", "fact": {"subject": "G09", "qualifier": "", "predicate": "note", "object": "not supported", "source": "Tormach Knowledge Base: PathPilot Post Processor Guidelines", "page": 1}},
+    {"check": "g-codes", "set": {"these": ["G12"]}, "severity": "warning", "fact": {"subject": "G12", "qualifier": "mill", "predicate": "note", "object": "not supported on mill/router", "source": "Tormach Knowledge Base: PathPilot Post Processor Guidelines", "page": 1}},
+    {"check": "g-codes", "set": {"these": ["G13"]}, "severity": "warning", "fact": {"subject": "G13", "qualifier": "mill", "predicate": "note", "object": "not supported on mill/router", "source": "Tormach Knowledge Base: PathPilot Post Processor Guidelines", "page": 1}},
+    {"check": "g-codes", "set": {"these": ["G52"]}, "severity": "warning", "fact": {"subject": "G52", "qualifier": "mill", "predicate": "note", "object": "not supported on mill/router", "source": "Tormach Knowledge Base: PathPilot Post Processor Guidelines", "page": 1}},
+    {"check": "g-codes", "set": {"these": ["G74"]}, "severity": "warning", "fact": {"subject": "G74", "qualifier": "mill", "predicate": "note", "object": "not supported on mill/router", "source": "Tormach Knowledge Base: PathPilot Post Processor Guidelines", "page": 1}},
+    {"check": "g-codes", "set": {"these": ["G87"]}, "severity": "warning", "fact": {"subject": "G87", "qualifier": "mill", "predicate": "note", "object": "not supported on mill/router", "source": "Tormach Knowledge Base: PathPilot Post Processor Guidelines", "page": 1}},
+    {"check": "g-codes", "set": {"these": ["G15"]}, "severity": "warning", "fact": {"subject": "G15", "qualifier": "", "predicate": "note", "object": "supported on plasma only", "source": "Tormach Knowledge Base: PathPilot Post Processor Guidelines", "page": 2}},
+    {"check": "g-codes", "set": {"these": ["G16"]}, "severity": "warning", "fact": {"subject": "G16", "qualifier": "", "predicate": "note", "object": "supported on plasma only", "source": "Tormach Knowledge Base: PathPilot Post Processor Guidelines", "page": 2}}
+  ]
+}

@@ -83,6 +83,7 @@
   "error.gate": {"from": "6ec95a4c", "text": "Anschnittart: {reason}"},
   "error.hardness.process": {"from": "f02f6664", "text": "hardness: gilt nur für das Gummiverfahren (auf 0 setzen)"},
   "error.hinge.unknown": {"from": "6dd1d8dc", "text": "hinge: {value} ist keiner der Werte none, pick"},
+  "error.hinge_faces.copy": {"from": "e1ba78e5", "text": "hinge_faces: {body} ist eine Kopie und wird nicht geprüft; wählen Sie die ebene Fläche des Stegs am Bauteil selbst: {parts}"},
   "error.hinge_faces.gone": {"from": "49ea384d", "text": "eine als Filmscharnier markierte Fläche ist nicht mehr in der Konstruktion; öffnen Sie Einstellungen und wählen Sie die ebene Fläche des Stegs erneut"},
   "error.hinge_faces.no_face": {"from": "f649cad3", "text": "hinge_faces: {body} hat keine Fläche {index}; wählen Sie erneut"},
   "error.hinge_faces.not_flat": {"from": "5042f21a", "text": "hinge_faces: eine gewählte Fläche ist nicht eben; wählen Sie die ebene Fläche des Stegs"},

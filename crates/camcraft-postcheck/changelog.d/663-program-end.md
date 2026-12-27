@@ -1,0 +1,1 @@
+- Report a program that was cut off: no M2, M30 or M99 (error on LinuxCNC, unless it stands between two `%` lines, and on FANUC 0i-F; warning on Haas and PathPilot), and a first `%` line with no second one (warning on LinuxCNC and Haas).

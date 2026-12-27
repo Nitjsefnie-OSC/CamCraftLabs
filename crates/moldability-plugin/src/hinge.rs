@@ -54,6 +54,18 @@ pub fn wanted(params: &Value) -> Result<Vec<Pick>, String> {
         .collect()
 }
 
+/// Refuses a face that `params` marks on one of the `copies`, which a check leaves out: its mark
+/// would be on no face of the parts that are checked, `bodies` (CamCraftLabs#1446).
+pub fn not_on_a_copy(params: &Value, bodies: &[String], copies: &[String]) -> Result<(), String> {
+    match wanted(params)?.iter().find(|p| copies.contains(&p.body)) {
+        None => Ok(()),
+        Some(pick) => Err(tf(
+            "error.hinge_faces.copy",
+            &[("body", &pick.body), ("parts", &crate::report::few(bodies))],
+        )),
+    }
+}
+
 /// The mark of a picked face, from the `model.faces` reply of its body.
 pub fn mark(pick: &Pick, reply: &Value) -> Result<Value, String> {
     let face = parse_model_faces(0, reply)

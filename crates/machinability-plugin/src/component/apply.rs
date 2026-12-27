@@ -3,13 +3,15 @@
 //! Provenance: our own code against SolidCraft's WIT (Apache-2.0), v0.60.2.
 
 use super::craft::plugin::types::PluginError;
-use super::craft::plugin::{control, files, log, ui, user_storage};
+use super::craft::plugin::{control, log, ui, user_storage};
+use super::read;
 use super::relieve::{Of, relieve};
 use super::{
     bodies, draw, fingerprint, invalid, keep, load, memory, remember, run, say, status, stored,
     token,
 };
 use crate::options::{self, PANEL};
+use crate::placed::Part;
 use crate::saved::Button;
 use crate::text::{t, tf};
 use machinability::fix::{Outcome, Pick, Target};
@@ -81,18 +83,6 @@ pub(super) fn refuse(reply: Value, text: &str) -> Result<Value, PluginError> {
     Ok(reply)
 }
 
-/// Exports the design to the work folder as STEP, without the fixture bodies when the design
-/// holds any (the jaws of Show jaws, CamCraftLabs#1250): `all` is every body of the design and
-/// `parts` the part's bodies only (`machinability::jaws::parts`), so a fix never counts or rates
-/// the drawn jaws, before or after it.
-pub(super) fn export(file: &str, all: &[String], parts: &[String]) -> Result<String, PluginError> {
-    super::show_jaws::export(file, all, parts)?;
-    Ok(crate::step_from_bytes(files::read_file(
-        crate::WORK_GRANT,
-        file,
-    )?))
-}
-
 /// A fix that failed, and whether the fillet may already have changed the design: then the
 /// call must fail, so that SolidCraft takes the whole call back (CamCraftLabs#315).
 pub(super) struct FixFailed {
@@ -116,6 +106,8 @@ struct Prepared {
     all: Vec<String>,
     /// The part's bodies only, `machinability::jaws::parts(&all)`.
     bodies: Vec<String>,
+    /// Where the part stands (CamCraftLabs#1446); its shape is in the plan.
+    part: Part,
     /// The fix of the corners that fit.
     plan: crate::fix::Plan,
     /// The chosen corners the fix leaves as they are, and why.
@@ -155,9 +147,9 @@ fn prepare(params: &Value, from: &FixFrom) -> Result<Ready, PluginError> {
         )));
     }
     control::progress(0.1, t("progress.exporting"));
-    let before = export(crate::STEP_FILE, &all, &bodies)?;
+    let mut part = read::to_fix(crate::STEP_FILE, &all, &bodies)?;
     control::progress(0.25, t("progress.finding_corners"));
-    let mut plan = match crate::fix::plan(&before, &s, &pick, radius) {
+    let mut plan = match crate::fix::plan_part(part.take(), &s, &pick, radius) {
         Ok(plan) => plan,
         // The chosen row has no automatic fix: the fix area shows its suggested changes. (A
         // dialog or tool call that names such a finding still fails with the reason.)
@@ -173,10 +165,11 @@ fn prepare(params: &Value, from: &FixFrom) -> Result<Ready, PluginError> {
     };
     // The corners whose walls are too narrow are left as they are (CamCraftLabs#461); when none
     // fits, nothing is changed and the panel says why.
-    let left = crate::fix::room(&plan.brep, &plan.targets, plan.radius);
+    let mut left = crate::fix::room(&plan.brep, &plan.targets, plan.radius);
     plan.targets
         .retain(|t| !left.iter().any(|b| b.number == t.number));
     if plan.targets.is_empty() {
+        show_where(&mut left, &part);
         let (reply, status) = crate::fix::refusal(plan.radius, &left);
         return Ok(Ready::Refused(refuse(reply, &status)?));
     }
@@ -186,14 +179,22 @@ fn prepare(params: &Value, from: &FixFrom) -> Result<Ready, PluginError> {
         design,
         all,
         bodies,
+        part,
         plan,
         left,
     })))
 }
 
-/// Deletes the fillet this run made, named by the reply of the command that made it, so the
+/// The corners `left` with their points where the part stands in the design.
+fn show_where(left: &mut [crate::room::Blocked], part: &Part) {
+    for b in left {
+        b.at = part.out(None, b.at);
+    }
+}
+
+/// Deletes the feature this run made, named by the reply of the command that made it, so the
 /// design is as it was before it.
-fn take_back(command: &str, reply: &Value) -> Result<(), PluginError> {
+pub(super) fn take_back(command: &str, reply: &Value) -> Result<(), PluginError> {
     let id = reply
         .get("feature")
         .filter(|id| !id.is_null())
@@ -203,8 +204,8 @@ fn take_back(command: &str, reply: &Value) -> Result<(), PluginError> {
 
 /// Tests one fillet of exactly `set` on the part `body` and takes it back: `None` when SolidCraft
 /// builds it, else its reason (partial.rs).
-fn attempt(set: &[Target], radius: f64, body: &str) -> Result<Option<String>, PluginError> {
-    let test = crate::partial::test_feature(set, radius, body);
+fn attempt(set: &[Target], radius: f64, p: &Prepared) -> Result<Option<String>, PluginError> {
+    let test = crate::partial::test_feature(set, radius, &p.bodies[0]);
     let reply = run("timeline.add", &test)?;
     take_back("timeline.add", &reply)?;
     Ok(crate::partial::failed(&reply))
@@ -213,11 +214,12 @@ fn attempt(set: &[Target], radius: f64, body: &str) -> Result<Option<String>, Pl
 /// Checks the design SolidCraft changed and rates it; nothing is kept or shown yet.
 fn checked(p: &Prepared) -> Result<(Outcome, crate::Rated), PluginError> {
     control::progress(0.55, t("progress.checking_again"));
-    let after = export(crate::fix::FIXED_FILE, &p.all, &p.bodies)?;
-    let outcome = crate::fix::check(&p.plan, &after, &p.s).map_err(PluginError::Unsupported)?;
+    let after = read::fixed(&p.all, &p.bodies)?;
+    let outcome =
+        crate::fix::check_part(&p.plan, &after.brep, &p.s).map_err(PluginError::Unsupported)?;
     control::progress(0.75, t("progress.rating_again"));
     let faces = model_faces(&p.bodies);
-    let rated = crate::rate_within(&after, &p.s, &p.bodies, &faces, Some(memory()))
+    let rated = crate::rate_part(after, &p.s, &p.bodies, &faces, Some(memory()))
         .map_err(PluginError::Unsupported)?;
     Ok((outcome, rated))
 }
@@ -248,10 +250,11 @@ pub(super) fn fix(params: &Value, from: FixFrom) -> Result<Value, FixFailed> {
     control::progress(0.35, t("progress.testing"));
     let radius = p.plan.radius;
     let (rounded, refused) = crate::partial::most(&p.plan.targets, crate::partial::TRIES, |set| {
-        attempt(set, radius, &p.bodies[0])
+        attempt(set, radius, &p)
     })?;
     p.left.extend(refused);
     p.left.sort_by_key(|b| b.number);
+    show_where(&mut p.left, &p.part);
     if rounded.is_empty() {
         let (reply, status) = crate::fix::refusal(radius, &p.left);
         return refuse(reply, &status).map_err(unchanged);
@@ -259,8 +262,20 @@ pub(super) fn fix(params: &Value, from: FixFrom) -> Result<Value, FixFailed> {
     p.plan.targets = rounded;
     control::progress(0.45, t("progress.rounding"));
     // On the part's body alone, as its test: a fixture may share the corner's edge (onbody.rs).
-    let fillet = crate::fix::fillet(&p.plan.targets, radius, &p.bodies[0]);
-    let made = run("solid.fillet", &fillet)?;
+    let (targets, body) = (&p.plan.targets, &p.bodies[0]);
+    let made = if p.part.moved {
+        let made = run(
+            "timeline.add",
+            &crate::partial::feature(targets, radius, body),
+        )?;
+        if let Some(why) = crate::partial::failed(&made) {
+            take_back("timeline.add", &made)?;
+            return Err(unchanged(PluginError::Unsupported(why)));
+        }
+        made
+    } else {
+        run("solid.fillet", &crate::fix::fillet(targets, radius, body))?
+    };
     let (outcome, rated) = match checked(&p) {
         Ok(done) => done,
         Err(e @ PluginError::Cancelled) => return Err(e.into()),

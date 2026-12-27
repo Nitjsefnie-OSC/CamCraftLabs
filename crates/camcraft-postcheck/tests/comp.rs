@@ -2,7 +2,10 @@
 //! "not checked" line where it has none, and a correct contour is clean (CamCraftLabs#663). Our own
 //! programs.
 
-use camcraft_postcheck::{Binding, Category, Report, Severity, binding::BUILTIN, check};
+mod fragment;
+
+use camcraft_postcheck::{Binding, Category, Report, Severity, binding::BUILTIN};
+use fragment::check;
 
 const HEAD: &str =
     "G21 G17 G90 G91.1 G94 G40 G49 G80\nG54\nT1 M6\nG43 H1\nS1000 M3\nG0 X0 Y0 Z5\nG1 Z-1 F50\n";
@@ -15,7 +18,10 @@ const FANUC: &str = "fanuc-0if-mc";
 
 fn after_head(control: &str, body: &str) -> Report {
     let b = Binding::builtin(control).expect("binding");
-    check(&format!("{HEAD}{body}"), &b, None).expect("check")
+    let mut r = check(&format!("{HEAD}{body}"), &b, None).expect("check");
+    // A code that the control does not have is its own finding (tests/g_codes.rs).
+    r.findings.retain(|f| f.check != "g-codes");
+    r
 }
 
 /// `(line of the body, check)` of each finding.

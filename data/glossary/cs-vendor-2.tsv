@@ -49,7 +49,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 163	WCS	work coordinate system: the part zero used by the program	cs	souřadný systém obrobku	SIEMENS-840D-PGF-CS-2018 p. 34	medium	§ 2.4.5; pass 4 2026-12-19; WCS
 164	zero	reference point the program measures from	cs	počátek	SIEMENS-840D-PGF-CS-2018 p. 26	medium	§ 2.3; pass 4 2026-12-19; in: Počátky (nuly); HEIDENHAIN uses nulový bod
 166	radial	across the cutter axis (radial depth, stepover)	cs	radiální	HEIDENHAIN-TNC640-CYC-CS p. 341	medium	§ 14.22; pass 4 2026-12-19; heading keeps RADIAL; body spelling p. 341
-171	rotary	rotary axis or table that turns the work	cs	rotační osa	HEIDENHAIN-TNC640-ISO-CS p. 436	medium	§ 11.4; pass 4 2026-12-19; Siemens uses kruhová osa (sfun 9.3.4)
+171	rotary	an axis (A, B or C) that turns the work or the tool; the table that carries the work is a rotary table	cs	rotační osa	HEIDENHAIN-TNC640-ISO-CS p. 436	medium	§ 11.4; pass 4 2026-12-19; Siemens uses kruhová osa (sfun 9.3.4)
 174	exit	how the tool leaves the material	cs	výjezd	HEIDENHAIN-TNC640-CYC-CS p. 113	medium	Q427; pass 4 2026-12-19; exit move
 175	scale	ratio of drawing size to real size	cs	měřítko	HEIDENHAIN-TNC640-KT-CS p. 408	high	contents entry 388; pass 4 2026-12-19; in: Změna měřítka
 175	scale	ratio of drawing size to real size	cs	měřítko	SIEMENS-840D-PGF-CS-2018 p. 346	high	§ 13.7; pass 4 2026-12-19; in: změna měřítka (scaling)

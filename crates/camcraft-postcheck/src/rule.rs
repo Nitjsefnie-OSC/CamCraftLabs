@@ -2,6 +2,7 @@
 //! format (CamCraftLabs#663).
 
 use crate::binding::{FactRef, Rule, Severity};
+use crate::program_end::EndForm;
 
 impl Rule {
     /// The cited fact of the rule.
@@ -36,7 +37,12 @@ impl Rule {
             | Rule::CodeInRotation { codes, .. }
             | Rule::PlaneInRotation { codes, .. }
             | Rule::AxisWordRequired { codes, .. } => codes,
+            Rule::GCodes { set, .. } => set.listed(),
             Rule::Word { word, .. } => &word.codes,
+            Rule::ProgramEnd {
+                form: EndForm::Code { codes, .. },
+                ..
+            } => codes,
             Rule::ToolNumber { tool, .. } => &tool.codes,
             _ => &[],
         }
@@ -46,6 +52,7 @@ impl Rule {
         match self {
             Rule::IoWords { fact, severity, .. }
             | Rule::ModalGroup { fact, severity, .. }
+            | Rule::GCodes { fact, severity, .. }
             | Rule::MWords { fact, severity, .. }
             | Rule::CycleWords { fact, severity, .. }
             | Rule::PeckPositive { fact, severity, .. }
@@ -96,6 +103,7 @@ impl Rule {
             | Rule::CompChangeInArc { fact, severity }
             | Rule::CodeInRotation { fact, severity, .. }
             | Rule::PlaneInRotation { fact, severity, .. }
+            | Rule::ProgramEnd { fact, severity, .. }
             | Rule::RotationInScaledComp { fact, severity }
             | Rule::AbsoluteAfterRotation { fact, severity } => (fact, *severity),
         }
@@ -107,6 +115,7 @@ impl Rule {
         match self {
             Rule::IoWords { .. } => C::IoWords,
             Rule::ModalGroup { .. } => C::ModalGroups,
+            Rule::GCodes { .. } => C::GCodes,
             Rule::MWords { .. } => C::MWords,
             Rule::CycleWords { .. }
             | Rule::PeckPositive { .. }
@@ -153,6 +162,7 @@ impl Rule {
             | Rule::CompArc { .. }
             | Rule::CompChangeInArc { .. } => C::CutterComp,
             Rule::BlockWords { .. } => C::BlockWords,
+            Rule::ProgramEnd { .. } => C::ProgramEnd,
             Rule::CodeInRotation { .. }
             | Rule::PlaneInRotation { .. }
             | Rule::RotationInScaledComp { .. }

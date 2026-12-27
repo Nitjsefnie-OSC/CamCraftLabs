@@ -2,6 +2,7 @@
 import contextlib
 import io
 import os
+import re
 import sys
 import tempfile
 import unittest
@@ -79,6 +80,28 @@ class Termbase(unittest.TestCase):
                     self.assertTrue(r['source'], (lang, r['term']))
                 else:
                     self.assertEqual(r['confidence'], 'no source found', (lang, r['term']))
+
+    def test_every_tsv_with_native_terms_is_read(self):
+        """A file of the folder that offers native terms must be one the join reads (CamCraftLabs#1430).
+
+        fr-manuals.tsv (2026-12-22) stood apart until CamCraftLabs#1430: the export never saw it. The agent files are read by
+        agent_rows, not by LANG_FILE; anything else with a native_term column is a miss."""
+        agent = re.compile(r'^([a-z]{2}(?:-CN)?)-(products|gaps)-agent\.tsv$')
+        for name in sorted(os.listdir(tb.GLOSSARY)):
+            if not name.endswith('.tsv'):
+                continue
+            with open(os.path.join(tb.GLOSSARY, name), encoding='utf-8') as fh:
+                head = next(line for line in fh if not line.startswith('#')).rstrip('\n')
+            if 'native_term' not in head.split('\t'):
+                continue
+            with self.subTest(name):
+                self.assertTrue(tb.LANG_FILE.match(name) or agent.match(name),
+                                name + ': has native terms and no file kind reads it')
+
+    def test_french_manual_rows_reach_the_joined_termbase(self):
+        rows = [r for r in self.rows('fr') if r['term'] == 'chip load']
+        manual = [r for r in rows if r['source'] == 'NUM-1020-1040-1060M-FR p. 134']
+        self.assertEqual([(r['native_term'], r['origin']) for r in manual], [('avance par dent', 'books')])
 
     def test_no_native_term_of_a_source_file_is_lost(self):
         for name in os.listdir(tb.GLOSSARY):

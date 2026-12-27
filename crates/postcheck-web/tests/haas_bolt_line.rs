@@ -4,9 +4,12 @@ use serde_json::Value;
 
 #[test]
 fn collected_bolt_line_rules_reach_the_browser() {
-    let report: Value =
-        serde_json::from_str(&check_json("haas-ngc-mill", "", "G72 I10\nG72 I10 L6\n"))
-            .expect("report JSON");
+    let report: Value = serde_json::from_str(&check_json(
+        "haas-ngc-mill",
+        "",
+        "G72 I10\nG72 I10 L6\nM30\n",
+    ))
+    .expect("report JSON");
     let findings = report["findings"].as_array().expect("findings");
     assert_eq!(findings.len(), 1, "{report}");
     let hit = &findings[0];

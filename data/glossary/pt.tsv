@@ -40,12 +40,12 @@ rank	term	meaning	language	native_term	source	confidence	note
 38	turning	lathe work, where the part spins and a fixed tool cuts it	pt	operação de tornear	IATE 1212011	medium	
 39	bore	to enlarge a hole precisely with a single-point tool, or such a hole	pt	diâmetro	IATE 807047	low	x-check 2026-12-19: the diameter only; suggested: mandrilamento (needs a source and a native check); was medium
 40	tabs	CAM: small bridges left to hold cut-out parts in place (also UI: page tabs)	pt			needs book source	no termbase entry in the shop sense
-41	index	to rotate the work to a fixed angle	pt			needs book source	no termbase entry in the shop sense
+41	index	to rotate the work to a fixed angle and lock it	pt			needs book source	no termbase entry in the shop sense
 42	rest	material left by an earlier tool (as in rest machining)	pt			needs book source	no termbase entry in the shop sense
 43	travel	how far an axis can move	pt	deslocamento	IATE 1590817	low	
 44	pocket	closed recess cut down into a face; also the operation that clears it	pt			needs book source	no termbase entry in the shop sense
 45	roll	rolling the tool around a corner; also roll rotation of the view or a ball	pt			needs book source	no termbase entry in the shop sense
-46	spline	smooth curve through control points; also a toothed shaft	pt			needs book source	accepted entry has no term in this language
+46	spline	smooth curve through control points (CAD); in machining, a toothed shaft that carries gears or clutches: the two senses have different words in most languages	pt			needs book source	accepted entry has no term in this language
 47	taper	conical shape or spindle/holder cone; in wire EDM, the tilt of the wire	pt	conicidade	IATE 1629251	medium	also: furo cónico (IATE 1629257, medium)
 48	rapid	fastest non-cutting move (G0)	pt			needs book source	no termbase entry in the shop sense
 49	flute	helical groove on a cutter that forms a cutting edge and carries chips out	pt	canelado	IATE 1627235	high	also: sulco das aparas (IATE 1627910, high)
@@ -170,7 +170,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 168	bend	curved fold in sheet metal	pt			needs book source	no termbase entry in the shop sense
 169	toolpath	the computed path the tool centre or tip follows	pt	trajetória do utensílio	IATE 1756171	high	
 170	job	a set of setups and operations for one part	pt			needs book source	no termbase entry in the shop sense
-171	rotary	rotary axis or table that turns the work	pt			needs book source	no termbase entry in the shop sense
+171	rotary	an axis (A, B or C) that turns the work or the tool; the table that carries the work is a rotary table	pt			needs book source	no termbase entry in the shop sense
 172	assembly	design made of several placed parts	pt	conjunto	IATE 1444083	high	
 173	op	short for operation	pt			needs book source	no termbase entry in the shop sense
 174	exit	how the tool leaves the material	pt			needs book source	no termbase entry in the shop sense

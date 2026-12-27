@@ -1,0 +1,30 @@
+{
+  "entry": "fix-finding",
+  "description": "CamCraftLabs#1446: the hole gets the next smaller common drill, in a component that lies on its side and is moved, to the volume of the same fix on the part in its place.",
+  "design": "moved-odd_hole.sc",
+  "params": {
+    "action": "smaller-drill",
+    "near": [
+      100,
+      -6.93,
+      50
+    ],
+    "directions": "6",
+    "tool_min_radius": 1
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "applied": true,
+        "action": "smaller-drill"
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 19962.889
+      }
+    },
+    "tolerance": 0.001
+  }
+}

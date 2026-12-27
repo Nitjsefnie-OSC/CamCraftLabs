@@ -38,7 +38,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 39	bore	to enlarge a hole precisely with a single-point tool, or such a hole	sv	urborrning	HAAS-SV-MILL-2011 p. 182	medium	differs from termbase: cylinderdiameter
 39	bore	to enlarge a hole precisely with a single-point tool, or such a hole	sv	borra ur	SCHLOMANN-I-SV-1916 p. 17	low	to rebore (sid. 179.3); old
 40	tabs	CAM: small bridges left to hold cut-out parts in place (also UI: page tabs)	sv	flikar	HAAS-SV-MILL-2011 p. 22	medium	sense: UI page tabs only
-41	index	to rotate the work to a fixed angle	sv	indexera	HAAS-SV-MILL-2011 p. 64	medium	also: indexerare (indexer, p. 74)
+41	index	to rotate the work to a fixed angle and lock it	sv	indexera	HAAS-SV-MILL-2011 p. 64	medium	also: indexerare (indexer, p. 74)
 44	pocket	closed recess cut down into a face; also the operation that clears it	sv	fickfräsning	HAAS-SV-MILL-2011 p. 133	medium	pocket milling; ficka is used for the tool changer pocket
 47	taper	conical shape or spindle/holder cone; in wire EDM, the tilt of the wire	sv	kona	HAAS-SV-MILL-2011 p. 56	medium	spindle taper; differs from termbase: konicitet
 47	taper	conical shape or spindle/holder cone; in wire EDM, the tilt of the wire	sv	konisk	ALFALAVAL-TG-EN-RU-SV p. 42	medium	adjective, from taper pin = konisk pinne
@@ -112,7 +112,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 165	tilt	tilting a rotary axis or the tool	sv	lutningsbar	HAAS-SV-MILL-2011 p. 126	medium	tilting rotary
 169	toolpath	the computed path the tool centre or tip follows	sv	verktygsbana	HAAS-SV-MILL-2011 p. 26	medium	
 170	job	a set of setups and operations for one part	sv	jobb	HAAS-SV-MILL-2011 p. 9	medium	in jobbuppställning
-171	rotary	rotary axis or table that turns the work	sv	rundmatningsbord	HAAS-SV-MILL-2011 p. 77	medium	rotary table
+171	rotary	table that turns the work about an axis	sv	rundmatningsbord	HAAS-SV-MILL-2011 p. 77	medium	rotary table
 174	exit	how the tool leaves the material	sv	utgång	HAAS-SV-MILL-2011 p. 90	low	exit from cutter compensation
 175	scale	ratio of drawing size to real size	sv	skalning	HAAS-SV-MILL-2011 p. 33	low	program scaling, not drawing scale
 183	climb milling	milling where the cutter rotation and the feed go the same way (down milling)	sv	medfräsning	HAAS-SV-MILL-2011 p. 164	medium	

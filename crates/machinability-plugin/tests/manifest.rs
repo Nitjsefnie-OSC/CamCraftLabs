@@ -11,12 +11,13 @@ fn m() -> Value {
 }
 
 /// The designs package.sh copies into the package's tests/ folder.
-const PACKAGED: [&str; 5] = [
+const PACKAGED: [&str; 6] = [
     "clean.sc",
     "sharp_corner.sc",
     "slot_plate.sc",
     "deep_hole.sc",
     "deep_slot.sc",
+    "odd_hole.sc",
 ];
 
 fn entries() -> Vec<String> {
@@ -191,6 +192,8 @@ fn every_entry_has_a_test_case() {
                     )
                 }
                 None => {
+                    // `moved-<name>.sc` is the packaged design in a moved component (package.sh).
+                    let d = d.strip_prefix("moved-").unwrap_or(d);
                     assert!(
                         PACKAGED.contains(&d),
                         "{}: package.sh copies only {PACKAGED:?}",

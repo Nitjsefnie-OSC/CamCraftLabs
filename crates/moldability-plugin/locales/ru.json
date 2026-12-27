@@ -83,6 +83,7 @@
   "error.gate": {"from": "6ec95a4c", "text": "Тип впускного литника: {reason}"},
   "error.hardness.process": {"from": "f02f6664", "text": "hardness: она относится только к процессу резины (установите 0)"},
   "error.hinge.unknown": {"from": "6dd1d8dc", "text": "hinge: {value} не входит в none, pick"},
+  "error.hinge_faces.copy": {"from": "e1ba78e5", "text": "hinge_faces: {body} является копией и не проверяется; выберите плоскую грань тонкой стенки на самой детали: {parts}"},
   "error.hinge_faces.gone": {"from": "49ea384d", "text": "грани, отмеченной как живой шарнир, больше нет в модели; откройте «Настройки» и снова выберите плоскую грань тонкой стенки"},
   "error.hinge_faces.no_face": {"from": "f649cad3", "text": "hinge_faces: у {body} нет грани {index}; выберите заново"},
   "error.hinge_faces.not_flat": {"from": "5042f21a", "text": "hinge_faces: выбранная грань не плоская; выберите плоскую грань тонкой стенки"},

@@ -149,6 +149,7 @@ impl<'a> Ctx<'a> {
             return;
         }
         self.modal_groups(b);
+        crate::g_codes::check(self, b);
         crate::m_words::check(self, b);
         crate::words::check(self, b);
         if is_call(b) {
