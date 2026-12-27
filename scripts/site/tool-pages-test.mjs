@@ -165,6 +165,18 @@ const TOOLS = {
     await h.picture("pdf2sc");
     const view = await h.box("#view");
     assert.ok(view.top >= 0 && view.bottom <= 900, `the drawing is not whole in the window: ${JSON.stringify(view)}`);
+    // The words above it are the tool's own and may get longer: the drawing gives way, down to a narrow desktop window.
+    for (const width of [1280, 1000]) {
+      await h.size(width, 900);
+      await sleep(300); // the bar and the page take their new size
+      const words = await h.run("document.getElementById('hint').textContent");
+      for (const times of [1, 3]) {
+        await h.run(`document.getElementById("hint").textContent = ${JSON.stringify(`${words} `.repeat(times))}`);
+        const long = await h.box("#view");
+        assert.ok(long.bottom <= 900 && long.height >= 224, `${width} px, the hint ${times} times: ${JSON.stringify(long)}`);
+      }
+      await h.run(`document.getElementById("hint").textContent = ${JSON.stringify(words)}`);
+    }
     await h.size(390, 844);
     await h.run("scrollTo(0, 0)");
     const small = await h.box("#view");

@@ -14,6 +14,16 @@
   }
 }
 
+/* The words above the drawing of pdf2sc take one line or more. The drawing gives way to them, so its lower edge and the
+   zoom buttons stay in the window. 6.9rem: the 9rem that pdf2sc keeps free, less its one line of words (2.1rem). */
+@media (min-width: 62rem) {
+  html[data-labs-tool] main.working .stage {
+    display: flex; flex-direction: column; max-height: calc(100vh - 6.9rem - var(--labs-bar-height, 3rem));
+  }
+  html[data-labs-tool] main.working .stage > * { flex: none; }
+  html[data-labs-tool] main.working .stage > #view { flex: 0 1 auto; }
+}
+
 /* The page's rules for every button and picture do not reach into the bar. */
 html[data-labs-tool] .labs-bar { position: relative; margin: 0; }
 html[data-labs-tool] .labs-bar button { min-height: 0; }
