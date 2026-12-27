@@ -8,7 +8,7 @@ use crate::geom::{Mesh, V, add, cross, dot, scale, sub, unit};
 use crate::jaws::{JawType, Jaws, Refusal, Sizes};
 use crate::jaws_fit::{lowest, stretch};
 use crate::jaws_geo::{Frame, Solid, TOUCH};
-use crate::outline::{Outline, outline};
+use crate::outline::{Closing, Outline, outline};
 use crate::pair;
 use crate::plan::Setup;
 use crate::settings::Settings;
@@ -18,8 +18,8 @@ use crate::soft_contact;
 use crate::soft_places::SAME;
 use crate::soft_tips;
 
-/// So many other directions are tried when the first one is refused. Our own number.
-const TRIES: usize = 4;
+/// Another direction is only tried within 10 degrees of the first one (the cosine). Our own number.
+const BESIDE: f64 = 0.985;
 
 /// The soft jaws (CamCraftLabs#1294): two blocks that close on the two opposite sides of the
 /// outline at the outermost points of the part, for a part with no pair of parallel faces left.
@@ -68,14 +68,16 @@ pub(crate) fn on_sides(
     let close = |dir: V, faces: &[usize]| closing(brep, mesh, setup, (dir, faces), s, sizes);
     let refused = match close(c, &shape.jaws_faces) {
         Ok(jaws) => return Ok((jaws, w)),
-        Err(e) => e,
+        Err(e @ Refusal::Apart { .. }) => e,
+        // The part would bend, or its sides are too low: no other direction is an answer to that.
+        Err(e) => return Err(e),
     };
     // The first direction is square to what the jaws face, so on a round with slots it can lie a
-    // little beside the one in which each jaw rests on the two corners of a slot. The outline asks for
-    // the smallest opening, so only a direction that opens no farther is a better answer.
+    // little beside the one in which each jaw rests on the two corners of a slot. The outline asks
+    // for the smallest opening, so only a direction that opens no farther is a better answer.
     let others = shape.others(brep, setup.direction, s.min_grip);
-    let fit = others.iter().filter(|o| o.open <= w + TOUCH);
-    let mut held = fit.take(TRIES).filter_map(|o| {
+    let beside = |o: &&Closing| o.open <= w + TOUCH && dot(o.dir, c).abs() >= BESIDE;
+    let mut held = others.iter().filter(beside).filter_map(|o| {
         let jaws = close(o.dir, &o.faces).ok()?;
         Some((jaws, o.open))
     });

@@ -17,9 +17,11 @@ edge of 2 mm in soft jaws, with the jaws at least 2.5 mm under the cut. Nobody c
 
 **A better closing direction.** The search for the closest two sides pairs only the 24 largest facets,
 so on a disc with four slots it depended on rounding whether the jaws came to rest on the two corners
-beside a slot: refused at 0 degrees, held at 17. When the first direction is refused, the placement now
-tries up to four that are flush with a straight edge of the convex outline (`outline_rests`), but only
-those that open no farther than the first. A part whose first direction holds is not changed.
+beside a slot: refused at 0 degrees, held at 17. When the jaws would not press opposite each
+other (`Apart`), the placement now tries the directions flush with a straight edge of the convex outline
+(`outline_rests`), but only those within 10 degrees of the first that open no farther. A part whose first
+direction holds is not changed, and a part that would bend or is too low stays refused: a hat section in
+sheet 5 mm thick would else be held on its diagonal.
 
 **Cost.** The answer depends on the sizes of our 4 in jaws, as the drawing does. Soft jaws can be made
 taller, so a part that could only be held high above the vise bed loses the advice. Of the stored parts
