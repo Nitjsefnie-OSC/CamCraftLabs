@@ -5,11 +5,16 @@
 
 #[path = "../../build-support/keyed_locales.rs"]
 mod locales;
+#[path = "../../build-support/tables.rs"]
+mod tables;
 
 use std::path::PathBuf;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let here = PathBuf::from(std::env::var("CARGO_MANIFEST_DIR")?);
     let out = PathBuf::from(std::env::var("OUT_DIR")?);
-    locales::write(&here.join("locales"), &out.join("locales.rs"))
+    let (names, languages) = locales::read(&here.join("locales"))?;
+    let tables = tables::tables(&languages)?;
+    std::fs::write(out.join("locales.rs"), names + &tables)?;
+    Ok(())
 }

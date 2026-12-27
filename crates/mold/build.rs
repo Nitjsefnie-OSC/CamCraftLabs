@@ -6,6 +6,8 @@ mod build_catalog;
 mod collect;
 #[path = "../../build-support/keyed_locales.rs"]
 mod locales;
+#[path = "../../build-support/packed.rs"]
+mod packed;
 
 use std::path::PathBuf;
 
@@ -29,6 +31,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         collect::checks(&here.join("src/checks"))?,
     )?;
     build_catalog::write(&here, &out)?;
-    locales::write(&here.join("locales"), &out.join("locales.rs"))?;
+    let (names, languages) = locales::read(&here.join("locales"))?;
+    let tables = packed::tables(&languages, &out)?;
+    std::fs::write(out.join("locales.rs"), names + &tables)?;
     Ok(())
 }

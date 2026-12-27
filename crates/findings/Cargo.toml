@@ -11,3 +11,6 @@ repository.workspace = true
 # serde and serde_json are already used by the ncfacts crate; no new dependency.
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+# Unpacks the texts of a language (CamCraftLabs#1435). New here, not in the workspace: flate2 of
+# camproj-cache uses it. MIT OR Zlib OR Apache-2.0, Rust only (docs/decisions/1435-packed-texts.md).
+miniz_oxide = { version = "0.9", default-features = false, features = ["with-alloc"] }

@@ -9,10 +9,9 @@ use plugin_panel::text::placeholders;
 
 fn german() -> &'static [(&'static str, &'static str)] {
     CATALOGS
-        .others
-        .iter()
+        .languages()
         .find(|(tag, _)| *tag == "de")
-        .map(|(_, entries)| *entries)
+        .map(|(_, entries)| entries)
         .expect("a German catalog")
 }
 
