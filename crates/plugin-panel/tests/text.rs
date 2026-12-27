@@ -2,7 +2,7 @@
 //! of a catalog. The German words are stand-ins for these tests; no plugin has them.
 //! Provenance: our own tests.
 
-use plugin_panel::text::{Catalogs, fill, is_filled, placeholders};
+use plugin_panel::text::{Catalogs, Texts, fill, is_filled, placeholders};
 
 const CATALOGS: Catalogs = Catalogs {
     english: &[
@@ -13,13 +13,13 @@ const CATALOGS: Catalogs = Catalogs {
     others: &[
         (
             "de",
-            &[
+            Texts::Plain(&[
                 ("a.count", "In {part}: {n} Befunde"),
                 ("a.title", "Ergebnisse"),
                 ("b.only", ""),
-            ],
+            ]),
         ),
-        ("de-at", &[("a.title", "Ergebnis")]),
+        ("de-at", Texts::Plain(&[("a.title", "Ergebnis")])),
     ],
 };
 
@@ -68,7 +68,7 @@ fn a_wrong_catalog_is_reported() {
     assert!(CATALOGS.problems().is_empty());
     let wrong = Catalogs {
         english: &[("b", "{n} b"), ("a", "a"), ("a", "")],
-        others: &[("de", &[("b", "kein Platzhalter"), ("c", "c")])],
+        others: &[("de", Texts::Plain(&[("b", "kein Platzhalter"), ("c", "c")]))],
     };
     let text = wrong.problems().join("\n");
     assert!(text.contains("en: `a` must come before `b`"), "{text}");

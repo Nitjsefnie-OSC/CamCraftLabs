@@ -958,6 +958,8 @@ jobs:
             every_part_as_solidcraft_exports_it_gives_its_expected_findings
       - name: Build the plugin package as the release workflow does (build-package.sh)
         run: sh release/solidcraft-moldability/build-package.sh "$PKG"
+      - name: The module keeps room below SolidCraft's 16 MiB (CamCraftLabs#1435)
+        run: python3 -I crates/moldability-plugin/ci/module_room.py "$PKG/moldability.wasm"
       - name: SolidCraft checks the package
         run: solidcraft-cli plugin check "$PKG"
       - name: The plugin's test cases through SolidCraft headless (every entry has a case)

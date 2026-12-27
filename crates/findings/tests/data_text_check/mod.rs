@@ -4,7 +4,7 @@
 //! reads its text.
 //! Provenance: our own tests.
 
-use findings::catalog::Catalogs;
+use findings::catalog::{Catalogs, Texts};
 use findings::data_text::DataTexts;
 use serde::de::DeserializeOwned;
 use std::fmt::Debug;
@@ -68,7 +68,7 @@ pub fn with_language(catalogs: &Catalogs, tag: &'static str, id: &str, text: &st
     let text: &'static str = Box::leak(text.to_string().into_boxed_str());
     let entries: findings::catalog::Entries = Box::leak(vec![(id, text)].into_boxed_slice());
     let mut others = catalogs.others.to_vec();
-    others.push((tag, entries));
+    others.push((tag, Texts::Plain(entries)));
     Catalogs {
         english: catalogs.english,
         others: Box::leak(others.into_boxed_slice()),
@@ -107,8 +107,8 @@ pub fn problems<T: DeserializeOwned + Debug>(
         .collect();
     entries.sort();
     let entries: &'static [(&'static str, &'static str)] = Box::leak(entries.into_boxed_slice());
-    let others: &'static [(&'static str, findings::catalog::Entries)] =
-        Box::leak(vec![("zz", entries)].into_boxed_slice());
+    let others: &'static [(&'static str, Texts)] =
+        Box::leak(vec![("zz", Texts::Plain(entries))].into_boxed_slice());
     let marked = DataTexts {
         catalogs: Catalogs {
             english: texts.catalogs.english,

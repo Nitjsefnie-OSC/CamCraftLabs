@@ -130,7 +130,7 @@ pub fn counted<'a>(
 #[cfg(test)]
 mod tests {
     use super::{Form, counted, form, form_base, has_forms, is_one, pick};
-    use crate::catalog::{Catalogs, Entries, fill};
+    use crate::catalog::{Catalogs, Entries, Texts, fill};
 
     fn holes(language: &str, id: &str, n: &str) -> String {
         let args: [(&str, &dyn std::fmt::Display); 1] = [("n", &n)];
@@ -211,10 +211,10 @@ mod tests {
             (21, "a.one"),
             (22, "a.few"),
         ] {
-            assert_eq!(of(&[("ru", ALL)], "ru", n), id, "{n}");
+            assert_eq!(of(&[("ru", Texts::Plain(ALL))], "ru", n), id, "{n}");
             let part = if n == 1 { "a.one" } else { "a.other" };
-            assert_eq!(of(&[("ru", SOME)], "ru", n), part, "{n}");
-            assert_eq!(of(&[("de", ALL)], "de", n), part, "{n}");
+            assert_eq!(of(&[("ru", Texts::Plain(SOME))], "ru", n), part, "{n}");
+            assert_eq!(of(&[("de", Texts::Plain(ALL))], "de", n), part, "{n}");
         }
     }
 

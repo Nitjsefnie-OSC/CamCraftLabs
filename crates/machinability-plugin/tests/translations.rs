@@ -49,8 +49,8 @@ fn filled(text: &str) -> String {
 #[test]
 fn each_text_fits_where_it_is_shown() {
     let mut found = Vec::new();
-    for (tag, entries) in CATALOGS.others {
-        for (id, text) in *entries {
+    for (tag, entries) in CATALOGS.languages() {
+        for (id, text) in entries {
             let (bytes, chars) = (text.len(), text.chars().count());
             let rows = |t: &str| rows_of(&filled(t), 20).len();
             let kind = id.split('.').next().unwrap_or_default();

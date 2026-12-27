@@ -4,13 +4,34 @@
 //!
 //! A catalog is a sorted table that is compiled in, and a lookup is a binary search: SolidCraft
 //! calls `describe` before every entry, the `design.changed` listener's too, on a fixed fuel, so
-//! no file is parsed at run time (CamCraftLabs#384).
+//! no file is parsed at run time (CamCraftLabs#384). The large tables of the finding texts are
+//! packed ([`Texts::Packed`], CamCraftLabs#1435); those that `describe` and the listener read are not.
 //! Provenance: our own code.
 
 use std::fmt::Display;
 
 /// One language's texts, as `(id, text)`, sorted by id.
 pub type Entries = &'static [(&'static str, &'static str)];
+
+/// The texts of a language other than English.
+#[derive(Debug, Clone, Copy)]
+pub enum Texts {
+    /// A table that is compiled in as it is.
+    Plain(Entries),
+    /// The function that unpacks the table at its first call and gives the same one after that
+    /// (`build-support/packed.rs`).
+    Packed(fn() -> Entries),
+}
+
+impl Texts {
+    /// The table; the first call unpacks a packed one.
+    pub fn entries(&self) -> Entries {
+        match self {
+            Texts::Plain(entries) => entries,
+            Texts::Packed(unpack) => unpack(),
+        }
+    }
+}
 
 /// The number of texts in `parts`, for [`join`].
 pub const fn count(parts: &[Entries]) -> usize {
@@ -52,7 +73,7 @@ pub fn as_written(label: &'static str) -> &'static str {
 pub struct Catalogs {
     pub english: Entries,
     /// The other languages, as `(tag, texts)` with the tag in lower case (`de`, `zh-cn`).
-    pub others: &'static [(&'static str, Entries)],
+    pub others: &'static [(&'static str, Texts)],
 }
 
 fn find(entries: Entries, id: &str) -> Option<&'static str> {
@@ -70,7 +91,7 @@ impl Catalogs {
     ///
     /// English is [`Catalogs::english`], never one of `others`, so it needs no search: a panel's
     /// `describe` looks up every label before each entry, the listener's too (CamCraftLabs#1386).
-    fn other(&self, language: &str) -> Option<&(&'static str, Entries)> {
+    fn other(&self, language: &str) -> Option<&(&'static str, Texts)> {
         if language == "en" {
             return None;
         }
@@ -93,7 +114,13 @@ impl Catalogs {
     /// The texts of `language`, or the English ones when no catalog serves it.
     fn entries(&self, language: &str) -> Entries {
         self.other(language)
-            .map_or(self.english, |(_, entries)| *entries)
+            .map_or(self.english, |(_, texts)| texts.entries())
+    }
+
+    /// The other languages with their tables, as `(tag, texts)`; this unpacks the packed ones.
+    pub fn languages(&self) -> impl Iterator<Item = (&'static str, Entries)> {
+        let others = self.others.iter();
+        others.map(|(tag, texts)| (*tag, texts.entries()))
     }
 
     /// The tag of the catalog that serves `language`; `en` when none does.
@@ -111,7 +138,7 @@ impl Catalogs {
 
     /// True when `language` has a catalog of its own, so a text may differ from English.
     pub fn translates(&self, language: &str) -> bool {
-        !std::ptr::eq(self.entries(language), self.english)
+        self.other(language).is_some()
     }
 
     /// The text `id` of `language`'s own catalog, without the English fallback: how a text of a
@@ -133,8 +160,8 @@ impl Catalogs {
     /// `(id, English)` texts of the data files ([`crate::data_text::DataTexts::english`]).
     pub fn problems_with(&self, data: &[(String, String)]) -> Vec<String> {
         let mut out = Vec::new();
-        let all = [("en", self.english)];
-        for (tag, entries) in all.iter().chain(self.others) {
+        let english = [("en", self.english)];
+        for (tag, entries) in english.into_iter().chain(self.languages()) {
             for pair in entries.windows(2) {
                 if let [(a, _), (b, _)] = pair
                     && a >= b
@@ -150,7 +177,7 @@ impl Catalogs {
                 out.push(format!("en: `{id}` has no text"));
             }
         }
-        for (tag, entries) in self.others {
+        for (tag, entries) in self.languages() {
             for (id, text) in entries.iter().filter(|(_, t)| !t.is_empty()) {
                 let in_data = || {
                     data.iter()
