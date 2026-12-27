@@ -1,0 +1,1 @@
+- New note `CAST-THIN-SAND` for sand casting: where the sand between two metal faces is thinner than the metal on each side of it, the note gives both thicknesses and the place to push a vent. It takes no points (CamCraftLabs#1406).

@@ -15,7 +15,7 @@ use crate::material::Material;
 use crate::rules::rules;
 use crate::sample::Field;
 use crate::settings::{Settings, label};
-use crate::{cast_core, cast_part, cast_riser, corners, undercut, walls};
+use crate::{cast_core, cast_part, cast_riser, cast_sand, corners, undercut, walls};
 use findings::Report;
 use machinability::brep::Brep;
 use machinability::geom::{Mesh, V, dot, len, unit};
@@ -35,11 +35,12 @@ pub const CASTING: [&str; 4] = [
 pub const MAKE: [&str; 2] = ["gravity-permanent", "zamak-gravity"];
 
 /// The CAST-* rules of the part check; the feed and melt rules run on the mold (`cast_findings`).
-pub const PART_RULES: [&str; 12] = [
+pub const PART_RULES: [&str; 13] = [
     "CAST-DRAFT",
     "CAST-DRAFT-SAND",
     "CAST-CORED-HOLE",
     "CAST-CORE-FLOAT",
+    "CAST-THIN-SAND",
     "CAST-WALL",
     "CAST-FILLET",
     "CAST-RISER",
@@ -254,6 +255,9 @@ pub fn check(file: &str, brep: &Brep, s: &Settings) -> Result<Check, String> {
     }
     if on(cast_core::RULE) {
         hits.extend(cast_core::check(&rules, &mesh, mrow, &feeders, s.pull)?);
+    }
+    if on(cast_sand::RULE) {
+        hits.extend(cast_sand::check(&rules, &mesh, &field)?);
     }
     if feeders.is_empty() {
         feeders.extend(cast_riser::heaviest(brep, &mesh, &field, s.pull));
