@@ -138,6 +138,42 @@ fn an_end_that_may_be_there_is_not_reported() {
 }
 
 #[test]
+fn an_m_in_a_print_line_a_name_or_a_longer_word_is_no_end() {
+    for control in ALL {
+        for not in [
+            "DPRNT[DIAM#100[43]]",
+            "DPRNT[M30]",
+            "BPRNT[M#100[3]]",
+            "#1=PRM[3201]",
+            "#<m30>=1",
+            "o<m30> call",
+        ] {
+            let program = format!("G21 G90\nS1000 M3\nG1 X1 F100\n{not}\nG1 X2\n");
+            assert_eq!(ends(control, &program).len(), 1, "{control} {not}");
+        }
+        for end in [
+            "IF [#1 EQ [2+1]] THEN M30",
+            "M#<code>",
+            "M[#1]",
+            "#1=PRM[3201] M30",
+            "G0 X M30",
+        ] {
+            let program = format!("G21\n{end}\nN10 G0 X1\n");
+            assert_eq!(ends(control, &program), [], "{control} {end}");
+        }
+    }
+}
+
+#[test]
+fn a_program_number_with_other_words_starts_a_program() {
+    let cut = "O1000 G90\nG0 X1\nM30\nO2000 G90\nG0 X2\n";
+    assert_eq!(ends(FANUC, cut), [(5, Severity::Error, 111)]);
+    assert_eq!(ends(FANUC, "O1000\nM30\nN1 O2000 G90\n").len(), 1);
+    assert_eq!(ends(FANUC, &format!("{cut}M99\n")), []);
+    assert_eq!(ends(FANUC, "O1000 M30\n"), []);
+}
+
+#[test]
 fn a_subroutine_above_the_program_does_not_end_it() {
     let sub = "o100 sub\nG0 X1\no100 endsub\n";
     assert_eq!(ends(LINUXCNC, &format!("{sub}o100 call\nM2\n")), []);

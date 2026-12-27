@@ -17,6 +17,7 @@ class RootIdentityTests(unittest.TestCase):
             lane.mkdir()
             shutil.copy(REPO / 'lane/nc-sim-rs274.sh', lane)
             shutil.copy(REPO / 'lane/rs274-end.awk', lane)
+            shutil.copy(REPO / 'lane/rs274-programs.sh', lane)
             (lane / 'interpreter-container.sh').write_text('''
 setup_interpreter() { :; }
 cleanup_interpreter() { :; }
