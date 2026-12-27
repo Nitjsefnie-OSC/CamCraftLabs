@@ -59,13 +59,16 @@ pub fn regions(rules: &Rules, p: &Part, leaders: &[usize]) -> Result<Vec<Region>
     // (CamCraftLabs#1284): both rules leave them out of their regions, as they do the heights of
     // rims and ledges, and count them in the share over all measures. So is the width of a low rim
     // on one face of a plate a lip on the plate (CamCraftLabs#1322); its thickness is kept by the
-    // pairs to tell the height of the rim with the plate from a thick end of the plate.
+    // pairs to tell the height of the rim with the plate from a thick end of the plate. The height
+    // of a low rib shows by itself that it is no thick end (CamCraftLabs#1436).
     for &(i, t) in &by_the_ball {
         if foot_ring::is_ring_measure(p, i, t, &common.pairs) {
             common.rings.insert(i);
         } else if let Some(top) = plate_rim::plate_rim_top(p, i, t, &common.pairs) {
             common.rings.insert(i);
             common.pairs.rim_widths.push((top, t));
+        } else if plate_rim::is_rib_height(p, i, t, &common.pairs) {
+            common.rings.insert(i);
         }
     }
     // Asked once: the skins of a measure do not change below, so neither does the answer.
@@ -78,7 +81,8 @@ pub fn regions(rules: &Rules, p: &Part, leaders: &[usize]) -> Result<Vec<Region>
         for &(i, t) in all.iter().filter(|(i, t)| asked.get(i) != Some(t)) {
             if !common.rings.contains(&i)
                 && (foot_ring::is_ring_measure(p, i, t, &common.pairs)
-                    || plate_rim::plate_rim_top(p, i, t, &common.pairs).is_some())
+                    || plate_rim::plate_rim_top(p, i, t, &common.pairs).is_some()
+                    || plate_rim::is_rib_height(p, i, t, &common.pairs))
             {
                 common.rings.insert(i);
             }

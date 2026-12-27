@@ -106,10 +106,10 @@ Which word does a shop say? The format of the cards is in [README.md](README.md)
 
 - **Term:** stepover
 - **Meaning:** sideways distance between neighbouring passes
-- **Our word:** anchura de fresado
-- **Other word:** paso lateral, incremento lateral, distancia entre pasadas
+- **Our word:** paso lateral
+- **Other word:** anchura de fresado, incremento lateral, distancia entre pasadas
 - **Sentence:** Con la fresa de bola, baja el ___ a 0,2 mm para que no se noten las pasadas.
-- **Why we ask:** The pages disagree with our word, but none shows that it is wrong.
+- **Why we ask:** The guide check enforces paso lateral and reports anchura de fresado, but Gerling p. 154 uses that word for the milling width, a near sense; no page read shows either word wrong.
 
 ## es-144
 

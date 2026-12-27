@@ -57,19 +57,22 @@ pub fn chosen(asked: &[String], design: Vec<String>) -> Result<Vec<String>, Stri
     if let Some(b) = asked.iter().find(|b| !design.contains(b)) {
         return Err(tf("error.check_part.no_such_body", &[("body", b)]));
     }
-    let chosen = if asked.is_empty() {
+    Ok(if asked.is_empty() {
         design
     } else {
         asked.to_vec()
-    };
-    // Three host calls each and one for the components: more bodies would pass SolidCraft's 256 calls of one run.
-    if chosen.len() > crate::MAX_NAMED_BODIES {
-        return Err(tf(
-            "error.check_part.many",
-            &[("count", &chosen.len()), ("most", &crate::MAX_NAMED_BODIES)],
-        ));
+    })
+}
+
+/// Refuses `count` bodies to check when they are too many, the copies left out before: three host
+/// calls each and one for the components, and more would pass SolidCraft's 256 calls of one run.
+pub fn at_most(count: usize) -> Result<(), String> {
+    let most = crate::MAX_NAMED_BODIES;
+    if count > most {
+        let named: [(&str, &dyn std::fmt::Display); 2] = [("count", &count), ("most", &most)];
+        return Err(tf("error.check_part.many", &named));
     }
-    Ok(chosen)
+    Ok(())
 }
 
 /// The draft that the check asked for with `s`, in degrees: the limits of the rules, raised to the

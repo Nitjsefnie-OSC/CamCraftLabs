@@ -40,9 +40,9 @@ elif call == "plugin.run" and params["entry"] == "check":
     if not os.environ.get("STUB_NO_STEP"):
         open(os.path.join(work, "moldability-plugin.step"), "w").close()
     out({"result": {"finding_count": 3, "rules": {"MOLD-DRAFT": 2, "MOLD-CORNER": 1},
-                    "findings": [{"rule_id": "MOLD-DRAFT", "row": "1|0.1,0.2"}]}})
+                    "findings": [{"rule_id": "MOLD-DRAFT", "row": "1|Body1.1.2"}]}})
 elif call == "plugin.run" and params["entry"] == "show":
-    ok = params["params"]["row"] == "1|0.1,0.2" and not os.environ.get("STUB_NO_SELECT")
+    ok = params["params"]["row"] == "1|Body1.1.2" and not os.environ.get("STUB_NO_SELECT")
     out({"result": {"selected": 2 if ok else None}})
 else:
     sys.exit(f"unexpected call {call}")
@@ -92,7 +92,7 @@ class InstallCheckTest(unittest.TestCase):
 
     def test_a_click_that_selects_nothing_fails(self):
         os.environ["STUB_NO_SELECT"] = "1"
-        self.assertTrue(any(f.startswith("show '1|0.1,0.2' selected nothing") for f in self.fails()))
+        self.assertTrue(any(f.startswith("show '1|Body1.1.2' selected nothing") for f in self.fails()))
 
     def test_a_reply_unlike_the_case_fails(self):
         with open(self.case, "w") as f:

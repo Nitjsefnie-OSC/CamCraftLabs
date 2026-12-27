@@ -1,0 +1,9 @@
+{
+  "entry": "check",
+  "description": "Half a pipe placed twice, the second turned over: the part is checked once, and the reply names the copy (CamCraftLabs#1382).",
+  "design": "half-pipe-copy-turned.sc",
+  "params": {},
+  "expect": {
+    "reply": {"result": {"finding_count": 3, "rules": {"MOLD-RIB": 2, "MOLD-DRAFT": 1}, "bodies_left_out": ["Pipe (Part:2)"]}}
+  }
+}

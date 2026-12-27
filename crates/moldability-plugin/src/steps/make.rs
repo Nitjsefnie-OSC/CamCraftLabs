@@ -5,7 +5,7 @@
 use super::{Step, Steps, Way, open, places, whys};
 use crate::fix::{self, Kind, Plan};
 use crate::overview::title;
-use crate::report::{MAX_ROW_FACES, Row};
+use crate::report::{MAX_ROW_FACES, Row, parse_row};
 use crate::text::{t, tf, tn};
 use findings::{Finding, Severity};
 use machinability::brep::Brep;
@@ -227,18 +227,18 @@ fn step(
 /// One row id with the faces of the findings `numbers`, at most [`MAX_ROW_FACES`]. It starts with
 /// the number that the first one's own row has: the hints are numbered on from the findings.
 pub fn row(rows: &[Row], numbers: &[usize]) -> String {
-    let mut picks: Vec<&str> = Vec::new();
+    let mut picks: Vec<(String, usize)> = Vec::new();
     let ids = numbers
         .iter()
-        .filter_map(|n| rows.get(*n)?.id.split('|').nth(1));
-    for pick in ids.flat_map(|f| f.split(',')).filter(|f| !f.is_empty()) {
+        .filter_map(|n| parse_row(&rows.get(*n)?.id).ok());
+    for pick in ids.flatten() {
         if picks.len() < MAX_ROW_FACES && !picks.contains(&pick) {
             picks.push(pick);
         }
     }
     let first = numbers.first().and_then(|n| rows.get(*n));
     let first = first.and_then(|r| r.id.split('|').next()).unwrap_or("0");
-    format!("{first}|{}", picks.join(","))
+    crate::row_id::show(first, &picks)
 }
 
 /// The number of items of the list `key` in the parameters of a command.

@@ -7,7 +7,7 @@
 use super::craft::plugin::types::PluginError;
 use super::craft::plugin::{log, ui};
 use super::drawn::{current, draw_kept, status};
-use super::{apply, bodies, fingerprint, run, say, stored, token};
+use super::{apply, fingerprint, run, say, selection, stored, token};
 use crate::fix::Kind;
 use crate::options::PANEL;
 use crate::steps::{self, Steps};
@@ -28,11 +28,9 @@ pub(super) fn select(steps: &Steps, fit: bool) {
     let Some(step) = steps.now().filter(|s| steps::has_faces(&s.row)) else {
         return;
     };
-    let selected = bodies().and_then(|all| {
-        match crate::select_params(&step.row, &machinability::jaws::parts(&all)) {
-            Ok(args) => run("select.set", &args).map(|_| true),
-            Err(_) => Ok(false),
-        }
+    let selected = selection(&step.row).and_then(|args| match args {
+        Ok(args) => run("select.set", &args).map(|_| true),
+        Err(_) => Ok(false),
     });
     let done = match selected {
         Ok(true) if fit => run("view.fit", &json!({})).map(|_| ()),

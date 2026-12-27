@@ -66,7 +66,8 @@ fn the_estimate_covers_the_measured_peak_and_refuses_before_the_check() {
             let limit = 512 << 20;
             Some(Memory { free, limit })
         };
-        let (checked, used) = peak(|| check_within(text, &s, &[], &bodies, &[], room(need)));
+        let named = (&bodies[..], &[][..]);
+        let (checked, used) = peak(|| check_within(text, &s, &[], named, &[], room(need)));
         assert!(checked.is_ok(), "{name}: {:?}", checked.err());
         let (made, making) =
             peak(|| make_mold::plan_within(text, &s, &[], choice, &bodies, &[], room(need)));
@@ -75,7 +76,7 @@ fn the_estimate_covers_the_measured_peak_and_refuses_before_the_check() {
         eprintln!("{name}: the check took {used}, the mold's plan {making}, estimate {need}");
         assert!(most < need && need < 6 * most, "{name}: {most} and {need}");
 
-        let (checked, reading) = peak(|| check_within(text, &s, &[], &bodies, &[], room(need - 1)));
+        let (checked, reading) = peak(|| check_within(text, &s, &[], named, &[], room(need - 1)));
         let e = checked.err().expect("refused");
         assert!(e.contains("too large for the plugin's memory"), "{e}");
         assert!(e.contains("of the 512 MiB"), "{e}");

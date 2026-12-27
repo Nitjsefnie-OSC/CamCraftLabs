@@ -315,6 +315,27 @@ fn a_coarse_mesh_may_cover_less_of_a_small_rounding() {
     assert!(read(1.0, 0.6, 0.4).is_err(), "a large face");
 }
 
+/// CamCraftLabs#1382: the component that owns a body name in `component.list`: a copy is no component's
+/// own body name.
+#[test]
+fn a_copy_is_no_components_own_body() {
+    let list = json!({"components": [
+        {"id": 0, "parent": null, "bodies": ["Design"], "occurrences": []},
+        {"id": 4, "parent": 0, "bodies": ["Pipe"], "occurrences": [{"id": 41, "parent": 0}, {"id": 42, "parent": 0}]}
+    ], "pending_moves": []});
+    use moldability_plugin::in_place::{own_and_copies, owning};
+    let names = |all: &[&str]| all.iter().map(ToString::to_string).collect::<Vec<_>>();
+    let all = names(&["Pipe", "Pipe (Part:2)", "Design"]);
+    let split = (names(&["Pipe", "Design"]), names(&["Pipe (Part:2)"]));
+    assert_eq!(own_and_copies(&list, all.clone()), split);
+    // A list that names none of them takes no body for a copy.
+    assert_eq!(own_and_copies(&json!({}), all.clone()), (all, Vec::new()));
+    assert_eq!(owning(&list, "Design"), Some(0));
+    assert_eq!(owning(&list, "Pipe"), Some(4));
+    assert_eq!(owning(&list, "Pipe (Part:2)"), None);
+    assert_eq!(owning(&list, "Nobody"), None);
+}
+
 /// `v` with its points `size` times as far from the origin.
 fn scaled(v: &Value, size: f64) -> Value {
     match v {
