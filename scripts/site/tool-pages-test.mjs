@@ -14,7 +14,7 @@ import { close, connect, findChrome, launch, sleep } from "../../crates/machinab
 
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".mjs": "text/javascript",
   ".wasm": "application/wasm", ".svg": "image/svg+xml", ".pdf": "application/pdf", ".json": "application/json" };
-const BAR = 64; // px: one row of the menu
+const BAR = 96; // px: at most two rows of the bar (CamCraftLabs#1457: the name of the open page stands beside the folded button, which may wrap the row)
 
 // The rules of a _headers file, applied in file order as Pages does: "! Name" takes a header away again.
 export function headersFor(text, path) {

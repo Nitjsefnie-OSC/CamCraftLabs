@@ -246,6 +246,26 @@ class TopBarUnitTests(unittest.TestCase):
         for want in ("Switch to ${", "aria-expanded", "localStorage", "prefers-color-scheme"):
             self.assertIn(want, js)
 
+    def test_the_folded_button_and_the_name_of_the_open_page(self):
+        """CamCraftLabs#1457: the button says what it is and carries a sign that it opens; the name of
+        the open page stands beside it when the list is folded; the tools fold only below 34rem, where
+        two lines of them are not enough, on every page of the site, the tool pages included."""
+        bar = tb.render(Path("index.html"), tb.web_tools())
+        button = re.search(r'<button id="labs-menu"[^>]*>(.*?)</button>', bar, re.S).group(1)
+        self.assertTrue(button.startswith("All tools"), button)
+        self.assertIn('class="labs-sign"', button)
+        self.assertIn('aria-hidden="true"', button)
+        self.assertIn('<span id="labs-current" class="labs-current"></span>', bar)
+        css = (HERE / "topbar.css").read_text(encoding="utf-8")
+        self.assertIn("@media (max-width: 34rem)", css)
+        self.assertIn(".labs-js .labs-fold { display: inline-flex; }", css)
+        tool_css = (HERE / "tool_pages.css").read_text(encoding="utf-8")
+        self.assertIn("@media (max-width: 34rem)", tool_css)
+        self.assertIn("@media (min-width: 34.01rem)", tool_css)
+        js = (HERE / "topbar.js").read_text(encoding="utf-8")
+        self.assertIn("labs-current", js)
+        self.assertIn("aria-current", js)
+
     def test_build_script_adds_the_bar_before_the_versions_and_checks_it(self):
         script = (HERE / "build.sh").read_text(encoding="utf-8")
         add = script.index('topbar.py" "$out"')

@@ -60,6 +60,15 @@
     bar.classList.toggle("labs-open", open);
   }
 
+  // The name of the open page stands beside the folded button (CamCraftLabs#1457): the list itself
+  // is out of sight then, so the mark of the page (aria-current) is read from the list and shown.
+  function currentName() {
+    const span = document.getElementById("labs-current");
+    if (!span) return;
+    const link = document.querySelector('#labs-tools a[aria-current]');
+    span.textContent = link ? link.textContent : "";
+  }
+
   function wire() {
     const bar = document.getElementById("labs-bar");
     const theme = document.getElementById("labs-theme");
@@ -75,6 +84,7 @@
       });
     }
     label();
+    currentName();
   }
 
   media.addEventListener("change", label);
