@@ -1,0 +1,19 @@
+{
+  "control": "tormach-pathpilot",
+  "rules": [
+    {"check": "word", "word": {"codes": ["M61"], "letters": "Q", "needed": true}, "severity": "error",
+     "fact": {"subject": "M61", "qualifier": "", "predicate": "requires_word", "object": "Q", "source": "Tormach Knowledge Base: Programming - 1100MX", "page": 21}},
+    {"check": "word", "word": {"codes": ["M61"], "letters": "Q", "min": 0}, "severity": "error",
+     "fact": {"subject": "M61", "qualifier": "", "predicate": "alarm_if", "object": "Q is negative", "source": "Tormach Knowledge Base: Programming - 1100MX", "page": 21}},
+    {"check": "axis-word-required", "codes": ["G53"], "severity": "error",
+     "fact": {"subject": "G53", "qualifier": "", "predicate": "requires_word", "object": "at least one axis word", "source": "Tormach Knowledge Base: PathPilot Post Processor Guidelines", "page": 4}},
+    {"check": "block-words", "codes": ["G33"], "form": {"all": "K"}, "severity": "warning",
+     "fact": {"subject": "G33", "qualifier": "lathe", "predicate": "requires_word", "object": "K and at least one axis word (X or Z)", "source": "Tormach Knowledge Base: Programming - 15L", "page": 10}},
+    {"check": "block-words", "codes": ["G33"], "form": {"any": "XYZ"}, "severity": "warning",
+     "fact": {"subject": "G33", "qualifier": "lathe", "predicate": "requires_word", "object": "K and at least one axis word (X or Z)", "source": "Tormach Knowledge Base: Programming - 15L", "page": 10}},
+    {"check": "block-words", "codes": ["G33.1"], "form": {"all": "K"}, "severity": "warning",
+     "fact": {"subject": "G33.1", "qualifier": "lathe", "predicate": "requires_word", "object": "Z and K", "source": "Tormach Knowledge Base: Programming - 15L", "page": 11}},
+    {"check": "block-words", "codes": ["G33.1"], "form": {"any": "XYZ"}, "severity": "warning",
+     "fact": {"subject": "G33.1", "qualifier": "lathe", "predicate": "requires_word", "object": "Z and K", "source": "Tormach Knowledge Base: Programming - 15L", "page": 11}}
+  ]
+}

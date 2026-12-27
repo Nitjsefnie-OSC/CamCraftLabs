@@ -1,0 +1,4 @@
+# Our own programs: the words that G33, G33.1, M61, G52 and G53 need.
+clean.ngc
+faults.ngc
+modal.ngc

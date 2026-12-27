@@ -1,0 +1,1 @@
+- Refuse a G33 or G33.1 with no K or no X, Y or Z (LinuxCNC; a warning on PathPilot), an M61 with no Q or a negative one and a G53 with no axis word (both controls), and a G52 with no axis word (LinuxCNC).
