@@ -84,7 +84,7 @@ class Termbase(unittest.TestCase):
     def test_every_tsv_with_native_terms_is_read(self):
         """A file of the folder that offers native terms must be one the join reads (CamCraftLabs#1430).
 
-        fr-manuals.tsv stood apart for a year: the export never saw it. The agent files are read by
+        fr-manuals.tsv (2026-12-22) stood apart until CamCraftLabs#1430: the export never saw it. The agent files are read by
         agent_rows, not by LANG_FILE; anything else with a native_term column is a miss."""
         agent = re.compile(r'^([a-z]{2}(?:-CN)?)-(products|gaps)-agent\.tsv$')
         for name in sorted(os.listdir(tb.GLOSSARY)):

@@ -40,7 +40,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 38	turning	lathe work, where the part spins and a fixed tool cuts it	sv			needs book source	accepted entry has no term in this language
 39	bore	to enlarge a hole precisely with a single-point tool, or such a hole	sv	cylinderdiameter	IATE 807047	low	
 40	tabs	CAM: small bridges left to hold cut-out parts in place (also UI: page tabs)	sv			needs book source	no termbase entry in the shop sense
-41	index	to rotate the work to a fixed angle and lock it (indexing); some rows name the device that does it (an indexing head) instead of the operation	sv			needs book source	no termbase entry in the shop sense
+41	index	to rotate the work to a fixed angle and lock it	sv			needs book source	no termbase entry in the shop sense
 42	rest	material left by an earlier tool (as in rest machining)	sv			no source found	book pass: no source found (searched Haas SV mill manual, EU 2023/1230 SV, Alfa-Laval EN-RU-SV glossary, Schlomann 1916 SV vol. I; no Swedish word found in this sense)
 43	travel	how far an axis can move	sv			no source found	book pass: no source found (searched Haas SV mill manual, EU 2023/1230 SV, Alfa-Laval EN-RU-SV glossary, Schlomann 1916 SV vol. I; no Swedish word found in this sense)
 44	pocket	closed recess cut down into a face; also the operation that clears it	sv			needs book source	no termbase entry in the shop sense
@@ -170,7 +170,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 168	bend	curved fold in sheet metal	sv			no source found	book pass: no source found (searched Haas SV mill manual, EU 2023/1230 SV, Alfa-Laval EN-RU-SV glossary, Schlomann 1916 SV vol. I; no Swedish word found in this sense)
 169	toolpath	the computed path the tool centre or tip follows	sv			needs book source	accepted entry has no term in this language
 170	job	a set of setups and operations for one part	sv			needs book source	no termbase entry in the shop sense
-171	rotary	an axis (A, B or C) that turns the work or the tool about a circle; the table that carries the work is rotary table (511), and the rows that name a table say so	sv			needs book source	no termbase entry in the shop sense
+171	rotary	an axis (A, B or C) that turns the work or the tool; the table that carries the work is a rotary table	sv			needs book source	no termbase entry in the shop sense
 172	assembly	design made of several placed parts	sv			no source found	book pass: no source found (searched Haas SV mill manual, EU 2023/1230 SV, Alfa-Laval EN-RU-SV glossary, Schlomann 1916 SV vol. I; no Swedish word found in this sense)
 173	op	short for operation	sv			no source found	book pass: no source found (searched Haas SV mill manual, EU 2023/1230 SV, Alfa-Laval EN-RU-SV glossary, Schlomann 1916 SV vol. I; no Swedish word found in this sense)
 174	exit	how the tool leaves the material	sv			needs book source	no termbase entry in the shop sense

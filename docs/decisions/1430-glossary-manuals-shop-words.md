@@ -13,7 +13,7 @@ summary: "Glossary: the export reads fr-manuals.tsv and a test fails on any unre
    any `.tsv` of `data/glossary` has a `native_term` column and no file kind reads it: the `LANG_FILE` kinds, or the
    agent files that `agent_rows` reads. The Wikidata test no longer demands that a labelled term have no book row:
    a manual row may fill it now, and the label must rank below every non-agent row and keep the same word.
-2. The terms that mix two senses say so in their meaning: `index` (41) names the operation and the device rows,
+2. The terms that mix two senses say so: `index` (41) means the operation, and the note of a row that names the device says so;
    `spline` (46) separates the CAD curve from the toothed shaft, and `rotary` (171) becomes the axis sense and points
    to `rotary table` (511), the second row that already exists; the rows that name a table keep their own sense in
    their meaning, so the page shows which sense each word came from. The meaning of the term file and the meaning
@@ -22,7 +22,8 @@ summary: "Glossary: the export reads fr-manuals.tsv and a test fails on any unre
    MACH-HOLE-BORE and MACH-HOLE-SIZE already say *circular milling* and *circular-mill*, and the issue names German
    *Zirkularfräsen* as a shop word that led nowhere. Every `<lang>-products-agent.tsv` gained the row, `agent` where
    the model gives the trade word with confidence (de *Zirkularfräsen*, es, fr, it, pt, ru, uk) and `agent-doubt`
-   elsewhere; the source tag names the model that gave the word, and the test that pinned the tag to `claude-*`
+   elsewhere. Each word is built on the language's own row for *milling* (235), and a test holds that; seven first words
+   (zh-CN, ja, fi, nl, no, bg, hu) were not, and the review replaced them. The source tag names the model that gave the word, and the test that pinned the tag to `claude-*`
    now accepts any lower-case model tag.
 4. Spanish *fresa* alone gained a row for `mill` (155) in `es-web.tsv`, read on the public page
    ES-INDUSTRIASRIOS-3 (section *Tipos de fresas usadas en el fresado*), `low`: one reader so far, the second reader

@@ -222,7 +222,7 @@ Which word does a shop say? The format of the cards is in [README.md](README.md)
 ## ko-41
 
 - **Term:** index
-- **Meaning:** to rotate the work to a fixed angle and lock it (indexing); some rows name the device that does it (an indexing head) instead of the operation
+- **Meaning:** to rotate the work to a fixed angle and lock it
 - **Our word:** 인덱싱
 - **Other word:** 분할, 인덱스, 각도 분할
 - **Sentence:** 한 면을 가공한 다음 공작물을 90도 ___해서 옆면을 가공합니다.

@@ -58,7 +58,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 39	bore	to enlarge a hole precisely with a single-point tool, or such a hole	es	mandrinado	ES-GONZALEZ-2015 p. 9	high	also ES-SALUENA-2000 p. 14, ES-GERLING-1984 p. 95
 39	bore	to enlarge a hole precisely with a single-point tool, or such a hole	es	mandrinar	EUROTRANS-WKE4-1987 p. 166	high	entry 8216 boring
 39	bore	to enlarge a hole precisely with a single-point tool, or such a hole	es	mandrilado	ES-SALUENA-2000 p. 197	low	variant spelling on one page
-41	index	to rotate the work to a fixed angle and lock it (indexing); some rows name the device that does it (an indexing head) instead of the operation	es	cabezal divisor	ES-GERLING-1984 p. 165	medium	sense: indexing head (división); also ES-KRAR-2002 PDF p. 6
+41	index	to rotate the work to a fixed angle and lock it	es	cabezal divisor	ES-GERLING-1984 p. 165	medium	sense: indexing head (división); also ES-KRAR-2002 PDF p. 6
 43	travel	how far an axis can move	es	recorrido	ES-KRAR-2002 p. 112	high	recorrido de la mesa; also HAAS-ES-MILL-2023 p. 182 (límite del recorrido)
 43	travel	how far an axis can move	es	carrera	ES-GERLING-1984 p. 156	high	carrera de la mesa; also ES-ALONSO-ND PDF p. 220
 44	pocket	closed recess cut down into a face; also the operation that clears it	es	cajera	ES-GERLING-1984 p. 109	low	a cylindrical recess (cajera cilíndrica)

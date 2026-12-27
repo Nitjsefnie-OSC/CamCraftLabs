@@ -38,7 +38,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 155	mill	milling machine, or to cut with a rotating cutter	no	fresemaskin	HEIDENHAIN-TNC640-ISO-NO p. 86	medium	contents entry 54; pass 4 2026-12-19; milling machine (anchor from block 324); cutter is fres (endefres)
 156	pattern	copies of a feature placed in a row or circle	no	mønster	HEIDENHAIN-TNC640-CYC-NO p. 259	medium	Q458; pass 4 2026-12-19; in: mønsterstørrelse; same as SolidCraft Mønster; cyc 8 uses mal
 166	radial	across the cutter axis (radial depth, stepover)	no	radial	HEIDENHAIN-TNC640-CYC-NO p. 612	medium	§ 14.22; pass 4 2026-12-19; heading abbreviated RAD; body radialinnstikk, radialkrefter
-171	rotary	an axis (A, B or C) that turns the work or the tool about a circle; the table that carries the work is rotary table (511), and the rows that name a table say so	no	roteringsakse	HEIDENHAIN-TNC640-ISO-NO p. 438	medium	§ 11.4; pass 4 2026-12-19; rotary axis; also rotasjonsakse (#439)
+171	rotary	an axis (A, B or C) that turns the work or the tool; the table that carries the work is a rotary table	no	roteringsakse	HEIDENHAIN-TNC640-ISO-NO p. 438	medium	§ 11.4; pass 4 2026-12-19; rotary axis; also rotasjonsakse (#439)
 174	exit	how the tool leaves the material	no	utkjøring	HEIDENHAIN-TNC640-CYC-NO p. 108	medium	Q427; pass 4 2026-12-19; in: inn-/utkjøring (exit move)
 195	probe	touch sensor that measures the work or tool	no	touch-probe	HEIDENHAIN-TNC640-ISO-NO p. 240	medium	contents entry 229; pass 4 2026-12-19; English loan kept by HEIDENHAIN
 203	retract	moving the tool away (usually up) after a cut	no	retur	HEIDENHAIN-TNC640-ISO-NO p. 238	medium	contents entry 228; pass 4 2026-12-19; retraction move; Q256 has trekke tilbake

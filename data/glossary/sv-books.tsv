@@ -38,7 +38,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 39	bore	to enlarge a hole precisely with a single-point tool, or such a hole	sv	urborrning	HAAS-SV-MILL-2011 p. 182	medium	differs from termbase: cylinderdiameter
 39	bore	to enlarge a hole precisely with a single-point tool, or such a hole	sv	borra ur	SCHLOMANN-I-SV-1916 p. 17	low	to rebore (sid. 179.3); old
 40	tabs	CAM: small bridges left to hold cut-out parts in place (also UI: page tabs)	sv	flikar	HAAS-SV-MILL-2011 p. 22	medium	sense: UI page tabs only
-41	index	to rotate the work to a fixed angle and lock it (indexing); some rows name the device that does it (an indexing head) instead of the operation	sv	indexera	HAAS-SV-MILL-2011 p. 64	medium	also: indexerare (indexer, p. 74)
+41	index	to rotate the work to a fixed angle and lock it	sv	indexera	HAAS-SV-MILL-2011 p. 64	medium	also: indexerare (indexer, p. 74)
 44	pocket	closed recess cut down into a face; also the operation that clears it	sv	fickfräsning	HAAS-SV-MILL-2011 p. 133	medium	pocket milling; ficka is used for the tool changer pocket
 47	taper	conical shape or spindle/holder cone; in wire EDM, the tilt of the wire	sv	kona	HAAS-SV-MILL-2011 p. 56	medium	spindle taper; differs from termbase: konicitet
 47	taper	conical shape or spindle/holder cone; in wire EDM, the tilt of the wire	sv	konisk	ALFALAVAL-TG-EN-RU-SV p. 42	medium	adjective, from taper pin = konisk pinne

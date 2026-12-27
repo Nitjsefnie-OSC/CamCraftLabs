@@ -35,7 +35,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 153	mesh	surface made of triangles (STL)	fi	hilaverkko	HEIDENHAIN-TNC640-ISO-FI p. 490	medium	§ 12.3; pass 4 2026-12-19; in: 3D-hilaverkko; differs from Verkko (solidcraft)
 154	entry	how the tool enters the material	fi	sisäänajo	HEIDENHAIN-TNC640-CYC-FI p. 115	medium	Q427; pass 4 2026-12-19; tool entry move; Q426 abbreviates Saap.
 156	pattern	copies of a feature placed in a row or circle	fi	kuvio	HEIDENHAIN-TNC640-CYC-FI p. 262	medium	§ 8.2; pass 4 2026-12-19; in: KUVIO KAARI, kuviokoko; same as Kuvio (solidcraft)
-171	rotary	an axis (A, B or C) that turns the work or the tool about a circle; the table that carries the work is rotary table (511), and the rows that name a table say so	fi	kiertoakseli	HEIDENHAIN-TNC640-ISO-FI p. 451	medium	contents entry 447; pass 4 2026-12-19; rotary axis; fixed compound
+171	rotary	an axis (A, B or C) that turns the work or the tool; the table that carries the work is a rotary table	fi	kiertoakseli	HEIDENHAIN-TNC640-ISO-FI p. 451	medium	contents entry 447; pass 4 2026-12-19; rotary axis; fixed compound
 174	exit	how the tool leaves the material	fi	ulosajo	HEIDENHAIN-TNC640-CYC-FI p. 115	medium	Q427; pass 4 2026-12-19; tool exit move
 177	plunge	straight axial move of the tool into the material	fi	pisto	HEIDENHAIN-TNC640-CYC-FI p. 599	medium	§ 14.15; pass 4 2026-12-19; in: sorvauspisto; heading in capitals; differs from sisäänpisto (book); variant: sisäänpisto
 192	tolerance	allowed deviation of the computed path or of a dimension	fi	toleranssi	HEIDENHAIN-TNC640-CYC-FI p. 413	high	Q21; pass 4 2026-12-19; path/contour tolerance; same as Toleranssi (solidcraft); differs from mittatoleranssi (termbase); agrees with IATE 1624583

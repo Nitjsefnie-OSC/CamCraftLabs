@@ -40,7 +40,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 38	turning	lathe work, where the part spins and a fixed tool cuts it	es	torneado	IATE 1212011	medium	
 39	bore	to enlarge a hole precisely with a single-point tool, or such a hole	es			needs book source	accepted entry has no term in this language
 40	tabs	CAM: small bridges left to hold cut-out parts in place (also UI: page tabs)	es			no source found	book pass: no source found (as rank 14)
-41	index	to rotate the work to a fixed angle and lock it (indexing); some rows name the device that does it (an indexing head) instead of the operation	es			needs book source	no termbase entry in the shop sense
+41	index	to rotate the work to a fixed angle and lock it	es			needs book source	no termbase entry in the shop sense
 42	rest	material left by an earlier tool (as in rest machining)	es			no source found	book pass: no source found (material restante/remanente/residual; only sobrante in sheet or sawing context)
 43	travel	how far an axis can move	es	desplazamiento	IATE 1590817	low	differs from book: carrera; recorrido
 44	pocket	closed recess cut down into a face; also the operation that clears it	es			needs book source	no termbase entry in the shop sense
@@ -170,7 +170,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 168	bend	curved fold in sheet metal	es			needs book source	no termbase entry in the shop sense
 169	toolpath	the computed path the tool centre or tip follows	es			needs book source	accepted entry has no term in this language
 170	job	a set of setups and operations for one part	es			no source found	book pass: no source found (orden de trabajo; nothing found)
-171	rotary	an axis (A, B or C) that turns the work or the tool about a circle; the table that carries the work is rotary table (511), and the rows that name a table say so	es			needs book source	no termbase entry in the shop sense
+171	rotary	an axis (A, B or C) that turns the work or the tool; the table that carries the work is a rotary table	es			needs book source	no termbase entry in the shop sense
 172	assembly	design made of several placed parts	es	conjunto	IATE 1444083	high	same as book
 173	op	short for operation	es			no source found	book pass: no source found (abbreviation; not searched)
 174	exit	how the tool leaves the material	es			needs book source	no termbase entry in the shop sense

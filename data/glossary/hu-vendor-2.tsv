@@ -48,7 +48,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 160	drill	tool, or operation, that makes a round hole by plunging along its axis	hu	fúró	SIEMENS-840D-PGF-HU-2018 p. 76	medium	§ 6.5.3; pass 4 2026-12-19; drill tool
 163	WCS	work coordinate system: the part zero used by the program	hu	MKR	SIEMENS-840D-PGF-HU-2018 p. 34	medium	§ 2.4.5; pass 4 2026-12-19; abbreviation of munkadarab-koordinátarendszer
 164	zero	reference point the program measures from	hu	nullapont	SIEMENS-840D-PGF-HU-2018 p. 26	medium	§ 2.3; pass 4 2026-12-19; in: nullapontok
-171	rotary	an axis (A, B or C) that turns the work or the tool about a circle; the table that carries the work is rotary table (511), and the rows that name a table say so	hu	forgótengely	HEIDENHAIN-TNC640-ISO-HU p. 428	medium	§ 11.4; pass 4 2026-12-19; rotary axis; Siemens sfun 9.3.4 uses körtengely
+171	rotary	an axis (A, B or C) that turns the work or the tool; the table that carries the work is a rotary table	hu	forgótengely	HEIDENHAIN-TNC640-ISO-HU p. 428	medium	§ 11.4; pass 4 2026-12-19; rotary axis; Siemens sfun 9.3.4 uses körtengely
 177	plunge	straight axial move of the tool into the material	hu	bemerülés	HEIDENHAIN-TNC640-CYC-HU p. 570	medium	§ 14.15; pass 4 2026-12-19; heading in capitals BEMERULES; normal spelling on p. 570
 195	probe	touch sensor that measures the work or tool	hu	tapintó	HEIDENHAIN-TNC640-CYC-HU p. 44	medium	contents entry 26; pass 4 2026-12-19; in: tapintóciklusok, tapintórendszer
 203	retract	moving the tool away (usually up) after a cut	hu	visszahúzás	HEIDENHAIN-TNC640-CYC-HU p. 57	medium	Q256; pass 4 2026-12-19; in: visszahúzási út

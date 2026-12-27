@@ -10,7 +10,7 @@ the ten words a shop is likeliest to type (tool, machine, operation and workhold
 the model (qwen4, 2026-12-26), not by a native reader; a native reader should correct the list. A word was checked
 the way the page search checks it: lower case, without accents, as a substring of any native term of that language
 (agent rows included). A word **leads somewhere** when at least one row of the language contains it; a **dead end**
-is a word the search answers nothing for.
+is a word the search answers nothing for, or only with rows of another sense (then the note names them).
 
 **What this PR changed.** *fresa* (es) now has its own row for the term *mill* (155):
 [es-web.tsv](../data/glossary/es-web.tsv), read on the public page ES-INDUSTRIASRIOS-3, `low`, one reader so far,
@@ -133,10 +133,10 @@ elsewhere. Everything below is the state after those two changes.
 | matkap | *matkap* (drill, agent) | |
 | frezeleme | 7 rows, e.g. *satıh frezeleme* (face, vendor) | |
 | tornalama | *tornalama* (turning, vendor) | |
-| uç | 8 rows, e.g. *kesici uç* (insert, agent) | |
-| pençe | **dead end** | the term *chuck* (76) has no tr row |
+| uç | *kesici uç* (insert, agent), *uç açısı* (tip angle, app) | 6 more rows only contain the letters, e.g. *takım tutucu* (holder), *küçük çap* (minor diameter) |
+| ayna | **dead end** | the term *chuck* (76) has no tr row; the search shows only *kaynak* (weld) and *aynala* (mirror), which contain the letters. *çene* (jaw, agent) is there |
 | iş parçası | 2 rows, e.g. *iş parçası sıfır noktası* (work offset, books) | |
-| soğutucu | *soğutucu* (chill, agent) | |
+| soğutucu | **dead end** | it shows only *chill*, the mold insert; the coolant row is *soğutma sıvısı* (books) |
 | kesici uç | *kesici uç* (insert, agent) | |
 | takım | 4 rows, e.g. *takım boyu telafisi* (offset, books) | |
 
@@ -166,7 +166,7 @@ elsewhere. Everything below is the state after those two changes.
 | 工作物 | **dead end** | the rows use *ワーク* (workpiece, books) and 部品 (part); 工作物 finds nothing |
 | 切粉 | *切粉* (chip, books) | |
 | 冷却水 | **dead end** | the rows use 切削油 and クーラント (coolant); 冷却水 finds nothing |
-| 端铣刀 | **dead end** | the rows use *エンドミル* (end mill, books); the kanji form finds nothing |
+| エンドミル | 6 rows, e.g. *エンドミル* (end mill, books) | |
 | 超硬チップ | **dead end** | the row uses *インサート* (insert, books); this compound finds nothing |
 | 自動盤 | **dead end** | the term *lathe* (382) has no ja row; 自動盤 (automatic lathe) is the shop word for it |
 
@@ -177,12 +177,12 @@ elsewhere. Everything below is the state after those two changes.
   ([questions/](../data/glossary/questions/README.md)). The ja row for *lathe* is empty although 旋盤 and 自動盤 are
   the shop words: it needs the source check, not the word.
 - **A word the search cannot reach as typed** — hyphen or one-word spellings (*porta-herramientas*, *porte-outils*,
-  *porta utensili*, *porta-ferramentas*), plural against singular, kanji against katakana (*端铣刀* for *エンドミル*),
-  a synonym (*insteekplaatje* for *snijplaatje*, 冷却水 for 切削油): either a note row that names the other spelling,
+  *porta utensili*, *porta-ferramentas*), plural against singular, kanji against katakana (工作物 for ワーク),
+  a synonym (*insteekplaatje* for *snijplaatje*, 冷却水 for 切削油, *soğutucu* for *soğutma sıvısı*): either a note row that names the other spelling,
   or a search that reads the note. The page search matches a term only inside a native term, never inside a note.
 - **A sense the files do not give yet** — *serraggio* (it, the clamping itself), *fresa* alone for *mill* in it and
-  pt (a rejected sense there: the cutter, not the machine — the ES row added here is the first language where a page
-  gave the cutter sense).
+  pt (a rejected sense there: the cutter, not the machine). The files do give the cutter sense in nl (*frees*, MARKOV-1984 p. 206)
+  and, with the row added here, in es.
 - **The plural gap in the search itself**: typing a plural finds nothing when the row holds the singular
   (*porte-outils*, *fraises*). Fixing the search (a stem or prefix match) is a change of its own, not of this audit.
 

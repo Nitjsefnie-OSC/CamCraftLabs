@@ -40,7 +40,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 38	turning	lathe work, where the part spins and a fixed tool cuts it	fr	tournage	IATE 1212011	medium	
 39	bore	to enlarge a hole precisely with a single-point tool, or such a hole	fr	alésage	IATE 807047	low	
 40	tabs	CAM: small bridges left to hold cut-out parts in place (also UI: page tabs)	fr			needs book source	no termbase entry in the shop sense
-41	index	to rotate the work to a fixed angle and lock it (indexing); some rows name the device that does it (an indexing head) instead of the operation	fr			needs book source	no termbase entry in the shop sense
+41	index	to rotate the work to a fixed angle and lock it	fr			needs book source	no termbase entry in the shop sense
 42	rest	material left by an earlier tool (as in rest machining)	fr			no source found	book pass: no source found (searched Routledge headword, DPE vol. 2 and 3, Haas FR mill and lathe manuals, French books: no French term found in this sense)
 43	travel	how far an axis can move	fr	course	IATE 951582	high	same as book
 44	pocket	closed recess cut down into a face; also the operation that clears it	fr			needs book source	no termbase entry in the shop sense
@@ -170,7 +170,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 168	bend	curved fold in sheet metal	fr			needs book source	no termbase entry in the shop sense
 169	toolpath	the computed path the tool centre or tip follows	fr	trajectoire d'outil	TERMIUM OH-1801	high	also: parcours outil (IATE 1879263, medium)
 170	job	a set of setups and operations for one part	fr			needs book source	no termbase entry in the shop sense
-171	rotary	an axis (A, B or C) that turns the work or the tool about a circle; the table that carries the work is rotary table (511), and the rows that name a table say so	fr			needs book source	no termbase entry in the shop sense
+171	rotary	an axis (A, B or C) that turns the work or the tool; the table that carries the work is a rotary table	fr			needs book source	no termbase entry in the shop sense
 172	assembly	design made of several placed parts	fr	ensemble	IATE 1444083	high	differs from book: assemblage
 173	op	short for operation	fr			no source found	book pass: no source found (searched Routledge headword, DPE vol. 2 and 3, Haas FR mill and lathe manuals, French books: no French term found in this sense)
 174	exit	how the tool leaves the material	fr			no source found	book pass: no source found (searched Routledge headword, DPE vol. 2 and 3, Haas FR mill and lathe manuals, French books: no French term found in this sense)

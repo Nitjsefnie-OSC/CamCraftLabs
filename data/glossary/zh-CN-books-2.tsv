@@ -38,7 +38,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 169	toolpath	the computed path the tool centre or tip follows	zh-CN	刀具轨迹	ZH-WANGYL-2011 p. 15	high	differs from catalog: 刀路 (CamCraft), 刀具路径 (SolidCraft)
 169	toolpath	the computed path the tool centre or tip follows	zh-CN	刀具轨迹	GSK-218M-ZH PDF p. 38	high	also: 刀具路径 (rank 105)
 171	rotary	table that turns the work about an axis	zh-CN	回转工作台	SIEMENS-802D-MILL-ZH-2003 PDF p. 158	medium	catalog: 回转
-171	rotary	an axis (A, B or C) that turns the work or the tool about a circle; the table that carries the work is rotary table (511), and the rows that name a table say so	zh-CN	回转轴	SIEMENS-802DSL-MILL-ZH-2006 PDF p. 163	medium	sense: rotary axis
+171	rotary	an axis (A, B or C) that turns the work or the tool; the table that carries the work is a rotary table	zh-CN	回转轴	SIEMENS-802DSL-MILL-ZH-2006 PDF p. 163	medium	sense: rotary axis
 171	rotary	table that turns the work about an axis	zh-CN	转台	ZH-CMES-2013-V2 p. 508	medium	also: 转台
 172	assembly	design made of several placed parts	zh-CN	装配	ZH-HOU-2014 PDF p. 4	high	confirms catalog (SolidCraft)
 172	assembly	design made of several placed parts	zh-CN	装配体	ZH-WANGYL-2011 p. 11	medium	confirms catalog (CamCraft)

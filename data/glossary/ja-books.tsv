@@ -181,7 +181,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 168	bend	curved fold in sheet metal	ja	曲げ	TW-DEJ-2002 p. 23	high	confirms catalog
 169	toolpath	the computed path the tool centre or tip follows	ja	工具経路	FANUC-B-63944JA PDF p. 89	high	differs from catalog: ツールパス
 171	rotary	table that turns the work about an axis	ja	回転テーブル	TW-DEJ-2002 p. 5	high	
-171	rotary	an axis (A, B or C) that turns the work or the tool about a circle; the table that carries the work is rotary table (511), and the rows that name a table say so	ja	回転軸	FANUC-B-63944JA PDF p. 121	high	
+171	rotary	an axis (A, B or C) that turns the work or the tool; the table that carries the work is a rotary table	ja	回転軸	FANUC-B-63944JA PDF p. 121	high	
 172	assembly	design made of several placed parts	ja	組立	TW-DEJ-2002 p. 13	high	differs from catalog: アセンブリ; also: アッセンブリ p. 27
 173	op	short for operation	ja	加工ステップ	SIEMENS-SHOPTURN-JA PDF p. 175	medium	as rank 90
 174	exit	how the tool leaves the material	ja	後退	SIEMENS-SHOPTURN-JA PDF p. 660	medium	
