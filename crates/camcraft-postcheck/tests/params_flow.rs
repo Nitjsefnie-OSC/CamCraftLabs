@@ -209,7 +209,7 @@ fn chain(calls: usize, last: &str) -> String {
 
 #[test]
 fn a_long_chain_of_calls_is_followed_or_listed() {
-    // The control runs 10 calls inside each other.
+    // The page allows 10 calls inside each other.
     for calls in 1..=10 {
         assert_eq!(found(&chain(calls, "M2")), NONE, "{calls}");
         assert_eq!(found(&chain(calls, "G4 P1")), [2], "{calls}");

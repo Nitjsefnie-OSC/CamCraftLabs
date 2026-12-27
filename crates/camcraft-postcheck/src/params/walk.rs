@@ -16,7 +16,7 @@ use crate::o_words::{self, OKey};
 const MAX_OPEN: usize = 1000;
 
 /// A subroutine can end the program for the lines below its call, also through a subroutine further
-/// down. Each pass finds one more step of such a chain. LinuxCNC runs 10 calls inside each other
+/// down. Each pass finds one more step of such a chain. The page of LinuxCNC allows 10 calls inside each other
 /// (Documentation 2.9.7, p. 990); a program that needs more passes than these is not checked.
 const MAX_PASSES: usize = 12;
 

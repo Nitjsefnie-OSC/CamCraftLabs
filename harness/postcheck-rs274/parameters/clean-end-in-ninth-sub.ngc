@@ -1,16 +1,13 @@
-(Our own program: ten calls inside each other, and the last subroutine ends the program)
+(Our own program: nine calls inside each other, and the last subroutine ends the program)
 G21 G17 G90 G94 G40 G49 G80
 G54
 T1 M6
 G43 H1
 S1000 M3
 G0 X0 Y0 Z5
-o110 sub
+o109 sub
 G0 Z50 M5
 M30
-o110 endsub
-o109 sub
-o110 call
 o109 endsub
 o108 sub
 o109 call
