@@ -372,7 +372,7 @@
   "step.why.mold-thick": {"from": "5c9fed84", "text": "la plastica spessa lascia un avvallamento o un vuoto."},
   "step.why.mold-thread": {"from": "73968ad4", "text": "una filettatura trattiene il pezzo nello stampo."},
   "step.why.mold-undercut": {"from": "1ceaf72d", "text": "lo stampo non può aprirsi: il pezzo è impigliato."},
-  "step.why.mold-wall": {"from": "0d2b2f2c", "text": "se è troppo sottile non si riempie, se è troppo spessa lascia un avvallamento."},
+  "step.why.mold-wall": {"from": "0d2b2f2c", "text": "troppo sottile non si riempie, troppo spessa lascia un avvallamento."},
   "step.why.mold-wall-uniform": {"from": "06518cbd", "text": "un gradino brusco piega il pezzo."},
   "step.why.mold-wall-var": {"from": "faea7cf0", "text": "pareti spesse e sottili piegano il pezzo."},
   "step.why.roto-angle": {"from": "1a7d6cfb", "text": "la polvere non riempie un angolo stretto."},
