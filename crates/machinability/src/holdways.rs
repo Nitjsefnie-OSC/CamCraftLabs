@@ -11,6 +11,7 @@ use crate::data_texts;
 use crate::geom::Mesh;
 use crate::hints::Hint;
 use crate::holdgeo::{self, Facts};
+use crate::jaws::Sizes;
 use crate::plan;
 use crate::settings::Settings;
 use crate::text::tr;
@@ -169,11 +170,12 @@ pub fn advices(
     if !problems.is_empty() {
         return Err(problems.join("\n"));
     }
+    let sizes = Sizes::load()?;
     Ok(plan
         .iter()
         .enumerate()
         .map(|(i, p)| {
-            let facts = holdgeo::facts(brep, mesh, plan.split_at(i), p, s);
+            let facts = holdgeo::facts(brep, mesh, plan.split_at(i), p, s, &sizes);
             ways_for(&facts, s, &rows)
         })
         .collect())

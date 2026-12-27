@@ -12,7 +12,7 @@ use crate::brep::Brep;
 use crate::directions::label;
 use crate::geom::{Mesh, dot, scale};
 use crate::holdways::{self, Way};
-use crate::jaws::{self, JawType, Jaws, Sizes};
+use crate::jaws::{self, JawType, Jaws, Refusal, Sizes};
 use crate::plan::{self, Hold, Setup};
 use crate::settings::Settings;
 use crate::sizes::extent;
@@ -152,6 +152,12 @@ pub fn route(brep: &Brep, mesh: &Mesh, a: &Analysis, s: &Settings) -> Result<Vec
                     }
                     None => weak = true,
                 }
+            }
+            // The ways name no soft jaws on two sides that are too low for them: say that, and not
+            // that soft jaws are often the answer (CamCraftLabs#1294).
+            if chosen.0.is_none() && !weak {
+                let soft = jaws::place(brep, (&p, rest), JawType::Soft, s, &sizes);
+                weak = matches!(soft, Err(Refusal::LowGrip { .. }));
             }
         }
         out.push(Clamp {

@@ -1,0 +1,18 @@
+{
+  "severity": "costly",
+  "title": "Insert without silicone towards the part",
+  "why": "A rigid insert holds the silicone in shape from behind. Where it reaches the part, the casting gets the surface of the insert and not of the silicone, and the mold has a stiff place there that does not give way when the casting comes out.",
+  "numbers": "The least distance between the insert and the master, and whether silicone lies between them. No source gives a least thickness of silicone over an insert, so the distance is shown, and only an insert with no silicone in front of it is a finding.",
+  "processes": [
+    "resin-silicone",
+    "pewter-silicone"
+  ],
+  "source": "Own rule: geometry of the finished mold (CamCraftLabs#961)",
+  "source_checked": true,
+  "suggestions": [
+    {
+      "fix": "Move the insert away from the part, or make it smaller there, so that silicone covers it.",
+      "trade_off": "Less support for the silicone at that place."
+    }
+  ]
+}
