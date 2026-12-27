@@ -176,9 +176,11 @@ fn through(g: &Grid, start: usize, end: usize, least: f64) -> Option<Vec<usize>>
     Some(out)
 }
 
-/// The free top straight above `heart`, when the metal keeps the thick place's `section` all the
-/// way up to it, such as the top of a boss: a feeder can stand there, whatever the rest of the part
-/// is like (CamCraftLabs#1424). Measured on the mesh, so it needs no voxels.
+/// The free top straight above `heart`, when the metal on the way up to it is nowhere narrower than
+/// `NARROW` of the thick place's `section`, such as the top of a boss: a feeder can stand there,
+/// whatever the rest of the part is like (CamCraftLabs#1424). Measured on the mesh, so it needs no
+/// voxels. `SAME` would be too strict: on a coarse mesh of a round boss the section reads some per
+/// cent too thick.
 pub fn own_top(mesh: &Mesh, (heart, section): (V, f64), pull: V) -> Option<V> {
     let (up, i) = mesh.hit(heart, pull)?;
     let top = add(heart, scale(pull, up));
@@ -186,7 +188,7 @@ pub fn own_top(mesh: &Mesh, (heart, section): (V, f64), pull: V) -> Option<V> {
     if !looks_up || mesh.blocked(add(top, scale(pull, 1e-3)), pull) {
         return None;
     }
-    let keeps = |(_, thick): (V, f64)| thick >= SAME * section;
+    let keeps = |(_, thick): (V, f64)| thick >= NARROW * section;
     let below = sub(top, scale(pull, up.min(UNDER)));
     let whole = keeps(narrowest(mesh, heart, below)?);
     (whole && neck_below(mesh, heart, top, pull)?.is_none_or(keeps)).then_some(top)

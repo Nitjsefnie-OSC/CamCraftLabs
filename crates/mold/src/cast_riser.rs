@@ -36,7 +36,8 @@ pub fn check(
     thick: Vec<Hit>,
     nominal: f64,
     pull: V,
-) -> Risers {
+) -> Result<Risers, String> {
+    let reach = rules.limit("CAST-JUNCTION", "feed_distance_ratio")?;
     let (mut hits, mut feeders) = (Vec::new(), Vec::<Feeder>::new());
     let (mut low, mut without) = (Vec::new(), Vec::new());
     for h in thick {
@@ -61,11 +62,14 @@ pub fn check(
             continue;
         };
         hits.push(riser_note(rules, &h, section));
-        // Two sides of one section have one top: one feeder stands there.
-        match feeders
-            .iter_mut()
-            .find(|f| len(sub(f.at, at)) < f.section.max(section))
-        {
+        // The sides of one section, such as the outside and the hole of a boss, have one top: one
+        // feeder stands there and feeds as far as it does a junction.
+        let on = face_under(mesh, at, pull);
+        match feeders.iter_mut().find(|f| {
+            let apart = len(sub(f.at, at));
+            let thicker = f.section.max(section);
+            apart < thicker || (face_under(mesh, f.at, pull) == on && apart <= reach * thicker)
+        }) {
             Some(f) => {
                 f.section = f.section.max(section);
                 f.faces.extend(h.faces);
@@ -90,11 +94,17 @@ pub fn check(
             hits.push(unfed_hit(rules, h, way));
         }
     }
-    Risers {
+    Ok(Risers {
         hits,
         feeders,
         unfed: without.into_iter().map(|h| h.faces).collect(),
-    }
+    })
+}
+
+/// The face of the part that a feeder at `at` stands on.
+fn face_under(mesh: &Mesh, at: V, pull: V) -> Option<usize> {
+    let (_, i) = mesh.hit(sub(at, scale(pull, 1e-3)), pull)?;
+    mesh.tris.get(i).map(|t| t.face)
 }
 
 /// The part, its voxels and the places for a feeder, turned square to the part's own sides, so that
