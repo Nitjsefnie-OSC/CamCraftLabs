@@ -4,7 +4,7 @@
 //! Provenance: our own list.
 
 /// Language, term, and the start of the word in lower case.
-const WORDS: [(&str, &str, &str); 20] = [
+const WORDS: [(&str, &str, &str); 26] = [
     // The molding sense of senses/<tag>.json.
     ("es", "gate", "entrada"),
     ("es", "undercut", "contrasalida"),
@@ -32,6 +32,16 @@ const WORDS: [(&str, &str, &str); 20] = [
     // the glossary's plane is 평면, and a parting plane is 분형면, as the senses say.
     ("ko", "ejector", "이젝터"),
     ("ko", "plane", "분형면"),
+    // Czech: an inflection changes the first word of vtokové ústí and hlavní vtok, and the
+    // glossary's ejector is the whole system, where the plugin names the pin.
+    ("cs", "gate", "ústí"),
+    ("cs", "sprue", "hlavní vtok"),
+    ("cs", "ejector", "vyhazov"),
+    // Polish: the glossary's face is ściana, one letter from ścianka, a wall (docs/decisions/
+    // 1106-polish.md), its ejector is the whole system, and płaszczyzna has a second stem.
+    ("pl", "face", "powierzchn"),
+    ("pl", "ejector", "wypychacz"),
+    ("pl", "plane", "płaszczyź"),
 ];
 
 /// The words of `lang` for `term` that the glossary does not have.

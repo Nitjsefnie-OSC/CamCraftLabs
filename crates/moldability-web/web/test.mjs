@@ -137,7 +137,7 @@ test("each process and material of the lists is taken by the checker", async () 
 test("the page offers each language, and no language changes a finding (CamCraftLabs#1107)", async () => {
   const choices = module.text("choices");
   const tags = choices.languages.map((l) => l.id);
-  assert.deepEqual(tags.slice(0, 2), ["en", "de"]);
+  assert.deepEqual([tags[0], tags.includes("de")], ["en", true]);
   assert.ok(tags.includes("nl"));
   // The page fills its list from the module and says that nobody reviewed the texts.
   assert.match(html, /<label for="language">/);
@@ -160,7 +160,7 @@ test("the page offers each language, and no language changes a finding (CamCraft
       for (const [i, text] of texts(other.check).entries()) assert.notEqual(text, texts(english)[i], `${language} ${name}: ${text}`);
     }
   }
-  assert.match((await check("a.step", await step("clean"), { language: "xx" })).error, /^language 'xx': use one of en, de, /);
+  assert.match((await check("a.step", await step("clean"), { language: "xx" })).error, /^language 'xx': use one of en, /);
 });
 
 test("the form fields become the options of the checker", async () => {
