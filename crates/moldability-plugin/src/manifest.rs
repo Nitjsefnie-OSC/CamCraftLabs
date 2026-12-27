@@ -25,7 +25,9 @@ pub const MIN_HOST_VERSION: &str = "0.60.2";
 /// **Make mold** (CamCraftLabs#576) runs the commands of `mold make`'s script
 /// (`mold::make_script::COMMANDS` but `solid.draft`, which is above).
 /// `model.mesh` is read by `check-part`, which writes no STEP file, and so is `component.list`:
-/// whether the component of a part is moved or turned (CamCraftLabs#1321).
+/// whether the component of a part is moved or turned (CamCraftLabs#1321), and which bodies are
+/// copies. The fixes and Make mold read it for the place of the part, and `solid.scale` is their probe
+/// too (frame.rs, CamCraftLabs#1382).
 pub const COMMANDS: [&str; 18] = [
     "inspect.measure",
     "file.export_step",

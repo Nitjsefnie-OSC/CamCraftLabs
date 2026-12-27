@@ -2,8 +2,8 @@
 //! Provenance: our own code.
 
 use super::craft::plugin::types::PluginError;
-use super::{invalid, limits, parts, run, to_failure};
-use crate::check_part::{chosen, wanted};
+use super::{components, invalid, limits, parts, run, to_failure};
+use crate::check_part::{at_most, chosen, wanted};
 use crate::direct::Listed;
 use crate::failure;
 use crate::in_place::{in_moved_component, owning};
@@ -16,7 +16,7 @@ fn checked(params: &Value) -> Result<Value, PluginError> {
     let names = chosen(&ask.bodies, parts()?).map_err(PluginError::Unsupported)?;
     // One list for the run: SolidCraft meshes a body only under its component's own name, and a
     // failed call ends the caller's run, so a copy is never asked for (CamCraftLabs#1382).
-    let list = run("component.list", &json!({"compact": true, "bodies": true}))?;
+    let list = components()?;
     let (own, copies): (Vec<&String>, Vec<&String>) =
         names.iter().partition(|name| owning(&list, name).is_some());
     // A copy asked for by name, or a design whose every body is a copy: a normal refusal, which
@@ -30,6 +30,7 @@ fn checked(params: &Value) -> Result<Value, PluginError> {
             &[("body", *copy)],
         )));
     }
+    at_most(own.len()).map_err(PluginError::Unsupported)?;
     let mut listed = Vec::with_capacity(own.len());
     for name in &own {
         let faces = run("model.faces", &json!({ "body": name }))?;

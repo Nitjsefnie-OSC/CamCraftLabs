@@ -175,15 +175,16 @@ fn model_faces(bodies: &[String]) -> Vec<Value> {
         .collect()
 }
 
-/// Names the faces of `bodies` and checks the exported design.
+/// Names the faces of `bodies` and checks the exported design. The `copies` are not in it.
 fn checked(
     text: &str,
     s: &mold::Settings,
     marks: &[Value],
-    bodies: &[String],
+    (bodies, copies): (&[String], &[String]),
     memory: machinability_plugin::Memory,
 ) -> Result<crate::Checked, PluginError> {
-    crate::check_within(text, s, marks, bodies, &model_faces(bodies), Some(memory))
+    let (faces, named) = (model_faces(bodies), (bodies, copies));
+    crate::check_within(text, s, marks, named, &faces, Some(memory))
         .map_err(PluginError::Unsupported)
 }
 
@@ -213,17 +214,20 @@ fn run_check(params: &Value) -> Result<crate::Checked, PluginError> {
         user_storage::set(hinge::KEY, &json!(marks).to_string())?;
     }
     control::progress(0.05, t("progress.reading"));
-    let bodies = parts()?;
+    let (bodies, copies) = to_check()?;
     if bodies.is_empty() {
         return Err(PluginError::Unsupported(t("error.no_body").into()));
     }
     let (token, shape) = (token()?, fingerprint());
     control::progress(0.1, t("progress.exporting"));
-    let text = export()?;
+    let text = export(&bodies)?;
     control::progress(0.3, t("progress.checking"));
-    let mut checked = checked(&text, &s, &marks, &bodies, limits::memory())?;
+    let named = (bodies.as_slice(), copies.as_slice());
+    let mut checked = checked(&text, &s, &marks, named, limits::memory())?;
     drop(text);
-    complete(&mut checked.panel, values_for(params)?, &s, bodies.len());
+    // Make mold counts the copies too: it takes a design with one body.
+    let all = bodies.len() + copies.len();
+    complete(&mut checked.panel, values_for(params)?, &s, all);
     draw_kept(&checked.panel, &token, shape)?;
     step::select(&checked.panel.steps, false);
     Ok(checked)
@@ -262,9 +266,9 @@ fn show(params: &Value) -> Result<Value, PluginError> {
     if row == plugin_panel::overview::MORE_ROW {
         return step::more();
     }
-    // The row names the body by its place in the list without the fixture bodies (the jaws of
-    // Show jaws, CamCraftLabs#1250), so the click looks it up in that list too.
-    let args = crate::select_params(row, &machinability::jaws::parts(&bodies()?));
+    // The row names the body by its place in the list of the check, without the fixture bodies (the
+    // jaws of Show jaws, CamCraftLabs#1250) and the copies, so the click looks it up there too.
+    let args = crate::select_params(row, &to_check()?.0);
     // The details of the chosen line (CamCraftLabs#1415), when the work folder has the panel.
     let kept = match last {
         Some(_) => drawn::current()?.ok(),
@@ -375,7 +379,7 @@ mod make;
 mod panel;
 mod part;
 mod step;
-use design::{export, parts};
+use design::{components, export, parts, placed, to_check};
 use drawn::{draw, draw_kept, draw_over, keep, last_check, status, status_over};
 
 export!(Plugin);

@@ -24,6 +24,7 @@ pub mod direct;
 pub mod failure;
 pub mod fix;
 mod fix_out;
+pub mod frame;
 pub mod hinge;
 pub mod hints;
 pub mod in_place;
@@ -122,16 +123,18 @@ pub fn check_marked(
     bodies: &[String],
     model_faces: &[Value],
 ) -> Result<Checked, String> {
-    check_within(step_text, s, marks, bodies, model_faces, None)
+    check_within(step_text, s, marks, (bodies, &[]), model_faces, None)
 }
 
 /// [`check_marked`], refused before the check when it would need more than `memory` has left
-/// (CamCraftLabs#760): running out of memory stops the plugin with no word in its panel.
+/// (CamCraftLabs#760): running out of memory stops the plugin with no word in its panel. The reply
+/// and the panel name the `copies` of the bodies, which the STEP text does not have
+/// (CamCraftLabs#1382).
 pub fn check_within(
     step_text: &str,
     s: &mold::Settings,
     marks: &[Value],
-    bodies: &[String],
+    (bodies, copies): (&[String], &[String]),
     model_faces: &[Value],
     memory: Option<Memory>,
 ) -> Result<Checked, String> {
@@ -143,11 +146,13 @@ pub fn check_within(
         settings: s,
         brep: &brep,
         rows: &out.rows,
-        bodies: bodies.len(),
+        // The fixes and Make mold count the copies too: they take a design with one body.
+        bodies: bodies.len() + copies.len(),
     };
     out.panel.steps = steps::make::steps(&of)?;
     out.panel.status = out.panel.steps.resting().into();
     overview::fill(&mut out.panel, &of, &out.hint_rows)?;
+    report::left_out(&mut out, copies);
     out.brep = Some(brep);
     Ok(out)
 }

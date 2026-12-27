@@ -1,7 +1,7 @@
 //! `check-part` for other plugins (CamCraftLabs#1228): its parameters, the part read from
 //! SolidCraft's lists, and what it refuses. The real host runs it in package-tests/check-part-*.json.
 
-use moldability_plugin::check_part::{check, chosen, draft_used, shorten, wanted};
+use moldability_plugin::check_part::{at_most, check, chosen, draft_used, shorten, wanted};
 use moldability_plugin::direct::{Listed, brep};
 use moldability_plugin::mesh_size::chord;
 use serde_json::{Value, json};
@@ -107,8 +107,11 @@ fn only_bodies_of_the_design_are_checked() {
     assert_eq!(chosen(&["B".into()], design()), Ok(vec!["B".to_string()]));
     assert!(chosen(&["C".into()], design()).unwrap_err().contains("`C`"));
     assert!(chosen(&[], Vec::new()).is_err());
+    // The limit counts what is checked, so one part placed 65 times is not refused by it.
     let many: Vec<String> = (0..65).map(|i| i.to_string()).collect();
-    assert!(chosen(&[], many).unwrap_err().contains("65"));
+    assert_eq!(chosen(&[], many.clone()), Ok(many));
+    assert_eq!(at_most(64), Ok(()));
+    assert!(at_most(65).unwrap_err().contains("65"));
 }
 
 #[test]

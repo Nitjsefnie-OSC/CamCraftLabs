@@ -70,6 +70,19 @@ pub fn owning(list: &Value, name: &str) -> Option<u64> {
     None
 }
 
+/// The bodies `all` of a design as its components' own bodies and the copies, each in their order.
+/// When the list names none of them as a component's own, nothing is taken for a copy.
+pub fn own_and_copies(list: &Value, all: Vec<String>) -> (Vec<String>, Vec<String>) {
+    let (own, copies): (Vec<_>, Vec<_>) = all
+        .into_iter()
+        .partition(|name| owning(list, name).is_some());
+    if own.is_empty() {
+        (copies, own)
+    } else {
+        (own, copies)
+    }
+}
+
 /// True when one of the bodies is in a moved or turned component: its faces are in the coordinates of
 /// the design and its mesh is in those of the component. The surfaces do not show every move: a
 /// freeform face takes a triangle at any place, and a half pipe turned over about its axis has its

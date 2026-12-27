@@ -30,9 +30,18 @@ parts, with the results: [moldability-moldcraft.md](moldability-moldcraft.md).
   reader, runs `mold::check`, names each finding's faces from SolidCraft's `model.faces` and draws
   the **Moldability** panel.
 - The export names the bodies of the part, so SolidCraft writes each one where it stands in the
-  design. A part in a moved or turned component is checked, fixed and given a mold there, and each
-  copy of a component is checked where it stands (the fixes and Make mold take a design with one
-  body). Up to 0.3.10 such a part was read where it was before the move (CamCraftLabs#1382).
+  design. A part in a moved or turned component is checked, fixed and given a mold there. Up to
+  0.3.10 such a part was read where it was before the move (CamCraftLabs#1382).
+- A part that is placed more than once is checked one time. Its copies are the same part, and read
+  as one part with it they would hide each other from the pull. The details and the reply
+  (`bodies_left_out`) name the copies. The fixes and Make mold take a design with one body and count
+  the copies too (CamCraftLabs#1382).
+- **Points of a fix in a moved component** (`src/frame.rs`, CamCraftLabs#1382). SolidCraft 0.60.2 to
+  0.62.0 look for the points of a plugin's command in the component's own coordinates, a later one
+  (seen in the source of 0.67.1 and 0.68.0) in those of the design. So before a fix or Make mold
+  changes a part in a moved component, the plugin scales it once, measures which coordinates were
+  taken, and deletes that step again. When SolidCraft does not say where the component is, for
+  example after a move whose position is not captured, nothing is changed and the reason is shown.
 - **The panel** (CamCraftLabs#1386) has **Check part** (checks with the saved settings) and
   **Settings** (entry `settings`, opens the dialog again) at the top. Under them stand one answer
   ("Ready to make", "Can be made, but costly" or "Can't be made yet"), how many kinds of problems
@@ -162,7 +171,7 @@ Limits of `check-part` that a caller must know:
   asks the component list which bodies are the components' own and never asks for a copy: with
   `bodies` naming a copy, the reply is a normal refusal that says to ask for the part under its own
   name; without `bodies`, the copies are left out, the rest is checked, and the reply names the
-  copies left out under `bodies_left_out`. `check` checks each copy where it stands.
+  copies left out under `bodies_left_out`, as `check` does.
 - **Some parts still end the caller's run**: those that need more fuel than the entry has, or whose
   mesh is over SolidCraft's limit although the estimate was under it
   ([measured parts](https://github.com/mkinney/CamCraftLabs/issues/1228#issuecomment-8056098888)).

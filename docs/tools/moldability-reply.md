@@ -24,8 +24,9 @@ of safe tooling or a manufactured part. A normal panel refusal instead returns
 Host failures return a command error, not a schema reply.
 
 `check` reads each body where it stands in the design, also in a component that is moved or
-turned, and each copy of a component (CamCraftLabs#1382). Up to 0.3.10 the findings of a part in a
-moved component were at its place before the move.
+turned (CamCraftLabs#1382). Up to 0.3.10 the findings of a part in a moved component were at its
+place before the move. A part that is placed more than once is checked one time, under its own name:
+`bodies_left_out`, an array of body names, has its copies, and is empty when there are none.
 
 Each finding has:
 
