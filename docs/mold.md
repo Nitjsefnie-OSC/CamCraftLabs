@@ -241,8 +241,12 @@ Two lanes are opt-in:
 
     mold make part.brep.json --machine morgan-g100t --out part.mold.json [--part-out part.part.json]
               [--part-body NAME] [--material pp] [--pull +z] [--parting Z] [--shrink PCT] [--add-draft] [--format text|json] [--cavities 1|2|4]
-              [--gate edge|fan|tab|tunnel|pin]
+              [--gate edge|fan|tab|tunnel|pin] [--measured-flow-ratio R]
     solidcraft-cli run part.mold.json --in part.step --out part.halves.step
+
+`--measured-flow-ratio R` (CamCraftLabs#1471) is the flow ratio a test shot reached on your own press and plastic: it takes the place of the material's production limit in MOLD-FLOW, and the finding names it as measured.
+
+MOLD-FLOW follows the way of the melt inside the part, not a straight line through the air: from the gate over the part's own voxels (half the nominal wall, at most about 500 000 in the box), the way to every place, with the flow ratio added up piece by piece where the wall changes — every step of the way adds its length over the wall at that step. The check compares the ratio of the place the melt reaches hardest with the limit, and the notes name the places that fill last (at most 3, with position) and where two fronts meet, behind a hole when the grid sees one. The way is a staircase on the grid: never short, and up to about a tenth long on a diagonal way; this is geometry and no flow simulation — no pressure, no cooling. A part whose mesh does not allow the way (it does not close, the wall is thinner than the grid the part's size allows, the gate lies off the part, or less than 90 % of the inside is reached) keeps the straight line from the gate, and the check says so. A normal part takes under 2 seconds.
 
 `--machine` is required: there is no default machine until the owner chooses one. The part body name is read from the STEP file next to the `.brep.json` (`MANIFOLD_SOLID_BREP`), or given with `--part-body`. `--part-out` writes a second script that only scales the part, so the scaled part can be compared with the void of the halves. The command first runs `mold check` and prints its findings plus the `MOLD-SHOT`, `MOLD-CLAMP`, `MOLD-FLOW` and `MOLD-SIZE` findings of the feed and block it made.
 

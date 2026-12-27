@@ -77,6 +77,11 @@ pub struct Settings {
     /// of the wall variation of MOLD-WALL-VAR (CamCraftLabs#649).
     #[serde(default)]
     pub flow_leaders: Vec<usize>,
+    /// The flow ratio a test shot reached on the user's own press and plastic
+    /// (CamCraftLabs#1471): it takes the place of the material's production limit in
+    /// MOLD-FLOW and is named as measured. None: the production limit of the material.
+    #[serde(default)]
+    pub measured_flow_ratio: Option<f64>,
 }
 
 fn injection() -> String {
@@ -105,6 +110,7 @@ impl Default for Settings {
             hinges: Vec::new(),
             threads: Vec::new(),
             flow_leaders: Vec::new(),
+            measured_flow_ratio: None,
         }
     }
 }

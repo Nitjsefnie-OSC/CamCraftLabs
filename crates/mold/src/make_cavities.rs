@@ -335,6 +335,7 @@ pub fn make(b: Base) -> Result<Made, String> {
         flow: Some(Flow {
             gate: flow_gate,
             wall_mm: b.wall,
+            measured: b.s.check.measured_flow_ratio,
         }),
     };
     let fitted = fit::check(&part_tris, &job, &b.t)?;

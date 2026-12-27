@@ -30,6 +30,10 @@ pub struct Fill {
     pub time: Vec<f64>,
     /// Length of the path from the gate, in mm.
     pub length: Vec<f64>,
+    /// The flow ratio added up piece by piece along the path (CamCraftLabs#1471): every step of
+    /// the way adds its length over the wall at that step, so a thin stretch costs more than a
+    /// thick one of the same length. Infinite where no front reaches.
+    pub ratio: Vec<f64>,
     pub parent: Vec<usize>,
     /// The gate (index into the gates) whose front reached the voxel first.
     pub gate: Vec<usize>,
@@ -39,6 +43,7 @@ pub struct Fill {
 pub fn fill(grid: Grid, gates: &[usize], nominal: f64) -> Fill {
     let n = grid.len();
     let (mut time, mut length) = (vec![f64::INFINITY; n], vec![0.0; n]);
+    let mut ratio = vec![f64::INFINITY; n];
     let (mut parent, mut gate) = (vec![NONE; n], vec![NONE; n]);
     let speed = |i: usize| (grid.thickness(i) / nominal.max(1e-6)).clamp(SPEED.0, SPEED.1);
     let offs = offsets();
@@ -46,6 +51,7 @@ pub fn fill(grid: Grid, gates: &[usize], nominal: f64) -> Fill {
     for (g, &id) in gates.iter().enumerate() {
         if id < n && grid.inside[id] && time[id] > 0.0 {
             time[id] = 0.0;
+            ratio[id] = 0.0;
             gate[id] = g;
             heap.push(Item(0.0, id));
         }
@@ -59,6 +65,11 @@ pub fn fill(grid: Grid, gates: &[usize], nominal: f64) -> Fill {
             if tj < time[j] {
                 time[j] = tj;
                 length[j] = length[i] + l;
+                // The wall at the step is the mean of the two voxels' local thickness (our own
+                // choice: the step crosses the wall between them), never under a tenth of a
+                // voxel, so a degenerate grid cannot divide by nothing.
+                let wall = ((grid.thickness(i) + grid.thickness(j)) * 0.5).max(0.1 * grid.h);
+                ratio[j] = ratio[i] + l / wall;
                 parent[j] = i;
                 gate[j] = gate[i];
                 heap.push(Item(tj, j));
@@ -69,6 +80,7 @@ pub fn fill(grid: Grid, gates: &[usize], nominal: f64) -> Fill {
         grid,
         time,
         length,
+        ratio,
         parent,
         gate,
     }

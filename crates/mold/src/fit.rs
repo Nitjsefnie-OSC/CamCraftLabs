@@ -26,6 +26,10 @@ pub struct Flow {
     /// The gate, in the part's frame, in mm.
     pub gate: V,
     pub wall_mm: f64,
+    /// The flow ratio a test shot reached on the user's own press and plastic
+    /// (CamCraftLabs#1471). When given it takes the place of the material's production limit
+    /// and the finding names it as measured.
+    pub measured: Option<f64>,
 }
 
 /// What to check: a part (one cavity) on a machine, in a material, by a process.
@@ -292,7 +296,7 @@ pub fn check(tris: &[Tri], job: &Job, tables: &Tables) -> Result<Fit, String> {
     };
     crate::fit_checks::shot(&c, &mut fit)?;
     crate::fit_checks::clamp(&c, &mut fit)?;
-    crate::fit_checks::flow(&c, tris, &mut fit)?;
+    crate::fit_flow::flow(&c, tris, &mut fit)?;
     let block = match job.block_mm {
         Some(b) => b,
         None => {

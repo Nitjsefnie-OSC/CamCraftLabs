@@ -18,6 +18,12 @@ pub struct Grid {
     /// Distance in voxel sizes to the nearest voxel outside the part (1 at a flat surface);
     /// infinite outside the part and where no outside voxel is found.
     pub depth: Vec<f64>,
+    /// The ray columns cast over the box, and how many of them crossed the mesh an odd number
+    /// of times (CamCraftLabs#1471): a closed mesh gives every column an even count, so a good
+    /// share of odd columns means faces that overlap or do not close, and the inside cannot be
+    /// trusted.
+    pub columns: usize,
+    pub odd: usize,
 }
 
 /// The 26 neighbour offsets with their lengths in voxel sizes.
@@ -55,6 +61,7 @@ impl Grid {
         let d = sub(mesh.hi, mesh.lo);
         let n = [0, 1, 2].map(|k| ((d[k] / h).ceil() as usize).max(1));
         let mut inside = vec![false; n[0] * n[1] * n[2]];
+        let (mut columns, mut odd) = (0usize, 0usize);
         // A small offset off the grid, so that a column does not run along an edge of the mesh.
         let jitter = [0.000_731 * h, 0.000_457 * h];
         for i in 0..n[0] {
@@ -71,7 +78,9 @@ impl Grid {
                     cross.push(z);
                     o[2] = z + 1e-6;
                 }
+                columns += 1;
                 if cross.len() % 2 == 1 {
+                    odd += 1;
                     cross.pop();
                 }
                 for pair in cross.chunks(2) {
@@ -91,6 +100,8 @@ impl Grid {
             n,
             depth: vec![f64::INFINITY; inside.len()],
             inside,
+            columns,
+            odd,
         };
         g.measure_depth();
         g

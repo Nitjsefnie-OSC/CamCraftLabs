@@ -1,11 +1,11 @@
-//! The four rules of the machine fit (CamCraftLabs#233): MOLD-SHOT, MOLD-CLAMP, MOLD-FLOW and
-//! MOLD-SIZE, each against the machine, material and process rows of data/mold/.
+//! The rules of the machine fit (CamCraftLabs#233) beside MOLD-FLOW, which lives in
+//! `crate::fit_flow` (CamCraftLabs#1471): MOLD-SHOT, MOLD-CLAMP and MOLD-SIZE, each against
+//! the machine, material and process rows of data/mold/.
 //! Provenance: our own code; the limits and their sources are in the data.
 
-use crate::catalog::{f0, f1, f2, t, tr};
+use crate::catalog::{f1, f2, t, tr};
 use crate::data::Value;
 use crate::fit::{Ctx, Fit, MM_PER_IN, finding, known, mm, mm3};
-use crate::mesh::Tri;
 use findings::Severity;
 
 fn range(v: &Value) -> Option<(f64, f64)> {
@@ -194,86 +194,6 @@ pub(crate) fn clamp(c: &Ctx, fit: &mut Fit) -> Result<(), String> {
             ));
         }
     }
-    Ok(())
-}
-
-/// MOLD-FLOW: the straight line from the gate to the farthest point of the part is the shortest
-/// path the melt can take, so a ratio above the material's production limit at 1 mm wall (Rees
-/// and Catoen) is too long on any machine. Below it, no source gives the ratio for a hand or air
-/// machine (OPEN-FLOW-HAND): the finding is a note and a fill test decides.
-pub(crate) fn flow(c: &Ctx, tris: &[Tri], fit: &mut Fit) -> Result<(), String> {
-    let Some(rule) = c.rule("MOLD-FLOW") else {
-        return Ok(());
-    };
-    let Some(f) = c.job.flow else {
-        fit.notes.push(t("fit.flow.no_gate").into());
-        return Ok(());
-    };
-    if !(f.wall_mm.is_finite() && f.wall_mm > 0.0) {
-        return Err(t("fit.flow.wall").into());
-    }
-    let len = tris
-        .iter()
-        .flatten()
-        .map(|p| {
-            let d = [p[0] - f.gate[0], p[1] - f.gate[1], p[2] - f.gate[2]];
-            (d[0] * d[0] + d[1] * d[1] + d[2] * d[2]).sqrt()
-        })
-        .fold(0.0, f64::max);
-    let ratio = len / f.wall_mm;
-    fit.flow_ratio = Some(ratio);
-    let Some(lim_v) = known(c.material, "flow_ratio") else {
-        fit.notes
-            .push(tr!("fit.flow.no_ratio", material = c.material.name));
-        return Ok(());
-    };
-    let Some(lim) = lim_v.max.or(lim_v.min) else {
-        fit.notes
-            .push(tr!("fit.flow.ratio_text", material = c.material.name));
-        return Ok(());
-    };
-    let path = tr!(
-        "fit.flow.path",
-        len = f1(len),
-        wall = f.wall_mm,
-        ratio = f0(ratio)
-    );
-    let open = rule.open.join(", ");
-    let (severity, what, sure) = if ratio > lim {
-        (
-            rule.severity,
-            tr!(
-                "fit.flow.above",
-                path = path,
-                lim = lim,
-                material = c.material.name
-            ),
-            true,
-        )
-    } else {
-        (
-            Severity::Note,
-            tr!(
-                "fit.flow.within",
-                path = path,
-                lim = lim,
-                machine = c.machine.name,
-                open = open
-            ),
-            false,
-        )
-    };
-    fit.findings.push(finding(
-        c,
-        "MOLD-FLOW",
-        rule,
-        severity,
-        what,
-        Some(format!("{ratio:.0}:1")),
-        Some(format!("{lim}:1")),
-        &[lim_v],
-        sure,
-    ));
     Ok(())
 }
 

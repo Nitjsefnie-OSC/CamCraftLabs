@@ -364,6 +364,7 @@ pub fn make_with(file: &str, brep: &Brep, s: &MakeSettings, run: &Runner) -> Res
         flow: Some(Flow {
             gate: at_gate,
             wall_mm: wall,
+            measured: s.check.measured_flow_ratio,
         }),
     };
     let tables = Tables {

@@ -49,6 +49,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
     let (mut shrink, mut add_draft, mut open_mold) = (None, false, false);
     let (mut process, mut material, mut mold_material) = (None, None, None);
     let (mut crucible, mut crucible_cm3, mut gate) = (None, None, None);
+    let mut measured_flow = None;
     let (mut gate_at, mut cosmetic_faces) = (None, Vec::new());
     let (mut runner, mut runner_half) = (None, None);
     let mut cavities = 1;
@@ -74,6 +75,12 @@ pub fn run(args: &[String]) -> Result<(), String> {
             "--gate" => gate = Some(GateKind::parse(&val(a)?).map_err(|e| format!("--{e}"))?),
             "--gate-at" => gate_at = Some(GateChoice::parse(&val(a)?)?),
             "--cosmetic" => cosmetic_faces = faces(&val(a)?)?,
+            "--measured-flow-ratio" => {
+                measured_flow = Some(number(a, &val(a)?)?);
+                if measured_flow.is_some_and(|m| m <= 0.0) {
+                    return Err(t("fit.flow.measured_bad").into());
+                }
+            }
             "--runner" => runner = Some(val("--runner")?),
             "--runner-half" => runner_half = Some(val("--runner-half")?),
             "--cavities" => {
@@ -86,6 +93,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
             other => return Err(unknown_argument(other, "cli.make.usage")),
         }
     }
+    s.measured_flow_ratio = measured_flow;
     let format = format.unwrap_or_else(|| "text".into());
     if format != "text" && format != "json" {
         return Err(tr!("cli.format.unknown", format = format));

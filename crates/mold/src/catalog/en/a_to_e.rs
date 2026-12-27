@@ -184,6 +184,7 @@ pub const ENTRIES: Entries = &[
              [--parting MM] [--pull +z] [--shrink PCT] [--add-draft] [--part-body NAME]
              [--process injection|epoxy-tooling] [--mold-material EPOXY] [--format text|json]
              [--gate edge|fan|tab|tunnel|pin] [--gate-at -x|+x|-y|+y|X,Y] [--cosmetic F1,F2]
+             [--measured-flow-ratio R]
              [--cavities 1|2|4] [--runner full-round|trapezoid|half-round]
              [--runner-half fixed|moving]
       Writes a two-plate injection mold with a flat parting plane as a SolidCraft command
@@ -198,6 +199,9 @@ pub const ENTRIES: Entries = &[
       does not fit the machine is refused.
       --part-out writes the part as the cavity takes it (draft and shrinkage only).
       --part-body is the part's body name in SolidCraft (default: the solid's name in a STEP).
+      --measured-flow-ratio R is the flow ratio a test shot reached on your own press and
+      plastic (CamCraftLabs#1471): it takes the place of the material's production limit in
+      MOLD-FLOW, and the finding names it as measured.
       --process epoxy-tooling casts the mold in an epoxy (sika-ec415 by default, or
       --mold-material sika-ec433|sika-ec439|epoxacast655): the cavity takes the plastic's and
       the epoxy's cure shrinkage, and the epoxy's limits are findings (EPOXY-LIMITS).

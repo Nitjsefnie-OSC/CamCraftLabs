@@ -80,6 +80,7 @@ pub mod finished_cli;
 pub mod finished_gap;
 pub mod fit;
 mod fit_checks;
+mod fit_flow;
 pub mod flow;
 #[cfg(test)]
 mod freeform_crease_tests;
@@ -111,6 +112,7 @@ mod make_three_parts;
 pub mod make_three_plate;
 pub mod material;
 pub mod mcp;
+pub mod melt;
 pub mod mesh;
 pub mod page;
 mod partial;
