@@ -11,7 +11,7 @@ import { createServer } from "node:http";
 import { extname, join, normalize, resolve, sep } from "node:path";
 import { close, connect, findChrome, launch, sleep } from "../../crates/machinability-web/web/chrome.mjs";
 
-const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".png": "image/png" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png" };
 const PHONE = { width: 390, height: 844 };
 
 function serve(dir) {
