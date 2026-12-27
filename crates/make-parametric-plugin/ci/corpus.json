@@ -20,6 +20,10 @@
     "assets/render/selene/models/SELENE-functional.solidcraft",
     "assets/render/selene/source/SELENE-showcase.solidcraft"
   ],
+  "in_pieces_note": "A design too long for one job runs in `pieces` jobs (ci/corpus_shards.py). Together they change the parameters of its first `groups` groups, each once: a fixed number, so that a slow machine changes no fewer. Before, one job changed as many as 40 minutes allowed: 48, 56, 64 and 72 in four runs.",
+  "in_pieces": {
+    "assets/render/selene/source/SELENE-showcase.solidcraft": {"pieces": 5, "groups": 80}
+  },
   "expected_note": "Designs that may have another result than `pass` or `nothing`, each for one reason: its result must be `result`, and each reason in its row must have the text `because` in it. Any other such design fails the run. `applied` is the least number of groups that must still be applied.",
   "expected": [
     {

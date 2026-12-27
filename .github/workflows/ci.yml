@@ -128,7 +128,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [mold-1, mold-2, machinability, rest]
+        shard: [mold-1, mold-2, machinability, pages-and-moldability, rest]
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -299,8 +299,6 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-      - name: Site tests (status rules, README parsing, output check)
-        run: python3 -I -m unittest discover -s scripts/site -p 'test_*.py'
       - name: The engine of the machinability page's design reader (from the cache, or built; CamCraftLabs#430)
         uses: ./.github/actions/design-reader
       # CamCraftLabs#338: this build is published (Pages), so the runner's paths are remapped away as
@@ -437,6 +435,14 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
+      # The site's tests are here, beside the job that builds the site: they took a third of its time.
+      # They build two of the command line tools.
+      - uses: ./.github/actions/rust-cache
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable branch, 2026-12-10
+        with:
+          targets: wasm32-unknown-unknown
+      - name: Site tests (status rules, README parsing, output check)
+        run: python3 -I -m unittest discover -s scripts/site -p 'test_*.py'
       - name: Script syntax
         run: for f in hygiene/*.sh; do sh -n "$f"; done
       - name: Seeded-case tests, and run-all.sh end to end with stub tools
@@ -862,9 +868,15 @@ jobs:
           path: parameter-return
   # SolidCraft's own example designs (ci/corpus.json): read from a checkout of its repository at a
   # pinned commit. Only the results are kept, as an artifact; none of its files is.
-  corpus:
+  corpus_parts:
+    # The run in parts side by side: ci/corpus_shards.py deals out the designs. `corpus` below proves
+    # that the parts together are the whole.
     needs: [changes, make_parametric_plugin]
     if: needs.changes.outputs.make_parametric_plugin == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5]
     runs-on: ubuntu-latest
     timeout-minutes: 180
     env:
@@ -900,14 +912,46 @@ jobs:
         with:
           name: make-parametric-plugin
           path: package
-      - name: Run the plugin on every design (apply, change each parameter, set it back)
+      - name: Run the plugin on the designs of this part (apply, change each parameter, set it back)
+        env:
+          PART: ${{ matrix.part }}
         run: >-
           python3 -I "$CI_DIR/corpus_check.py" --config "$CI_DIR/corpus.json"
           --solidcraft-repo solidcraft --package package/make-parametric
-          --solidcraft solidcraft-cli --scratch "$RUNNER_TEMP/corpus" --out corpus-report
+          --solidcraft solidcraft-cli --scratch "$RUNNER_TEMP/corpus" --out corpus-report --shard "$PART/5"
       - name: The checkout is unchanged
         if: always()
         run: test -z "$(git -C solidcraft status --porcelain)"
+      - name: Show the table
+        if: always()
+        run: if [ -f corpus-report/corpus.md ]; then cat corpus-report/corpus.md | tee -a "$GITHUB_STEP_SUMMARY"; fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: make-parametric-corpus-part-${{ matrix.part }}
+          path: corpus-report
+  corpus:
+    # Each design ran in exactly one part, and each group of a design in pieces in exactly one piece.
+    needs: [changes, corpus_parts]
+    if: needs.changes.outputs.make_parametric_plugin == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CI_DIR: crates/make-parametric-plugin/ci
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: The reports of the parts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: make-parametric-corpus-part-*
+          path: corpus-parts
+      - name: The parts are the whole, each design once
+        run: >-
+          python3 -I "$CI_DIR/corpus_shards.py" merge --config "$CI_DIR/corpus.json"
+          --reports corpus-parts --out corpus-report
       - name: List the Workshop's shared designs (public index, no login, no design downloaded)
         if: always()
         continue-on-error: true
@@ -1658,6 +1702,7 @@ jobs:
       - machinability_browsers
       - make_parametric_plugin
       - parameter-return
+      - corpus_parts
       - corpus
       - moldability_plugin
       - moldability_page
