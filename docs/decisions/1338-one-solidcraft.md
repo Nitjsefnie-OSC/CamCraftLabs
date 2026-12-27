@@ -36,9 +36,10 @@ came out the same day:
 - In a design whose bodies were moved from one component to another, the first change after it is opened made a Body
   Transfer fail, also when it was typed by hand (measured in CI on `SELENE-showcase`). SolidCraft's pull request 37795 mends
   it, in 0.75.0.
-- Opening `SELENE-functional` took more than 13 GB (measured in CI), and the CI machine went down with no cause in the log. The
+- Opening `SELENE-functional` takes more than 13 GB, on 0.75.0 too (measured in CI), and the CI machine went down with no cause in the log. The
   two largest designs now run one after the other, and a guard (`ci/corpus_memory.py`) stops the largest SolidCraft before
-  the memory is used up. A design whose SolidCraft was stopped never passes.
+  the memory is used up. A design whose SolidCraft was stopped never passes. This one is
+  listed as not opened; on 0.67.0 it opened, and no plugin could list its numbers, so no test of the plugin is lost.
 
 **Why.** The CI used four versions, and the versions that the plugins promised (0.60.2 and 0.67.0) were not the ones that
 their click sequences ran on. SolidCraft brings a new release almost every day, so a table of supported versions cannot be
