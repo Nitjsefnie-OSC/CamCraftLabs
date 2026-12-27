@@ -20,7 +20,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 RULES = Path(__file__).with_name("translate-rules.md")
-NAMES = {"cs": "Čeština", "de": "Deutsch", "es": "Español", "fr": "Français", "it": "Italiano", "ja": "日本語", "ko": "한국어",
+NAMES = {"cs": "Čeština", "de": "Deutsch", "es": "Español", "fr": "Français", "hu": "Magyar",
+         "it": "Italiano", "ja": "日本語", "ko": "한국어",
          "nl": "Nederlands", "pl": "Polski",
          "ro": "Română", "ru": "Русский", "sv": "Svenska", "zh-CN": "简体中文"}
 # The languages whose catalogs hold `x.few` and `x.many` beside `x.one` and `x.other`: the same
