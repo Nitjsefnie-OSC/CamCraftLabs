@@ -109,6 +109,7 @@ fn morgan_three_cups_in_pp_fit_and_flow_is_left_to_a_fill_test() {
     j.flow = Some(Flow {
         gate: [20.0, 15.0, 0.0],
         wall_mm: 2.0,
+        measured: None,
     });
     let fit = run(&j);
     // 3 x 7152 + 3000 = 24456 mm3 = 24.9 %; 3750 mm2 = 5.8125 in2 x 3 = 17.44 t, under 20 t.
@@ -133,6 +134,7 @@ fn a_flow_path_beyond_the_production_ratio_is_too_long_on_any_machine() {
     j.flow = Some(Flow {
         gate: [20.0, 15.0, 0.0],
         wall_mm: 0.2,
+        measured: None,
     });
     let fit = run(&j);
     close(fit.flow_ratio.expect("ratio"), 160.078, 1e-3);
@@ -164,6 +166,7 @@ fn a_flow_ratio_with_no_number_leaves_a_note() {
     j.flow = Some(Flow {
         gate: [20.0, 15.0, 0.0],
         wall_mm: 2.0,
+        measured: None,
     });
     let fit = check(&cup(), &j, &t).expect("check runs");
     assert!(fit.findings.iter().all(|f| f.rule_id != "MOLD-FLOW"));
@@ -292,6 +295,7 @@ fn epoxy_tooling_runs_without_the_flow_rule() {
     j.flow = Some(Flow {
         gate: [20.0, 15.0, 0.0],
         wall_mm: 0.01,
+        measured: None,
     });
     let fit = run(&j);
     // MOLD-FLOW lists only injection; the shot share comes from the injection row.
@@ -320,6 +324,7 @@ fn bad_jobs_are_refused() {
     j.flow = Some(Flow {
         gate: [0.0; 3],
         wall_mm: 0.0,
+        measured: None,
     });
     assert!(check(&part, &j, &t).is_err());
     assert!(check(&[], &job(MORGAN, "pp", 1), &t).is_err());

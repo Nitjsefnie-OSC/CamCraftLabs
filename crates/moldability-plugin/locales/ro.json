@@ -136,6 +136,7 @@
   "field.hinge_faces": {"from": "a8c3dee3", "text": "Fața plată a membranei subțiri, câte una pentru fiecare balama"},
   "field.machine": {"from": "8dd1def5", "text": "Mașina de injectat (butonul Creează matrița dimensionează matrița pentru ea)"},
   "field.material": {"from": "ea41873f", "text": "Material (un plastic pentru injecție, HDPE sau LDPE pentru formare rotațională, un metal acceptat de procesul de turnare, cauciuc pentru cauciuc)"},
+  "field.measured_ratio": {"from": "55ca1b41", "text": "Lungimea de curgere împărțită la perete, atinsă de propria dumneavoastră injectare de probă, pentru Creează matrița (0 = nemăsurată)"},
   "field.parting": {"from": "dd9b7097", "text": "Înălțimea planului de separație de-a lungul direcției de demulare (-1 = punctul cel mai de jos al piesei sau partea de sus a unei muchii inferioare rotunjite)"},
   "field.process": {"from": "0a3d6d1a", "text": "Proces"},
   "field.pull": {"from": "44fd298c", "text": "Direcția de demulare (direcția în care semimatrița mobilă se depărtează de piesă)"},

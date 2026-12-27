@@ -5,6 +5,7 @@
 
 use crate::catalog::{counted_id, t, tr};
 use crate::data::{Row, Table, Value, machines, materials, processes};
+use crate::melt::{Melt, Miss};
 use crate::mesh::{Tri, V, extents, projected_area, volume};
 use crate::rules::{Rule, Rules, is_web, rules};
 use findings::{Confidence, Finding, Location, Severity, Source, Suggestion, Why};
@@ -26,6 +27,9 @@ pub struct Flow {
     /// The gate, in the part's frame, in mm.
     pub gate: V,
     pub wall_mm: f64,
+    /// Length over wall that a test shot reached on the user's own press and plastic
+    /// (CamCraftLabs#1471); it takes the place of the material's production limit.
+    pub measured: Option<f64>,
 }
 
 /// What to check: a part (one cavity) on a machine, in a material, by a process.
@@ -59,7 +63,10 @@ pub struct Fit {
     pub shot_over: bool,
     /// The clamp force the material needs on this area, low and high end of its range, in t.
     pub clamp_needed_t: Option<(f64, f64)>,
+    /// Length over wall to the last place: along `melt`, or on the straight line without it.
     pub flow_ratio: Option<f64>,
+    /// The way of the melt inside the part (CamCraftLabs#1471).
+    pub melt: Option<Melt>,
     pub findings: Vec<Finding>,
     /// What the check could not do, in words.
     pub notes: Vec<String>,
@@ -247,6 +254,16 @@ fn row<'a>(table: &'a Table, missing: &'static str, id: &str) -> Result<&'a Row,
 
 /// Shot, clamp, flow and size of one part on one machine.
 pub fn check(tris: &[Tri], job: &Job, tables: &Tables) -> Result<Fit, String> {
+    check_with(tris, job, tables, None)
+}
+
+/// `check` with the way of the melt from the job's gate, when it is already worked out.
+pub(crate) fn check_with(
+    tris: &[Tri],
+    job: &Job,
+    tables: &Tables,
+    way: Option<Result<Melt, Miss>>,
+) -> Result<Fit, String> {
     let process = row(&tables.processes, "fit.no_process", &job.process)?;
     let material = row(&tables.materials, "fit.no_material", &job.material)?;
     let machine = row(&tables.machines, "fit.no_machine", &job.machine)?;
@@ -292,7 +309,7 @@ pub fn check(tris: &[Tri], job: &Job, tables: &Tables) -> Result<Fit, String> {
     };
     crate::fit_checks::shot(&c, &mut fit)?;
     crate::fit_checks::clamp(&c, &mut fit)?;
-    crate::fit_checks::flow(&c, tris, &mut fit)?;
+    crate::fit_flow::flow(&c, tris, way, &mut fit)?;
     let block = match job.block_mm {
         Some(b) => b,
         None => {

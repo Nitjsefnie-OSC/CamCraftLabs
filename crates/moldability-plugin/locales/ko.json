@@ -136,6 +136,7 @@
   "field.hinge_faces": {"from": "a8c3dee3", "text": "얇은 살의 평평한 면, 각 리빙 힌지마다 하나"},
   "field.machine": {"from": "8dd1def5", "text": "사출 성형 기계 (금형 만들기가 이에 맞춰 금형의 크기를 지정함)"},
   "field.material": {"from": "ea41873f", "text": "재질 (사출용 플라스틱, 회전 성형용 HDPE 또는 LDPE, 주조 공정이 받는 금속, 고무용 고무)"},
+  "field.measured_ratio": {"from": "55ca1b41", "text": "직접 한 시험 샷이 도달한 유동 길이 나누기 벽, 금형 만들기용 (0 = 측정하지 않음)"},
   "field.parting": {"from": "dd9b7097", "text": "빠짐 방향을 따른 분형면 높이 (-1 = 부품의 가장 낮은 점, 또는 둥근 아래쪽 모서리의 상단)"},
   "field.process": {"from": "0a3d6d1a", "text": "공정"},
   "field.pull": {"from": "44fd298c", "text": "빠짐 방향 (가동측 절반이 부품에서 떨어지는 방향)"},

@@ -185,12 +185,14 @@ pub const ENTRIES: Entries = &[
              [--process injection|epoxy-tooling] [--mold-material EPOXY] [--format text|json]
              [--gate edge|fan|tab|tunnel|pin] [--gate-at -x|+x|-y|+y|X,Y] [--cosmetic F1,F2]
              [--cavities 1|2|4] [--runner full-round|trapezoid|half-round]
-             [--runner-half fixed|moving]
+             [--runner-half fixed|moving] [--measured-ratio N]
       Writes a two-plate injection mold with a flat parting plane as a SolidCraft command
       script: run it with solidcraft-cli run MOLD.json --in <part.step> --out halves.step.
       The gate goes where the part says: into the thickest wall at the parting line, at an
       end of the long axis, with the shortest flow path, never on a face named by --cosmetic;
       --gate-at puts it on a side or at a point of the outline. The plan says where and why.
+      --measured-ratio is the flow length over the wall that a test shot reached on your own
+      press and plastic; MOLD-FLOW then compares with it, not with the production limit.
       --runner trapezoid|half-round cuts the runner in one half only (--runner-half: fixed is
       the sprue side, moving the ejector side), sized for the flow of the full-round runner.
       --cavities 2 lays two cavities in line, 4 as an H, on a runner with the same length to

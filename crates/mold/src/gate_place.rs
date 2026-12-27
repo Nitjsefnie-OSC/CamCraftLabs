@@ -53,7 +53,8 @@ pub struct Candidate {
     pub face: Option<usize>,
     /// The wall the melt enters: the thinner of the part's height and depth at the gate, mm.
     pub thickness_mm: f64,
-    /// Straight from the gate to the farthest point of the part, mm (as MOLD-FLOW).
+    /// Straight from the gate to the farthest point of the part, mm: quick enough for every
+    /// candidate. MOLD-FLOW follows the way inside the part from the chosen one.
     pub flow_mm: f64,
     /// `flow_mm` over the nominal wall.
     pub flow_ratio: f64,
@@ -69,6 +70,9 @@ pub struct WeldLine {
     /// Where the fronts meet first, and where the line leaves the part.
     pub from: [f64; 2],
     pub to: [f64; 2],
+    /// True when the line comes from the ways inside the part (`melt`), false when it comes from
+    /// straight lines from the gate.
+    pub inside: bool,
 }
 
 /// The chosen gate, why, the next best places and the weld-line risks.
@@ -76,7 +80,8 @@ pub struct WeldLine {
 pub struct GatePlace {
     pub chosen: Candidate,
     pub by_user: bool,
-    /// The material's flow ratio at production pressure, when a source gives one.
+    /// The ratio of the user's test shot, or the material's flow ratio at production pressure when a
+    /// source gives one.
     pub flow_limit: Option<f64>,
     pub reason: String,
     /// Up to two more candidates, best first, with their numbers.
@@ -94,16 +99,10 @@ pub struct Input<'a> {
     /// The nominal wall, mm (the flow ratio's wall, as MOLD-FLOW).
     pub wall: f64,
     pub flow_limit: Option<f64>,
+    /// True when `flow_limit` is the ratio of the user's own test shot (CamCraftLabs#1471).
+    pub measured: bool,
     pub cosmetic: &'a [usize],
     pub choice: Option<&'a GateChoice>,
-}
-
-/// The longest straight flow path from `at` to a point of the part.
-fn flow_mm(tris: &[Tri], at: V) -> f64 {
-    tris.iter()
-        .flatten()
-        .map(|q| machinability::geom::len(machinability::geom::sub(*q, at)))
-        .fold(0.0, f64::max)
 }
 
 /// A candidate at `at` (world) on the line of `side`, or None when no wall is behind it.
@@ -122,7 +121,7 @@ fn candidate(i: &Input, l: &Line, at: V) -> Option<Candidate> {
     if !(t.is_finite() && t > 1e-6) {
         return None;
     }
-    let flow = flow_mm(i.tris, at);
+    let flow = crate::melt::straight(i.tris, at);
     Some(Candidate {
         side: s,
         at,

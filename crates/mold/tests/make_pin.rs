@@ -53,7 +53,22 @@ fn the_gate_keeps_off_a_hole_and_the_note_names_the_weld_line() {
         let q = [g.at[0] + dx, g.at[1] + dy, g.at[2] + 0.5];
         assert!(mold::make_checks::inside(&tris, q), "{g:?} {dx} {dy}");
     }
-    assert!(m.plan.notes.iter().any(|n| n.starts_with("MOLD-WELD:")));
+    // The weld line behind the hole follows the way inside the part (CamCraftLabs#1471): one finding
+    // with its place, and no second one from the straight lines among the notes.
+    let fit = &m.report.findings;
+    let welds: Vec<&str> = (fit.iter().map(|f| f.what.as_str()))
+        .filter(|w| w.contains("worked out along the ways inside the part"))
+        .collect();
+    let [weld] = welds.as_slice() else {
+        panic!("{welds:?}");
+    };
+    // The D8 hole of the part is 15 mm off its middle.
+    let at = weld.split("the hole at (").nth(1).expect("a place");
+    let at: Vec<f64> = (at.split(')').next().expect("a place").split(", "))
+        .map(|x| x.parse().expect("a number"))
+        .collect();
+    assert!((at[0] - 15.0).hypot(at[1]) < 0.3, "{weld}");
+    assert!(!m.plan.notes.iter().any(|n| n.starts_with("MOLD-WELD:")));
 }
 
 #[test]

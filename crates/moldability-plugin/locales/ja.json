@@ -136,6 +136,7 @@
   "field.hinge_faces": {"from": "a8c3dee3", "text": "薄肉部の平らな面。ヒンジごとに一つ"},
   "field.machine": {"from": "8dd1def5", "text": "射出成形機（金型を作成はこれに合わせて金型の寸法を決めます）"},
   "field.material": {"from": "ea41873f", "text": "材料（射出成形はプラスチック、回転成形は HDPE か LDPE、鋳造は工法が扱える金属、ゴム成形はゴム）"},
+  "field.measured_ratio": {"from": "55ca1b41", "text": "お手元の試し打ちで到達した流動長÷肉厚、金型を作成で使用（0 = 未測定）"},
   "field.parting": {"from": "dd9b7097", "text": "型抜き方向に沿ったパーティング面の高さ（-1 = 部品の最下点、または丸められた下側エッジの上端）"},
   "field.process": {"from": "0a3d6d1a", "text": "工法"},
   "field.pull": {"from": "44fd298c", "text": "型抜き方向（可動側が部品から離れる向き）"},
