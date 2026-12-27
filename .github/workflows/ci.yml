@@ -1546,6 +1546,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       CAMCRAFT_REF: ${{ inputs.camcraft_ref || 'main' }}
+      # Eight steps use LinuxCNC's rs274: the first one installs it (lane/interpreter-container.sh).
+      INTERPRETER_IMAGE: labs-interpreter
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/rust-cache
