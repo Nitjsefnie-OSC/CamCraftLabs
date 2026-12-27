@@ -21,6 +21,7 @@
     {"check": "o-words", "form": {"fault": "not_closed", "keywords": ["repeat"]}, "severity": "warning", "fact": {"subject": "O-repeat", "qualifier": "", "predicate": "is_a", "object": "counted loop start", "source": "LinuxCNC Documentation (PDF)", "page": 994}},
     {"check": "o-words", "form": {"fault": "in_branch", "keywords": ["break"]}, "severity": "error", "fact": {"subject": "O-break", "qualifier": "", "predicate": "alarm_if", "object": "label not matching an enclosing O-while or O-do", "source": "LinuxCNC Documentation (PDF)", "page": 995}},
     {"check": "o-words", "form": {"fault": "in_branch", "keywords": ["continue"]}, "severity": "error", "fact": {"subject": "O-continue", "qualifier": "", "predicate": "alarm_if", "object": "label not matching an enclosing O-while or O-do", "source": "LinuxCNC Documentation (PDF)", "page": 995}},
+    {"check": "o-words", "form": {"fault": "call_below_end", "keywords": ["call"]}, "severity": "warning", "fact": {"subject": "O-call", "qualifier": "", "predicate": "note", "object": "target subroutine must be defined before calling", "source": "LinuxCNC Documentation (PDF)", "page": 990}},
     {"check": "o-words", "form": {"fault": "call_first", "keywords": ["call"]}, "severity": "error", "fact": {"subject": "O-call", "qualifier": "", "predicate": "note", "object": "target subroutine must be defined before calling", "source": "LinuxCNC Documentation (PDF)", "page": 990}}
   ]
 }

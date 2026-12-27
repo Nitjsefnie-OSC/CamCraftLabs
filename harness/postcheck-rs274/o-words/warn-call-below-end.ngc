@@ -1,4 +1,4 @@
-(Our own program: a call, and the definition below the M30)
+(Our own program: a call, and the definition below the M30: the checker warns)
 G21 G17 G90 G94 G40 G49 G80
 G54
 T1 M6

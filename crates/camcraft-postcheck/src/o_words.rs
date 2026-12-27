@@ -84,8 +84,10 @@ pub enum OFault {
     ReusedLabel,
     /// A block with no end.
     NotClosed,
-    /// A call above the definition of its subroutine in the same file.
+    /// A call above the definition of its subroutine, and the control comes to that definition.
     CallFirst,
+    /// A call of a subroutine that is defined below the M2 or M30 of the main program.
+    CallBelowEnd,
 }
 
 /// The fault that a rule reports, and the keywords for which it does.
@@ -95,6 +97,20 @@ pub struct OForm {
     pub fault: OFault,
     pub keywords: Vec<OKey>,
 }
+
+/// Where a line stands.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Place {
+    /// In the program: the control comes to it.
+    Program,
+    /// Below the M2 or M30 of the main program: only a call can lead there.
+    BelowEnd,
+    /// Below the second `%` line, where the file ends for the control.
+    BelowPercent,
+}
+
+/// An O-word with a keyword: its line, its label, its keyword and its place.
+type Word = (usize, String, OKey, Place);
 
 /// One fault, with its line and its keyword.
 #[derive(Debug, PartialEq)]
@@ -107,24 +123,29 @@ struct Open<'a>(&'a str, OKey, usize);
 /// stays short.
 const MAX_OPEN: usize = 1000;
 
-/// Each O-word with a keyword: line, label and keyword, and `false` when it stands below the end of
-/// the program, where the control never reads. The line of a label that comes from an expression, or
-/// of a keyword that is not known, when there is one: the structure is not certain then.
-fn read(blocks: &[Block]) -> Result<Vec<(usize, String, OKey, bool)>, usize> {
-    let mut out: Vec<(usize, String, OKey, bool)> = Vec::new();
+/// Each O-word with a keyword. Or the line of a label that comes from an expression, or of a keyword
+/// that is not known, when the program has one: the structure is not certain then. Below the end of
+/// the program such a line is only text.
+fn read(blocks: &[Block]) -> Result<Vec<Word>, usize> {
+    let mut out: Vec<Word> = Vec::new();
     // Whether the last `do` or `while` of a label is a `do`: the next `while` closes it.
     let mut is_do: HashMap<String, bool> = HashMap::new();
     let mut depth = 0usize;
-    let (mut seen, mut runs) = (false, true);
+    let (mut seen, mut place) = (false, Place::Program);
     for b in blocks {
         if b.is_percent {
-            runs &= !seen;
+            if seen {
+                place = Place::BelowPercent;
+            }
             seen = true;
             continue;
         }
         seen |= b.is_macro || !b.words.is_empty();
         if !b.is_macro {
-            runs &= depth > 0 || !(b.has_code(m(20)) || b.has_code(m(300)));
+            let end = depth == 0 && (b.has_code(m(20)) || b.has_code(m(300)));
+            if end && place == Place::Program {
+                place = Place::BelowEnd;
+            }
             continue;
         }
         let text = squeeze(&b.text);
@@ -133,13 +154,13 @@ fn read(blocks: &[Block]) -> Result<Vec<(usize, String, OKey, bool)>, usize> {
         };
         let Some((key, _)) = KEYS.iter().find(|(_, n)| key.eq_ignore_ascii_case(n)) else {
             // One letter is an address: a program number with other words.
-            if key.len() > 1 {
+            if key.len() > 1 && place == Place::Program {
                 return Err(b.line);
             }
             continue;
         };
         if label.starts_with(['[', '#']) {
-            if *key == OKey::Call {
+            if *key == OKey::Call || place != Place::Program {
                 continue;
             }
             return Err(b.line);
@@ -160,7 +181,7 @@ fn read(blocks: &[Block]) -> Result<Vec<(usize, String, OKey, bool)>, usize> {
             }
             _ => {}
         }
-        out.push((b.line, label, *key, runs));
+        out.push((b.line, label, *key, place));
     }
     Ok(out)
 }
@@ -177,14 +198,14 @@ fn find(open: &[Open<'_>], label: &str, keys: &[OKey]) -> Option<usize> {
 }
 
 /// The faults, and the line from which the structure is not read, if there is one.
-fn faults(words: &[(usize, String, OKey, bool)]) -> (Vec<Hit>, Option<usize>) {
+fn faults(words: &[Word]) -> (Vec<Hit>, Option<usize>) {
     let mut hits = calls(words);
     let mut stop = None;
     let mut open: Vec<Open<'_>> = Vec::new();
     // The line of the first block of each label, in the file and in each scope.
     let mut used: HashMap<&str, usize> = HashMap::new();
     let mut in_scope: HashMap<(usize, &str), usize> = HashMap::new();
-    for (line, label, key, _) in words.iter().filter(|w| w.3) {
+    for (line, label, key, _) in words.iter().filter(|w| w.3 == Place::Program) {
         if open.len() >= MAX_OPEN {
             stop = Some(*line);
             break;
@@ -276,25 +297,31 @@ fn not_closed(o: &Open<'_>) -> Hit {
 }
 
 /// The first call of each subroutine that the main program calls above its definition.
-fn calls(words: &[(usize, String, OKey, bool)]) -> Vec<Hit> {
+fn calls(words: &[Word]) -> Vec<Hit> {
     let mut defined: HashSet<&str> = HashSet::new();
     let mut waits: HashMap<&str, usize> = HashMap::new();
     let mut hits = Vec::new();
     let mut in_sub = false;
-    for (line, label, key, runs) in words {
+    for (line, label, key, place) in words {
         match key {
             OKey::Sub => {
                 in_sub = true;
                 defined.insert(label);
                 if let Some(call) = waits.remove(label.as_str()) {
+                    let (fault, below) = match place {
+                        Place::BelowEnd => (OFault::CallBelowEnd, "below the end of the program"),
+                        _ => (OFault::CallFirst, "below"),
+                    };
                     let msg =
-                        format!("o{label} call: the subroutine is defined below, on line {line}");
-                    hits.push(Hit(call, OFault::CallFirst, OKey::Call, msg));
+                        format!("o{label} call: the subroutine is defined {below}, on line {line}");
+                    hits.push(Hit(call, fault, OKey::Call, msg));
                 }
             }
             OKey::EndSub => in_sub = false,
             // A call in a definition runs later, when the subroutine is called.
-            OKey::Call if !in_sub && *runs && !defined.contains(label.as_str()) => {
+            OKey::Call
+                if !in_sub && *place == Place::Program && !defined.contains(label.as_str()) =>
+            {
                 waits.entry(label).or_insert(*line);
             }
             _ => {}

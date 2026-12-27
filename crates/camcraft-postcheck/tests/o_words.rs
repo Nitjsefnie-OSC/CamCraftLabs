@@ -168,11 +168,27 @@ fn a_label_names_one_block() {
 
 #[test]
 fn a_subroutine_stands_above_its_call() {
-    let below = "o1 call\no1 call\nM30\no1 sub\no1 endsub\n";
-    let text = "o1 call: the subroutine is defined below, on line 4";
-    // LinuxCNC refuses it (rs274: harness/postcheck-rs274/o-words); Tormach's page names no alarm.
-    assert_eq!(found(LINUXCNC, below), [(1, true, text.into())]);
-    assert_eq!(found(PATHPILOT, below), [(1, false, text.into())]);
+    // The control comes to the definition. LinuxCNC refuses that (rs274:
+    // harness/postcheck-rs274/o-words); Tormach's page names no alarm.
+    let above = "o1 call\no1 call\no1 sub\no1 endsub\nM30\n";
+    let text = "o1 call: the subroutine is defined below, on line 3";
+    assert_eq!(found(LINUXCNC, above), [(1, true, text.into())]);
+    assert_eq!(found(PATHPILOT, above), [(1, false, text.into())]);
+    // Below the end of the program it does not come to it, and rs274 runs the program.
+    for end in ["M30", "M2"] {
+        let below = format!("o1 call\no1 call\n{end}\no1 sub\no1 endsub\n");
+        let text = "o1 call: the subroutine is defined below the end of the program, on line 4";
+        assert_eq!(both(&below), [(1, false, text.into())]);
+    }
+    // An M30 in a branch is not that end.
+    let branch = "o1 call\no2 if [#1]\nM30\no2 endif\no1 sub\no1 endsub\nM30\n";
+    assert!(found(LINUXCNC, branch)[0].1);
+    // Below the second % line the file has ended.
+    for end in ["", "M30\n"] {
+        let below = format!("%\no1 call\n{end}%\no1 sub\no1 endsub\n");
+        assert!(found(LINUXCNC, &below)[0].1);
+        assert!(!found(PATHPILOT, &below)[0].1);
+    }
     // A call in a definition runs later.
     let inner = "o1 sub\no2 call\no1 endsub\no2 sub\no2 endsub\no1 call\nM30\n";
     assert_eq!(both(inner), []);
@@ -229,6 +245,19 @@ fn the_report_says_that_the_structure_was_not_read() {
     }
     for control in BOTH {
         assert!(not_read(control, GOOD).is_empty());
+    }
+}
+
+#[test]
+fn text_below_the_end_does_not_switch_the_check_off() {
+    for end in ["M30", "M2", "%"] {
+        for text in ["Operator notes here", "o1 endfi", "o[#1] if [1]", "O notes"] {
+            let program = format!("%\no1 endif\n{end}\n{text}\n");
+            assert_eq!(at(&program), [(2, true)], "{program}");
+            for control in BOTH {
+                assert!(not_read(control, &program).is_empty(), "{program}");
+            }
+        }
     }
 }
 
