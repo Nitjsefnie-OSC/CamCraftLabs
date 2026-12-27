@@ -12,9 +12,10 @@ use std::collections::HashSet;
 use std::f64::consts::PI;
 
 type P = [f64; 2];
-/// A blind hole is where the part is less than this share as deep along the pull as in the middle
-/// of its columns (our own choice).
-const FLOOR: f64 = 0.5;
+/// A blind hole is where the part is at most this share as deep along the pull as in the middle of
+/// its columns (our own choice). A little more than a half, so that rounding does not cut a floor of
+/// just a half into pieces.
+const FLOOR: f64 = 0.501;
 
 /// A way with this many cells in a row over the floor of a blind hole goes over the floor.
 const CROSSED: usize = 2;

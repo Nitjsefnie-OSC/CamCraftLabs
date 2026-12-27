@@ -75,9 +75,7 @@ fn a_thin_tail_is_always_the_last_place() {
             let (by_hand, p) = (100.0 / 2.0 + 10.0 / wide, m.last[0]);
             let off = p.ratio / by_hand - 1.0;
             println!("{wide} wide at {y}: {:.1}, {:+.1} %", p.ratio, 100.0 * off);
-            // Where the wall changes is known to half a cell, 0.5 mm here: 5 % of the longest tail.
-            let error = if wide < 0.1 { 0.05 } else { 0.03 };
-            assert!(off.abs() <= error, "{wide} wide at {y}: {p:?}");
+            assert!(off.abs() <= 0.03, "{wide} wide at {y}: {p:?}");
             assert_eq!(p.at[0], 110.0, "{wide} wide at {y}");
         }
     }
@@ -134,8 +132,8 @@ fn blind(floor: f64) -> Vec<Tri> {
 }
 
 /// Over a floor of 1 mm the way is 10 / 1 = 10. Round the hole it is at most 20 / 5 = 4, so the
-/// fronts meet behind it. Over a floor of 2.4 mm it is 4.2 against at most 4 from corner to corner,
-/// and over 4 mm it is the quicker one: 2.5.
+/// fronts meet behind it. A floor of just half the depth is one hole too, and not some pieces of
+/// it. Over 4 mm the way over the floor is the quicker one: 2.5.
 #[test]
 fn the_fronts_meet_behind_a_blind_hole_when_its_floor_is_slow() {
     let m = melt(&blind(1.0), GATE, 5.0, UP).expect("a blind hole");
@@ -147,6 +145,8 @@ fn the_fronts_meet_behind_a_blind_hole_when_its_floor_is_slow() {
     // Behind the hole, on the line from the gate through its middle, out to the edge.
     assert!((34.0..38.0).contains(&w.from[0]) && (w.from[1] - 20.0).abs() < 2.0);
     assert!(w.to[0] > 57.0 && (w.to[1] - 20.0).abs() < 2.0, "{w:?}");
+    let half = melt(&blind(2.5), GATE, 5.0, UP).expect("a hole half as deep");
+    assert!(half.weld_lines.len() <= 1, "{:?}", half.weld_lines);
     let quick = melt(&blind(4.0), GATE, 5.0, UP).expect("a shallow hole");
     assert!(quick.weld_lines.is_empty(), "{:?}", quick.weld_lines);
 }

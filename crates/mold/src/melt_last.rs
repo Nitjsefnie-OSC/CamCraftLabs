@@ -6,7 +6,7 @@
 
 use crate::melt::{Body, Front, Miss, PLACES, Place};
 use crate::melt_join::sees;
-use machinability::geom::{Tri, V, add, len, scale, sub};
+use machinability::geom::{Tri, V, add, dot, len, scale, sub};
 use std::collections::HashMap;
 
 /// A place counts as one of the last when its ratio is at least this share of the largest, and it
@@ -22,6 +22,8 @@ const TRIED: usize = 40;
 /// has only its corners, when the front reaches them all (our own choices).
 const SPACING: f64 = 3.0;
 const SMALL: f64 = 2.0;
+/// An edge is sharp when the dot of the normals of its two faces is under this (our own choice).
+const SHARP: f64 = 0.9;
 /// Between two points of one flat face the sums differ by no more than the way along the face,
 /// this much longer for the cells, and `ENDS` cells for the two ends (our own choices). A larger
 /// step is a gap between the cells.
@@ -42,16 +44,24 @@ impl Body {
         let mut seen = self.surface(f).ok_or(Miss::Thin)?;
         seen.sort_by(|a, b| b.ratio.total_cmp(&a.ratio));
         let most = seen.first().ok_or(Miss::Thin)?.ratio;
+        // Pulled straight: places all over the part first, then those round the largest one.
+        let far = SPACING * self.cells.h;
         let mut tried: Vec<Seen> = Vec::new();
         for s in seen.iter().take_while(|s| s.ratio >= CLOSE * most) {
-            let own = |x: &Seen| len(sub(x.at, s.at)) > 3.0 * self.cells.h;
-            if tried.len() < TRIED && tried.iter().all(own) {
+            if tried.len() < TRIED && tried.iter().all(|x| len(sub(x.at, s.at)) > far) {
                 tried.push(*s);
             }
         }
-        let pulled = tried.iter().map(|s| self.place(f, gate, s.at, s.cell));
-        let last = pulled.max_by(|a, b| a.ratio.total_cmp(&b.ratio));
-        let mut out = vec![last.ok_or(Miss::Thin)?];
+        let largest = |list: &[Seen]| {
+            let pulled = list.iter().map(|s| self.place(f, gate, s.at, s.cell));
+            pulled.max_by(|a, b| a.ratio.total_cmp(&b.ratio))
+        };
+        let found = largest(&tried).ok_or(Miss::Thin)?;
+        let round = seen.iter().filter(|s| s.ratio >= CLOSE * most);
+        let round = round.filter(|s| len(sub(s.at, found.at)) <= 2.0 * far);
+        let round: Vec<Seen> = round.take(TRIED).copied().collect();
+        let last = largest(&round).filter(|p| p.ratio > found.ratio);
+        let mut out = vec![last.unwrap_or(found)];
         let apart = APART * out[0].length_mm;
         for s in seen.iter().take_while(|s| s.ratio >= LAST * most) {
             if out.len() == PLACES {
@@ -129,7 +139,37 @@ impl Body {
             }
         }
         let all = (0..corners.len()).all(|k| whole[body.of(k)]);
+        out.extend(
+            self.edges(&of)
+                .into_iter()
+                .filter_map(|p| self.arrival(f, p)),
+        );
         all.then_some(out)
+    }
+
+    /// Points along the sharp edges, where the farthest places are. `of`: the corners of each face.
+    fn edges(&self, of: &[[usize; 3]]) -> Vec<V> {
+        let mut first: HashMap<[usize; 2], V> = HashMap::new();
+        let mut out = Vec::new();
+        for (t, k) in self.mesh.tris.iter().zip(of) {
+            for (a, b, i, j) in [(t.a, t.b, 0, 1), (t.b, t.c, 1, 2), (t.c, t.a, 2, 0)] {
+                let key = [k[i].min(k[j]), k[i].max(k[j])];
+                match first.get(&key) {
+                    None => {
+                        first.insert(key, t.n);
+                    }
+                    Some(n) if dot(*n, t.n) < SHARP => {
+                        let d = sub(b, a);
+                        // The corners themselves are looked at already.
+                        let n = (len(d) / (SPACING * self.cells.h)).ceil();
+                        let inner = (1..n as usize).map(|i| i as f64 / n);
+                        out.extend(inner.map(|s| add(a, scale(d, s))));
+                    }
+                    Some(_) => {}
+                }
+            }
+        }
+        out
     }
 
     /// How the front reaches `p`, a point on the surface.
