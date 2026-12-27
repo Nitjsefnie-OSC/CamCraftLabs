@@ -36,7 +36,8 @@ For a silicone that is not in the table, and for a resin, type the three values 
 - A data sheet gives one viscosity, normally at 23 °C. Many silicones get thinner while they are stirred or poured, and cold makes them thicker.
 - Bubbles that cling to the master or the mold wall make the small pits on a casting. They are not covered.
 - Plaster, concrete and metal powder in resin can hold a bubble for good. Do not use this command for them.
+- The formulas are for one round bubble away from walls. Close to a wall, or among many others, it rises at a different speed.
 - Wetting is left out. It can help or stop the liquid in a very narrow gap.
 - Degassing before the pour takes bubbles out, and the estimate does not count it. Air that the shape traps is `mold air`.
 
-The decision is in [decisions/961-bubble-estimate.md](../decisions/961-bubble-estimate.md).
+The sources of the three formulas, with their sections, and the decision are in [decisions/961-bubble-estimate.md](../decisions/961-bubble-estimate.md).

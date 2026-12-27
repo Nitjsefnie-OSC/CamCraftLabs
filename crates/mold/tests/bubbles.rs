@@ -34,6 +34,34 @@ fn the_bubble_of_a_silicone_is_the_one_worked_by_hand() {
     );
 }
 
+/// From the cited laws and not from 18 and 12: at the speed that just crosses the depth in the pot
+/// life, the drag (6 pi mu R u, or 4 pi mu R u on a clean bubble) carries the lift of the sphere,
+/// and the plates' speed profile g y (w - y) / (2 nu), summed over the gap, has that speed as mean.
+#[test]
+fn the_sizes_balance_the_drag_and_the_flow_of_the_sources() {
+    use std::f64::consts::PI;
+    let (mu, rho, g, speed) = (12.5, 1120.0, 9.80665, 0.05 / 2700.0);
+    let liquid = Liquid {
+        viscosity_cp: 12500.0,
+        pot_life_min: 45.0,
+        density_g_cm3: 1.12,
+    };
+    let e = estimate(&liquid, 50.0).expect("slow");
+    for (mm, factor) in [(e.leaves_over_mm, 6.0), (e.stays_under_mm, 4.0)] {
+        let r = mm / 2000.0;
+        near(
+            factor * PI * mu * r * speed,
+            4.0 / 3.0 * PI * r.powi(3) * rho * g,
+        );
+    }
+    let (w, n) = (e.gap_mm / 1000.0, 1000);
+    let at = |i: i32| w * (f64::from(i) + 0.5) / f64::from(n);
+    let sum: f64 = (0..n)
+        .map(|i| g * rho * at(i) * (w - at(i)) / (2.0 * mu))
+        .sum();
+    near(sum / f64::from(n), speed);
+}
+
 #[test]
 fn a_liquid_like_water_is_refused() {
     let water = Liquid {

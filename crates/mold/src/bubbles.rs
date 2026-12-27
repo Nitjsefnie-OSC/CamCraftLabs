@@ -3,9 +3,11 @@
 //! runs down through in that time. An estimate for one Newtonian liquid of constant viscosity, not
 //! a flow simulation. The air that the shape traps is `air`.
 //! Provenance: the terminal speed of a small sphere, g d^2 rho / (18 mu) with a surface that does
-//! not move (Stokes 1851) and g d^2 rho / (12 mu) for a gas bubble with a free surface (Hadamard
-//! 1911, Rybczynski 1911); the mean speed of a liquid that runs down between two upright plates,
-//! g w^2 rho / (12 mu) (plane Poiseuille flow); Boyle's law. Standard gravity: ISO 80000-3.
+//! not move and g d^2 rho / (12 mu) for a gas bubble with a free surface, from the drags 6 pi mu R u
+//! (D. Duque, Notes on Fluid Mechanics, "Creeping flow past a sphere") and 4 pi mu R u (MFC
+//! equations reference, section 6.2, row "Drag"); the mean speed of a liquid that runs down between
+//! two upright plates, g w^2 rho / (12 mu) (Duque, "Poiseuille flow", "Planar flow"); Boyle's law.
+//! Links and assumptions: docs/decisions/961-bubble-estimate.md. Standard gravity: ISO 80000-3.
 
 use crate::air::pressed;
 use serde::Serialize;
