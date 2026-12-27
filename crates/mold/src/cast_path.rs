@@ -176,17 +176,19 @@ fn through(g: &Grid, start: usize, end: usize, least: f64) -> Option<Vec<usize>>
     Some(out)
 }
 
-/// The free top straight above `heart`, when the metal keeps the thick place's `section` all the
-/// way up to it, such as the top of a boss: a feeder can stand there, whatever the rest of the part
-/// is like (CamCraftLabs#1424). Measured on the mesh, so it needs no voxels.
-fn own_top(mesh: &Mesh, (heart, section): (V, f64), pull: V) -> Option<V> {
+/// The free top straight above `heart`, when the metal on the way up to it is nowhere narrower than
+/// `NARROW` of the thick place's `section`, such as the top of a boss: a feeder can stand there,
+/// whatever the rest of the part is like (CamCraftLabs#1424). Measured on the mesh, so it needs no
+/// voxels. `SAME` would be too strict: on a coarse mesh of a round boss the section reads some per
+/// cent too thick.
+pub fn own_top(mesh: &Mesh, (heart, section): (V, f64), pull: V) -> Option<V> {
     let (up, i) = mesh.hit(heart, pull)?;
     let top = add(heart, scale(pull, up));
     let looks_up = dot(mesh.tris.get(i)?.n, pull) >= 0.99;
     if !looks_up || mesh.blocked(add(top, scale(pull, 1e-3)), pull) {
         return None;
     }
-    let keeps = |(_, thick): (V, f64)| thick >= SAME * section;
+    let keeps = |(_, thick): (V, f64)| thick >= NARROW * section;
     let below = sub(top, scale(pull, up.min(UNDER)));
     let whole = keeps(narrowest(mesh, heart, below)?);
     (whole && neck_below(mesh, heart, top, pull)?.is_none_or(keeps)).then_some(top)
@@ -195,7 +197,7 @@ fn own_top(mesh: &Mesh, (heart, section): (V, f64), pull: V) -> Option<V> {
 /// The best way from `heart`, a point in the middle of a thick place of `section` mm, to one of
 /// `feeders`. None when no way is found, when the voxels are too coarse to find it, or when it is
 /// only a little thinner than the thick place.
-fn searched(
+pub fn way(
     (g, mesh): (&Grid, &Mesh),
     (heart, section): (V, f64),
     feeders: &[Feeder],
@@ -242,15 +244,4 @@ fn searched(
         return None;
     };
     Some(Way { feeder, neck })
-}
-
-/// The best way from `heart` to one of `feeders`. When a thin place cuts that one off, but the thick
-/// place's own metal goes up to a free top, the way to that top.
-pub fn way(on: (&Grid, &Mesh), thick: (V, f64), feeders: &[Feeder], pull: V) -> Option<Way> {
-    let found = searched(on, thick, feeders, pull)?;
-    if found.neck.is_none() {
-        return Some(found);
-    }
-    let own = own_top(on.1, thick, pull).map(|feeder| Way { feeder, neck: None });
-    Some(own.unwrap_or(found))
 }

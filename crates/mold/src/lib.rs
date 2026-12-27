@@ -56,6 +56,7 @@ pub mod cast_part;
 mod cast_path;
 mod cast_riser;
 mod cast_space;
+mod cast_square;
 pub mod catalog;
 pub mod check;
 pub mod checks;

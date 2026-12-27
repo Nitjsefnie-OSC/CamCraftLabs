@@ -241,7 +241,7 @@ pub fn check(file: &str, brep: &Brep, s: &Settings) -> Result<Check, String> {
         }
         let thick = walls::thick(&rules, brep, &field, t)?;
         if on("CAST-RISER") {
-            let r = cast_riser::check(&rules, (brep, &mesh, &field), thick, t, s.pull);
+            let r = cast_riser::check(&rules, (brep, &mesh, &field), thick, t, s.pull)?;
             hits.extend(r.hits);
             (feeders, unfed) = (r.feeders, r.unfed);
         } else if on("MOLD-THICK") {

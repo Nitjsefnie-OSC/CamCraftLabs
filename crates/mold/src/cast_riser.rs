@@ -1,10 +1,12 @@
-//! CAST-RISER of the casting part check (CamCraftLabs#235): a feeder on each thick section, or the
-//! finding that none can stand there, with the way of the feed from the nearest place that can
-//! have one (`cast_path`, CamCraftLabs#1406).
+//! CAST-RISER of the casting part check (CamCraftLabs#235): a feeder on each thick section, on a
+//! face of its own or on the free top straight above it (CamCraftLabs#1424), or the finding that none
+//! can stand there, with the way of the feed from the best place that can have one (`cast_path`,
+//! CamCraftLabs#1406).
 //! Provenance: our own geometry; the rule and its sources are in data/mold/rules/CAST-RISER.json.
 
 use crate::cast::Feeder;
-use crate::cast_path::{Way, way};
+use crate::cast_path::{Way, own_top, way};
+use crate::cast_square::Square;
 use crate::catalog::{f1, faces_near, sentences, t, tr};
 use crate::hit::{Hit, HitSpec, face_list, hit, p3};
 use crate::rules::Rules;
@@ -12,10 +14,13 @@ use crate::sample::Field;
 use crate::voxels::Grid;
 use findings::Severity;
 use machinability::brep::Brep;
-use machinability::geom::{Mesh, V, add, dot, scale, sub};
+use machinability::geom::{Mesh, V, add, dot, len, scale, sub};
 
 /// Voxels in the nominal wall, for the way of the feed.
 const PER_WALL: f64 = 4.0;
+/// At most about this many voxels in the box round the part for it: more than the fill estimate has,
+/// because a thin web of a large part has to be some voxels across (CamCraftLabs#1424).
+const MOST: f64 = 320_000.0;
 
 /// The feeders of the thick sections `thick`, the faces of those that can have none, and the
 /// findings.
@@ -31,8 +36,10 @@ pub fn check(
     thick: Vec<Hit>,
     nominal: f64,
     pull: V,
-) -> Risers {
-    let (mut hits, mut feeders, mut without) = (Vec::new(), Vec::new(), Vec::new());
+) -> Result<Risers, String> {
+    let reach = rules.limit("CAST-JUNCTION", "feed_distance_ratio")?;
+    let (mut hits, mut feeders) = (Vec::new(), Vec::<Feeder>::new());
+    let (mut low, mut without) = (Vec::new(), Vec::new());
     for h in thick {
         match top_point(mesh, field, &h.faces, pull) {
             Some((at, section)) => {
@@ -43,7 +50,35 @@ pub fn check(
                     faces: h.faces,
                 });
             }
-            None => without.push(h),
+            None => low.push(h),
+        }
+    }
+    // The faces of these do not look up the pull, such as the side of a boss: its top may be free.
+    for h in low {
+        let heart = heart(field, &h.faces);
+        let top = heart.and_then(|c| Some((own_top(mesh, c, pull)?, c.1)));
+        let Some((at, section)) = top else {
+            without.push(h);
+            continue;
+        };
+        hits.push(riser_note(rules, &h, section));
+        // The sides of one section, such as the outside and the hole of a boss, have one top: one
+        // feeder stands there and feeds as far as it does a junction.
+        let on = face_under(mesh, at, pull);
+        match feeders.iter_mut().find(|f| {
+            let apart = len(sub(f.at, at));
+            let thicker = f.section.max(section);
+            apart < thicker || (face_under(mesh, f.at, pull) == on && apart <= reach * thicker)
+        }) {
+            Some(f) => {
+                f.section = f.section.max(section);
+                f.faces.extend(h.faces);
+            }
+            None => feeders.push(Feeder {
+                at,
+                section,
+                faces: h.faces,
+            }),
         }
     }
     if !without.is_empty() {
@@ -53,16 +88,60 @@ pub fn check(
         } else {
             &feeders
         };
-        let grid = Grid::build(mesh, Grid::size_for(mesh, nominal / PER_WALL));
+        let ways = Ways::new(mesh, places, nominal, pull);
         for h in &without {
-            let way = heart(field, &h.faces).and_then(|p| way((&grid, mesh), p, places, pull));
+            let way = heart(field, &h.faces).and_then(|c| ways.as_ref()?.from(c));
             hits.push(unfed_hit(rules, h, way));
         }
     }
-    Risers {
+    Ok(Risers {
         hits,
         feeders,
         unfed: without.into_iter().map(|h| h.faces).collect(),
+    })
+}
+
+/// The face of the part that a feeder at `at` stands on.
+fn face_under(mesh: &Mesh, at: V, pull: V) -> Option<usize> {
+    let (_, i) = mesh.hit(sub(at, scale(pull, 1e-3)), pull)?;
+    mesh.tris.get(i).map(|t| t.face)
+}
+
+/// The part, its voxels and the places for a feeder, turned square to the part's own sides, so that
+/// the way does not depend on how the part is turned about the pull.
+struct Ways {
+    square: Square,
+    mesh: Mesh,
+    grid: Grid,
+    places: Vec<Feeder>,
+}
+
+impl Ways {
+    fn new(mesh: &Mesh, places: &[Feeder], nominal: f64, pull: V) -> Option<Ways> {
+        let square = Square::of(mesh, pull)?;
+        let mesh = square.mesh(mesh);
+        let size = Grid::size_within(&mesh, nominal / PER_WALL, MOST);
+        let turned = |f: &Feeder| Feeder {
+            at: square.turn(f.at),
+            ..f.clone()
+        };
+        Some(Ways {
+            grid: Grid::build(&mesh, size),
+            places: places.iter().map(turned).collect(),
+            square,
+            mesh,
+        })
+    }
+
+    /// The way from the place `heart` of `section` mm, in the part's own frame.
+    fn from(&self, (heart, section): (V, f64)) -> Option<Way> {
+        let on = (&self.grid, &self.mesh);
+        let start = (self.square.turn(heart), section);
+        let found = way(on, start, &self.places, [0.0, 0.0, 1.0])?;
+        Some(Way {
+            feeder: self.square.back(found.feeder),
+            neck: found.neck.map(|(at, thick)| (self.square.back(at), thick)),
+        })
     }
 }
 
