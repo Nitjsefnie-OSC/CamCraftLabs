@@ -37,7 +37,7 @@ pub struct Part {
 }
 
 /// How SolidCraft writes the part: the whole design without names gives each part in its component's
-/// own coordinates, and named bodies stand where they are in the design.
+/// own coordinates, and named bodies stand where they are in the design (`frame::export_in_place`).
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum Export {
     Whole,

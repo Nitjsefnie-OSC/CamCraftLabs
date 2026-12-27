@@ -145,6 +145,14 @@ pub fn captured(list: &Value, name: &str) -> Option<(Frame, bool)> {
     Some((frame, on_top))
 }
 
+/// The parameters of a `file.export_step` that writes each of `bodies` where it stands in the design.
+/// With the bodies alone, SolidCraft 0.74.0 keeps their components, so the file is an assembly with each
+/// part in its component's own coordinates. Named faces are written in a flat file, with every body in
+/// its place (CamCraftLabs#1338); the names themselves are not read.
+pub fn export_in_place(bodies: &[String], path: &str) -> Value {
+    json!({"bodies": bodies, "path": path, "persistent_face_names": true})
+}
+
 /// The box of the body `name` in the reply of `inspect.measure`: its two corners in the design.
 pub fn bounds(measured: &Value, name: &str) -> Option<[V; 2]> {
     let mut bodies = measured["bodies"].as_array()?.iter();

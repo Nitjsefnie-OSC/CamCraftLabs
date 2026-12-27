@@ -1,7 +1,7 @@
 //! Where a part in a moved or turned component is placed (CamCraftLabs#1382). The real host runs the
 //! fixes and Make mold on one in package-tests/fix-*-moved.json and make-mold-moved.json.
 
-use moldability_plugin::frame::{Frame, Place, bounds, of_body};
+use moldability_plugin::frame::{Frame, Place, bounds, export_in_place, of_body};
 use serde_json::{Value, json};
 
 /// A quarter turn about Z and then 100 mm in X, column by column: (x, y, z) goes to
@@ -99,4 +99,14 @@ fn the_box_of_the_part_is_read_by_its_name() {
         {"name": "Block", "bbox": {"min": [0.0, 0.0, 0.0], "max": [1.0, 2.0, 3.0]}}]});
     assert_eq!(bounds(&reply, "Block"), Some([[0.0; 3], [1.0, 2.0, 3.0]]));
     assert_eq!(bounds(&reply, "Nobody"), None);
+}
+
+/// With the bodies alone, SolidCraft 0.74.0 writes an assembly, and the part is read at its old place
+/// (CamCraftLabs#1338).
+#[test]
+fn an_export_of_named_bodies_asks_for_the_flat_file() {
+    assert_eq!(
+        export_in_place(&["Block".into()], "grant:work/part.step"),
+        json!({"bodies": ["Block"], "path": "grant:work/part.step", "persistent_face_names": true})
+    );
 }

@@ -17,8 +17,21 @@ summary: "One SolidCraft for all: tools/solidcraft-cli/pin.env has the version (
 - `solidcraft-newest.yml` looks once a day for a newer stable release and opens one issue, or updates the open one. Its token
   can read the code and write issues. It never changes the pin: a new version goes through a pull request and its tests.
 - What was there for older versions only is gone: the probe that found out in which coordinates SolidCraft takes a fix's points
-  (Moldability, CamCraftLabs#1382), and the body name in each cut of a corner relief in a design with one body (Machinability,
-  CamCraftLabs#1446).
+  (Moldability, CamCraftLabs#1382).
+- Both plugins ask for a flat STEP file when they name bodies: `persistent_face_names: true` beside `bodies`
+  (`frame::export_in_place`).
+
+**What differs on 0.74.0.** Two differences, both found by the package cases in CI:
+
+- `file.export_step` with `bodies` wrote each body where it stands in the design. Since SolidCraft's pull request 33886 it
+  keeps the components, so the file is an assembly with each part in its component's own coordinates, and our STEP reader
+  does not apply the transforms. Moldability then checked a turned part at its old place (`check-turned-component`) and its fixes
+  found no face (`fix-draft-moved`, `fix-corners-moved`). Named faces are still written in a flat file from the placed model
+  (the command's own description, and `export_step_edition` in `crates/engine/src/cmd/file.rs`, v0.74.0), so both plugins
+  ask for them; the names are not read.
+- A cut that names no body is refused for a part in a component that is not the active one ("there is no body to cut or
+  intersect in component"), as in 0.60.2; 0.73.0 took it. So each cut of a corner relief goes on naming the body
+  (`fix-moved-relief`, CamCraftLabs#1446).
 
 **Why.** The CI used four versions, and the versions that the plugins promised (0.60.2 and 0.67.0) were not the ones that
 their click sequences ran on. SolidCraft brings a new release almost every day, so a table of supported versions cannot be
@@ -27,6 +40,8 @@ the same repository id for both, and forwards. A forward ends when someone makes
 
 **Dropped.** A test of the oldest and the newest version: twice the CI time, and the versions between stay untested.
 A workflow that changes the pin itself: it would need the right to write code, and a new SolidCraft can change what a test sees.
+`structure: products` for the flat file: it is an assembly too, with one product for each body. Applying the transforms in our
+STEP reader: more code for what SolidCraft does itself, as in CamCraftLabs#1382.
 The version in each plugin repository's own `ci/install-tools.sh`: the release workflow has the CamCraftLabs commit already,
 and builds with it.
 

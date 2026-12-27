@@ -6,7 +6,7 @@
 use super::craft::plugin::files;
 use super::craft::plugin::types::PluginError;
 use super::{bodies, run, step_text};
-use crate::frame::{Place, of_body};
+use crate::frame::{Place, export_in_place, of_body};
 use crate::in_place::own_and_copies;
 use crate::text::t;
 use machinability::jaws;
@@ -39,17 +39,14 @@ pub(super) fn selection(row: &str) -> Result<Result<Value, String>, PluginError>
     Ok(crate::select_params(row, &parts()?))
 }
 
-/// `bodies` as STEP text, by way of the approved folder. The bodies are named, always: SolidCraft
-/// then writes each one where it stands in the design, also a part in a moved or turned component.
-/// Without names it writes the components of a design as an assembly, with each part in its
+/// `bodies` as STEP text, by way of the approved folder. The bodies are named, always, and the file is
+/// flat ([`export_in_place`]): each one is where it stands in the design, also a part in a moved or
+/// turned component. Otherwise it writes the components of a design as an assembly, with each part in its
 /// component's own coordinates, and the check read a moved part at its old place
 /// (CamCraftLabs#1382). The fixture bodies and the copies are left out by the same list.
 pub(super) fn export(bodies: &[String]) -> Result<String, PluginError> {
     let path = format!("grant:{}", crate::manifest::step_file());
-    run(
-        "file.export_step",
-        &json!({ "bodies": bodies, "path": path }),
-    )?;
+    run("file.export_step", &export_in_place(bodies, &path))?;
     Ok(step_text(files::read_file(
         crate::WORK_GRANT,
         crate::STEP_FILE,
