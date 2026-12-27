@@ -76,6 +76,8 @@ pub enum OFault {
     OutsideSub,
     /// No open block has the label: an `else`, an end, a `break` or a `continue`.
     NoMatch,
+    /// A `break` or `continue` with the label of an open `if`.
+    InBranch,
     /// A branch or loop with the label of an earlier one of the same subroutine or main program.
     UsedLabel,
     /// Any other block with the label of an earlier block of the file.
@@ -106,9 +108,9 @@ struct Open<'a>(&'a str, OKey, usize);
 const MAX_OPEN: usize = 1000;
 
 /// Each O-word with a keyword: line, label and keyword, and `false` when it stands below the end of
-/// the program, where the control never reads. `None` when a label comes from an expression, or a
-/// keyword is not known: the structure is not certain then.
-fn read(blocks: &[Block]) -> Option<Vec<(usize, String, OKey, bool)>> {
+/// the program, where the control never reads. The line of a label that comes from an expression, or
+/// of a keyword that is not known, when there is one: the structure is not certain then.
+fn read(blocks: &[Block]) -> Result<Vec<(usize, String, OKey, bool)>, usize> {
     let mut out: Vec<(usize, String, OKey, bool)> = Vec::new();
     // Whether the last `do` or `while` of a label is a `do`: the next `while` closes it.
     let mut is_do: HashMap<String, bool> = HashMap::new();
@@ -132,7 +134,7 @@ fn read(blocks: &[Block]) -> Option<Vec<(usize, String, OKey, bool)>> {
         let Some((key, _)) = KEYS.iter().find(|(_, n)| key.eq_ignore_ascii_case(n)) else {
             // One letter is an address: a program number with other words.
             if key.len() > 1 {
-                return None;
+                return Err(b.line);
             }
             continue;
         };
@@ -140,7 +142,7 @@ fn read(blocks: &[Block]) -> Option<Vec<(usize, String, OKey, bool)>> {
             if *key == OKey::Call {
                 continue;
             }
-            return None;
+            return Err(b.line);
         }
         let number = label.bytes().all(|c| c.is_ascii_digit());
         let label = match label.trim_start_matches('0') {
@@ -160,7 +162,7 @@ fn read(blocks: &[Block]) -> Option<Vec<(usize, String, OKey, bool)>> {
         }
         out.push((b.line, label, *key, runs));
     }
-    Some(out)
+    Ok(out)
 }
 
 /// The index of the open block with this label, inside the subroutine that is being defined.
@@ -174,17 +176,17 @@ fn find(open: &[Open<'_>], label: &str, keys: &[OKey]) -> Option<usize> {
         .filter(|i| *i >= from)
 }
 
-fn faults(blocks: &[Block]) -> Vec<Hit> {
-    let Some(words) = read(blocks) else {
-        return Vec::new();
-    };
-    let mut hits = calls(&words);
+/// The faults, and the line from which the structure is not read, if there is one.
+fn faults(words: &[(usize, String, OKey, bool)]) -> (Vec<Hit>, Option<usize>) {
+    let mut hits = calls(words);
+    let mut stop = None;
     let mut open: Vec<Open<'_>> = Vec::new();
     // The line of the first block of each label, in the file and in each scope.
     let mut used: HashMap<&str, usize> = HashMap::new();
     let mut in_scope: HashMap<(usize, &str), usize> = HashMap::new();
     for (line, label, key, _) in words.iter().filter(|w| w.3) {
         if open.len() >= MAX_OPEN {
+            stop = Some(*line);
             break;
         }
         let (line, key, label) = (*line, *key, label.as_str());
@@ -212,10 +214,17 @@ fn faults(blocks: &[Block]) -> Vec<Hit> {
             }
             OKey::ElseIf | OKey::Else if at(&[OKey::If]).is_none() => no_match("if"),
             OKey::Break | OKey::Continue => {
-                // In an if with this label the facts do not agree: not reported.
-                if at(&[OKey::While, OKey::Do, OKey::If]).is_none() {
-                    no_match("while or do");
+                if at(&[OKey::While, OKey::Do]).is_some() {
+                    continue;
                 }
+                if at(&[OKey::If]).is_none() {
+                    no_match("while or do");
+                    continue;
+                }
+                // A page of Tormach allows a break here: a fault of its own.
+                let msg =
+                    format!("o{label} {name}: this is the label of an if, not of a while or do");
+                hits.push(Hit(line, OFault::InBranch, key, msg));
             }
             OKey::EndIf | OKey::EndWhile | OKey::EndRepeat => {
                 let start = match key {
@@ -256,7 +265,7 @@ fn faults(blocks: &[Block]) -> Vec<Hit> {
         }
     }
     hits.extend(open.iter().map(not_closed));
-    hits
+    (hits, stop)
 }
 
 fn not_closed(o: &Open<'_>) -> Hit {
@@ -299,7 +308,15 @@ pub(crate) fn check(cx: &mut Ctx<'_>, blocks: &[Block]) {
     if !cx.rules().any(|(r, _)| matches!(r, Rule::OWords { .. })) {
         return;
     }
-    for Hit(line, what, key, msg) in faults(blocks) {
+    let (hits, stop) = match read(blocks) {
+        Ok(words) => faults(&words),
+        Err(line) => (Vec::new(), Some(line)),
+    };
+    if let Some(line) = stop {
+        let why = "O-word structure not checked: this line cannot be followed";
+        cx.report.skip(line, why);
+    }
+    for Hit(line, what, key, msg) in hits {
         let rule = cx.rules().find_map(|(r, _)| match r {
             Rule::OWords { form, .. } if form.fault == what && form.keywords.contains(&key) => {
                 Some(r)

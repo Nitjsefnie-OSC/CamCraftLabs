@@ -14,6 +14,7 @@
     {"check": "o-words", "form": {"fault": "not_closed", "keywords": ["do"]}, "severity": "warning", "fact": {"subject": "o-do", "qualifier": "", "predicate": "is_a", "object": "post-test loop construct paired with o-while", "source": "Tormach: G-Code Looping Subroutines Reference", "page": 1}},
     {"check": "o-words", "form": {"fault": "not_closed", "keywords": ["while"]}, "severity": "warning", "fact": {"subject": "o-while", "qualifier": "", "predicate": "is_a", "object": "pre-test loop construct paired with o-endwhile", "source": "Tormach: G-Code Looping Subroutines Reference", "page": 1}},
     {"check": "o-words", "form": {"fault": "not_closed", "keywords": ["repeat"]}, "severity": "warning", "fact": {"subject": "o-endrepeat", "qualifier": "", "predicate": "is_a", "object": "repeat loop terminator keyword", "source": "Tormach: Repeat and Endrepeat Subroutines Reference", "page": 1}},
+    {"check": "o-words", "form": {"fault": "in_branch", "keywords": ["continue"]}, "severity": "error", "fact": {"subject": "o-continue", "qualifier": "", "predicate": "alarm_if", "object": "label lacks an enclosing while or do loop", "source": "Tormach: G-Code Looping Subroutines Reference", "page": 1}},
     {"check": "o-words", "form": {"fault": "call_first", "keywords": ["call"]}, "severity": "warning", "fact": {"subject": "O-word", "qualifier": "", "predicate": "note", "object": "in-file subroutines must be defined before call", "source": "Tormach Knowledge Base: Programming - 1100MX", "page": 26}}
   ]
 }

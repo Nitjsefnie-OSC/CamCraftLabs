@@ -105,6 +105,13 @@ fn a_wrong_label_is_reported_at_both_lines() {
     // A break or continue needs a while or a do.
     let program = "o1 repeat [3]\no1 continue\no1 endrepeat\nM30\n";
     assert_eq!(at(program), [(2, true)]);
+    assert_eq!(at(&program.replace("continue", "break")), [(2, true)]);
+    let program = "o1 if [#1]\no1 continue\no1 endif\nM30\n";
+    assert_eq!(at(program), [(2, true)]);
+    // The pages of Tormach do not agree about a break here.
+    let program = program.replace("continue", "break");
+    assert_eq!(found(LINUXCNC, &program).len(), 1);
+    assert_eq!(found(PATHPILOT, &program), []);
     // A subroutine cannot close or leave a loop of the main program, or the other way round.
     let program = "o1 while [#1]\no2 sub\no1 break\no2 endsub\no1 endwhile\nM30\n";
     assert_eq!(at(program), [(3, true)]);
@@ -182,8 +189,6 @@ fn a_structure_that_is_not_certain_is_not_reported() {
         // The control does not read past the end.
         "G0 X1\nM2\no1 endif\n",
         "%\nG0 X1\n%\no1 endif\n",
-        // The facts do not agree on this one.
-        "o1 if [#1]\no1 break\no1 endif\nM30\n",
         // Program numbers, and comments.
         "O1000 (sub)\nG0 X1\n(o1 endif)\n; o1 endsub\nM30\nO2000\nM99\n",
         "o[#1+2] call\nM30\n",
@@ -195,6 +200,36 @@ fn a_structure_that_is_not_certain_is_not_reported() {
         at("o1 if [#1]\nM30\no1 endif\no1 endif\nM30\n"),
         [(4, true)]
     );
+}
+
+/// The lines from which the report says that the structure is not checked.
+fn not_read(control: &str, program: &str) -> Vec<usize> {
+    let binding = Binding::builtin(control).expect("binding");
+    let r = check(program, &binding, None).expect("check");
+    r.skipped
+        .iter()
+        .filter(|s| s.reason.starts_with("O-word structure"))
+        .map(|s| s.line)
+        .collect()
+}
+
+#[test]
+fn the_report_says_that_the_structure_was_not_read() {
+    // Also below more lines than the report keeps.
+    let many = "#1 = 1\n".repeat(200);
+    for (line, program) in [
+        (2, "o1 if [1]\no1 endfi\nM30\no2 endif\n".to_string()),
+        (1, "o[#1] if [1]\nG0 X1\no2 endif\nM30\n".to_string()),
+        (202, format!("{many}o1 if [1]\no1 endif M5\nM30\n")),
+    ] {
+        for control in BOTH {
+            assert_eq!(not_read(control, &program), [line], "{program}");
+        }
+        assert!(not_read("haas-ngc-mill", &program).is_empty());
+    }
+    for control in BOTH {
+        assert!(not_read(control, GOOD).is_empty());
+    }
 }
 
 #[test]

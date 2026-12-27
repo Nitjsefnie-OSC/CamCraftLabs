@@ -82,12 +82,13 @@ pub fn check(program: &str, binding: &Binding, limits: Option<&Limits>) -> Resul
     if camcraft_nclint::unread::lone_return(program) {
         cx.report.skip(1, camcraft_nclint::unread::LINE_ENDS);
     }
+    // Before the walk: the report keeps only the first lines that are not checked.
+    o_words::check(&mut cx, &blocks);
     for b in &blocks {
         if !cx.unreadable(b) {
             cx.block(b);
         }
     }
-    o_words::check(&mut cx, &blocks);
     program_end::check(&mut cx, &blocks);
     travel::finish(&mut cx);
     let mut report = cx.report;

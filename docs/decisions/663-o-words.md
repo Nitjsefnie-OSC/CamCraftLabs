@@ -7,7 +7,7 @@ summary: "Post checker: on LinuxCNC and PathPilot an O-word end, else, break, co
 
 **Decided.** A new rule kind, `o-words`, in a new category "O-word subroutines, branches and loops". A rule names a fault and the keywords for which it is reported. Guide: [postcheck-o-words.md](../tools/postcheck-o-words.md).
 
-**Why.** The checker listed each O-word line as "not evaluated" and said nothing about a missing `endif` or a label that is used twice. Both controls stop at these, and the facts were in `data/ncfacts` with no rule that used them.
+**Why.** The checker listed each O-word line as "not evaluated" and said nothing about a missing `endif` or a label that is used twice. Both controls stop at a used label and at an end with no start, and the facts were in `data/ncfacts` with no rule that used them.
 
 **Error where a page names an alarm.** LinuxCNC p. 995 and Tormach's pages say that the interpreter aborts. LinuxCNC has an INI bit that turns the alarm into a warning: a program that needs it depends on a setting of the machine, which is an error in this checker, as for the work offset (#5220).
 
@@ -17,7 +17,7 @@ summary: "Post checker: on LinuxCNC and PathPilot an O-word end, else, break, co
 
 **The same label in one scope and in two.** The alarm fact says "already defined elsewhere" and does not say how far. Inside one subroutine, or inside the main program, it is an error. Between two subroutines it is a warning: `rs274` runs such a program.
 
-**Nothing when it is not certain.** A label from an expression, or a line whose keyword cannot be read, switches the check off for the file. `break` and `continue` with the label of an `if` are not reported: one Tormach page allows a `break` in an `if`.
+**Nothing when it is not certain.** A label from an expression, or a line whose keyword cannot be read, switches the check off for the file, and the report lists that line as not checked. On PathPilot a `break` with the label of an `if` is not reported: one Tormach page allows it, another names an alarm.
 
 **Dropped.** Six-digit labels on PathPilot, crossed blocks and a definition inside another one: no alarm fact for them. The calls of a subroutine that is in no file: it can be a file of its own on the control.
 

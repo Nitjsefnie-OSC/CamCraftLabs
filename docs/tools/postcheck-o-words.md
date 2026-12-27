@@ -9,7 +9,7 @@ decision is in [663-o-words.md](../decisions/663-o-words.md).
 |---|---|---|---|
 | `endsub` or `return` outside a subroutine definition | error | p. 995 | Programming - 1100MX, p. 27 |
 | `elseif`, `else` or `endif` with no open `if` of this label | error | p. 995 | Programming - 1100MX, p. 27 |
-| `endwhile`, `endrepeat`, `break` or `continue` with no open loop of this label (`break` and `continue`: a `while` or a `do`) | error | p. 995 | G-Code Looping Subroutines Reference, p. 1 |
+| `endwhile`, `endrepeat`, `break` or `continue` with no open loop of this label (`break` and `continue`: a `while` or a `do`, not a `repeat` or an `if`) | error | p. 995 | G-Code Looping Subroutines Reference, p. 1 |
 | `if`, `while` or `repeat` with the label of an earlier branch or loop, in the same subroutine or in the main program | error | p. 995 | Programming - 1100MX, p. 27 |
 | any other block with the label of an earlier one | warning | p. 989 | Programming - 1100MX, p. 25 |
 | a block with no end | warning | pp. 990 to 994 | the page of each keyword |
@@ -27,8 +27,9 @@ Haas and FANUC have no O-words of this kind (there `O` is a program number): not
 - **Whether the line runs.** An `o5 endif` too many inside a subroutine that nothing calls is an error here,
   and the control may never come to it.
 - **A label from an expression** (`o[#1] if`), or another word on the line of a keyword (`o1 endif M5`): the
-  structure is not certain then, and nothing about O-words is reported for the whole file.
-- `break` or `continue` with the label of an `if`: the pages do not agree about it.
+  structure is not certain then, and nothing about O-words is reported for the whole file. The report says so
+  under "not checked", with the line.
+- On PathPilot, a `break` with the label of an `if`: Tormach's pages do not agree about it.
 - Blocks that cross (`o1 if`, `o2 while`, `o1 endif`, `o2 endwhile`), and a subroutine that is defined inside another one.
 - What stands below an M2 or M30 of the main program or below the second `%` line. A subroutine there is
   only looked up for the calls above it.

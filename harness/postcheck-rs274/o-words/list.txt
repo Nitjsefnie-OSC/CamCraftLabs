@@ -17,3 +17,6 @@ warn-label-in-two-subs.ngc
 fault-call-first.ngc
 fault-call-below-end.ngc
 fault-continue-in-repeat.ngc
+fault-break-in-repeat.ngc
+fault-break-in-if.ngc
+fault-continue-in-if.ngc
