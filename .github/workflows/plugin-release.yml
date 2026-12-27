@@ -27,6 +27,7 @@ on:
       - "release/solidcraft-moldability/**"
       - "release/solidcraft-make-parametric/**"
       - "release/solidcraft-nc2sc/**"
+      - "tools/solidcraft-cli/**"
       - "crates/make-parametric-plugin/locales/en.json"
     tags:
       - "nc-lint-v*"
@@ -45,6 +46,7 @@ on:
       - "release/solidcraft-moldability/**"
       - "release/solidcraft-make-parametric/**"
       - "release/solidcraft-nc2sc/**"
+      - "tools/solidcraft-cli/**"
       - "crates/make-parametric-plugin/locales/en.json"
   workflow_dispatch:
 permissions:

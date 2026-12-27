@@ -8,8 +8,8 @@ use super::craft::plugin::types::PluginError;
 use super::craft::plugin::{control, log, ui};
 use super::drawn::{current, draw_kept, status};
 use super::{
-    checked, complete, export, fingerprint, hinge_marks, invalid, limits, parts, placed, run, say,
-    settings_for, step, token, values_for, with_pick,
+    checked, complete, export, fingerprint, hinge_marks, invalid, limits, no_place, parts, run,
+    say, settings_for, step, token, values_for, with_pick,
 };
 use crate::fix::{self, Kind};
 use crate::options::PANEL;
@@ -95,16 +95,14 @@ pub(super) fn fix(params: &Value, kind: Kind) -> Result<Value, PluginError> {
     };
     drop((brep, text));
     control::progress(0.4, t("progress.changing"));
-    let placed = match placed(&bodies[0])? {
-        Ok(placed) => placed,
-        Err(why) => return refuse(why),
-    };
+    if let Some(why) = no_place(&bodies[0])? {
+        return refuse(why);
+    }
     let mut made = Vec::new();
     for (command, args) in &plan.commands {
         // On the part's body alone, as its test: a fixture body may share the corner's edge or a
         // face with the part (machinability_plugin::onbody, CamCraftLabs#1305).
-        let args = placed.params(command, args);
-        let params = machinability_plugin::onbody::on_body(command, &args, &bodies[0]);
+        let params = machinability_plugin::onbody::on_body(command, args, &bodies[0]);
         match run(command, &params) {
             Ok(reply) => made.push(reply),
             Err(PluginError::CommandFailed(c)) => {

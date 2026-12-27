@@ -115,8 +115,8 @@ pub(super) fn relieve(params: &Value, of: Of, o: Options) -> Result<Value, FixFa
     for c in &commands {
         let name = c["command"].as_str().unwrap_or_default();
         let reply = match all.as_slice() {
-            // SolidCraft 0.60.2 finds no body to cut in a component when the cut names none
-            // (CamCraftLabs#1446).
+            // SolidCraft finds no body to cut in a component when the cut names none (0.60.2 and 0.74.0;
+            // CamCraftLabs#1446).
             [body] => run(name, &crate::onbody::on_body(name, &c["params"], body))?,
             _ => run(name, &c["params"])?,
         };

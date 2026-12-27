@@ -37,7 +37,7 @@ pub struct Part {
 }
 
 /// How SolidCraft writes the part: the whole design without names gives each part in its component's
-/// own coordinates, and named bodies stand where they are in the design.
+/// own coordinates, and named bodies stand where they are in the design (`frame::export_in_place`).
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum Export {
     Whole,
@@ -209,9 +209,9 @@ impl Part {
 
     /// The command that a fix of the one part runs, and its parameters, from the ones planned in the
     /// coordinates of the rating. `solid.cylinder` takes a place in the design. A recorded feature
-    /// has its points in the component's own coordinates on every SolidCraft, and `solid.offset_face`
-    /// takes them in a plugin's call in those up to 0.62.0 and in the design's later (frame.rs), so
-    /// for a moved part the feature itself is added.
+    /// has its points in the component's own coordinates, as the rating has them, and
+    /// `solid.offset_face` takes them in the design's (frame.rs), so for a moved part the feature
+    /// itself is added.
     pub fn command(&self, command: &str, params: &Value) -> (String, Value) {
         let mut out = params.clone();
         match command {

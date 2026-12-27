@@ -5,7 +5,8 @@
 #   <out>/tests/*.json       the plugin's own test cases (left out of the release zip)
 #   <out>/tests/*.sc         the designs the cases open, made from the mold test-part scripts
 # The folder is what `solidcraft-cli plugin check|test` take; `plugin-release package` makes the
-# release zip. Needs the Rust target wasm32-unknown-unknown, python3 and solidcraft-cli (the
+# release zip. Needs the Rust target wasm32-unknown-unknown, python3 and the solidcraft-cli of
+# tools/solidcraft-cli/pin.env (the
 # release workflow's ci/install-tools.sh puts it on PATH); wasm-tools is used from PATH, or built
 # at 1.243.0 when missing. The machinability plugin's package.sh does the same for its plugin.
 # Usage: crates/moldability-plugin/package.sh <out folder>   (run from anywhere)
@@ -18,10 +19,7 @@ out=${1:?usage: package.sh <out folder>}
 
 # The cases open designs that SolidCraft makes here from the mold test-part scripts, so a
 # package without them would fail its own test.
-if ! command -v solidcraft-cli >/dev/null 2>&1; then
-  echo "solidcraft-cli is not on PATH: it makes the test designs (tools/mold-parts/*.json)" >&2
-  exit 1
-fi
+sh "$root/tools/solidcraft-cli/require.sh"
 cd "$root"
 if ! command -v wasm-tools >/dev/null 2>&1; then
   cargo install --locked --quiet wasm-tools@1.243.0 --root "$root/target/wasm-tools"

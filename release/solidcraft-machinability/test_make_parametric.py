@@ -128,8 +128,8 @@ class Text(unittest.TestCase):
             text = json.load(f)
         for key in ("panel.button.scan", "panel.button.apply", "panel.button.rename", "ribbon.label", "panel.col.used_by"):
             self.assertIn(f"**{text[key]}**", self.readme, key)
-        with open(os.path.join(crate, "src", "manifest.rs"), encoding="utf-8") as f:
-            least = re.search(r'MIN_HOST_VERSION: &str = "([^"]+)"', f.read()).group(1)
+        with open(os.path.join(publish.ROOT, "tools", "solidcraft-cli", "pin.env"), encoding="utf-8") as f:
+            least = re.match(r"SOLIDCRAFT_VERSION=(\S+)\n", f.read()).group(1)
         self.assertIn(f"You need SolidCraft {least} or later", self.readme)
 
     def test_the_template_passes_the_public_files_check(self):

@@ -57,6 +57,7 @@ done
 # `plugin test --require-cases`) has it too; its contract puts solidcraft-cli on PATH.
 demo=machinability_demo
 if command -v solidcraft-cli >/dev/null 2>&1; then
+  sh "$root/tools/solidcraft-cli/require.sh"
   solidcraft-cli run "$root/tools/solidcraft-parts/$demo.json" --save "$out/tests/part-$demo.sc" >/dev/null
   # The parts in a component that lies on its side and is moved, for the fix-moved-* cases
   # (CamCraftLabs#1446).

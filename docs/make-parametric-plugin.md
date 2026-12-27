@@ -32,7 +32,7 @@ Before the merge, CI rehearses the release on the pull request's own commit (`re
 same build, tests, repository files and Workshop file, without the check that the commit is on
 `main`, and with every command that writes to GitHub refused.
 
-After the merge, with `gh` signed in to the owner's account, `solidcraft-cli` 0.67.0 or later and
+After the merge, with `gh` signed in to the owner's account, `solidcraft-cli` of the version in `tools/solidcraft-cli/pin.env` and
 `wasm-tools` on `PATH`, and Python 3.12 or later:
 
 ```sh

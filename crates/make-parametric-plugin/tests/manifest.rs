@@ -9,7 +9,7 @@ fn the_manifest_names_each_entry_and_the_commands_it_calls() {
     let m = manifest::manifest("0.1.0").expect("manifest");
     assert_eq!(m["id"], "make-parametric");
     assert_eq!(m["name"], "Make Parametric");
-    assert_eq!(m["min_host_version"], "0.67.0");
+    assert_eq!(m["min_host_version"], plugin_panel::host::SOLIDCRAFT);
     assert_eq!(
         m["updates"],
         json!({"github": "mkinney/solidcraft-make-parametric"})

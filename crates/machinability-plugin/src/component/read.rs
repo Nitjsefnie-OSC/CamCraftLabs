@@ -8,6 +8,7 @@ use super::craft::plugin::files;
 use super::craft::plugin::types::PluginError;
 use super::run;
 use crate::copies::own_and_copies;
+use crate::frame::export_in_place;
 use crate::placed::{Export, Part, export};
 use crate::text::t;
 use serde_json::{Value, json};
@@ -27,10 +28,11 @@ pub(super) fn part(
         _ => own_and_copies(&list, parts.to_vec()).0,
     };
     let how = export(&list, &own, parts.len() < all.len());
-    let mut params = json!({"path": format!("grant:{}/{file}", crate::WORK_GRANT)});
-    if how == Export::Named {
-        params["bodies"] = json!(own);
-    }
+    let path = format!("grant:{}/{file}", crate::WORK_GRANT);
+    let params = match how {
+        Export::Whole => json!({ "path": path }),
+        Export::Named => export_in_place(&own, &path),
+    };
     run("file.export_step", &params)?;
     let text = crate::step_from_bytes(files::read_file(crate::WORK_GRANT, file)?);
     let brep = match crate::read(&text) {

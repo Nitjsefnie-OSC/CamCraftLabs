@@ -13,7 +13,7 @@ still needs.
 CI keeps the package as the artifact `shop-recipes-plugin` of each run of `ci.yml` that touches it:
 `zip/` has the zip for **Install plugin…**, and `designs/` the page and the design's script
 (`solidcraft-cli run design.json --save hinge.sc`) for each tested size.
-To build it yourself, with `solidcraft-cli` 0.67.0 or later on `PATH`:
+To build it yourself, with `solidcraft-cli` of the version in `tools/solidcraft-cli/pin.env` on `PATH`:
 
 ```sh
 sh crates/shop-recipes-plugin/package.sh target/shop-recipes-plugin/shop-recipes

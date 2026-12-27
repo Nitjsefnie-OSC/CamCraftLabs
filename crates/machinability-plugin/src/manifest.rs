@@ -15,8 +15,9 @@ pub const ID: &str = "machinability";
 pub const NAME: &str = "Machinability";
 /// The repository its releases come from (CamCraftLabs#222).
 pub const UPDATES_REPO: &str = "mkinney/solidcraft-machinability";
-/// The SolidCraft release the plugin is built and tested against (wit/plugin.wit, CI).
-pub const MIN_HOST_VERSION: &str = "0.60.2";
+/// The SolidCraft release the plugin is tested with, and the oldest it runs on: it promises only what is
+/// tested (CamCraftLabs#1338).
+pub const MIN_HOST_VERSION: &str = plugin_panel::host::SOLIDCRAFT;
 /// The SolidCraft commands the plugin calls; nothing else is allowed to it. The ones that change
 /// the design are the "Apply fix" entries': `solid.fillet` (CamCraftLabs#264), and
 /// `solid.cylinder`, `solid.offset_face` and `timeline.edit` for the holes and radii

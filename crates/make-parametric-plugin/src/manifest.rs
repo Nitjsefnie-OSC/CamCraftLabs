@@ -18,10 +18,9 @@ pub const ICON: &str = "icons/make-parametric.svg";
 /// The catalog key of the Workshop card's summary, which the release writes into
 /// solidcraft-workshop.json (release/solidcraft-machinability/workshop.py).
 pub const WORKSHOP_SUMMARY: &str = "workshop.summary";
-/// The SolidCraft release the plugin is built and tested against: the first whose
-/// `timeline.inspect` lists a feature's inputs and whose `sketch.inspect` names each dimension's
-/// parameter (CamCraftLabs#742's API check).
-pub const MIN_HOST_VERSION: &str = "0.67.0";
+/// The SolidCraft release the plugin is tested with, and the oldest it runs on: it promises only what is
+/// tested (CamCraftLabs#1338).
+pub const MIN_HOST_VERSION: &str = plugin_panel::host::SOLIDCRAFT;
 /// The SolidCraft commands the plugin calls; nothing else is allowed to it, and none of them is
 /// in a permission group (SolidCraft's `plugin.rs` `command_group`).
 /// `timeline.rename` and `timeline.group` are Tidy history's (CamCraftLabs#989; both in SolidCraft

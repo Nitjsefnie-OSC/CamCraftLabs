@@ -17,6 +17,8 @@ mod moldability_readme;
 mod nc2sc;
 #[path = "template/part_rules.rs"]
 mod part_rules;
+#[path = "template/solidcraft_pin.rs"]
+mod solidcraft_pin;
 
 /// Each plugin: its release folder, its repository and its id.
 const PLUGINS: [(&str, &str, &str); 4] = [
@@ -336,50 +338,6 @@ fn workflow_tests_before_it_publishes() {
     assert!(!whole.contains("secrets."));
     // The tag pattern admits only stable version tags.
     assert!(whole.contains(r#""v[0-9]+.[0-9]+.[0-9]+""#));
-}
-
-#[test]
-fn the_tools_are_pinned_with_their_digests() {
-    each(|_, _| tools_are_pinned_with_their_digests());
-    // These two are tested with the same SolidCraft and wasm-tools; make-parametric needs a newer one.
-    let pins = |dir: &str| -> Vec<String> {
-        read_root(&format!("release/{dir}/repo/ci/install-tools.sh"))
-            .lines()
-            .filter(|l| l.contains("_VERSION=") || l.contains("_SHA256="))
-            .map(String::from)
-            .collect()
-    };
-    assert_eq!(
-        pins("solidcraft-machinability"),
-        pins("solidcraft-moldability")
-    );
-}
-
-fn tools_are_pinned_with_their_digests() {
-    let script = read("repo/ci/install-tools.sh");
-    let value = |key: &str| {
-        script
-            .lines()
-            .find_map(|l| l.strip_prefix(key))
-            .unwrap_or_else(|| panic!("install-tools.sh lost {key}"))
-    };
-    for tool in ["SOLIDCRAFT", "WASM_TOOLS"] {
-        let version = value(&format!("{tool}_VERSION="));
-        assert!(
-            plugin_release::version::Version::parse(version).is_ok(),
-            "{tool}: {version}"
-        );
-        let sha = value(&format!("{tool}_SHA256="));
-        assert_eq!(sha.len(), 64, "{tool}");
-        assert!(
-            sha.bytes()
-                .all(|b| b.is_ascii_hexdigit() && !b.is_ascii_uppercase()),
-            "{tool}"
-        );
-    }
-    assert!(script.contains("sha256sum -c"));
-    assert!(script.contains("\nfetch solidcraft-cli \\\n"));
-    assert!(script.contains("\nfetch wasm-tools \\\n"));
 }
 
 #[test]
