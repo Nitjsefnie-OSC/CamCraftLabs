@@ -149,6 +149,13 @@ pub fn sharp(points: &[P]) -> Vec<(P, f64)> {
 
 /// A block 80 x 50 x 20 with one pocket `deep` deep, and nothing else cut into it.
 pub fn alone(pocket: &[(P, f64)], deep: f64) -> Brep {
+    pockets(&[(pocket, deep)])
+}
+
+/// A block 80 x 50 x 20 with these pockets, at most four, each with its depth. The top is cut open
+/// from a corner of the block to the first point of a pocket: from `[0, 0]` to the first pocket, from
+/// `[80, 0]` to the next one, and so on. Nothing may lie on that line.
+pub fn pockets(all: &[(&[(P, f64)], f64)]) -> Brep {
     let block = [[0.0, 0.0], [80.0, 0.0], [80.0, 50.0], [0.0, 50.0]];
     let mut s = Shape::default();
     let under = down(&block, 0.0);
@@ -162,25 +169,33 @@ pub fn alone(pocket: &[(P, f64)], deep: f64) -> Brep {
     for (line, n) in outer {
         s.plane(n, band(&line, &line, 0.0, 20.0));
     }
-    let (line, sides) = outline(pocket);
-    // The top runs round the block, goes over to the pocket, and round it the other way.
-    let hole = line[..1].iter().chain(line.iter().rev());
-    let ring = block.iter().chain(&block[..1]).chain(hole);
-    let top = ears(&ring.copied().collect::<Vec<P>>());
-    let floor = ears(&line).into_iter().map(|t| up(&t, 20.0 - deep));
-    s.plane(Z, floor.collect());
-    let mut rounds = vec![None];
-    for (points, round) in sides {
-        let back: Vec<P> = points.iter().rev().copied().collect();
-        let quads = band(&back, &back, 20.0 - deep, 20.0);
-        if let Some(round) = round {
-            s.round(round.r, quads);
-        } else {
-            let d = to(points[0], points[1]);
-            s.plane([-d[1], d[0], 0.0], quads);
+    // The top runs round the block, goes over to each pocket, and round it the other way.
+    let mut ring: Vec<P> = Vec::new();
+    let mut rounds = Vec::new();
+    for (k, corner) in block.iter().enumerate() {
+        ring.push(*corner);
+        let Some((pocket, deep)) = all.get(k) else {
+            continue;
+        };
+        let (line, sides) = outline(pocket);
+        ring.extend(line[..1].iter().chain(line.iter().rev()));
+        ring.push(*corner);
+        let floor = ears(&line).into_iter().map(|t| up(&t, 20.0 - deep));
+        s.plane(Z, floor.collect());
+        rounds.push(None);
+        for (points, round) in sides {
+            let back: Vec<P> = points.iter().rev().copied().collect();
+            let quads = band(&back, &back, 20.0 - deep, 20.0);
+            if let Some(round) = round {
+                s.round(round.r, quads);
+            } else {
+                let d = to(points[0], points[1]);
+                s.plane([-d[1], d[0], 0.0], quads);
+            }
+            rounds.push(round);
         }
-        rounds.push(round);
     }
+    let top = ears(&ring);
     s.plane(Z, top.into_iter().map(|t| up(&t, 20.0)).collect());
     let mut b = s.done();
     // The underside and the four outer sides come first.
