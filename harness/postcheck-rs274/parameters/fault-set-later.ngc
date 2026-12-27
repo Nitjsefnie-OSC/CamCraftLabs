@@ -1,0 +1,11 @@
+(Our own program: a name that is set below its first use)
+G21 G17 G90 G94 G40 G49 G80
+G54
+T1 M6
+G43 H1
+S1000 M3
+G0 X0 Y0 Z5
+G1 X#<width> F100
+#<width> = 4
+G0 Z50 M5
+M30

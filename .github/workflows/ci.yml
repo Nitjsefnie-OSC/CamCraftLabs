@@ -1563,6 +1563,11 @@ jobs:
         run: |
           cd harness/postcheck-rs274/o-words
           sh ../run.sh . list.txt "$GITHUB_WORKSPACE/out/o-words" linuxcnc -
+      - name: Our own numbered and named parameters against rs274
+        if: ${{ !cancelled() }}
+        run: |
+          cd harness/postcheck-rs274/parameters
+          sh ../run.sh . list.txt "$GITHUB_WORKSPACE/out/parameters" linuxcnc -
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

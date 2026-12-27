@@ -4,11 +4,21 @@
 //! the words of a cycle block are those of RS-274/NGC (NIST IR 6556) section 3.5.16.
 
 use camcraft_nclint::token::{Block, Code};
+use serde::{Deserialize, Serialize};
 
-use crate::binding::Rule;
+use crate::binding::{FactRef, Rule};
 use crate::known::Mode;
 use crate::run::{Ctx, fmt_num};
 use crate::state::{Effects, is_cycle, value};
+
+/// Words of a canned cycle that the control keeps when a different cycle code follows.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct KeptWords {
+    /// Letters out of Z, R, Q and P.
+    pub words: String,
+    pub fact: FactRef,
+}
 
 /// Letters that make a block in cycle mode a cycle block: the linear, rotary and UVW axes.
 const AXIS_LETTERS: [char; 9] = ['X', 'Y', 'Z', 'A', 'B', 'C', 'U', 'V', 'W'];

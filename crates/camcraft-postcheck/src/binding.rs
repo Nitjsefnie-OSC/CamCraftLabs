@@ -5,10 +5,11 @@ use serde::{Deserialize, Serialize};
 
 use crate::{
     block_words::WordForm, g_codes::GCodeSet, m_words::MWordLimit, o_words::OForm,
-    program_end::EndForm, tool_number::ToolWord, words::WordRule,
+    params::ParamForm, program_end::EndForm, tool_number::ToolWord, words::WordRule,
 };
 
 pub use crate::builtin::BUILTIN;
+pub use crate::cycle_words::KeptWords;
 
 /// The cited claim: the ncfacts key, its object, its source and page. Every field must match one
 /// fact of the control exactly ([`crate::verify`]), so a citation cannot drift from the data.
@@ -344,17 +345,14 @@ pub enum Rule {
         severity: Severity,
         fact: FactRef,
     },
+    /// The numbered and named parameters (`#5`, `#<name>`) do not have this fault.
+    Parameters {
+        form: ParamForm,
+        severity: Severity,
+        fact: FactRef,
+    },
     /// The first move after the G69 that ends a rotation is absolute (G90).
     AbsoluteAfterRotation { severity: Severity, fact: FactRef },
-}
-
-/// Words of a canned cycle that the control keeps when a different cycle code follows.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct KeptWords {
-    /// Letters out of Z, R, Q and P.
-    pub words: String,
-    pub fact: FactRef,
 }
 
 /// The rules of one control.

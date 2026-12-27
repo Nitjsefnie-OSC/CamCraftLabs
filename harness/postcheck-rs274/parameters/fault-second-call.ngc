@@ -1,0 +1,17 @@
+(Our own program: a subroutine that keeps nothing for its next call)
+G21 G17 G90 G94 G40 G49 G80
+G54
+T1 M6
+G43 H1
+S1000 M3
+G0 X0 Y0 Z5
+o100 sub
+o101 if [#1 EQ 2]
+G1 X#<width> F100
+o101 endif
+#<width> = 4
+o100 endsub
+o100 call [1]
+o100 call [2]
+G0 Z50 M5
+M30

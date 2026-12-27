@@ -1,0 +1,32 @@
+# Our own programs: each fault-* has one parameter error, each warn-* one warning (rs274 gives no error).
+# differ-*: rs274 refuses it, and the page of the control allows it. The others have no finding.
+fault-not-set.ngc
+fault-set-later.ngc
+warn-same-line.ngc
+fault-in-sub.ngc
+fault-from-sub.ngc
+fault-second-call.ngc
+fault-condition.ngc
+fault-indirect.ngc
+fault-read-only.ngc
+fault-read-only-x.ngc
+warn-ini.ngc
+warn-exists-number.ngc
+fault-exists-expression.ngc
+fault-number-high.ngc
+fault-number-high-read.ngc
+fault-number-zero.ngc
+differ-number-last.ngc
+clean.ngc
+fault-same-line-read.ngc
+warn-same-line-other.ngc
+clean-return.ngc
+clean-break.ngc
+clean-not-called.ngc
+clean-end-in-sub.ngc
+fault-return-value.ngc
+fault-below-branch.ngc
+fault-continue-do.ngc
+clean-loop-stop.ngc
+clean-not-called-read-only.ngc
+clean-end-in-ninth-sub.ngc

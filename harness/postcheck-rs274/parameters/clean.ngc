@@ -1,0 +1,29 @@
+(Our own program: names that have a value where they are read)
+G21 G17 G90 G94 G40 G49 G80
+G54
+T1 M6
+G43 H1
+S1000 M3
+G0 X0 Y0 Z5
+#<Wide Cut> = 4
+#<_feed_cut> = 100
+#<width> = [#<widecut> * 2] #7 = 3
+G1 X#<WIDTH> F#<_feed_cut>
+o100 sub
+#<width> = #1
+G1 X#<width> Y#<_x>
+o100 endsub [#<width>]
+o100 call [#<width>]
+o1 if [EXISTS[#<other>]]
+G1 X#<other>
+o1 endif
+#<n> = 0
+o2 while [#<n> LT 2]
+o3 if [#<n> GT 0]
+G1 X#<last>
+o3 endif
+#<last> = #<n>
+#<n> = [#<n> + 1]
+o2 endwhile
+G0 Z50 M5
+M30

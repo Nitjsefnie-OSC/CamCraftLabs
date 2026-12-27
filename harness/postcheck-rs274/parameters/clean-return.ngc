@@ -1,0 +1,21 @@
+(Our own program: names with no value in lines below a return)
+G21 G17 G90 G94 G40 G49 G80
+G54
+T1 M6
+G43 H1
+S1000 M3
+G0 X0 Y0 Z5
+o100 sub
+o101 if [#1 GT 0]
+G1 X#1 F100
+o100 return
+G1 Y#<below_one>
+o101 endif
+G1 X9 F100
+o100 return
+G1 Y#<below_two>
+o100 endsub
+o100 call [1]
+o100 call [0]
+G0 Z50 M5
+M30

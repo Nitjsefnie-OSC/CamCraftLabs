@@ -1,0 +1,19 @@
+(Our own program: the first pass sets the name that the second reads, below an M word from a number)
+G21 G17 G90 G94 G40 G49 G80
+G54
+T1 M6
+G43 H1
+S1000 M3
+G0 X0 Y0 Z5
+#1 = 0
+#3 = 9
+o1 while [#1 LT 2]
+o2 if [#1 GT 0]
+G1 X#<width> F100
+o2 endif
+M#3
+#<width> = 10
+#1 = [#1 + 1]
+o1 endwhile
+G0 Z50 M5
+M30

@@ -105,6 +105,7 @@ impl Rule {
             | Rule::PlaneInRotation { fact, severity, .. }
             | Rule::ProgramEnd { fact, severity, .. }
             | Rule::OWords { fact, severity, .. }
+            | Rule::Parameters { fact, severity, .. }
             | Rule::RotationInScaledComp { fact, severity }
             | Rule::AbsoluteAfterRotation { fact, severity } => (fact, *severity),
         }
@@ -165,6 +166,7 @@ impl Rule {
             Rule::BlockWords { .. } => C::BlockWords,
             Rule::ProgramEnd { .. } => C::ProgramEnd,
             Rule::OWords { .. } => C::OWords,
+            Rule::Parameters { .. } => C::Parameters,
             Rule::CodeInRotation { .. }
             | Rule::PlaneInRotation { .. }
             | Rule::RotationInScaledComp { .. }
