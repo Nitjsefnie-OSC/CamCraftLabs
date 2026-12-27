@@ -146,11 +146,9 @@ fn place(brep: &Brep, mesh: &Mesh, g: &CylGroup, d: V, s: &Settings) -> Option<P
         return None;
     }
     let near = room(mesh, g, d, out).filter(|r| *r < ROOM - 1e-6)?;
-    let back = scale(d, -1.0);
-    let open = hole && holes::is_through(brep, g) && !mesh.blocked(start(g, back), back);
-    let back = open
-        .then(|| beside(mesh, start(g, back), back, out))
-        .filter(|r| *r >= ROOM);
+    let through = hole && holes::is_through(brep, g);
+    let back = through.then(|| room(mesh, g, scale(d, -1.0), out));
+    let back = back.flatten().filter(|r| *r >= ROOM);
     Some(Place {
         faces: g.faces.clone(),
         hole,
@@ -167,11 +165,12 @@ fn start(g: &CylGroup, d: V) -> V {
 }
 
 /// How near the part is to the axis of the tool, higher than `out` over the end of `g`. None when
-/// the tool itself cannot come from there.
+/// the tool itself cannot come from there: it needs its own width along its whole way, and not only
+/// at its axis.
 fn room(mesh: &Mesh, g: &CylGroup, d: V, out: f64) -> Option<f64> {
     let end = start(g, d);
-    let near = beside(mesh, end, d, out);
-    (near >= TOOL * g.radius && !mesh.blocked(end, d)).then_some(near)
+    let free = !mesh.blocked(end, d) && beside(mesh, end, d, 0.0) >= TOOL * g.radius;
+    free.then(|| beside(mesh, end, d, out))
 }
 
 /// The distance from the line through `o` along `d` to the nearest point of the part that is more

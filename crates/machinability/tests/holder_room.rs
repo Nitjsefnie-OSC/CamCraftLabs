@@ -104,6 +104,32 @@ fn the_other_side_gives_its_room_and_not_that_the_holder_fits() {
     assert!(!text.contains("other side"), "{text}");
 }
 
+/// A strip along Y from X `x[0]` to `x[1]` and from Z `z[0]` to `z[1]`, beside `b`.
+fn with_arm(b: Brep, x: [f64; 2], z: [f64; 2]) -> Brep {
+    let arm = strips(&[flat([0.0, x[1] - x[0]], z[1] - z[0], Cut::None)], 50.0);
+    both(b, arm, [x[0], 0.0, z[0]])
+}
+
+#[test]
+fn a_drill_that_would_hit_the_part_is_not_sent_there() {
+    // The axis of the 5 mm hole is at X 34: an arm 20 mm under the foot covers a part of the hole.
+    for off in [0.5, 1.0, 2.0] {
+        let b = with_arm(angle(6.0, 80.0), [34.0 + off, 60.0], [-30.0, -20.0]);
+        let text = told(&b).expect("the hint");
+        assert!(!text.contains("other side"), "{off}: {text}");
+        assert!(
+            text.contains("Use a longer drill or a slim holder"),
+            "{text}"
+        );
+    }
+    let b = with_arm(angle(6.0, 80.0), [36.6, 60.0], [-30.0, -20.0]);
+    let text = told(&b).expect("the hint");
+    assert!(text.contains("Drill it from the other side"), "{text}");
+    // An arm over the hole: no drill comes from there, so no word of its holder.
+    let b = with_arm(angle(6.0, 80.0), [35.0, 40.0], [30.0, 40.0]);
+    assert_eq!(told(&b), None);
+}
+
 #[test]
 fn a_low_or_far_wall_leaves_the_holder_room() {
     // The drill sticks out 50 mm from the underside.
