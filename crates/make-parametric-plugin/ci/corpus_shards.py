@@ -3,8 +3,9 @@
     python3 -I corpus_shards.py merge --config corpus.json --reports DIR --out DIR
 
 corpus_check.py --shard K/N runs the units that `mine` gives to part K. A unit is one design, or one
-piece of a design that is too long for one job (the config's `in_pieces`): each piece opens, scans and
-applies the design as a whole, and then changes its own share of the new parameters. The units are
+piece of a design that is too long for one job (the config's `in_pieces`): each piece opens and scans the
+design and applies all its groups, and then changes its own share of the new parameters; the first one
+also applies the ticked groups. The units are
 dealt out by the seconds that they took in earlier runs (corpus-seconds.json), the longest first, each
 to the part with the least so far. A design without a time gets DEFAULT seconds, so a new one needs no
 list. The times only balance the parts: a wrong one makes a part longer and leaves nothing out.
@@ -118,6 +119,8 @@ def joined(rows, plan):
     name, good = rows[0]["design"], rows[0].get("good")
     if any("tried" not in r or r["good"] != good for r in rows):
         return {**rows[0], "result": "fail"}, [f"{name}: a piece did not get to its share, or applied other groups"]
+    if rows[0]["ticked"] and "button_ok" not in rows[0]:
+        return {**rows[0], "result": "fail"}, [f"{name}: the ticked groups were not applied"]
     tried = Counter(g for r in rows for g in r["tried"])
     planned = good[:plan["groups"]]
     why = [f"{name}: parameter of group {g}: changed {tried[g]} times" for g in planned if tried[g] != 1]

@@ -876,7 +876,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2, 3, 4, 5]
+        part: [1, 2, 3, 4, 5, 6]
     runs-on: ubuntu-latest
     timeout-minutes: 180
     env:
@@ -918,7 +918,7 @@ jobs:
         run: >-
           python3 -I "$CI_DIR/corpus_check.py" --config "$CI_DIR/corpus.json"
           --solidcraft-repo solidcraft --package package/make-parametric
-          --solidcraft solidcraft-cli --scratch "$RUNNER_TEMP/corpus" --out corpus-report --shard "$PART/5"
+          --solidcraft solidcraft-cli --scratch "$RUNNER_TEMP/corpus" --out corpus-report --shard "$PART/6"
       - name: The checkout is unchanged
         if: always()
         run: test -z "$(git -C solidcraft status --porcelain)"

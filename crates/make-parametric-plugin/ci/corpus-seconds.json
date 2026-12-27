@@ -1,7 +1,7 @@
 {
  "note": "The seconds of each design in the corpus run (the median of four runs of main; of a design in pieces, one piece). They only balance the parts of the CI job (ci/corpus_shards.py): a design that is not here still runs.",
  "seconds": {
-  "assets/render/selene/source/SELENE-showcase.solidcraft": 800,
+  "assets/render/selene/source/SELENE-showcase.solidcraft": 900,
   "assets/render/selene/models/SELENE-functional.solidcraft": 128,
   "examples/regressions/front_triangle_hull_triangle.json": 90,
   "examples/regressions/fins_joined_into_their_hub.json": 58,

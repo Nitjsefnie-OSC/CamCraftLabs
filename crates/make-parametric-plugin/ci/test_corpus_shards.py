@@ -29,6 +29,8 @@ def row(unit):
         out.update(piece=unit[1:], good=GOOD, tried=tried, inputs=9, groups=8, ticked=8, applied=7, returns=len(tried),
                    refused=0, not_run=8 - len(tried), changed={"ok": len(tried), "fail": 0},
                    seconds=10.0 * unit[1], result="incomplete")
+        if unit[1] == 1:
+            out["button_ok"] = True
     return out
 
 
@@ -101,6 +103,7 @@ class Whole(unittest.TestCase):
         self.assertTrue(self.found(lambda r: self.piece(r, 2)["tried"].append("g6")))
         self.assertTrue(self.found(lambda r: self.piece(r, 2).pop("tried")))
         self.assertTrue(self.found(lambda r: self.piece(r, 2).update(good=GOOD[:6])))
+        self.assertTrue(self.found(lambda r: self.piece(r, 1).pop("button_ok")))
 
     def test_fewer_groups_than_the_config_wants_are_found(self):
         more = {**CONFIG, "in_pieces": {"d3.sc": {"pieces": 3, "groups": 8}}}
@@ -127,7 +130,8 @@ class Whole(unittest.TestCase):
         whole = shards.merged(reports(), CONFIG)[0]
         self.assertEqual([r["design"] for r in whole["designs"]], NAMES)
         joined = whole["designs"][3]
-        self.assertEqual((joined["changed"]["ok"], joined["returns"], joined["not_run"], joined["seconds"]), (5, 5, 3, 30.0))
+        self.assertEqual((joined["changed"]["ok"], joined["returns"]), (5, 5))
+        self.assertEqual((joined["not_run"], joined["seconds"]), (3, 30.0))
         self.assertEqual((joined["result"], "piece" in joined), ("incomplete", False))
 
     def test_merge_writes_the_report_and_fails_on_a_hole(self):

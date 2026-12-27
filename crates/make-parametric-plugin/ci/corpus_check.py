@@ -210,12 +210,12 @@ def apply_all(run, design, base, groups, save, control):
     return out
 
 
-def moves(run, design, base, groups, changes):
+def moves(run, design, base, groups, changes, at_once=AT_ONCE):
     """Moves each of `groups` up and back on `design`; {group id: {"up", "back", "error"}}.
     `changes(group, up)` are the parameters to set. After an error, or a part that did not come
     back, the groups that are left start from the design as saved. Groups that the time did not
     allow are absent."""
-    done, queue, size = {}, list(groups), AT_ONCE
+    done, queue, size = {}, list(groups), at_once
     while queue:
         chunk = queue[:size]
         steps, ends = [], []
@@ -274,7 +274,7 @@ def check(run, source, row):
     if not groups:
         return
     row["not_run"] = len(groups)
-    if row["ticked"]:
+    if row["ticked"] and corpus_shards.unit_of(row)[1] == 1:  # Of a design in pieces, the first piece.
         why, after = applied(run, design, base, None)
         row["button_ok"] = why is None
         ticked = [g for g in groups if g["ticked"]][:MAX_APPLY]
@@ -293,10 +293,11 @@ def check(run, source, row):
     row["not_run"] += len(a["good"]) - len(todo)
     row["seconds_before_changes"] = round(time.monotonic() - run.start, 1)
     mine, hand = {}, {}
-    for k in range(0, len(todo), AT_ONCE):  # In turn: when the time runs out, both have the same.
-        some = todo[k:k + AT_ONCE]
-        mine.update(moves(run, parametric, base, some, cmp.by_parameter))
-        hand.update(moves(run, design, base, some, cmp.by_hand))
+    size = max(AT_ONCE, len(todo) if "piece" in row else 0)  # A design in pieces is slow to open.
+    for k in range(0, len(todo), size):  # In turn: when the time runs out, both have the same.
+        some = todo[k:k + size]
+        mine.update(moves(run, parametric, base, some, cmp.by_parameter, size))
+        hand.update(moves(run, design, base, some, cmp.by_hand, size))
     tally = {"ok": 0, "no effect": 0, "limit": 0, "moves": 0, "fail": 0}
     row["returns"] = row["refused"] = 0
     for g in todo:
