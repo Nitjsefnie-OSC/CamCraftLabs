@@ -2,6 +2,7 @@
 rank	term	meaning	language	native_term	source	confidence	note
 6	post	the post-processor: turns toolpaths into G-code for one machine and control	ja	ポストプロセッサ	JA-JBM section CAMにおけるポストプロセッサ	high	agrees with JA-JSPE entry ポストプロセッサ
 6	post	the post-processor: turns toolpaths into G-code for one machine and control	ja	ポストプロセッサ	JA-JSPE entry ポストプロセッサ	high	agrees with JA-JBM section CAMにおけるポストプロセッサ
+6	post	the post-processor: turns toolpaths into G-code for one machine and control	ja	ポスト	JA-GODO section ポスト	medium	short form of ポストプロセッサ; the vendor's own Japanese CAM page uses bare ポスト for the post module (section ポスト, ポスト作成, the FAQ ポストは自分で編集できますか); the low JA-ONSHAPE row is the same word from a page that may be a translation
 6	post	the post-processor: turns toolpaths into G-code for one machine and control	ja	ポスト	JA-ONSHAPE section マシンの作成	low	publisher's text in the language, a translation
 6	post	the post-processor: turns toolpaths into G-code for one machine and control	ja	ポストプロセッサ	JA-HEIDENHAIN-TNC7-PROGRAMMING-AND-TESTING PDF p. 130	low	publisher's text in the language, a translation
 8	pass	one trip of the tool over the area at one depth or offset (also: to pass through)	ja	パス	JA-TUNGALOY section 4.総切込み量、パス回数、１パス毎の切込み量の決め方（例）	medium	

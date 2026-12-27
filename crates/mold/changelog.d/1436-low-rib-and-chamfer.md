@@ -1,0 +1,2 @@
+- `MOLD-WALL-VAR` no longer takes a low rib with upright sides for a wall. A rib counts as low when it is lower than it is wide and at most twice as wide as the plate is thick, with the plate on both sides of it (CamCraftLabs#1436).
+- `MOLD-WALL-VAR` finds the thick end of a turned plate again when its step has a large chamfer at the foot (CamCraftLabs#1436).
