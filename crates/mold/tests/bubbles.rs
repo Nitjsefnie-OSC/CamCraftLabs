@@ -92,7 +92,9 @@ fn the_table_gives_the_values_with_their_page() {
         "PDF p. 1",
         "smaller than about 0.50 mm",
         "larger than about 0.62 mm",
-        "narrower than about 0.50 mm",
+        // The width is for this gap only: liquid that stands over a gap pushes too.
+        "gap that starts at the surface of the liquid and is narrower than about 0.50 mm",
+        "a narrower gap can fill",
     ] {
         assert!(text.contains(want), "no {want:?} in {text}");
     }

@@ -134,7 +134,7 @@
   "cli.air.small": {"from": "7044700e", "text": "注記：{up} を上にすると、高さ 0.1 mm 未満または格子（{step} mm）より狭い空気だまりのある高い点がほかに {n} 件あります。最初のものは {at} 付近です"},
   "cli.air.usage": {"from": "ac420e52", "text": "  mold air <part.step|part.solidcraft|part.sc|part.json> [--silicone-up +z|-x|..|X,Y,Z]\n           [--fill-up -z|..|X,Y,Z] [--pressure BAR] [--format text|json]\n      シリコーン型が閉じ込める空気を、二回の注型の両方について見つけます。模型にかける\n      シリコーン（上向き：--silicone-up、既定 +z）と、型に流す樹脂または金属（上向き：\n      --fill-up、既定は逆向き：型を裏返します）です。空気だまりごとに面、高さ、体積を\n      示します (RESIN-AIR)。--pressure（大気圧より高い分の bar）を指定すると、材料が加圧下で\n      硬化する場合の閉じ込められた空気の大きさも示します。"},
   "cli.argument": {"from": "0599e685", "text": "不明な引数 {argument}"},
-  "cli.bubbles.gap": {"from": "72fb317a", "text": "約 {gap} mm より狭い垂直なすき間は、下から空気が抜ける場合でも、この時間内に液体の自重だけではその深さまで充填されません。"},
+  "cli.bubbles.gap": {"from": "ec70c545", "text": "液面から始まる垂直なすき間は、幅が約 {gap} mm より狭いと、下から空気が抜ける場合でも、この時間内に液体の自重だけではその深さまで充填されません。すき間の上に液体がある場合は、その重さも加わるため、より狭いすき間でも充填されることがあります。"},
   "cli.bubbles.limits": {"from": "b8048c95", "text": "これは、混合した時の流動性を保つ液体の中をゆっくり上昇する丸い気泡についての推定です。液体は可使時間の間に粘度が上がるため、より大きな気泡も残ります。多くのシリコーンは、かき混ぜたり注いだりしている間は流れやすくなり、低温では粘度が上がります。表面に付着した気泡は対象外です。充填材入りの混合物（石膏、コンクリート、樹脂に混ぜた金属粉）も対象外で、気泡を永久に閉じ込めたままにすることがあります。形状によって閉じ込められる空気は別の検査です: mold air。"},
   "cli.bubbles.liquid": {"from": "5f3284eb", "text": "{liquid}: {viscosity} cP、可使時間 {minutes} min、{density} g/cm3（{source}）、深さ {depth} mm"},
   "cli.bubbles.missing": {"from": "ad09bb71", "text": "{liquid}: 推定に必要な値が分かっていません。{options} を指定してください"},

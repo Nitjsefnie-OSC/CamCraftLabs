@@ -7,7 +7,7 @@ use findings::catalog::Entries;
 pub const ENTRIES: Entries = &[
     // `{liquid}` is the name of a material or `cli.bubbles.yours`, `{source}` its data sheet and
     // page or `cli.stretch.typed`, `{options}` a list of options (`--viscosity, --density`).
-    ("cli.bubbles.gap", "An upright gap narrower than about {gap} mm is not filled down to that depth in this time by the liquid's own weight, even when the air can leave at the bottom."),
+    ("cli.bubbles.gap", "An upright gap that starts at the surface of the liquid and is narrower than about {gap} mm is not filled down to that depth in this time by the liquid's own weight, even when the air can leave at the bottom. When liquid stands over the gap, its weight pushes too, and a narrower gap can fill."),
     ("cli.bubbles.limits", "This is an estimate for slow, round bubbles in a liquid that stays as thin as when it was mixed. It thickens during the pot life, so larger bubbles stay too. Many silicones get thinner while they are stirred or poured, and cold makes them thicker. Bubbles that cling to a surface are not covered, and neither are filled mixes (plaster, concrete, metal powder in resin), which can hold a bubble for good. Air that the shape traps is another check: mold air."),
     ("cli.bubbles.liquid", "{liquid}: {viscosity} cP, pot life {minutes} min, {density} g/cm3 ({source}), {depth} mm deep"),
     ("cli.bubbles.missing", "{liquid}: the estimate needs values that are not known. Give {options}"),

@@ -134,7 +134,7 @@
   "cli.air.small": {"from": "7044700e", "text": "注：{up} 朝上时，另有 {n} 个高点的气窝高度小于 0.1 mm 或比栅格（{step} mm）窄，第一个在 {at} 附近"},
   "cli.air.usage": {"from": "ac420e52", "text": "  mold air <part.step|part.solidcraft|part.sc|part.json> [--silicone-up +z|-x|..|X,Y,Z]\n           [--fill-up -z|..|X,Y,Z] [--pressure BAR] [--format text|json]\n      找出硅胶模困住的空气，两次浇注都检查：硅胶浇在母模上（朝上方向：--silicone-up，\n      默认 +z），以及树脂或金属浇入模具（朝上方向：--fill-up，默认为相反方向：\n      模具翻转）。每个气窝都给出其面、高度和体积 (RESIN-AIR)。--pressure（高于大气压的\n      bar 数）会另外给出材料在压力下固化时所困空气的大小。"},
   "cli.argument": {"from": "0599e685", "text": "未知参数 {argument}"},
-  "cli.bubbles.gap": {"from": "72fb317a", "text": "窄于约 {gap} mm 的竖直缝隙，即使空气能从底部排出，液体仅靠自重在这段时间内也填充不到该深度。"},
+  "cli.bubbles.gap": {"from": "ec70c545", "text": "从液面开始、窄于约 {gap} mm 的竖直缝隙，即使空气能从底部排出，液体仅靠自重在这段时间内也填充不到该深度。如果缝隙上方还有液体，其重量也会产生推力，更窄的缝隙也可能填满。"},
   "cli.bubbles.limits": {"from": "b8048c95", "text": "这是一个估算，针对在始终保持刚混合时流动性的液体中缓慢上升的圆形气泡。液体在适用期内会变稠，因此更大的气泡也会留下。许多硅胶在搅拌或浇注时会变稀，低温则使其变稠。附着在表面上的气泡不在估算范围内，含填料的混合物（石膏、混凝土、树脂中的金属粉）也不在范围内，它们可能永久困住气泡。由形状困住的空气是另一项检查：mold air。"},
   "cli.bubbles.liquid": {"from": "5f3284eb", "text": "{liquid}：{viscosity} cP，适用期 {minutes} min，{density} g/cm3（{source}），深 {depth} mm"},
   "cli.bubbles.missing": {"from": "ad09bb71", "text": "{liquid}：估算所需的某些值未知。请给出 {options}"},

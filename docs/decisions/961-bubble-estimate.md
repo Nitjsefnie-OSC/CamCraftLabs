@@ -13,7 +13,7 @@ summary: "mold bubbles gives two bubble sizes and a gap width from viscosity, po
 4. A missing value is named, and no number is given. It is never filled in from another product.
 5. The reported specific gravity is used as the liquid's density. [961-silicone-grade-data.md](961-silicone-grade-data.md) says that the bulletin does not name its phase. The sizes go with one over the square root of the density, so 10 % off in the density is about 5 % in the size, much less than the space between the two sizes (22 %). `--density` replaces it.
 6. Flow with a Reynolds number over 1 is refused. That cut is our own.
-7. The same time and depth give the narrowest upright gap that the liquid runs through by its own weight (flow between two plates), with the air free to leave at the bottom. Wetting is left out.
+7. The same time and depth give the narrowest upright gap that the liquid runs through by its own weight (flow between two plates), with the air free to leave at the bottom. The gap starts at the surface of the liquid and goes down the whole depth, so only the liquid in it pushes. With liquid standing over the gap a narrower one can fill: the text and the guide say so, and that width is not worked out. Wetting is left out.
 
 **Why.** The issue asks for the smallest bubble that can rise out before the material sets, and for gaps too narrow to fill in that time. The three formulas are the usual ones of slow flow. Each link is to the version that was read.
 

@@ -1,6 +1,6 @@
 //! The small bubbles that stay in a silicone or a casting resin (CamCraftLabs#961): which size
 //! rises out of the poured depth before the pot life ends, and how narrow a gap the liquid still
-//! runs down through in that time. An estimate for one Newtonian liquid of constant viscosity, not
+//! runs down through from its surface in that time. An estimate for one Newtonian liquid of constant viscosity, not
 //! a flow simulation. The air that the shape traps is `air`.
 //! Provenance: the terminal speed of a small sphere, g d^2 rho / (18 mu) with a surface that does
 //! not move and g d^2 rho / (12 mu) for a gas bubble with a free surface, from the drags 6 pi mu R u
@@ -39,8 +39,9 @@ pub struct Estimate {
     /// A bubble over this diameter gets out from the bottom if the liquid stays as thin as when
     /// mixed, mm.
     pub leaves_over_mm: f64,
-    /// An upright gap narrower than this is not run through from top to bottom in the pot life by
-    /// the liquid's own weight, mm.
+    /// An upright gap that starts at the surface of the liquid and goes down the whole depth is not
+    /// run through in the pot life when it is narrower than this, mm. Only the liquid in the gap
+    /// pushes here: with liquid standing over the gap, a narrower one can fill.
     pub gap_mm: f64,
 }
 
