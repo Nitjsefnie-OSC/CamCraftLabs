@@ -4,15 +4,14 @@
 //! Provenance: our own geometry; the rule and its sources are in data/mold/rules/CAST-RISER.json.
 
 use crate::cast::Feeder;
-use crate::cast_path::{Way, way};
+use crate::cast_path::{Voxels, Way, own_top, way};
 use crate::catalog::{f1, faces_near, sentences, t, tr};
 use crate::hit::{Hit, HitSpec, face_list, hit, p3};
 use crate::rules::Rules;
 use crate::sample::Field;
-use crate::voxels::Grid;
 use findings::Severity;
 use machinability::brep::Brep;
-use machinability::geom::{Mesh, V, add, dot, scale, sub};
+use machinability::geom::{Mesh, V, add, dot, len, scale, sub};
 
 /// Voxels in the nominal wall, for the way of the feed.
 const PER_WALL: f64 = 4.0;
@@ -34,14 +33,15 @@ pub fn check(
 ) -> Risers {
     let (mut hits, mut feeders, mut without) = (Vec::new(), Vec::new(), Vec::new());
     for h in thick {
-        match top_point(mesh, field, &h.faces, pull) {
+        let place = top_point(mesh, field, &h.faces, pull).or_else(|| {
+            // The top is no part of the thick faces, but their metal goes straight up to it.
+            let thick = heart(field, &h.faces)?;
+            Some((own_top(mesh, thick, pull)?, thick.1))
+        });
+        match place {
             Some((at, section)) => {
                 hits.push(riser_note(rules, &h, section));
-                feeders.push(Feeder {
-                    at,
-                    section,
-                    faces: h.faces,
-                });
+                stand(&mut feeders, at, section, h.faces);
             }
             None => without.push(h),
         }
@@ -53,9 +53,9 @@ pub fn check(
         } else {
             &feeders
         };
-        let grid = Grid::build(mesh, Grid::size_for(mesh, nominal / PER_WALL));
+        let voxels = Voxels::new(mesh, nominal / PER_WALL);
         for h in &without {
-            let way = heart(field, &h.faces).and_then(|p| way((&grid, mesh), p, places, pull));
+            let way = heart(field, &h.faces).and_then(|p| way((&voxels, mesh), p, places, pull));
             hits.push(unfed_hit(rules, h, way));
         }
     }
@@ -63,6 +63,18 @@ pub fn check(
         hits,
         feeders,
         unfed: without.into_iter().map(|h| h.faces).collect(),
+    }
+}
+
+/// A feeder for the thick section behind `faces`, of `section` mm, at `at`. Two sections under one
+/// top, such as the sides of a boss in two groups, share the one that stands there.
+fn stand(feeders: &mut Vec<Feeder>, at: V, section: f64, faces: Vec<usize>) {
+    let near = |f: &&mut Feeder| len(sub(f.at, at)) < f.section.max(section) / 2.0;
+    if let Some(f) = feeders.iter_mut().find(near) {
+        f.section = f.section.max(section);
+        f.faces.extend(faces);
+    } else {
+        feeders.push(Feeder { at, section, faces });
     }
 }
 

@@ -1,0 +1,2 @@
+- `CAST-RISER` no longer says that no riser can stand on a thick section whose own metal goes straight up to a free top, such as each of two bosses on a plate. It is a note now, and `mold make` stands a riser on that top (CamCraftLabs#1424).
+- `CAST-RISER` tells the way of the feed for more parts with thin webs, and also when such a part is turned: a way that the voxels are too coarse for is searched once more with finer ones (CamCraftLabs#1424).

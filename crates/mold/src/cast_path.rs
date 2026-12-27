@@ -10,8 +10,9 @@
 use crate::cast::Feeder;
 use crate::mesh::frame;
 use crate::topo::closest_on_triangle;
-use crate::voxels::{Grid, Item, offsets};
+use crate::voxels::{Grid, Item, MAX_VOXELS, offsets};
 use machinability::geom::{Mesh, V, add, dot, len, scale, sub};
+use std::cell::OnceCell;
 use std::collections::BinaryHeap;
 use std::f64::consts::PI;
 
@@ -25,6 +26,9 @@ const SAME: f64 = 0.95;
 /// The metal is measured at least this often along a way, in mm, so that a neck of this height or
 /// more is not stepped over, wherever it is (review of CamCraftLabs#1427).
 const STEP: f64 = 0.5;
+/// The finer voxels, built only for a way that the first ones are too coarse for, may be this many
+/// times as many (CamCraftLabs#1424): walls about two thirds as thick, or a part at a slant.
+const FINER: f64 = 4.0;
 /// How far under the top of a feeder's place the measuring ends, in mm.
 const UNDER: f64 = 1e-3;
 
@@ -37,6 +41,36 @@ pub struct Way {
     /// thinner than the thick place.
     pub neck: Option<(V, f64)>,
 }
+
+/// The voxels of a part, and finer ones when a way asks for them.
+pub struct Voxels {
+    first: Grid,
+    /// The size asked for, in mm; a large part gets larger voxels.
+    wanted: f64,
+    finer: OnceCell<Option<Grid>>,
+}
+
+impl Voxels {
+    pub fn new(mesh: &Mesh, wanted: f64) -> Voxels {
+        Voxels {
+            first: Grid::build(mesh, Grid::size_for(mesh, wanted)),
+            wanted,
+            finer: OnceCell::new(),
+        }
+    }
+
+    /// The finer voxels; None when the first ones have the size asked for already.
+    fn finer(&self, mesh: &Mesh) -> Option<&Grid> {
+        let build = || {
+            let h = Grid::size_within(mesh, self.wanted, FINER * MAX_VOXELS);
+            (h < 0.99 * self.first.h).then(|| Grid::build(mesh, h))
+        };
+        self.finer.get_or_init(build).as_ref()
+    }
+}
+
+/// The voxels are too coarse to tell the way.
+struct TooCoarse;
 
 /// The voxel at `p`, or the nearest one within two voxels.
 fn voxel(g: &Grid, p: V) -> Option<usize> {
@@ -179,7 +213,7 @@ fn through(g: &Grid, start: usize, end: usize, least: f64) -> Option<Vec<usize>>
 /// The free top straight above `heart`, when the metal keeps the thick place's `section` all the
 /// way up to it, such as the top of a boss: a feeder can stand there, whatever the rest of the part
 /// is like (CamCraftLabs#1424). Measured on the mesh, so it needs no voxels.
-fn own_top(mesh: &Mesh, (heart, section): (V, f64), pull: V) -> Option<V> {
+pub fn own_top(mesh: &Mesh, (heart, section): (V, f64), pull: V) -> Option<V> {
     let (up, i) = mesh.hit(heart, pull)?;
     let top = add(heart, scale(pull, up));
     let looks_up = dot(mesh.tris.get(i)?.n, pull) >= 0.99;
@@ -193,15 +227,15 @@ fn own_top(mesh: &Mesh, (heart, section): (V, f64), pull: V) -> Option<V> {
 }
 
 /// The best way from `heart`, a point in the middle of a thick place of `section` mm, to one of
-/// `feeders`. None when no way is found, when the voxels are too coarse to find it, or when it is
-/// only a little thinner than the thick place.
+/// `feeders`, on the voxels `g`. None when no way is found, or when it is only a little thinner
+/// than the thick place.
 fn searched(
     (g, mesh): (&Grid, &Mesh),
     (heart, section): (V, f64),
     feeders: &[Feeder],
     pull: V,
-) -> Option<Way> {
-    let start = voxel(g, heart)?;
+) -> Result<Option<Way>, TooCoarse> {
+    let start = voxel(g, heart).ok_or(TooCoarse)?;
     let best = widest(g, start);
     let (feeder, end) = feeders
         .iter()
@@ -210,11 +244,24 @@ fn searched(
             let inside = sub(f.at, scale(pull, f.section / 2.0));
             Some((f.at, voxel(g, inside)?))
         })
-        .max_by(|a, b| best[a.1].total_cmp(&best[b.1]))?;
+        .max_by(|a, b| best[a.1].total_cmp(&best[b.1]))
+        .ok_or(TooCoarse)?;
     if best[end] < LEAST * g.h - 1e-9 {
-        return None;
+        return Err(TooCoarse);
     }
-    let on_way = through(g, start, end, best[end])?;
+    let on_way = through(g, start, end, best[end]);
+    Ok(on_way.and_then(|w| measured((g, mesh), &w, (feeder, end), section, pull)))
+}
+
+/// The way over the voxels `on_way` to `feeder`, which stands over the voxel `end`, with its
+/// narrowest place measured on the mesh.
+fn measured(
+    (g, mesh): (&Grid, &Mesh),
+    on_way: &[usize],
+    (feeder, end): (V, usize),
+    section: f64,
+    pull: V,
+) -> Option<Way> {
     // From the feeder down to the middle of its section, too: a neck can be close under the top.
     let mut neck = (g.centre(end), across(mesh, g.centre(end))?);
     let deep = dot(sub(feeder, neck.0), pull);
@@ -244,13 +291,17 @@ fn searched(
     Some(Way { feeder, neck })
 }
 
-/// The best way from `heart` to one of `feeders`. When a thin place cuts that one off, but the thick
-/// place's own metal goes up to a free top, the way to that top.
-pub fn way(on: (&Grid, &Mesh), thick: (V, f64), feeders: &[Feeder], pull: V) -> Option<Way> {
-    let found = searched(on, thick, feeders, pull)?;
-    if found.neck.is_none() {
-        return Some(found);
-    }
-    let own = own_top(on.1, thick, pull).map(|feeder| Way { feeder, neck: None });
-    Some(own.unwrap_or(found))
+/// The best way from the thick place `thick`, its middle and its section, to one of `feeders`:
+/// on the first voxels, or on the finer ones when those are too coarse to tell it.
+pub fn way(
+    (voxels, mesh): (&Voxels, &Mesh),
+    thick: (V, f64),
+    feeders: &[Feeder],
+    pull: V,
+) -> Option<Way> {
+    let on = |g: &Grid| searched((g, mesh), thick, feeders, pull);
+    on(&voxels.first)
+        .or_else(|coarse| voxels.finer(mesh).map_or(Err(coarse), on))
+        .ok()
+        .flatten()
 }

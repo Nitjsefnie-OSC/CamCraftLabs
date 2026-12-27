@@ -231,23 +231,52 @@ fn a_boss_with_a_free_top_is_not_said_to_be_cut_off() {
 }
 
 #[test]
-fn the_second_of_two_bosses_is_sent_to_its_own_free_top() {
-    // CamCraftLabs#1424: the thin plate between the bosses cuts neither of them off.
+fn each_of_two_bosses_gets_a_riser_on_its_own_free_top() {
+    // CamCraftLabs#1424: the tops are free, so no finding says that no riser can stand there.
     for (part, apart) in [("boss_pair_far", 6.0), ("boss_pair_near", 1.0)] {
-        let f = unfed(&stored(&format!("test-parts/{part}.brep.json")));
-        assert_eq!(f.len(), 2, "{part}: {f:?}");
-        let tops: Vec<f64> = f
-            .iter()
-            .map(|f| {
-                let why = &f.why.text;
-                assert!(why.contains("never gets thinner"), "{part}: {why}");
-                assert!(!why.contains("cuts the thick"), "{part}: {why}");
-                let near = why.split("feeder near (").nth(1).expect("a place");
-                let y = near.split(", ").nth(1).expect("y");
-                y.parse().expect("a number")
-            })
-            .collect();
-        assert!((tops[0] - tops[1]).abs() > apart, "{part}: {tops:?}");
+        let brep = stored(&format!("test-parts/{part}.brep.json"));
+        let f = unfed(&brep);
+        assert!(f.is_empty(), "{part}: {f:?}");
+        let notes = found(&brep, "gravity-sand", "aluminium-a356", UP, "CAST-RISER");
+        assert_eq!(notes.len(), 2, "{part}: {notes:?}");
+        let s = Settings {
+            process: "gravity-sand".into(),
+            material: "aluminium-a356".into(),
+            pull: UP,
+            ..Settings::default()
+        };
+        let facts = mold::check(part, &brep, &s).expect("check").cast;
+        let facts = facts.expect("the facts of a casting");
+        assert!(facts.unfed.is_empty(), "{part}: {:?}", facts.unfed);
+        let at: Vec<P> = facts.feeders.iter().map(|f| f.at).collect();
+        assert_eq!(at.len(), 2, "{part}: {at:?}");
+        assert!((at[0][1] - at[1][1]).abs() > apart, "{part}: {at:?}");
+        for f in &facts.feeders {
+            assert!(!f.faces.is_empty(), "{part}: mold make stands a riser");
+        }
+    }
+}
+
+/// `part` turned by `deg` about the pull.
+fn turned(mut part: Brep, deg: f64) -> Brep {
+    let (s, c) = deg.to_radians().sin_cos();
+    for v in part.faces.iter_mut().flat_map(|f| f.vertices.iter_mut()) {
+        *v = [c * v[0] - s * v[1], s * v[0] + c * v[1], v[2]];
+    }
+    part
+}
+
+#[test]
+fn a_web_is_told_however_the_part_is_turned() {
+    // CamCraftLabs#1424, point 2: at 45 degrees the box round the part is the largest.
+    for deg in [0.0, 20.0, 45.0, 70.0] {
+        let f = unfed(&turned(plate_on_web([120.0, 80.0, 60.0], 6.0, 18.0), deg));
+        assert!(!f.is_empty(), "{deg}");
+        for f in &f {
+            let why = &f.why.text;
+            let mm = neck(f).unwrap_or_else(|| panic!("{deg}: no narrow place: {why}"));
+            assert!((mm - 6.0).abs() <= 0.1, "{deg}: {why}");
+        }
     }
 }
 
