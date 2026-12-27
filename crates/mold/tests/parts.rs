@@ -36,6 +36,25 @@ fn the_parts_fire_every_rule_of_the_table() {
             .any(|f| f.rule_id == "MOLD-HOLE-FLOOR")
     );
     fired.extend(floor.report.findings.iter().map(|f| f.rule_id.clone()));
+    // The dedicated CamCraftLabs#1406 steam fixture: thin sand between two faces of a sand
+    // casting, checked in the one process the rule serves.
+    let steam = mold::check_file(
+        &common::data("test-parts/steam_slot.brep.json"),
+        &mold::Settings {
+            process: "gravity-sand".into(),
+            material: "aluminium-a356".into(),
+            ..mold::Settings::default()
+        },
+    )
+    .expect("dedicated steam fixture");
+    assert!(
+        steam
+            .report
+            .findings
+            .iter()
+            .any(|f| f.rule_id == "CAST-STEAM")
+    );
+    fired.extend(steam.report.findings.iter().map(|f| f.rule_id.clone()));
     // The plastic part check (CamCraftLabs#232) and the casting part check (CamCraftLabs#235).
     // A rule with `seeded_by` has its case in that test file instead: MOLD-HINGE, MOLD-GUSSET and
     // MOLD-BOSS-GAP, whose SolidCraft scripts are not made yet, and MOLD-THREAD, which needs a mark.

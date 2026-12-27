@@ -54,6 +54,25 @@ fn check_part_returns_findings_in_the_shared_form() {
 }
 
 #[test]
+fn a_sand_casting_asks_for_its_core_lift_and_its_vents() {
+    // CamCraftLabs#1406: MoldCraft can use the core lift and the steam places through check-part.
+    // The open box along +X has a core the metal lifts (the cast-core-sand case of expected.json).
+    let r = tool(
+        json!({ "path": data("parts/draft.brep.json"), "pull": [1, 0, 0],
+        "process": "gravity-sand", "material": "aluminium-a356" }),
+    );
+    assert_eq!(r["result"]["isError"], false, "{r}");
+    let text = r["result"]["content"][0]["text"].as_str().expect("text");
+    assert!(text.contains("CAST-CORE-FLOAT"), "{text}");
+    // The block with the narrow slot traps steam in the thin sand that formed the slot.
+    let r = tool(json!({ "path": data("test-parts/steam_slot.brep.json"),
+        "process": "gravity-sand", "material": "aluminium-a356" }));
+    assert_eq!(r["result"]["isError"], false, "{r}");
+    let text = r["result"]["content"][0]["text"].as_str().expect("text");
+    assert!(text.contains("CAST-STEAM"), "{text}");
+}
+
+#[test]
 fn bad_calls_are_errors() {
     assert_eq!(tool(json!({}))["result"]["isError"], true);
     assert_eq!(

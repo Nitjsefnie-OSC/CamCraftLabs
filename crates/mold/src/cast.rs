@@ -15,7 +15,7 @@ use crate::material::Material;
 use crate::rules::rules;
 use crate::sample::Field;
 use crate::settings::{Settings, label};
-use crate::{cast_core, cast_part, cast_riser, corners, undercut, walls};
+use crate::{cast_core, cast_part, cast_relief, cast_riser, cast_steam, corners, undercut, walls};
 use findings::Report;
 use machinability::brep::Brep;
 use machinability::geom::{Mesh, V, dot, len, unit};
@@ -35,7 +35,7 @@ pub const CASTING: [&str; 4] = [
 pub const MAKE: [&str; 2] = ["gravity-permanent", "zamak-gravity"];
 
 /// The CAST-* rules of the part check; the feed and melt rules run on the mold (`cast_findings`).
-pub const PART_RULES: [&str; 12] = [
+pub const PART_RULES: [&str; 14] = [
     "CAST-DRAFT",
     "CAST-DRAFT-SAND",
     "CAST-CORED-HOLE",
@@ -44,6 +44,8 @@ pub const PART_RULES: [&str; 12] = [
     "CAST-FILLET",
     "CAST-RISER",
     "CAST-JUNCTION",
+    "CAST-RELIEF",
+    "CAST-STEAM",
     "CAST-SHRINK",
     "CAST-MACHINING",
     "CAST-DRY",
@@ -257,6 +259,13 @@ pub fn check(file: &str, brep: &Brep, s: &Settings) -> Result<Check, String> {
     }
     if feeders.is_empty() {
         feeders.extend(cast_riser::heaviest(brep, &mesh, &field, s.pull));
+    }
+    if on(cast_steam::RULE) {
+        let hole_faces: Vec<usize> = holes.iter().flat_map(|g| g.faces.iter().copied()).collect();
+        hits.extend(cast_steam::check(&rules, &mesh, &field, &hole_faces)?);
+    }
+    if on(cast_relief::RULE) {
+        hits.extend(cast_relief::check(&rules, &field, &feeders)?);
     }
     let area: f64 = brep.faces.iter().map(|f| f.area).sum();
     let modulus_mm = if area > 0.0 { brep.volume / area } else { 0.0 };

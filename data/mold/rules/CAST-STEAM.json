@@ -1,0 +1,25 @@
+{
+  "severity": "note",
+  "title": "Steam in thin sand",
+  "why": "Sand between two faces of the part gets too hot in the pour, and the steam it gives off can damage the casting; a vent lets it out.",
+  "numbers": "No source gives the width at which sand counts as thin: a gap under 6 mm, a quarter of an inch, is our own choice. The note names the narrowest such place of the part. A hole is not reported: a hole under 19 mm is drilled after casting, the limit of CAST-CORE-FLOAT.",
+  "processes": [
+    "gravity-sand"
+  ],
+  "source": "Video by olfoundryman, Casting the SR20 Throttle Body Part 1, Making the mould, https://youtu.be/NXtTfJ-FG70?t=549; Video by olfoundryman, Airport runway light frangible coupling, https://youtu.be/1L1RDNTR2n8?t=438; Video by olfoundryman, Jaguar V12 Throttle Body, https://youtu.be/79WFEccqJAU?t=438",
+  "source_checked": true,
+  "pages": [
+    "9:09, read 2026-12-26 by its automatic subtitles",
+    "7:18, read 2026-12-26 by its automatic subtitles",
+    "7:18, read 2026-12-26 by its automatic subtitles"
+  ],
+  "suggestions": [
+    {
+      "fix": "Push a vent at the place: a thin rod or wire pressed into the sand, so the steam has a way out instead of into the metal.",
+      "trade_off": "A vent mark on the casting."
+    }
+  ],
+  "limits": {
+    "thin_sand_mm": 6.0
+  }
+}

@@ -1,0 +1,2 @@
+- Sand casting: the new check `CAST-STEAM` says when the sand between two metal faces is thin enough that the steam of the pour can damage the casting, and to push a vent there instead. It is a note.
+- Casting: the new check `CAST-RELIEF` says when a thin section has no feeder of its own, and gives the relief pocket of one founder's practice on its far side that feeds it as it freezes. It is a note.
