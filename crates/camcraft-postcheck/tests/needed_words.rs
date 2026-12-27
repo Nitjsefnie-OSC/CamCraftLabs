@@ -94,7 +94,14 @@ fn m61_needs_a_tool_number_that_is_not_negative() {
 #[test]
 fn g53_and_g52_need_an_axis_word() {
     for control in [LINUXCNC, PATHPILOT] {
-        for bare in ["G53", "G0 G53", "G53 G1"] {
+        // LinuxCNC refuses a G53 that is alone, also when G0 is on (HEAD ends in G0).
+        let alone = if control == LINUXCNC {
+            Severity::Error
+        } else {
+            Severity::Warning
+        };
+        assert_eq!(found(control, "G53"), one(alone, "G53 with no axis word"));
+        for bare in ["G0 G53", "G53 G1"] {
             assert_eq!(
                 found(control, bare),
                 one(Severity::Warning, "G53 with no axis word"),
@@ -143,8 +150,8 @@ fn the_harness_programs_have_their_findings() {
         eprintln!("skipped: no harness programs");
         return;
     };
-    assert_eq!(faults, [8, 9, 10, 11, 12, 13, 14, 16, 18]);
+    assert_eq!(faults, [8, 9, 10, 11, 12, 13, 14, 16, 18, 20]);
     assert_eq!(lines("clean.ngc"), Some(Vec::new()));
-    // A G53 with no axis word: rs274 takes it, and the page asks for the word.
+    // A G53 with G0 or G1 and no axis word: rs274 takes it, and the page asks for the word.
     assert_eq!(lines("warn-g53.ngc"), Some(vec![8, 9]));
 }

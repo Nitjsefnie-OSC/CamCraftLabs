@@ -65,6 +65,13 @@ impl TryFrom<Vec<String>> for Codes {
     }
 }
 
+impl Codes {
+    /// The block has one of the codes.
+    pub(crate) fn any_in(&self, b: &Block) -> bool {
+        self.codes.iter().any(|c| b.has_code(*c))
+    }
+}
+
 /// One G or M code of a list: the letter, one to four digits, and at most one decimal digit
 /// (`G0`, `G01`, `G43.4`, `M66`). Anything else (another letter, a sign, an exponent, `NaN`)
 /// refuses the binding, so a bad name never turns into a code that does match.

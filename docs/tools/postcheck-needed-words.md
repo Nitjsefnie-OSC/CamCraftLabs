@@ -11,7 +11,8 @@ A rigid tap with no lead, or an M61 with no tool number, stops the control in th
 | M61 with no Q | error, p. 982 | error, Programming - 1100MX, p. 21 |
 | M61 with a negative Q | error, p. 982 | error, Programming - 1100MX, p. 21 |
 | G52 with no axis word | error, p. 954 | reported as a code that the control does not have |
-| G53 with no axis word | warning, p. 954 | warning, Post Processor Guidelines, p. 4 |
+| G53 with no axis word, and no G0 or G1 in its block | error, p. 954 | warning, Post Processor Guidelines, p. 4 |
+| G53 with G0 or G1 and no axis word | warning, p. 954 | warning, Post Processor Guidelines, p. 4 |
 
 **The K does not carry over.** G33 and G33.1 stay on for the next blocks, but their K does not:
 
@@ -22,8 +23,9 @@ Z-20 K1.5       <- correct
 ```
 
 **Why some are warnings.** The PathPilot words of G33 and G33.1 are on the page of the lathe, and this
-checker reads mill programs. A G53 with no axis word is against the page, but `rs274` takes it and does
-nothing.
+checker reads mill programs. `G0 G53` with no axis word is against the page, but `rs274` takes it. It
+refuses a G53 alone, also when G0 is on. For PathPilot the page asks for the word and does not say
+that the control stops.
 
 Haas and FANUC: not covered.
 
@@ -43,5 +45,5 @@ sh ../run.sh . list.txt out/needed-words-1 linuxcnc -
 ```
 
 These are our own programs: `faults.ngc` has faults that both report, `clean.ngc` has none, and
-`warn-g53.ngc` has the G53 that only this checker reports. It needs Docker; the `postcheck_lane` job of
+`warn-g53.ngc` has the G53 blocks that get a warning here and no error in `rs274`. It needs Docker; the `postcheck_lane` job of
 CI runs it.
