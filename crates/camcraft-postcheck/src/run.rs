@@ -155,7 +155,7 @@ impl<'a> Ctx<'a> {
         if is_call(b) {
             self.report
                 .skip(b.line, "subprogram or macro call, not followed");
-            self.state.forget_all();
+            self.state.after_call();
             return;
         }
         let before = Before {
@@ -185,6 +185,7 @@ impl<'a> Ctx<'a> {
         crate::block_words::check(self, b, &fx);
         crate::axis_word::check(self, b);
         crate::offset_number::check(self, b);
+        crate::saved::check(self, b);
         if fx.skip {
             crate::skip::check(self, b);
         }
@@ -280,6 +281,9 @@ impl<'a> Ctx<'a> {
         if crate::probe::is_probe_mode(mode) {
             crate::probe::check_words(self, b, mode, fx.motion_code.is_some());
         }
+        if is_sync(mode) && fx.motion_code.is_none() && crate::axis_word::has_any(b) {
+            crate::block_words::check_later_move(self, b, mode);
+        }
         if !moves {
             return;
         }
@@ -301,9 +305,6 @@ impl<'a> Ctx<'a> {
         if is_sync(mode) {
             self.report.checked.feed_moves += 1;
             crate::travel::sync_feed_max(self, b.line, mode);
-            if fx.motion_code.is_none() {
-                crate::block_words::check_later_move(self, b, mode);
-            }
         }
         if feed_move || is_sync(mode) {
             self.spindle(b, mode);

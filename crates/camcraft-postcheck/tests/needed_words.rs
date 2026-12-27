@@ -63,6 +63,12 @@ fn each_later_block_of_a_thread_needs_its_own_lead() {
                 one(severity, &format!("move in {code} with no K word")),
                 "{control}"
             );
+            // A rotary axis moves in the thread too.
+            assert_eq!(
+                found(control, &format!("{code} Z-5 K1\nA1")),
+                one(severity, &format!("move in {code} with no K word")),
+                "{control}"
+            );
             // No move of the thread: another mode, or a code that takes the axis words itself.
             for other in ["G0 Z5", "G1 Z5", "G92 Z5", "G10 L2 P1 Z0", "G28 Z5", "S900"] {
                 let body = format!("{code} Z-5 K1\n{other}");

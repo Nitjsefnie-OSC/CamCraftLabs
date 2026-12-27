@@ -1573,6 +1573,11 @@ jobs:
         run: |
           cd harness/postcheck-rs274/needed-words
           sh ../run.sh . list.txt "$GITHUB_WORKSPACE/out/needed-words" linuxcnc -
+      - name: Our own programs that save and restore the modal state, against rs274
+        if: ${{ !cancelled() }}
+        run: |
+          cd harness/postcheck-rs274/saved-state
+          sh ../run.sh . list.txt "$GITHUB_WORKSPACE/out/saved-state" linuxcnc -
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

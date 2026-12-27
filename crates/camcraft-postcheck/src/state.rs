@@ -8,6 +8,7 @@ use crate::binding::Binding;
 use crate::comp::Lead;
 use crate::frame::JobFrame;
 use crate::known::{FeedMode, Mode, Spindle, is_setting, reads_axes_in_active_mode};
+use crate::saved::Saved;
 use crate::transform::Transforms;
 
 /// Program units.
@@ -144,6 +145,10 @@ pub struct State {
     pub(crate) length_takes_axes: bool,
     /// The control has a fact that G41.1 and G42.1 turn cutter radius compensation on.
     pub(crate) dynamic_comp: bool,
+    /// The control has a fact that M72 restores the modes that M70 or M73 saved.
+    pub(crate) saves_state: bool,
+    /// The modes saved at this call level.
+    pub(crate) saved: Mode<Saved>,
 }
 
 /// What a block does besides the motion of the active mode.
@@ -198,6 +203,7 @@ impl State {
             change_stops_spindle: binding.tool_change_stops_spindle.is_some(),
             cycle_follows_plane: binding.cycle_follows_plane.is_some(),
             dynamic_comp: binding.dynamic_comp.is_some(),
+            saves_state: binding.saves_state.is_some(),
             length_takes_axes: binding.length_offset_takes_axes.is_some(),
             cycle_keeps: CYCLE_WORDS.map(|l| kept.iter().any(|k| k.words.contains(l))),
             ..Self::default()
@@ -283,6 +289,7 @@ impl State {
                 _ => {}
             }
         }
+        self.save_or_restore(block);
         for &c in gs {
             if self.transforms.apply(c, block) {
                 // The same point has other coordinates now.
@@ -344,16 +351,7 @@ impl State {
         fx
     }
 
-    /// Resets at program end (M2/M30): comp off, spindle off (RS-274/NGC 3.6.1).
-    pub fn end_program(&mut self) {
-        self.comp = Mode::Set(false);
-        self.lead = Lead::None;
-        self.spindle = Spindle::Off;
-        self.motion = Mode::Unset;
-        self.spline = Mode::Unset;
-    }
-
-    fn set_units(&mut self, u: Units) {
+    pub(crate) fn set_units(&mut self, u: Units) {
         let factor = match (self.units, u) {
             (Mode::Set(Units::Inch), Units::Mm) => Some(25.4),
             (Mode::Set(Units::Mm), Units::Inch) => Some(1.0 / 25.4),

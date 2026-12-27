@@ -11,10 +11,15 @@ use crate::run::{Ctx, fmt_num};
 /// is enough for this check; whether the machine has that axis is a different question.
 const AXIS_LETTERS: [char; 9] = ['X', 'Y', 'Z', 'A', 'B', 'C', 'U', 'V', 'W'];
 
+/// The block has a word of any axis.
+pub(crate) fn has_any(b: &Block) -> bool {
+    b.words.iter().any(|w| AXIS_LETTERS.contains(&w.letter))
+}
+
 /// Checks one block against the `axis-word-required` rules of the binding. The first rule that a code
 /// breaks reports it, so a rule for a part of the blocks stands before the rule for all.
 pub(crate) fn check(cx: &mut Ctx<'_>, b: &Block) {
-    if b.words.iter().any(|w| AXIS_LETTERS.contains(&w.letter)) {
+    if has_any(b) {
         return;
     }
     let mut hits: Vec<(&Rule, Code)> = Vec::new();

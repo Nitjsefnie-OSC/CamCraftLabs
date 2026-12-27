@@ -22,6 +22,8 @@ Z-20            <- error: move in G33 with no K word
 Z-20 K1.5       <- correct
 ```
 
+A block with only a rotary axis (`A1`) is such a move too.
+
 **Why some are warnings.** The PathPilot words of G33 and G33.1 are on the page of the lathe, and this
 checker reads mill programs. `G0 G53` with no axis word is against the page, but `rs274` takes it. It
 refuses a G53 alone, also when G0 is on. For PathPilot the page asks for the word and does not say
@@ -33,7 +35,8 @@ Haas and FANUC: not covered.
 
 - A K of 0: `rs274` takes it.
 - An M61 with a fraction (`M61 Q1.5`): no fact refuses it, and `rs274` takes it.
-- A value from an expression (`M61 Q#1`): the word is there, and its value is not known.
+- A block with a `#` or a `[` anywhere: none of its words is looked at. `G33 Z#1` with no K has no finding; the
+  report lists the line as not checked.
 - A block after a call, or in an O-word branch or loop: the motion mode is not known there, and the report lists the line.
 - Whether the speed times the lead is more than the axis can do.
 
