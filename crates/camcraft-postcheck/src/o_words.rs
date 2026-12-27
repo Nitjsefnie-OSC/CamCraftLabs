@@ -100,7 +100,7 @@ pub struct OForm {
 
 /// Where a line stands.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum Place {
+pub(crate) enum Place {
     /// In the program: the control comes to it.
     Program,
     /// Below the M2 or M30 of the main program: only a call can lead there.
@@ -110,7 +110,7 @@ enum Place {
 }
 
 /// An O-word with a keyword: its line, its label, its keyword and its place.
-type Word = (usize, String, OKey, Place);
+pub(crate) type Word = (usize, String, OKey, Place);
 
 /// One fault, with its line and its keyword.
 #[derive(Debug, PartialEq)]
@@ -127,7 +127,7 @@ const MAX_OPEN: usize = 1000;
 /// one below a line that may end the program. Or the line of a label that comes from an expression,
 /// or of a keyword that is not known: the structure is not certain then. Below the end of the
 /// program such a line is only text.
-fn read(blocks: &[Block]) -> Result<(Vec<Word>, Option<usize>), usize> {
+pub(crate) fn read(blocks: &[Block]) -> Result<(Vec<Word>, Option<usize>), usize> {
     let mut out: Vec<Word> = Vec::new();
     // Whether the last `do` or `while` of a label is a `do`: the next `while` closes it.
     let mut is_do: HashMap<String, bool> = HashMap::new();
