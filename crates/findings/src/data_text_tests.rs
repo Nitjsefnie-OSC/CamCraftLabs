@@ -1,4 +1,5 @@
 use super::*;
+use crate::catalog::Texts;
 use serde::Deserialize;
 
 const EN: crate::catalog::Entries = &[("x.only", "Only English")];
@@ -42,8 +43,8 @@ fn key(json: &str, list: &str, at: usize, field: &str) -> String {
 
 /// [`TEXTS`] with a German catalog of `entries`.
 fn german(entries: crate::catalog::Entries) -> DataTexts {
-    let others: &'static [(&'static str, crate::catalog::Entries)] =
-        Box::leak(vec![("de", entries)].into_boxed_slice());
+    let others: &'static [(&'static str, Texts)] =
+        Box::leak(vec![("de", Texts::Plain(entries))].into_boxed_slice());
     DataTexts {
         catalogs: Catalogs {
             english: EN,

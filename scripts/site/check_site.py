@@ -23,6 +23,8 @@ finding cards (CamCraftLabs#269). The script link.js, which gets a part from a l
 The translated docs under docs/ (CamCraftLabs#768) have their own lists: DOCS_LINK_HOSTS, DOCS_TEXT_HOSTS and
 DOCS_HOME_PATH, and no bare-name rule (docs_check.py checks their banner, footer and links).
 CamCraft's guide under docs/guide/ has the GUIDE_ lists on top of them (CamCraftLabs#1150).
+The pages of nc2sc and pdf2sc are made and checked in their own repositories (CamCraftLabs#1425): they have no banner, and
+tool_pages.py checks their folders, not this script.
 Exit 0 when all pass, 1 otherwise.
 """
 
@@ -33,10 +35,10 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import short_address  # noqa: E402
 import tool_registry  # noqa: E402
 
 EXTERNAL_TOOLS = {t["url"] for t in tool_registry.load()["tool"] if "url" in t}
+TAKEN = set(tool_registry.taken())
 
 BANNER = "Labs evaluation build - not a released tool"
 COMMIT = re.compile(r"Build commit: <code>([^<]+)</code>")
@@ -170,7 +172,7 @@ def bare_hosts(text: str, suffix: str) -> list[str]:
 
 
 def pages(out: Path) -> list[Path]:
-    return sorted(out.rglob("*.html"))
+    return sorted(p for p in out.rglob("*.html") if p.relative_to(out).parts[0] not in TAKEN)
 
 
 def resolve(page: Path, link: str, out: Path) -> Path | None:
@@ -231,9 +233,9 @@ def check(out: Path) -> list[str]:
         errs.append(f"pages name different build commits: {sorted(commits)}")
 
     for f in sorted(out.rglob("*")):
-        if not f.is_file() or f.suffix not in TEXT_SUFFIXES:
-            continue
         rel = f.relative_to(out)
+        if not f.is_file() or f.suffix not in TEXT_SUFFIXES or rel.parts[0] in TAKEN:
+            continue
         docs, guide = rel.parts[0] == DOCS, rel.parts[:2] == GUIDE
         try:
             text = f.read_text(encoding="utf-8")
@@ -247,10 +249,8 @@ def check(out: Path) -> list[str]:
                 if not (docs and rx is HOME_PATH and DOCS_HOME_PATH.match(m.group(0))):
                     errs.append(f"{rel}: {what}: {m.group(0)!r}")
                     break
-        # External tool addresses are allowed only as exact anchor destinations, and in the refresh tag of the page
-        # that is the short address of that tool (short_address.py).
+        # External tool addresses are allowed only as exact anchor destinations.
         if f.suffix == ".html":
-            text = short_address.without_refresh(rel, text)
             text = ANCHOR.sub(lambda m: m.group(0).replace(HREF.search(m.group(0)).group(1), "")
                               if HREF.search(m.group(0)) and HREF.search(m.group(0)).group(1) in EXTERNAL_TOOLS
                               else m.group(0), text)

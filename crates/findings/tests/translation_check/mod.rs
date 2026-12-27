@@ -140,7 +140,7 @@ pub fn catalog_errors(catalogs: &Catalogs, data: &[(String, String)]) -> Vec<Str
         .chain(data.iter().map(|(id, en)| (id.as_str(), en.as_str())))
         .collect();
     let mut out = Vec::new();
-    for (tag, entries) in catalogs.others {
+    for (tag, entries) in catalogs.languages() {
         let have: BTreeMap<&str, &str> = entries.iter().copied().collect();
         for (id, en) in &english {
             match have.get(id) {

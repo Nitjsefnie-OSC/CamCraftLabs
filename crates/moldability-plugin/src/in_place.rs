@@ -1,4 +1,5 @@
-//! Whether SolidCraft's mesh of a body is where its listed faces and edges are (CamCraftLabs#1321).
+//! Whether SolidCraft's mesh of a body is where its listed faces and edges are (CamCraftLabs#1321),
+//! and which bodies are copies (CamCraftLabs#1382).
 //! Provenance: our own geometry; the placements are those of SolidCraft's documented command
 //! `component.list` (its schema).
 
@@ -52,6 +53,34 @@ fn own_name(list: &Value, component: u64, name: &Value) -> bool {
     all.find(|c| c["id"] == component)
         .and_then(|c| c["bodies"].as_array())
         .is_some_and(|b| name.is_string() && b.contains(name))
+}
+
+/// The component that owns the body name in `list` (the one whose `bodies` holds it), or None:
+/// the name is a copy such as `Block (Part:2)`, or the list does not say.
+pub fn owning(list: &Value, name: &str) -> Option<u64> {
+    let components = list["components"].as_array()?;
+    for c in components {
+        let owned = c["bodies"]
+            .as_array()
+            .is_some_and(|bodies| bodies.iter().any(|b| b.as_str() == Some(name)));
+        if owned {
+            return c["id"].as_u64();
+        }
+    }
+    None
+}
+
+/// The bodies `all` of a design as its components' own bodies and the copies, each in their order.
+/// When the list names none of them as a component's own, nothing is taken for a copy.
+pub fn own_and_copies(list: &Value, all: Vec<String>) -> (Vec<String>, Vec<String>) {
+    let (own, copies): (Vec<_>, Vec<_>) = all
+        .into_iter()
+        .partition(|name| owning(list, name).is_some());
+    if own.is_empty() {
+        (copies, own)
+    } else {
+        (own, copies)
+    }
 }
 
 /// True when one of the bodies is in a moved or turned component: its faces are in the coordinates of

@@ -28,9 +28,11 @@ if ! command -v wasm-tools >/dev/null 2>&1; then
   PATH="$root/target/wasm-tools/bin:$PATH"
 fi
 # The checks are collected by build.rs with their full path: keep the path of this machine out of
-# the module (CamCraftLabs#695).
+# the module (CamCraftLabs#695). SolidCraft takes a command's component up to 16 MiB: the names of
+# the functions, 1.4 MiB that only a debugger reads, are left out.
 RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$root=." \
-  cargo build -p moldability-plugin --lib --release --target wasm32-unknown-unknown --locked
+  cargo build -p moldability-plugin --lib --release --target wasm32-unknown-unknown --locked \
+  --config 'profile.release.strip="symbols"'
 core="$root/target/wasm32-unknown-unknown/release/moldability_plugin.wasm"
 
 rm -rf "$out"
@@ -46,8 +48,13 @@ while IFS='=' read -r name wat; do
   wasm-tools parse "$wat" -o "$work/$name.wasm"
   set -- "$@" --adapt "$name=$work/$name.wasm"
 done < "$work/adapters.txt"
-wasm-tools component new "$core" "$@" -o "$out/moldability.wasm"
+wasm-tools component new "$core" "$@" -o "$work/moldability.wasm"
+# SolidCraft takes a component of at most 16 MiB. The function names are about 1.5 MB of it and serve
+# only the trace of a crash (CamCraftLabs#1406).
+wasm-tools strip --all "$work/moldability.wasm" -o "$out/moldability.wasm"
+ls -l "$out/moldability.wasm"
 wasm-tools validate "$out/moldability.wasm"
+echo "moldability.wasm: $(wc -c < "$out/moldability.wasm") bytes, at most 16777216"
 
 cargo run -q -p moldability-plugin --bin moldability-plugin-manifest --locked > "$out/plugin.json"
 cp "$here"/package-tests/*.json "$out/tests/"
@@ -70,4 +77,14 @@ done
 for design in half-pipe-in-component half-pipe-turned half-pipe-copy-turned half-pipe-first-turned; do
   solidcraft-cli run "$root/data/mold/check-part/scripts/$design.json" --save "$out/tests/$design.sc" --quiet
 done
+# For check, the fixes and Make mold (CamCraftLabs#1382): two of the parts above in a component that
+# is turned and moved, one in a component turned on its side, and one with a copy above it.
+for part in draft boss; do
+  solidcraft-cli run "$root/data/mold/check-part/scripts/in-moved-component.json" \
+    --in "$out/tests/$part.sc" --save "$out/tests/$part-moved.sc" --quiet
+done
+solidcraft-cli run "$root/data/mold/check-part/scripts/on-its-side.json" \
+  --in "$out/tests/draft.sc" --save "$out/tests/draft-on-its-side.sc" --quiet
+solidcraft-cli run "$root/data/mold/check-part/scripts/copy-above.json" \
+  --in "$out/tests/draft.sc" --save "$out/tests/draft-copy-above.sc" --quiet
 echo "built $out"

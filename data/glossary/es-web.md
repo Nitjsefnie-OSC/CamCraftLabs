@@ -12,7 +12,7 @@ place and checked the sense. Rules: [web-sources.md](web-sources.md) and
 | from one publisher (`medium`) | 25 |
 | only a translated page, a near sense or a weak page (`low`) | 53 |
 | nothing found | 7 |
-| pages and documents cited | 108 |
+| pages and documents cited | 110 |
 
 ## Added after the check
 

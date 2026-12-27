@@ -1,0 +1,9 @@
+{
+  "entry": "make-mold",
+  "description": "The boss part in a component that is turned and moved: the mold is made round the part where it stands (CamCraftLabs#1382).",
+  "design": "boss-moved.sc",
+  "params": {"machine": "pim-150a", "material": "ps"},
+  "expect": {
+    "reply": {"result": {"made": true, "applied": true, "mold": {"machine": "pim-150a"}}}
+  }
+}

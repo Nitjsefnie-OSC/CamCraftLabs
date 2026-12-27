@@ -8,10 +8,12 @@
 //! (https://en.wikipedia.org/wiki/Riser_(casting)).
 
 use crate::cast::Feeder;
+use crate::mesh::frame;
 use crate::topo::closest_on_triangle;
 use crate::voxels::{Grid, Item, offsets};
-use machinability::geom::{Mesh, V, len, scale, sub};
+use machinability::geom::{Mesh, V, add, dot, len, scale, sub};
 use std::collections::BinaryHeap;
+use std::f64::consts::PI;
 
 /// The least reading of the narrowest place, in voxels, for a way that is told: it stands for
 /// three voxels across. In a thinner wall the voxels cannot tell one way from another.
@@ -20,6 +22,11 @@ const LEAST: f64 = 4.0;
 /// and never to get thinner from `SAME` on (our own choice). Between the two nothing is said.
 const NARROW: f64 = 0.8;
 const SAME: f64 = 0.95;
+/// The metal is measured at least this often along a way, in mm, so that a neck of this height or
+/// more is not stepped over, wherever it is (review of CamCraftLabs#1427).
+const STEP: f64 = 0.5;
+/// How far under the top of a feeder's place the measuring ends, in mm.
+const UNDER: f64 = 1e-3;
 
 /// The best way from a thick place to a feeder.
 #[derive(Debug, Clone, PartialEq)]
@@ -54,11 +61,62 @@ fn across(mesh: &Mesh, p: V) -> Option<f64> {
     mesh.hit(p, inward).map(|(far, _)| near + far)
 }
 
+/// The thickness of the metal at `p` square to `pull`: across from the nearest side. On the way
+/// straight up to a top, [`across`] would read the metal under that top and not the neck below it.
+fn beside(mesh: &Mesh, p: V, pull: V) -> Option<f64> {
+    const HALF: usize = 12;
+    let (u, v, _) = frame(pull).ok()?;
+    let far = |k: usize| {
+        let (s, c) = (PI * k as f64 / HALF as f64).sin_cos();
+        mesh.hit(p, add(scale(u, c), scale(v, s))).map(|(d, _)| d)
+    };
+    let all: Vec<f64> = (0..2 * HALF).map(far).collect::<Option<_>>()?;
+    let across = |k: usize| (all[k], all[k] + all[(k + HALF) % (2 * HALF)]);
+    let nearest = (0..2 * HALF)
+        .map(across)
+        .min_by(|a, b| a.0.total_cmp(&b.0))?;
+    Some(nearest.1)
+}
+
 /// True when the surface lies between `a` and `b`, such as a slit thinner than the voxels.
 fn parted(mesh: &Mesh, a: V, b: V) -> bool {
     let d = sub(b, a);
     let l = len(d);
     l > 0.0 && mesh.hit(a, scale(d, 1.0 / l)).is_some_and(|(t, _)| t < l)
+}
+
+/// The places from `a` to `b`, both too, at least every `STEP` mm.
+fn places(a: V, b: V) -> impl DoubleEndedIterator<Item = V> {
+    let d = sub(b, a);
+    let n = (len(d) / STEP).ceil().max(1.0) as u32;
+    (0..=n).map(move |k| add(a, scale(d, f64::from(k) / f64::from(n))))
+}
+
+/// The narrowest place from `a` to `b` and its thickness.
+fn narrowest(mesh: &Mesh, a: V, b: V) -> Option<(V, f64)> {
+    let mut least: Option<(V, f64)> = None;
+    for p in places(a, b) {
+        let thick = across(mesh, p)?;
+        if least.is_none_or(|(_, t)| thick < t - 1e-6) {
+            least = Some((p, thick));
+        }
+    }
+    least
+}
+
+/// The narrowest neck on the way straight up from `a` to just under the top `top`: a place with
+/// wider metal above it. A top with rounded edges only gets narrower up to its end, and is none.
+/// The outer None: the metal could not be measured.
+fn neck_below(mesh: &Mesh, a: V, top: V, pull: V) -> Option<Option<(V, f64)>> {
+    let (mut wide, mut least) = (0.0_f64, None);
+    for p in places(a, sub(top, scale(pull, UNDER))).rev() {
+        let thick = beside(mesh, p, pull)?;
+        if thick < SAME * wide && least.is_none_or(|(_, t)| thick < t - 1e-6) {
+            least = Some((p, thick));
+        }
+        wide = wide.max(thick);
+    }
+    Some(least)
 }
 
 /// For each voxel, the reading at the narrowest place of the widest way to it from `start`.
@@ -118,6 +176,24 @@ fn through(g: &Grid, start: usize, end: usize, least: f64) -> Option<Vec<usize>>
     Some(out)
 }
 
+/// The free top straight above `heart`, when the metal on the way up to it is nowhere narrower than
+/// `NARROW` of the thick place's `section`, such as the top of a boss: a feeder can stand there,
+/// whatever the rest of the part is like (CamCraftLabs#1424). Measured on the mesh, so it needs no
+/// voxels. `SAME` would be too strict: on a coarse mesh of a round boss the section reads some per
+/// cent too thick.
+pub fn own_top(mesh: &Mesh, (heart, section): (V, f64), pull: V) -> Option<V> {
+    let (up, i) = mesh.hit(heart, pull)?;
+    let top = add(heart, scale(pull, up));
+    let looks_up = dot(mesh.tris.get(i)?.n, pull) >= 0.99;
+    if !looks_up || mesh.blocked(add(top, scale(pull, 1e-3)), pull) {
+        return None;
+    }
+    let keeps = |(_, thick): (V, f64)| thick >= NARROW * section;
+    let below = sub(top, scale(pull, up.min(UNDER)));
+    let whole = keeps(narrowest(mesh, heart, below)?);
+    (whole && neck_below(mesh, heart, top, pull)?.is_none_or(keeps)).then_some(top)
+}
+
 /// The best way from `heart`, a point in the middle of a thick place of `section` mm, to one of
 /// `feeders`. None when no way is found, when the voxels are too coarse to find it, or when it is
 /// only a little thinner than the thick place.
@@ -141,15 +217,23 @@ pub fn way(
         return None;
     }
     let on_way = through(g, start, end, best[end])?;
+    // From the feeder down to the middle of its section, too: a neck can be close under the top.
     let mut neck = (g.centre(end), across(mesh, g.centre(end))?);
+    let deep = dot(sub(feeder, neck.0), pull);
+    let under = sub(feeder, scale(pull, deep.max(2.0 * UNDER)));
+    if let Some(up) = neck_below(mesh, under, feeder, pull)?
+        && up.1 < neck.1 - 1e-6
+    {
+        neck = up;
+    }
     for pair in on_way.windows(2) {
         let (p, q) = (g.centre(pair[0]), g.centre(pair[1]));
         if parted(mesh, p, q) {
             return None;
         }
-        let thick = across(mesh, q)?;
-        if thick < neck.1 - 1e-6 {
-            neck = (q, thick);
+        let least = narrowest(mesh, p, q)?;
+        if least.1 < neck.1 - 1e-6 {
+            neck = least;
         }
     }
     let neck = if neck.1 < NARROW * section {

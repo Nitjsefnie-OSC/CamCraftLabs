@@ -10,7 +10,7 @@ use crate::sizes::opening;
 /// A face that leans up to 30 degrees from the tool direction is a side of the part.
 const SIDE: f64 = 0.5 + 1e-6;
 /// Jaws press on what faces them within about 25 degrees.
-const FACING: f64 = 0.9;
+pub(crate) const FACING: f64 = 0.9;
 /// Two sides face apart when a jaw direction half way between them faces both.
 const APART: f64 = 1.0 - 2.0 * FACING * FACING;
 /// Directions within about 1 degree count as the same.

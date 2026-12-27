@@ -19,6 +19,9 @@ What gets a version:
 A script's hash is taken after its own imports got their versions, so a change in an imported module
 changes the address of every module that imports it, up to the page. An import cycle is an error.
 
+A page taken from another repository (tool_pages.py, CamCraftLabs#1425) brings its own version, its commit, in each
+link between its files. That is as good: a commit has one build only, so a changed file has a new address.
+
 An import and `new URL("x", import.meta.url)` resolve from the script's folder, but a browser resolves
 `fetch("x")` from the page that runs the script. So a relative `fetch` in a script that a page in
 another folder loads (directly or through imports) is an error: write `new URL("x", import.meta.url)`.
@@ -29,6 +32,11 @@ import re
 import sys
 from pathlib import Path
 from urllib.parse import unquote
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))  # `python3 -I` drops the script folder from the path
+
+import tool_registry  # noqa: E402
 
 # .bin: the parts of the design reader's engine (crates/machinability-sc/pack.mjs, CamCraftLabs#430).
 ASSETS = {".css", ".js", ".mjs", ".wasm", ".bin"}
@@ -80,6 +88,7 @@ class Versions:
         self.tokens: dict[Path, str] = {}
         self.busy: list[Path] = []
         self._loaders: dict[Path, set[Path]] | None = None
+        self.taken = {self.out / t: (tool_registry.source(self.out, t) or {}).get("commit", "")[:12] for t in tool_registry.taken()}
 
     def _rel(self, p: Path) -> str:
         return p.relative_to(self.out).as_posix() or "."
@@ -207,7 +216,8 @@ class Versions:
                 if target is None:
                     continue
                 want = f"?v={hashlib.sha256(target.read_bytes()).hexdigest()[:12]}"
-                if m.group(4) != want:
+                own = next((f"?v={v}" for d, v in self.taken.items() if v and d in f.parents and d in target.parents), want)
+                if m.group(4) not in (want, own):
                     got = m.group(4) or "no version"
                     bad.append(f"{f.relative_to(self.out)}: {m.group(3)}: {got}, want {want}")
         return bad

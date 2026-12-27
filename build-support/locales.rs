@@ -1,12 +1,11 @@
-//! Shared by the build scripts of the crates with translated texts: makes the sorted tables of
-//! `findings::catalog` from `locales/<tag>/*.json`, so that a new language adds files and no line
-//! to a shared list, and no file is parsed at run time (CamCraftLabs#1106).
+//! Shared by the build scripts of the crates with translated texts: reads the texts of
+//! `locales/<tag>/*.json`, so that a new language adds files and no line to a shared list, and no
+//! file is parsed at run time (CamCraftLabs#1106); tables.rs or packed.rs makes their tables.
 //! Provenance: our own code; serde_json reads the files.
 
 use serde_json::{Map, Value};
 use std::collections::BTreeMap;
 use std::error::Error;
-use std::fmt::Write as _;
 use std::path::{Path, PathBuf};
 
 /// The entries of the folder `dir`, by name in order, without hidden ones.
@@ -50,21 +49,15 @@ fn texts(dir: &Path) -> Result<BTreeMap<String, String>, Box<dyn Error>> {
     Ok(out)
 }
 
-/// `pub const OTHERS`: each folder of `dir` as `(tag in lower case, texts sorted by id)`. The texts
-/// are statics: a constant would be compiled in again at each place that uses it.
-pub fn tables(dir: &Path) -> Result<String, Box<dyn Error>> {
-    let mut out = String::new();
-    let mut list = String::from("pub const OTHERS: &[(&str, &[(&str, &str)])] = &[\n");
-    for (n, path) in entries(dir)?.into_iter().enumerate() {
+/// The texts by id of each language, with its tag in lower case.
+type Languages = Vec<(String, BTreeMap<String, String>)>;
+
+/// The texts of each language: a folder of `dir`.
+pub fn read(dir: &Path) -> Result<Languages, Box<dyn Error>> {
+    let mut out = Vec::new();
+    for path in entries(dir)? {
         let tag = path.file_name().and_then(|n| n.to_str()).unwrap_or("");
-        writeln!(list, "    ({:?}, &T{n}),", tag.to_ascii_lowercase())?;
-        let texts = texts(&path)?;
-        writeln!(out, "static T{n}: [(&str, &str); {}] = [", texts.len())?;
-        for (id, text) in texts {
-            writeln!(out, "    ({id:?}, {text:?}),")?;
-        }
-        writeln!(out, "];")?;
+        out.push((tag.to_ascii_lowercase(), texts(&path)?));
     }
-    writeln!(out, "{list}];")?;
     Ok(out)
 }

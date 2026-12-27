@@ -4,12 +4,13 @@
 pub mod catalog;
 pub mod data_text;
 mod markdown;
+pub mod packed;
 pub mod plural;
 mod shop;
 mod text;
 
 pub use markdown::render_markdown;
-pub use shop::{MAX_FACES, Section, ShopItem, ShopReport, part_name};
+pub use shop::{Fix, MAX_FACES, Section, ShopItem, ShopReport, part_name};
 pub use text::render_text;
 
 use serde::{Deserialize, Serialize};

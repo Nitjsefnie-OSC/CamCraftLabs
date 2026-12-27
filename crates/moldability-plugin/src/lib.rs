@@ -24,6 +24,7 @@ pub mod direct;
 pub mod failure;
 pub mod fix;
 mod fix_out;
+pub mod frame;
 pub mod hinge;
 pub mod hints;
 pub mod in_place;
@@ -34,9 +35,13 @@ pub mod manifest;
 pub mod memory;
 pub mod mesh_size;
 pub mod options;
+pub mod overview;
+pub mod page;
 pub mod pick;
+pub mod pour;
 pub mod reply;
 pub mod report;
+pub mod row_id;
 pub mod stale;
 pub mod steps;
 pub mod text;
@@ -61,8 +66,9 @@ pub const WORK_GRANT: &str = "work-folder-for-step-export";
 /// The most bodies whose faces are named (one `model.faces` call each).
 pub const MAX_NAMED_BODIES: usize = 64;
 /// The shop report the panel's Export report button writes, in the approved folder
-/// (CamCraftLabs#574; SolidCraft 0.60.2 gives a plugin no save dialog and no clipboard).
-pub const REPORT_FILE: &str = "moldability-report.md";
+/// (CamCraftLabs#574, a web page since #1415; SolidCraft 0.60.2 gives a plugin no save dialog and
+/// no clipboard).
+pub const REPORT_FILE: &str = "moldability-report.html";
 
 /// Reads the STEP text SolidCraft exported, up to the size the plugin takes.
 pub fn read_step(step_text: &str) -> Result<Brep, String> {
@@ -89,10 +95,13 @@ pub struct Checked {
     pub reply: Value,
     /// The panel; its steps are only made for a check that the panel shows ([`check_within`]).
     pub panel: Kept,
-    /// The shop report in Markdown, with the faces named as the panel names them.
-    pub report: String,
-    /// The findings' row ids and faces.
+    /// The shop report, with the faces named as the panel names them (page.rs makes the page).
+    pub report: findings::ShopReport,
+    /// The findings' row ids and faces, and the hints'.
     pub rows: Vec<report::Row>,
+    pub hint_rows: Vec<report::Row>,
+    /// The part of a check that the panel shows, for the picture of the page.
+    pub brep: Option<Brep>,
 }
 
 /// Reads the STEP text SolidCraft exported, checks it with `s`, and names the faces from the
@@ -115,30 +124,37 @@ pub fn check_marked(
     bodies: &[String],
     model_faces: &[Value],
 ) -> Result<Checked, String> {
-    check_within(step_text, s, marks, bodies, model_faces, None)
+    check_within(step_text, s, marks, (bodies, &[]), model_faces, None)
 }
 
 /// [`check_marked`], refused before the check when it would need more than `memory` has left
-/// (CamCraftLabs#760): running out of memory stops the plugin with no word in its panel.
+/// (CamCraftLabs#760): running out of memory stops the plugin with no word in its panel. The reply
+/// and the panel name the `copies` of the bodies, which the STEP text does not have
+/// (CamCraftLabs#1382).
 pub fn check_within(
     step_text: &str,
     s: &mold::Settings,
     marks: &[Value],
-    bodies: &[String],
+    (bodies, copies): (&[String], &[String]),
     model_faces: &[Value],
     memory: Option<Memory>,
 ) -> Result<Checked, String> {
     let brep = read_step(step_text)?;
     let mut out = check_brep(&brep, s, marks, bodies, model_faces, memory)?;
-    out.panel.steps = steps::make::steps(&steps::make::Checked {
+    let of = steps::make::Checked {
         part: &out.check,
         shown: &out.check,
         settings: s,
         brep: &brep,
         rows: &out.rows,
-        bodies: bodies.len(),
-    })?;
+        // The fixes and Make mold count the copies too: they take a design with one body.
+        bodies: bodies.len() + copies.len(),
+    };
+    out.panel.steps = steps::make::steps(&of)?;
     out.panel.status = out.panel.steps.resting().into();
+    overview::fill(&mut out.panel, &of, &out.hint_rows)?;
+    report::left_out(&mut out, copies);
+    out.brep = Some(brep);
     Ok(out)
 }
 
@@ -172,19 +188,26 @@ pub fn check_brep(
     let mut reply = report::reply(&check, &rows, brep.faces.len(), named);
     reply["hints"] = hints::reply(&check, &hint_rows);
     let mut panel = report::panel(&check, &rows, bodies, brep.faces.len());
-    panel.hints = hints::hint_rows(&check, &hint_rows);
+    panel.pour = pour::Shown::of(&check.process)?;
+    if let Some(advice) = &panel.pour.advice {
+        reply["pour"] = serde_json::json!(advice);
+    }
     let names: Vec<Vec<String>> = rows.iter().map(|r| r.faces.clone()).collect();
-    let report = mold::shop::report(&check, &names).to_markdown();
+    let report = mold::shop::report(&check, &names);
     Ok(Checked {
         check,
         reply,
         panel,
         report,
         rows,
+        hint_rows,
+        brep: None,
     })
 }
 
-/// The `select.set` parameters for a finding's row, with the body names of the design.
+/// The `select.set` parameters for a finding's row. The row names its bodies; `bodies` are those
+/// that the design has now, in any order and with the copies or not: a body that is gone is refused
+/// here, because a command that SolidCraft refuses fails the whole call.
 pub fn select_params(row: &str, bodies: &[String]) -> Result<Value, String> {
     let picks = report::parse_row(row)?;
     if picks.is_empty() {
@@ -192,8 +215,10 @@ pub fn select_params(row: &str, bodies: &[String]) -> Result<Value, String> {
     }
     let items: Result<Vec<Value>, String> = picks
         .iter()
-        .map(|(b, i)| {
-            let body = bodies.get(*b).ok_or(t("error.design_changed"))?;
+        .map(|(body, i)| {
+            if !bodies.contains(body) {
+                return Err(t("error.design_changed").into());
+            }
             Ok(serde_json::json!({"type": "face", "body": body, "index": i}))
         })
         .collect();

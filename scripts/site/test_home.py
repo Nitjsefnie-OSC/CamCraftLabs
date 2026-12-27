@@ -50,8 +50,8 @@ class HomeTests(unittest.TestCase):
         for raw in ("nclint-web", "postcheck-web", "support-tiers", "formulas-web"):
             self.assertNotIn(f">{raw}<", html)
         self.assertIn('<a class="tool" href="nclint-web/">nc-lint</a>', html)
-        self.assertIn('<a class="tool" href="https://mkinney.github.io/nc2sc/">nc2sc</a>', html)
-        self.assertIn('<a class="tool" href="https://mkinney.github.io/pdf2sc/">pdf2sc</a>', html)
+        self.assertIn('<a class="tool" href="nc2sc/">nc2sc</a>', html)
+        self.assertIn('<a class="tool" href="pdf2sc/">pdf2sc</a>', html)
         self.assertIn("G-code to SolidCraft: simulate", html)  # CamCraftLabs#1258: the longer text is the description
         for li in items(html):
             self.assertRegex(li, r'<span class="what">[^<]{20,}', li)
@@ -145,7 +145,7 @@ class HomeTests(unittest.TestCase):
             # A live tool, plugin or language that is missing from the home page fails the check.
             page = (out / "index.html").read_text()
             cut = re.sub(r'<li><a class="tool" href="(nclint-web/|https://github.com/mkinney/solidcraft-moldability'
-                         r'|https://mkinney.github.io/(?:nc2sc|pdf2sc)/)".*?</li>', "", page)
+                         r'|(?:nc2sc|pdf2sc)/)".*?</li>', "", page)
             cut = cut.replace('<span lang="fr">', "<span>").replace('href="docs/glossary/"', "")
             cut = cut.replace("The CamCraft guide in ", "")
             (out / "index.html").write_text(cut)

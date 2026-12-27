@@ -1,0 +1,2 @@
+- `CAST-RISER` asks for a feeder on the free top of a boss when only its sides are thick. Before, two bosses on a plate were each told that no open riser can stand on them. These findings are now notes, and `mold make` stands a riser on each such top (CamCraftLabs#1424).
+- `CAST-RISER` tells the way of the feed for more parts: it no longer depends on how the part is turned about the pull, and the search has up to four times as many voxels, so a thinner web of a large part is found (CamCraftLabs#1424).

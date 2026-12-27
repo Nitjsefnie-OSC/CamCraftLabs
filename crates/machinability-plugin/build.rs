@@ -3,6 +3,8 @@
 
 #[path = "../../build-support/locales.rs"]
 mod locales;
+#[path = "../../build-support/tables.rs"]
+mod tables;
 
 use std::path::PathBuf;
 
@@ -11,7 +13,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let out = PathBuf::from(std::env::var("OUT_DIR")?);
     std::fs::write(
         out.join("locales.rs"),
-        locales::tables(&here.join("locales"))?,
+        tables::tables(&locales::read(&here.join("locales"))?)?,
     )?;
     Ok(())
 }

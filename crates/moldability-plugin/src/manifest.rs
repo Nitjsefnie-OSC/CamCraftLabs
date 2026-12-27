@@ -23,14 +23,14 @@ pub const MIN_HOST_VERSION: &str = "0.60.2";
 /// `docs/plugins.md`, "View commands"). `file.export_step` is in the `file` command group, the
 /// only group asked for. `model.edges` reads the direction of a picked edge (CamCraftLabs#570).
 /// **Make mold** (CamCraftLabs#576) runs the commands of `mold make`'s script
-/// (`mold::make_script::COMMANDS` but `solid.draft`, which is above). `file.export` rates a
-/// design whose fixture bodies (CamCraftLabs#1085) are left out of the check and Make mold.
+/// (`mold::make_script::COMMANDS` but `solid.draft`, which is above).
 /// `model.mesh` is read by `check-part`, which writes no STEP file, and so is `component.list`:
-/// whether the component of a part is moved or turned (CamCraftLabs#1321).
-pub const COMMANDS: [&str; 19] = [
+/// whether the component of a part is moved or turned (CamCraftLabs#1321), and which bodies are
+/// copies. The fixes and Make mold read it for the place of the part, and `solid.scale` is their probe
+/// too (frame.rs, CamCraftLabs#1382).
+pub const COMMANDS: [&str; 18] = [
     "inspect.measure",
     "file.export_step",
-    "file.export",
     "model.faces",
     "model.edges",
     "model.mesh",
@@ -62,7 +62,7 @@ pub const RIBBON_LABEL: &str = "Moldability";
 /// is the schema `title` (the Plugins-menu row and the dialog title); the text is the schema
 /// `description`, which agents read in `plugin.tools`. "Panel only" entries are the ones only the
 /// panel calls, as its Export report button does (CamCraftLabs#574).
-pub const ENTRIES: [(&str, &str, &str); 14] = [
+pub const ENTRIES: [(&str, &str, &str); 15] = [
     ("check", "entry.check.title", "entry.check.text"),
     (
         "check-part",
@@ -75,6 +75,7 @@ pub const ENTRIES: [(&str, &str, &str); 14] = [
         "entry.export-report.text",
     ),
     ("show", "entry.show.title", "entry.show.text"),
+    ("show-all", "entry.show-all.title", "entry.show-all.text"),
     ("settings", "entry.settings.title", "entry.settings.text"),
     ("fix-draft", "entry.fix-draft.title", "entry.fix-draft.text"),
     (
@@ -156,6 +157,8 @@ pub fn manifest(version: &str) -> Result<Value, String> {
         json!({"name": "export-report", "effect": "edit", "job": true,
          "input_schema": named("export-report", event_schema())?}),
         json!({"name": "show", "effect": "edit", "input_schema": named("show", event_schema())?}),
+        json!({"name": "show-all", "effect": "edit",
+         "input_schema": named("show-all", event_schema())?}),
         json!({"name": "settings", "effect": "read",
          "input_schema": named("settings", event_schema())?}),
         json!({"name": "fix-draft", "effect": "edit", "job": true,
