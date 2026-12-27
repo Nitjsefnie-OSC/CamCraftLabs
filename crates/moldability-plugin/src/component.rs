@@ -379,7 +379,7 @@ mod make;
 mod panel;
 mod part;
 mod step;
-use design::{components, export, parts, placed, selection, to_check};
+use design::{components, export, no_place, parts, selection, to_check};
 use drawn::{draw, draw_kept, draw_over, keep, last_check, status, status_over};
 
 export!(Plugin);

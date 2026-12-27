@@ -1481,7 +1481,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable branch, 2026-12-10
       - name: Build the STEP reader image
         run: docker build -t camcraftlabs-step-reader tools/step-reader
-      - name: Install SolidCraft 0.58.0 (digest checked)
+      - name: Install SolidCraft headless (checked by digest)
         run: sh tools/mold-make/install-solidcraft.sh "$RUNNER_TEMP/solidcraft"
       - run: cargo build --release -p mold
       - name: Make the molds of the stored cases under SolidCraft

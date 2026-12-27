@@ -36,12 +36,10 @@ parts, with the results: [moldability-moldcraft.md](moldability-moldcraft.md).
   as one part with it they would hide each other from the pull. The details and the reply
   (`bodies_left_out`) name the copies. The fixes and Make mold take a design with one body and count
   the copies too (CamCraftLabs#1382).
-- **Points of a fix in a moved component** (`frame.rs` of the machinability plugin, which both use, CamCraftLabs#1382). SolidCraft 0.60.2 to
-  0.62.0 look for the points of a plugin's command in the component's own coordinates, a later one
-  (seen in the source of 0.67.1 and 0.68.0) in those of the design. So before a fix or Make mold
-  changes a part in a moved component, the plugin scales it once, measures which coordinates were
-  taken, and deletes that step again. When SolidCraft does not say where the component is, for
-  example after a move whose position is not captured, nothing is changed and the reason is shown.
+- **Points of a fix in a moved component** (`frame.rs` of the machinability plugin, which both use, CamCraftLabs#1382).
+  SolidCraft takes the points of a plugin's command where the part stands in the design. When it does
+  not say where the component is, for example after a move whose position is not captured, nothing is
+  changed and the reason is shown.
 - **The panel** (CamCraftLabs#1386) has **Check part** (checks with the saved settings) and
   **Settings** (entry `settings`, opens the dialog again) at the top. Under them stand one answer
   ("Ready to make", "Can be made, but costly" or "Can't be made yet"), how many kinds of problems
@@ -274,7 +272,7 @@ the shop terms of `data/glossary/`, the review mark, texts that fit the panel).
   `moldability-plugin` artifact under `out/step`), so an older committed export cannot hide a wrong
   count; clippy on the wasm32 glue, the release
   repository's files, the package built by `release/solidcraft-moldability/build-package.sh`,
-  `solidcraft-cli plugin check` and `plugin test --require-cases` (SolidCraft 0.60.2), the release
+  `solidcraft-cli plugin check` and `plugin test --require-cases` (the SolidCraft of `tools/solidcraft-cli/pin.env`), the release
   zip made with `plugin-release package --repo mkinney/solidcraft-moldability` and tested on its own
   files, and the zip installed the way Install does, checking `draft.sc` and clicking its first
   finding.

@@ -114,12 +114,7 @@ pub(super) fn relieve(params: &Value, of: Of, o: Options) -> Result<Value, FixFa
     let mut made = Vec::new();
     for c in &commands {
         let name = c["command"].as_str().unwrap_or_default();
-        let reply = match all.as_slice() {
-            // SolidCraft 0.60.2 finds no body to cut in a component when the cut names none
-            // (CamCraftLabs#1446).
-            [body] => run(name, &crate::onbody::on_body(name, &c["params"], body))?,
-            _ => run(name, &c["params"])?,
-        };
+        let reply = run(name, &c["params"])?;
         made.extend(reply.get("feature").filter(|id| !id.is_null()).cloned());
         if let Some(why) = crate::partial::failed(&reply) {
             take_back(&made)?;

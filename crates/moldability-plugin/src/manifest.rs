@@ -14,8 +14,9 @@ pub const ID: &str = "moldability";
 pub const NAME: &str = "Moldability";
 /// The repository its releases come from (CamCraftLabs#371).
 pub const UPDATES_REPO: &str = "mkinney/solidcraft-moldability";
-/// The SolidCraft release the plugin is built and tested against (wit/plugin.wit, CI).
-pub const MIN_HOST_VERSION: &str = "0.60.2";
+/// The SolidCraft release the plugin is tested with, and the oldest it runs on: it promises only what is
+/// tested (CamCraftLabs#1338).
+pub const MIN_HOST_VERSION: &str = plugin_panel::host::SOLIDCRAFT;
 /// The SolidCraft commands the plugin calls; nothing else is allowed to it. `solid.draft` and
 /// `solid.fillet` are the two fixes (CamCraftLabs#565), and `timeline.delete` takes back one that
 /// the check after does not accept. `select.set` and `view.fit` only select and frame the faces
@@ -26,8 +27,7 @@ pub const MIN_HOST_VERSION: &str = "0.60.2";
 /// (`mold::make_script::COMMANDS` but `solid.draft`, which is above).
 /// `model.mesh` is read by `check-part`, which writes no STEP file, and so is `component.list`:
 /// whether the component of a part is moved or turned (CamCraftLabs#1321), and which bodies are
-/// copies. The fixes and Make mold read it for the place of the part, and `solid.scale` is their probe
-/// too (frame.rs, CamCraftLabs#1382).
+/// copies. The fixes and Make mold read it for the place of the part (frame.rs, CamCraftLabs#1382).
 pub const COMMANDS: [&str; 18] = [
     "inspect.measure",
     "file.export_step",

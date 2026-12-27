@@ -1,7 +1,7 @@
 # Make Parametric: two worked examples
 
 Each example is a small part built from SolidCraft commands (the `design` list of its JSON file).
-CI runs both, with the coverage cases, through SolidCraft headless 0.67.0
+CI runs both, with the coverage cases, through SolidCraft headless
 (`ci/coverage_check.py`, step "Coverage sweep" of `.github/workflows/make-parametric-plugin.yml`).
 The runner scans the part, applies the parameters below and checks that the part is unchanged.
 It then sets each parameter to its new value and checks that the part measures like the one drawn

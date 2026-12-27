@@ -35,7 +35,7 @@ and one Undo puts the old names back and takes the folders away.
 ## Which SolidCraft features it covers
 
 CI builds a small design for each feature kind from commands (`coverage/*.json`; no design
-files) and runs it through SolidCraft headless 0.67.0 (`ci/coverage_check.py`). For each kind:
+files) and runs it through SolidCraft headless (`ci/coverage_check.py`). For each kind:
 
 - **scanned**: `scan` finds every nonzero plain-number input of the feature, with its quantity.
   A length is in mm, an angle in deg, and a count or factor has no unit. The runner also reads
@@ -189,7 +189,7 @@ only when the check finds the fault. `ci/trial-edits.json` has one pair of each 
 ```sh
 cargo test -p make-parametric-plugin
 python3 -I -m unittest discover -s crates/make-parametric-plugin/ci -p 'test_*.py'
-# with solidcraft-cli 0.67.0 and wasm-tools on PATH (release/solidcraft-make-parametric/repo/ci/install-tools.sh):
+# with the solidcraft-cli of tools/solidcraft-cli/pin.env and wasm-tools on PATH (tools/solidcraft-cli/install.sh):
 sh crates/make-parametric-plugin/package.sh target/make-parametric-plugin/make-parametric
 python3 -I crates/make-parametric-plugin/ci/coverage_check.py \
   --package target/make-parametric-plugin/make-parametric \

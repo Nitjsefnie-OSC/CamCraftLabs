@@ -13,8 +13,9 @@ pub const ID: &str = "shop-recipes";
 pub const UPDATES_REPO: &str = "mkinney/solidcraft-shop-recipes";
 /// The entries' icon, a file of the package.
 pub const ICON: &str = "icons/shop-recipes.svg";
-/// The SolidCraft release the plugin is built and tested against.
-pub const MIN_HOST_VERSION: &str = "0.67.0";
+/// The SolidCraft release the plugin is tested with, and the oldest it runs on: it promises only what is
+/// tested (CamCraftLabs#1338).
+pub const MIN_HOST_VERSION: &str = plugin_panel::host::SOLIDCRAFT;
 /// The folder the user approves for the pages. The plugin writes there and reads nothing.
 pub const PAGE_GRANT: &str = "folder-for-the-recipe-pages";
 /// The SolidCraft commands the plugin may call: to draw (`parameters.add`, `sketch.*`, `solid.*`,
