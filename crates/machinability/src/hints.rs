@@ -5,6 +5,7 @@
 //! Provenance: our own geometry; the hints are general shop practice. They give no limit: the one
 //! number that they show is measured on the part.
 
+use crate::access::Access;
 use crate::brep::{Brep, Face};
 use crate::find_again;
 use crate::geom::{Mesh, V, add, cross, dot, scale, unit};
@@ -12,9 +13,12 @@ use crate::holdways::{self, Way};
 use crate::loose;
 use crate::mark_corner;
 use crate::one_line;
+use crate::one_tool;
 use crate::pair::{self, Pair};
 use crate::plan::{self, Setup};
+use crate::plate_stock;
 use crate::room_below;
+use crate::rules::Hit;
 use crate::settings::Settings;
 use crate::sizes::{across, opening, square_to};
 use crate::small_setup;
@@ -158,6 +162,18 @@ fn setup(
         out.push(hint("small_plate", tr!("hints.small_plate")));
     }
     out
+}
+
+/// Adds the hints that are silent beside some findings: they wait until all checks have run.
+pub(crate) fn add_after_findings(
+    hints: &mut [Vec<Hint>],
+    part: (&Brep, &Mesh, &Access),
+    plan: &[Setup],
+    hits: &[Hit],
+    s: &Settings,
+) -> Result<(), String> {
+    one_tool::add(hints, part, plan, hits, s);
+    plate_stock::add(hints, part.0, hits, s)
 }
 
 /// No flat face but a bottom looks away from the tool, and nothing hangs over that bottom: one

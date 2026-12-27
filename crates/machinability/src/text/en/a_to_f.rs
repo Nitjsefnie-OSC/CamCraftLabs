@@ -71,6 +71,10 @@ pub const ENTRIES: Entries = &[
     ("chamfer.odd.why", "No stock chamfer tool has a {included} deg included angle, so the chamfer is cut flat with the part tilted to its angle (a sine vise or a tilting table: one more setup), or in many 3D passes with a ball end mill."),
     ("chamfer.size", "{width} mm wide, {length} mm long"),
     ("chamfer.tool", "{angle} deg chamfer mill from the {side}, 1 pass per edge: the chamfer on face {face}, {size}."),
+    // A thinner plate would do (CamCraftLabs#1294), as `hints.*`; `{thin}` and `{thick}` are `25 mm` or `1-1/8 in`.
+    ("cheaper.plate", "This part is {high} mm thick."),
+    ("cheaper.plate_check", "This counts with the two outer faces left as the plate comes. Dealers stock different sizes, so ask yours."),
+    ("cheaper.plate_step", "At {most} mm or less, {thin} plate is enough; now it takes {thick} plate."),
     // A part that no vise can hold.
     ("clamp.limit", "two opposite flat faces that overlap by {grip} x {grip} mm or more"),
     ("clamp.measure", "no parallel pair"),
@@ -213,6 +217,7 @@ pub const ENTRIES: Entries = &[
     ("data.materials", "machinability materials.json: {error}"),
     ("data.other_ways", "machinability other-ways.json: {error}"),
     ("data.own_file", "{table}: {id} belongs in its own file"),
+    ("data.plates", "machinability plate-stock.json: {error}"),
     ("data.rule", "{rule}.json: {error}"),
     ("data.rules", "machinability rules"),
     ("data.rules_json", "machinability rules.json: {error}"),
