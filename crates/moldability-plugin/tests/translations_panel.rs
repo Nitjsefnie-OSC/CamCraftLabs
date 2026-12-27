@@ -216,8 +216,9 @@ fn a_language_tag_finds_its_catalog() {
         ("ro", "Verifică piesa"),
         ("ja", "部品をチェック"),
         ("zh-CN", "检查零件"),
+        ("it", "Controlla pezzo"),
         // No catalog: English.
-        ("it", "Check part"),
+        ("pt", "Check part"),
         ("zh-TW", "Check part"),
         ("den", "Check part"),
         ("", "Check part"),
