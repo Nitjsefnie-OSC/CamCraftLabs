@@ -224,6 +224,27 @@ fn one_gap_is_one_place_however_its_walls_are_cut() {
     assert_eq!(all.len(), 1, "a round gap: {all:?}");
 }
 
+/// Each straight stretch gets its own vent, although the sand goes on round the corner.
+#[test]
+fn a_gap_round_a_square_corner_is_one_place_for_each_stretch() {
+    let slot = |x: [f64; 2], y: [f64; 2]| ([x[0], y[0], 10.0], [x[1], y[1], 40.0]);
+    let l = [
+        slot([20.0, 26.0], [20.0, 70.0]),
+        slot([26.0, 70.0], [20.0, 26.0]),
+    ];
+    let all = places_of(&cut_box([90.0, 90.0, 40.0], &l));
+    assert_eq!(all.len(), 2, "an L-shaped slot: {all:?}");
+    // A post 38 x 38 in a pocket 50 x 50.
+    let round = [
+        slot([20.0, 70.0], [20.0, 26.0]),
+        slot([20.0, 70.0], [64.0, 70.0]),
+        slot([20.0, 26.0], [26.0, 64.0]),
+        slot([64.0, 70.0], [26.0, 64.0]),
+    ];
+    let all = places_of(&cut_box([90.0, 90.0, 40.0], &round));
+    assert_eq!(all.len(), 4, "a square post in a square pocket: {all:?}");
+}
+
 #[test]
 fn a_thin_core_inside_the_part_is_thin_sand_too() {
     let core = ([0.0, 15.0, 17.0], [80.0, 65.0, 23.0]);

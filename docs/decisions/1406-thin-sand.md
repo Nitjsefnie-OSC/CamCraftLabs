@@ -19,7 +19,7 @@ The sand counts as thin when all of this is true:
 - *Twice as wide and deep.* A shallow groove gives its heat and steam to the sand outside it. A hole is no gap between two faces, and a narrow one is drilled (`CAST-CORE-FLOAT`).
 - *1 mm.* Under that no wire goes through, and the gap is that of a bend in sheet metal or of two bodies side by side.
 
-**What is one place.** Thin sand that goes on without a break, however the CAD part cuts its walls into faces. Two gaps along one wall with an opening between them are two places, and each gets its own point for a vent (review of the PR, 2026-12-27; the first version joined all gaps that have a face in common).
+**What is one place.** Thin sand that goes on without a break, however the CAD part cuts its walls into faces. Two gaps along one wall with an opening between them are two places, and each gets its own point for a vent (review of the PR, 2026-12-27; the first version joined all gaps that have a face in common). A gap that turns a square corner is one place for each straight stretch, although the sand goes on round the corner: an L-shaped slot gives two, and the gap round a square post in a square pocket gives four.
 
 **Source.** [Video by olfoundryman](https://youtu.be/NXtTfJ-FG70?t=527), the place that the step "Push vents into the sand" of the tab **Pour** already names (CamCraftLabs#1427, read there by its subtitles on 2026-12-26). It was not read again for this. It is one founder's practice, and the texts of the rule say so.
 
