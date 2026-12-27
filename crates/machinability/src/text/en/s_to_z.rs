@@ -195,6 +195,15 @@ pub const ENTRIES: Entries = &[
     ("thread.unified.pitch", "{tpi} threads per inch is not a UNC, UNF or UNEF pitch for {size}"),
     ("thread.unified.secondary", "a secondary Unified size"),
     ("thread.unified.size", "thread '{spec}': {size} is not a Unified (UN) size"),
+    // Room for the tool holder (CamCraftLabs#1294), as `hints.*`: `mill` or `drill`, one of `back`,
+    // `back_free`, `long` and `slim`, then `limit`. `{faces}` is `face 3` or `faces 3 and 5`.
+    ("tool_room.back", "From the other side a holder up to {wide} mm across has room when the drill sticks out as far. Drill it from there if your holder is no larger, or use a longer drill."),
+    ("tool_room.back_free", "Drill it from the other side: there nothing of the part is beside the holder. Or use a longer drill."),
+    ("tool_room.drill", "Room for the tool holder ({faces}): the part beside this {d} mm hole is high. A holder more than {wide} mm across hits it when the drill sticks out {out} mm."),
+    ("tool_room.limit", "(We say so under {limit} mm of room, our own limit. Measure your holder.)"),
+    ("tool_room.long", "Use a longer drill or a slim holder, or move the hole away from the high part."),
+    ("tool_room.mill", "Room for the tool holder ({faces}): this corner takes a tool of up to {d} mm, and the part beside it is high. A holder more than {wide} mm across hits it when the tool sticks out {out} mm."),
+    ("tool_room.slim", "Use a slim holder, or a longer tool with light cuts. Or make the corner larger, or the high part lower."),
     // Walls of tubes and round bosses.
     ("tube.tall.measure", "height {height} mm, wall {t} mm: ratio {ratio}"),
     ("tube.thin.measure", "wall {t} mm"),

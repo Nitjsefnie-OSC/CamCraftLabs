@@ -9,6 +9,7 @@ use crate::access::Access;
 use crate::brep::{Brep, Face};
 use crate::find_again;
 use crate::geom::{Mesh, V, add, cross, dot, scale, unit};
+use crate::holder_room;
 use crate::holdways::{self, Way};
 use crate::loose;
 use crate::mark_corner;
@@ -173,6 +174,7 @@ pub(crate) fn add_after_findings(
     s: &Settings,
 ) -> Result<(), String> {
     one_tool::add(hints, part, plan, hits, s);
+    holder_room::add_to(hints, (part.0, part.1), plan, hits, s);
     plate_stock::add(hints, part.0, hits, s)
 }
 

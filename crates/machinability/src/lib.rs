@@ -50,6 +50,7 @@ pub mod groups;
 pub mod harden;
 pub mod hints;
 pub mod hold;
+mod holder_room;
 pub mod holdgeo;
 pub mod holdways;
 pub mod hole_cross;
