@@ -136,7 +136,14 @@ pub fn lookup(id: &str) -> Result<(String, Material), String> {
     let key = id.trim().to_ascii_lowercase().replace([' ', '_'], "-");
     match table()?.materials.get(&key) {
         Some(m) => Ok((key, m.clone())),
-        None => Err(tr!("material.unknown", id = id, ids = ids()?.join(", "))),
+        None => {
+            let names = crate::material_list::list()?
+                .into_iter()
+                .map(|e| e.material.name)
+                .collect::<Vec<_>>()
+                .join(", ");
+            Err(tr!("material.unknown", id = id, names = names))
+        }
     }
 }
 

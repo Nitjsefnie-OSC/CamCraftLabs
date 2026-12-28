@@ -74,6 +74,17 @@ pub(super) fn last_check() -> Result<Option<Last>, PluginError> {
     Ok(stored(stale::KEY)?.and_then(|v| Last::from_json(&v)))
 }
 
+/// Notes on the kept record the shape after a successful Make mold and the line the panel shows
+/// for it (CamCraftLabs#1503), so that the `design.changed` listener keeps that line for the
+/// mold's shape instead of marking the panel stale. An undo back to the checked shape then gives
+/// the check's own status and steps back.
+pub(super) fn mark_made(shape: Option<String>, status: &str) -> Result<(), PluginError> {
+    let Some(last) = last_check()? else {
+        return Ok(());
+    };
+    keep(Some(last.with_made(shape, status)))
+}
+
 /// Keeps `last` as the check the panel shows; none forgets the one before.
 pub(super) fn keep(last: Option<Last>) -> Result<(), PluginError> {
     match last {
@@ -91,7 +102,9 @@ pub(super) fn current() -> Result<Result<Kept, &'static str>, PluginError> {
     let Some(last) = last_check()? else {
         return Ok(Err(t("status.not_checked_yet")));
     };
-    if !last.is_of_shape(fingerprint().as_deref()) {
+    let now = fingerprint();
+    // The shape after a successful Make mold is the panel's work too (CamCraftLabs#1503).
+    if !(last.is_of_shape(now.as_deref()) || last.is_made(now.as_deref())) {
         draw_over(last.take_away())?;
         return Ok(Err(last.why_old(&token()?)));
     }

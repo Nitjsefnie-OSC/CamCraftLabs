@@ -9,7 +9,7 @@
 
 use crate::catalog::tr;
 use crate::check::{Check, Mark};
-use crate::data::{Row, materials, processes};
+use crate::data::{Row, materials, name_of, names_of, processes};
 use crate::hit::Hit;
 use crate::material::Material;
 use crate::rules::rules;
@@ -101,11 +101,16 @@ pub fn metal(process: &str, id: &str) -> Result<(String, Material), String> {
     let ids = metals(process)?;
     let key = id.trim().to_ascii_lowercase();
     if !ids.contains(&key) {
+        let mats = materials()?;
+        let process_name = processes()?
+            .rows
+            .get(process)
+            .map_or_else(|| process.to_string(), |r| r.name.clone());
         return Err(tr!(
             "cast_check.material_choices",
-            id = id,
-            process = process,
-            choices = ids.join(", ")
+            name = name_of(&mats, &key),
+            process = process_name,
+            choices = names_of(&mats, &ids)
         ));
     }
     let m = materials()?;

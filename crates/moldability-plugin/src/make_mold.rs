@@ -118,9 +118,28 @@ pub fn about(
     }
     match settings(check, machine, gate, "") {
         Err(why) => out.push(why),
-        Ok(_) => out.push(t("make.about.undo").into()),
+        Ok(_) => {
+            if let Some(why) = no_seat(check, machine) {
+                out.push(why);
+            }
+            out.push(t("make.about.undo").into());
+        }
     }
     out
+}
+
+/// The line of the tab Make mold for a machine whose data gives no nozzle seat
+/// (CamCraftLabs#1503): the notice before the press, which the plan would refuse with. `None`
+/// for a casting process (which takes no machine), a machine the data does not know, or one
+/// with a known seat. A machine gets a seat only from its maker's data; none is guessed here.
+pub fn no_seat(check: &mold::Settings, machine: Option<&str>) -> Option<String> {
+    let machine = machine?;
+    if mold::cast::is_casting(&check.process) {
+        return None;
+    }
+    let table = mold::data::machines().ok()?;
+    let row = table.rows.get(machine).filter(|r| r.kind == "machine")?;
+    (!mold::make_feed::has_seat(row)).then(|| tf("make.about.noseat", &[("name", &row.name)]))
 }
 
 /// Why a design with none or several `bodies` is refused.

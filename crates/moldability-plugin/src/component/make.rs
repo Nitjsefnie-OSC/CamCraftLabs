@@ -8,7 +8,7 @@
 use super::apply::{Tab, refuse_in, take_back};
 use super::craft::plugin::types::PluginError;
 use super::craft::plugin::{control, log};
-use super::drawn::{draw_kept, status};
+use super::drawn::{draw_kept, mark_made, status};
 use super::{
     complete, export, fingerprint, hinge_marks, limits, model_faces, no_place, parts, run, say,
     settings_for, token, values_for, with_pick,
@@ -79,6 +79,9 @@ pub(super) fn entry(params: &Value) -> Result<Value, PluginError> {
     }
     let text = make_mold::status(&planned.made.plan);
     status(&text)?;
+    // The record knows the mold's shape and this line, so the `design.changed` listener of the
+    // mold keeps the line instead of marking the panel stale (CamCraftLabs#1503).
+    mark_made(fingerprint(), &text)?;
     say(log::Level::Info, &format!("moldability: {text}"));
     reply["made"] = json!(true);
     reply["applied"] = json!(true);

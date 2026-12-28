@@ -1,0 +1,3 @@
+- After Make mold succeeds the panel keeps the line of what was made until the design changes again, and one Undo brings the check back (CamCraftLabs#1503).
+- The Settings machine list marks the machines whose data gives no known nozzle seat, and the tab Make mold says so before the press; the greying of Make mold stays with #1499 (CamCraftLabs#1503).
+- The casting processes of the Make mold dialog show the names of processes.json, not their ids (CamCraftLabs#1503).

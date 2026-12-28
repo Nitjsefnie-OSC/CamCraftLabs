@@ -3,14 +3,23 @@
 
 use crate::text::tf;
 
-/// The injection machines of data/mold/machines.json, as `(id, title)`.
+/// The injection machines of data/mold/machines.json, as `(id, title)`. A machine whose data
+/// gives no nozzle seat says so in its title, before the press (CamCraftLabs#1503).
 pub fn machines() -> Result<Vec<(String, String)>, String> {
     let table = mold::data::machines()?;
     Ok(table
         .rows
         .iter()
         .filter(|(_, r)| r.kind == "machine")
-        .map(|(id, _)| (id.clone(), name_of(&table, id)))
+        .map(|(id, r)| {
+            let name = name_of(&table, id);
+            let title = if mold::make_feed::has_seat(r) {
+                name
+            } else {
+                tf("choice.machine.noseat", &[("name", &name)])
+            };
+            (id.clone(), title)
+        })
         .collect())
 }
 

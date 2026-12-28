@@ -17,7 +17,7 @@
 //! docs/decisions/234-mold-make.md and 236-mold-silicone-epoxy.md.
 
 use crate::catalog::{f2, t, tr};
-use crate::data::{machines, materials, processes};
+use crate::data::{machines, materials, names_of, processes};
 use crate::fit::{self, Feed, Flow, Job, Tables, known};
 use crate::make_feed::{self, Sprue};
 use crate::make_runner_shape::{self, Runner};
@@ -65,8 +65,12 @@ pub fn make_with(file: &str, brep: &Brep, s: &MakeSettings, run: &Runner) -> Res
         .get(&s.machine)
         .filter(|r| r.kind == "machine")
         .ok_or_else(|| {
-            let list = machs.rows.keys().cloned().collect::<Vec<_>>().join(", ");
-            tr!("make.machine", id = s.machine, list = list)
+            let ids: Vec<_> = machs.rows.keys().cloned().collect();
+            tr!(
+                "make.machine",
+                id = s.machine,
+                list = names_of(&machs, &ids)
+            )
         })?;
     let cure = epoxy.as_ref().map_or(0.0, |e| e.1);
     let (plastic_pct, shrink_pct) = crate::make_checks::shrinkage(s, mat, &check.material, cure)?;
@@ -91,7 +95,7 @@ pub fn make_with(file: &str, brep: &Brep, s: &MakeSettings, run: &Runner) -> Res
     // diameters (our own layout choice; MOLD-ALIGN says only "close to the edge").
     let w = w0.max(3.0 * dowel_mm);
 
-    let sprue: Sprue = make_feed::sprue(&rules, &s.machine, machine)?;
+    let sprue: Sprue = make_feed::sprue(&rules, machine, &make_feed::seated(&machs))?;
     let seat_depth = sprue.seat.depth();
     let z_b = clo[2] - w0.max(seat_depth + steel);
     let z_t = chi[2] + w0;

@@ -11,7 +11,7 @@
 //! docs/decisions/236-mold-silicone-epoxy.md; the sizes no source gives are named below.
 
 use crate::catalog::{f1, tr};
-use crate::data::{Row, Value, pour_check, silicone_for_metal};
+use crate::data::{Row, Value, name_of, names_of, pour_check, silicone_for_metal};
 use crate::fit::{MM_PER_IN, Tables, known};
 use crate::hit::p3;
 use crate::make::{Cut, MakeSettings, r4, r4v};
@@ -175,9 +175,9 @@ pub fn make_with(
     if !process.materials.contains(&mat_id) {
         return Err(tr!(
             "make.takes",
-            process = pid,
-            list = process.materials.join(", "),
-            id = mat_id
+            name = name_of(&t.materials, &mat_id),
+            process = &process.name,
+            list = names_of(&t.materials, &process.materials)
         ));
     }
     let sil = silicone(process, t, &sil_id)?;

@@ -1,0 +1,1 @@
+- The refusal of a material the list does not know names the materials of the list as the rating dialog shows them, with no id, file name or command in it (CamCraftLabs#1503).

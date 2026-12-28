@@ -105,6 +105,23 @@ pub const KINDS: [&str; 9] = [
     "elastomer",
 ];
 
+/// The name of the row `id` of `table`, or `id` when the table does not know it (CamCraftLabs#1503:
+/// a refusal names what the dialog shows, not the id of the data).
+pub fn name_of(table: &Table, id: &str) -> String {
+    table
+        .rows
+        .get(id)
+        .map_or(id.to_string(), |r| r.name.clone())
+}
+
+/// The names of `ids` of `table`, in their order, joined with ", " (CamCraftLabs#1503).
+pub fn names_of(table: &Table, ids: &[impl AsRef<str>]) -> String {
+    ids.iter()
+        .map(|id| name_of(table, id.as_ref()))
+        .collect::<Vec<_>>()
+        .join(", ")
+}
+
 /// The table `name` (`materials.json`), its names and worded values in the user's language.
 pub fn parse_table(name: &str, json: &str) -> Result<Table, String> {
     let key = name.strip_suffix(".json").unwrap_or(name);

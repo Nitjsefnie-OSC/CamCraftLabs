@@ -25,6 +25,12 @@ pub struct Last {
     /// them away when the design is not the checked one, and gives them back when it is again.
     pub top: [String; 2],
     pub step: Vec<(bool, String)>,
+    /// The shape after a successful Make mold, and the line the panel shows for it
+    /// (CamCraftLabs#1503): the listener keeps that line for the mold's shape instead of marking
+    /// the panel stale, and an undo back to `fingerprint` gives the check back. A record of a
+    /// version before Make mold had a success line has none.
+    pub made: Option<String>,
+    pub made_status: Option<String>,
 }
 
 /// What the listener writes on the panel.
@@ -44,6 +50,8 @@ impl Last {
             status: status.into(),
             top: steps::unchecked(),
             step: steps::old(),
+            made: None,
+            made_status: None,
         })
     }
 
@@ -55,9 +63,27 @@ impl Last {
 
     /// The record after a click under the new token `now`: the same check with another status.
     pub fn moved(self, now: &Value, status: &str) -> Option<Last> {
-        let (top, step) = (self.top, self.step);
+        let (top, step, made, made_status) = (self.top, self.step, self.made, self.made_status);
         let last = Last::new(now, self.fingerprint, status)?;
-        Some(Last { top, step, ..last })
+        Some(Last {
+            top,
+            step,
+            made,
+            made_status,
+            ..last
+        })
+    }
+
+    /// Whether `now` is the shape after the mold of a successful Make mold (CamCraftLabs#1503).
+    pub fn is_made(&self, now: Option<&str>) -> bool {
+        matches!((self.made.as_deref(), now), (Some(a), Some(b)) if a == b)
+    }
+
+    /// The record with the shape and the line of a successful Make mold (CamCraftLabs#1503).
+    pub fn with_made(mut self, shape: Option<String>, status: &str) -> Last {
+        self.made = shape;
+        self.made_status = Some(status.to_string());
+        self
     }
 
     /// The line of a press on the panel when the design `token` names has another shape.
@@ -78,7 +104,8 @@ impl Last {
     pub fn to_json(&self) -> Value {
         json!({"document_id": self.document_id, "revision": self.revision,
             "fingerprint": self.fingerprint, "status": self.status,
-            "top": self.top, "step": self.step})
+            "top": self.top, "step": self.step,
+            "made": self.made, "made_status": self.made_status})
     }
 
     /// The record from [`Last::to_json`]'s value; `None` for one that names no design.
@@ -92,6 +119,8 @@ impl Last {
             // A record of a version before the steps has none.
             top: read(v, "top").unwrap_or_else(steps::unchecked),
             step: read(v, "step").unwrap_or_else(steps::old),
+            made: text("made"),
+            made_status: text("made_status"),
         })
     }
 
@@ -100,26 +129,6 @@ impl Last {
     /// each time it opens it.
     pub fn is_of_shape(&self, now: Option<&str>) -> bool {
         matches!((self.fingerprint.as_deref(), now), (Some(a), Some(b)) if a == b)
-    }
-
-    /// Why the panel's rows are not of the design `token` names as it is now: the status line
-    /// to show, or `None` when they are (or `token` names no design). `fingerprint` is called
-    /// only when the token is not the checked one.
-    fn outdated(
-        &self,
-        token: &Value,
-        fingerprint: impl FnOnce() -> Option<String>,
-    ) -> Option<&'static str> {
-        if rated::design_id(token)? != self.document_id {
-            return Some(t("status.other_design"));
-        }
-        if self.is_checked_token(token) {
-            return None;
-        }
-        match (self.fingerprint.as_deref(), fingerprint()) {
-            (Some(a), Some(b)) if a == b => None,
-            _ => Some(t("status.stale")),
-        }
     }
 
     fn is_checked_token(&self, token: &Value) -> bool {
@@ -144,19 +153,48 @@ pub fn changed(
     let Some(last) = last.filter(|_| rated::design_id(token).is_some()) else {
         return (json!({"checked": false}), None);
     };
-    match last.outdated(token, fingerprint) {
-        Some(why) => (
+    // A design of another one, and the click's own token, need no measurement of the shape.
+    if rated::design_id(token).as_deref() != Some(last.document_id.as_str()) {
+        return (
             json!({"checked": true, "stale": true}),
             Some(Shown {
-                status: why.into(),
+                status: t("status.other_design").into(),
                 cells: last.take_away(),
             }),
-        ),
-        None => (
+        );
+    }
+    if last.is_checked_token(token) {
+        return (json!({"checked": true, "stale": false}), None);
+    }
+    let now = fingerprint();
+    // The mold of a successful Make mold is the panel's work now: its line stays until the
+    // design changes again, and an undo back to the checked shape gives the check back
+    // (CamCraftLabs#1503).
+    if last.is_made(now.as_deref()) {
+        return (
             json!({"checked": true, "stale": false}),
-            (!last.is_checked_token(token)).then(|| Shown {
+            Some(Shown {
+                status: last
+                    .made_status
+                    .clone()
+                    .unwrap_or_else(|| last.status.clone()),
+                cells: steps::cells(&last.top, &last.step),
+            }),
+        );
+    }
+    match (last.fingerprint.as_deref(), now) {
+        (Some(a), Some(b)) if a == b => (
+            json!({"checked": true, "stale": false}),
+            Some(Shown {
                 status: last.status.clone(),
                 cells: steps::cells(&last.top, &last.step),
+            }),
+        ),
+        _ => (
+            json!({"checked": true, "stale": true}),
+            Some(Shown {
+                status: t("status.stale").into(),
+                cells: last.take_away(),
             }),
         ),
     }

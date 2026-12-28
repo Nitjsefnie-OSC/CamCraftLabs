@@ -187,7 +187,7 @@ pub const ENTRIES: Entries = &[
     ("material.slow.measure", "rating {rating} % of B1112"),
     ("material.slow.what", "{material} ({id}) is slower to cut than free-cutting steel"),
     ("material.slow.why", "{material} is rated about {rating} % of free-cutting B1112 steel ({source}); it is {group}. The score is multiplied by {factor}."),
-    ("material.unknown", "material '{id}': use one of {ids} (`machinability materials` lists them with their names)"),
+    ("material.unknown", "No material '{id}': use one of {names}."),
     ("material.wall", "The thinnest wall for this material is {factor} times the default."),
     // The MCP server: what an agent reads of each tool (`.about`) and of each input, and the errors it
     // gets. `mcp.input.*` are the inputs of analyze_part, which render_findings and apply_fix take

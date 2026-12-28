@@ -259,7 +259,11 @@ fn show(params: &Value) -> Result<Value, PluginError> {
     // Rows of another shape may name other faces: nothing is selected.
     let last = last_check()?;
     let (now, shape) = (token()?, fingerprint());
-    if let Some(l) = last.as_ref().filter(|l| !l.is_of_shape(shape.as_deref())) {
+    // The shape after a successful Make mold is the panel's work too (CamCraftLabs#1503).
+    if let Some(l) = last
+        .as_ref()
+        .filter(|l| !l.is_of_shape(shape.as_deref()) && !l.is_made(shape.as_deref()))
+    {
         draw_over(l.take_away())?;
         status(t("status.stale"))?;
         return Ok(json!({ "selected": null, "stale": true }));
