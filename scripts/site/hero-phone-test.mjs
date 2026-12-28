@@ -30,10 +30,20 @@ function look(start) {
     const r = e.getBoundingClientRect();
     return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height };
   };
+  // What reaches past the window: the elements whose right edge is beyond the viewport, so a
+  // failure names the cause instead of only the width.
+  const wide = document.documentElement.scrollWidth;
+  const over = wide > window.innerWidth
+    ? [...document.querySelectorAll("body *")]
+        .filter((e) => e.getBoundingClientRect().right > window.innerWidth + 0.5)
+        .slice(0, 8)
+        .map((e) => `${e.tagName.toLowerCase()}${e.id ? "#" + e.id : ""}${e.className && typeof e.className === "string" ? "." + e.className.trim().split(/\s+/).join(".") : ""} right=${Math.round(e.getBoundingClientRect().right)}`)
+    : [];
   const hero = document.querySelector(".labs-hero");
   const btn = document.querySelector(start);
   return {
     wide: document.documentElement.scrollWidth,
+    over,
     hero: hero ? box(hero) : null,
     heroBg: hero ? getComputedStyle(hero).backgroundColor : "",
     start: btn ? box(btn) : null,
@@ -107,7 +117,8 @@ async function main(argv) {
       try {
         await open(path);
         const seen = await run(look, start);
-        assert.ok(seen.wide <= WIDTH + 1, `${path}: it scrolls sideways: ${seen.wide} px wide`);
+        assert.ok(seen.wide <= WIDTH + 1,
+          `${path}: it scrolls sideways: ${seen.wide} px wide; past the window: ${seen.over.join("; ") || "nothing found"}`);
         assert.ok(seen.hero, `${path}: no picture at the top`);
         assert.ok(seen.hero.width > 0 && seen.hero.left >= 0 && seen.hero.right <= WIDTH + 1,
           `${path}: the picture is not in view: ${JSON.stringify(seen.hero)}`);
