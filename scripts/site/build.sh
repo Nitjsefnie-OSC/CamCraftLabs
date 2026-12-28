@@ -61,13 +61,18 @@ python3 -I "$here/topbar.py" "$out"
 # Every CSS, JS and WebAssembly link gets the file's content hash (CamCraftLabs#329), last, when no
 # file changes any more; then the check that none was missed.
 python3 -I "$here/versions.py" "$out"
-python3 -I "$here/versions.py" --check "$out"
+# The checks only read the finished site, so the long ones run side by side. Each one's result counts:
+# `wait` gives it, and `set -e` stops at the first that failed.
+python3 -I "$here/versions.py" --check "$out" & versions=$!
+python3 -I "$here/check_site.py" "$out" & check_site=$!
+python3 -I "$here/docs_check.py" "$out" & docs_check=$!
 python3 -I "$here/topbar.py" --check "$out"
-python3 -I "$here/check_site.py" "$out"
 # CamCraftLabs#997: every live web tool, plugin and docs language is on the home page.
 python3 -I "$here/home.py" --check "$out"
 python3 -I "$here/plugins_page.py" --check "$out"
 python3 -I "$here/tool_pages.py" --check "$out"
-python3 -I "$here/docs_check.py" "$out"
 python3 -I "$here/docs_full_check.py" "$out"
 python3 -I "$here/glossary_page.py" --check "$out"
+wait "$versions"
+wait "$check_site"
+wait "$docs_check"
