@@ -245,8 +245,17 @@ the shop terms of `data/glossary/`, the review mark, texts that fit the panel).
   translations are made with the terms of `data/glossary/`; `_note` says that no native speaker has
   reviewed them, and a text that one has read is marked `"reviewed": "<date>"`, which a new run does not
   overwrite.
-- **The language** is English until SolidCraft's plugin API gives the user's; `language()` in
-  `src/text.rs` is the one place to read it.
+- **The language** is the **Language** field of the settings (CamCraftLabs#1504): each language by
+  its own name, kept with the other settings, and used by every run and by the `design.changed`
+  listener. The panel, the refusals and the findings are in it after the next press that checks
+  (**Check part**, a fix, **Make mold**); a panel redrawn from a kept check keeps the language of
+  the check that made it. SolidCraft's plugin API does not give the window's language, so the user
+  chooses it; `language()` in `src/text.rs` is the one place to read it.
+- **Still English:** the labels of `plugin.json` — the ribbon buttons, the rows of the Plugins
+  menu, the title and the fields of the dialogs, and the install card — because `plugin.json` is
+  made when the package is built, before SolidCraft knows any setting (CamCraftLabs#1504). The
+  panel's own buttons and tabs come from `ui-provider.describe` and are in the chosen language;
+  `tests/narrow.rs` holds them to the panel's width in every language.
 - **Findings** come from the `mold` crate, for the command-line tool and the web page too. What the
   checks of walls, draft, undercuts, side actions, corners, ribs, bosses, gussets, holes, hinges,
   snaps, threads, lettering, warp and shut-offs say, the gate, weld-line and vent hints, the

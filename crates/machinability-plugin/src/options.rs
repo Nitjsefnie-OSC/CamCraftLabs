@@ -15,19 +15,25 @@ use serde_json::{Map, Value, json};
 /// The panel's id; a `params` object whose `panel` is this is a click in the panel.
 pub const PANEL: &str = "machinability";
 
+/// The user storage key of the chosen language: the tag alone and no JSON, so that `describe` and
+/// the `design.changed` listener read it on their fixed fuel (CamCraftLabs#1504). The component
+/// writes it wherever it writes the settings, and [`language_of`] reads it.
+pub const LANGUAGE_KEY: &str = "language";
+
 /// The dialog fields. SolidCraft draws optional fields in the order of their keys, and this
 /// crate's JSON keeps keys sorted, so the keys are chosen to read in that order: coolant,
-/// directions, hardened, material, stock (the choice, then its sizes), tool_min_radius, travel
-/// (the machine picker, then the sizes of a machine entered by hand), verbose, vise_width (the
-/// vise the ways to hold check the part against, CamCraftLabs#1084). `own` and `prototype` (after
-/// material) are for another way to make the part (CamCraftLabs#1296). The dialog's
-/// `requirement` field (after material) is not a setting: it is kept in the design
-/// (requirement.rs), so it is not in this list.
-pub const FIELDS: [&str; 17] = [
+/// directions, hardened, language (the user's language, CamCraftLabs#1504), material, stock (the
+/// choice, then its sizes), tool_min_radius, travel (the machine picker, then the sizes of a
+/// machine entered by hand), verbose, vise_width (the vise the ways to hold check the part
+/// against, CamCraftLabs#1084). `own` and `prototype` (after material) are for another way to make
+/// the part (CamCraftLabs#1296). The dialog's `requirement` field (after material) is not a
+/// setting: it is kept in the design (requirement.rs), so it is not in this list.
+pub const FIELDS: [&str; 18] = [
     "material",
     "coolant",
     "directions",
     "hardened",
+    "language",
     "own",
     "prototype",
     "tool_min_radius",
@@ -49,6 +55,12 @@ pub const NO_LIMIT: &str = "none";
 pub const CUSTOM: &str = "custom";
 /// The `coolant` choice that takes the picked machine's coolant, else flood.
 pub const AS_MACHINE: &str = "machine";
+
+/// True when `tag` is a language the Settings offer: English or one of
+/// [`crate::text::LANGUAGES`] (CamCraftLabs#1504).
+pub fn known_language(tag: &str) -> bool {
+    tag == "en" || crate::text::LANGUAGES.iter().any(|(t, _)| *t == tag)
+}
 
 /// True when the **Debug** setting (`verbose`) asks for each run's memory line in SolidCraft's
 /// log (CamCraftLabs#309: not in the user's Messages otherwise).
@@ -336,6 +348,14 @@ pub fn rate_schema() -> Result<Value, String> {
         "hardened".into(),
         json!({"type": "boolean", "title": t("field.hardened"),
                "default": false}),
+    );
+    // The user's language (CamCraftLabs#1504): the panel, the refusals and the findings in it
+    // after the next press. The labels of plugin.json (the ribbon, the menu, the dialog titles)
+    // stay English: they are made when the package is built.
+    props.insert(
+        "language".into(),
+        json!({"type": "string", "title": t("field.language"), "default": "en",
+               "oneOf": crate::text::language_choices()}),
     );
     // Another way to make the part (CamCraftLabs#1296): what is there, and a first try.
     props.insert(

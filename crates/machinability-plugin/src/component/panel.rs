@@ -15,14 +15,19 @@ use crate::report;
 plugin_panel::wit_ui!();
 
 impl super::exports::craft::plugin::ui_provider::Guest for Plugin {
-    /// The same panel as `runtime.ui` in plugin.json, from the one definition in report.rs.
+    /// The same panel as `runtime.ui` in plugin.json, from the one definition in report.rs, with
+    /// the labels in the language the Settings chose (CamCraftLabs#1504). The tag is on a key of
+    /// its own and no JSON, so this stays cheap on the listener's fixed fuel.
     fn describe() -> Declarations {
-        declarations(
-            crate::options::PANEL,
-            report::PANEL_TITLE,
-            &report::LAYOUT,
-            crate::text::t,
-        )
+        let language = super::language::chosen();
+        machinability::text::with_language(&language, || {
+            declarations(
+                crate::options::PANEL,
+                report::PANEL_TITLE,
+                &report::LAYOUT,
+                crate::text::t,
+            )
+        })
     }
 
     fn on_event(_event: UiEvent) -> Result<(), PluginError> {

@@ -214,6 +214,7 @@ fn run_check(params: &Value) -> Result<crate::Checked, PluginError> {
     let marks = hinge_marks(params)?;
     if let Some(save) = options::settings_to_save(params) {
         user_storage::set("settings", &save.to_string())?;
+        language::remember(&save)?;
         user_storage::set(hinge::KEY, &json!(marks).to_string())?;
     }
     control::progress(0.05, t("progress.reading"));
@@ -339,41 +340,52 @@ fn settings() -> Result<Value, PluginError> {
 impl exports::craft::plugin::entry::Guest for Plugin {
     fn execute(entry: String, params: String) -> Result<String, PluginError> {
         let p: Value = serde_json::from_str(&params).map_err(|e| invalid("params", e))?;
-        let result = match entry.as_str() {
-            "check" => check(&p),
-            "check-part" => part::entry(&p),
-            "export-report" => export_report(&p),
-            "show" => show(&p),
-            "show-all" => step::show_all(),
-            "settings" => settings(),
-            "fix-draft" => apply::fix(&p, crate::fix::Kind::Draft),
-            "fix-corners" => apply::fix(&p, crate::fix::Kind::Corners),
-            "make-mold" => make::entry(&p),
-            steps::FIX => step::fix(),
-            steps::BACK | steps::NEXT | steps::WHY | steps::OTHER => step::press(&entry),
-            "changed" => changed(&p),
-            _ => return Err(invalid("entry", tf("error.no_entry", &[("entry", &entry)]))),
-        };
-        let reply = match result {
-            Ok(reply) => reply,
-            // A check from the panel (also the one of Export report) ends with its reason in the
-            // panel; a cancel stays a cancel.
-            Err(e)
-                if (entry == "check" || entry == "export-report")
-                    && options::is_panel_event(&p)
-                    && !matches!(e, PluginError::Cancelled) =>
-            {
-                tell_panel(&e)?
-            }
-            Err(e) => return Err(e),
-        };
+        // The language the Settings chose (CamCraftLabs#1504), on its own cheap key: every run,
+        // the listener and the refusals speak it.
+        let language = language::chosen();
+        let reply = machinability::text::with_language(&language, || run_entry(entry.clone(), p))?;
         Ok(crate::reply::for_entry(&entry, reply).to_string())
     }
+}
+
+/// One entry in the language [`language::chosen`] names: the panel clicks, the fixes, the report
+/// and the `design.changed` listener alike (CamCraftLabs#1504).
+fn run_entry(entry: String, p: Value) -> Result<Value, PluginError> {
+    let result = match entry.as_str() {
+        "check" => check(&p),
+        "check-part" => part::entry(&p),
+        "export-report" => export_report(&p),
+        "show" => show(&p),
+        "show-all" => step::show_all(),
+        "settings" => settings(),
+        "fix-draft" => apply::fix(&p, crate::fix::Kind::Draft),
+        "fix-corners" => apply::fix(&p, crate::fix::Kind::Corners),
+        "make-mold" => make::entry(&p),
+        steps::FIX => step::fix(),
+        steps::BACK | steps::NEXT | steps::WHY | steps::OTHER => step::press(&entry),
+        "changed" => changed(&p),
+        _ => return Err(invalid("entry", tf("error.no_entry", &[("entry", &entry)]))),
+    };
+    let reply = match result {
+        Ok(reply) => reply,
+        // A check from the panel (also the one of Export report) ends with its reason in the
+        // panel; a cancel stays a cancel.
+        Err(e)
+            if (entry == "check" || entry == "export-report")
+                && options::is_panel_event(&p)
+                && !matches!(e, PluginError::Cancelled) =>
+        {
+            tell_panel(&e)?
+        }
+        Err(e) => return Err(e),
+    };
+    Ok(reply)
 }
 
 mod apply;
 mod design;
 mod drawn;
+mod language;
 mod limits;
 mod make;
 mod panel;
