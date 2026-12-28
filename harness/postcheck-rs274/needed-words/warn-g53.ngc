@@ -1,0 +1,11 @@
+(Our own program: a G53 with G0 or G1 and no axis word, which rs274 takes)
+G21 G17 G90 G94 G40 G49 G80
+G54
+T1 M6
+G43 H1
+S1000 M3
+G0 X0 Y0 Z5
+G0 G53
+G53 G1 F100
+M5
+M30

@@ -3,7 +3,7 @@
 Provenance: our own code. It renders the committed pages of pilot/docs-full (tools/docs-i18n, the
 `labs/docs-<lang>` PRs of CamCraftLabs#768; read by docs_full_lib.py) into static HTML. Nothing is translated here.
 
-    python3 -I scripts/site/docs_full.py OUT --commit SHA [--gh FILE]
+    python3 -I scripts/site/docs_full.py OUT --commit SHA [--gh FILE] [--behind COUNT]
 
 writes OUT/docs/guide/ (nothing when pilot/docs-full has no page):
     /docs/guide/                          the start page: the languages, in their own names, and how much each has
@@ -12,7 +12,7 @@ writes OUT/docs/guide/ (nothing when pilot/docs-full has no page):
     /docs/guide/<lang>/user-guide/<page>/ a page of CamCraft's docs/user-guide
     /docs/guide/guide.css                 the style of these pages, on top of docs/docs.css
 and the guide's part of /docs/ (docs_start.py) and of /docs/review/, which docs_site.py wrote before; the pages of the
-CamCraft pilot that the guide has too send the browser on to it (docs_moved.py). FILE: as for docs_site.py.
+CamCraft pilot that the guide has too send the browser on to it (docs_moved.py). FILE and COUNT: as for docs_site.py.
 
 Each page: the work-in-progress banner first, "not natively reviewed" in its language, the English original and the
 CamCraft commit, the language switch and "Report a wrong translation" (docs_report.py), the note on shop terms with
@@ -31,6 +31,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))  # `python3 -I` drops the script folder from the path
 
+import docs_behind as db  # noqa: E402
 import docs_full_lib as fl  # noqa: E402
 import docs_full_parts as fp  # noqa: E402
 import docs_lib as dl  # noqa: E402
@@ -74,9 +75,9 @@ REVIEW_NOTE = ("\n<p>CamCraft's user guide is in both CamCraft tables, as a prev
                "about one of its pages does not say which one, so it is counted in both.</p>\n")
 
 
-def page_html(pg: fl.FullPage, seq: list[fl.FullPage], by_key: dict, commit: str, links: dr.Links) -> str:
+def page_html(pg: fl.FullPage, seq: list[fl.FullPage], by_key: dict, commit: str, links: dr.Links, late: str) -> str:
     """One translated page. SEQ: the pages of its language in the order of the contents (previous and next). LINKS: its
-    report links (docs_report.py)."""
+    report links (docs_report.py). LATE: the notice that the English page has changed, or nothing."""
     here = pg.site
     r = docs_md.Renderer(lambda u: rel(fl.resolve(pg, u, by_key), here), lambda s, a: media(pg, s, a, by_key))
     article = links.put(r.render(links.text))
@@ -100,7 +101,7 @@ def page_html(pg: fl.FullPage, seq: list[fl.FullPage], by_key: dict, commit: str
     contents = f'<a href="{escape(dl.relative(f"{SITE}/{pg.lang}/", here))}">☰ {escape(dl.LANGS[pg.lang])}</a>'
     pager = f'<nav class="docs-pager" aria-label="Pages">{prev}{contents}{nxt}</nav>'
     foot = docs_md.Renderer(lambda u: u if u.startswith(dl.FORM) else None, dl.media_html).inline(pg.foot)
-    html = "\n".join([dl.banner_html(pg.banner, [pg.lang], here), fp.unofficial(commit), head,
+    html = "\n".join([dl.banner_html(pg.banner, [pg.lang], here) + late, fp.unofficial(commit), head,
                       fp.crumbs(here, fp.top(pg.lang)), dr.switch(pg, {p.lang: p for p in same}, here),
                       f"<article>\n{article}\n</article>", pager,
                       f'<footer class="docs-suggest"><p>{foot}</p></footer>'])
@@ -164,9 +165,11 @@ def memory(root: Path, lang: str) -> list[dict]:
     return [{**r, "text": fl.ICON.sub("", r["text"])} for r in dr.records(root, fl.PARTS["site"], lang)]
 
 
-def build(out: Path, commit: str, root: Path = dl.ROOT, gh: Path | None = None) -> list[str]:
+def build(out: Path, commit: str, root: Path = dl.ROOT, gh: Path | None = None,
+          count: Path | None = None) -> list[str]:
     """Write OUT/docs/guide/. Returns the site folders written; [] when pilot/docs-full has no page. GH: the file of
-    fetch_gh.py, for the open reports."""
+    fetch_gh.py, for the open reports. COUNT: the file of tools/docs-i18n/behind.py."""
+    behind = db.Behind.read(count)
     pages = fl.collect(root)
     if not pages:
         return []
@@ -186,17 +189,18 @@ def build(out: Path, commit: str, root: Path = dl.ROOT, gh: Path | None = None) 
         for pg in seq:
             links = dr.Links(pg, pg.body, records, dr.front_texts(pg.text) if pg.front else (), elsewhere=True)
             pg.reviewed = not pg.notice and rv.complete(links.segments)
-            dl.write(out, pg.site, rv.mark(page_html(pg, seq, by_key, commit, links), pg.reviewed))
+            late = behind.notice(pg, pg.commit)
+            dl.write(out, pg.site, rv.mark(page_html(pg, seq, by_key, commit, links, late), pg.reviewed))
             state.pages += 1
             state.segments.update(links.segments)
             written.append(pg.site)
         dl.write(out, f"{SITE}/{lang}", lang_page(lang, pages, entries, by_key, commit))
         written.append(f"{SITE}/{lang}")
-    dl.write(out, SITE, ds.start_page(pages, langs, len(entries), commit))
+    dl.write(out, SITE, ds.start_page(pages, langs, len(entries), commit, behind))
     (out / SITE / "guide.css").write_text(CSS, encoding="utf-8")
     (out / dl.SITE / dl.LANG_SCRIPT).write_text((HERE / dl.LANG_SCRIPT).read_text(encoding="utf-8"), encoding="utf-8")
     moved = dm.forward(out, pages, commit)
-    ds.front(out, pages, langs, len(entries), moved)
+    ds.front(out, pages, langs, len(entries), moved, behind)
     table = dr.table("guide", "The CamCraft guide (website and user guide)", states, gh is not None)
     index = out / dr.REVIEW / "index.html"
     if dm.OLD in moved and index.is_file():  # the pilot is all in the guide: one table for both
@@ -218,18 +222,18 @@ def add_above_footer(index: Path, part: str) -> None:
 
 def main(argv: list[str]) -> int:
     args = list(argv)
-    given = {"--commit": "", "--gh": ""}
+    given = {"--commit": "", "--gh": "", "--behind": ""}
     for name in given:
         if name in args:
             i = args.index(name)
             given[name] = args[i + 1] if i + 1 < len(args) else ""
             del args[i:i + 2]
-    commit, gh = given.values()
+    commit, gh, count = given.values()
     if len(args) != 1 or not re.fullmatch(r"[0-9a-f]{7,40}", commit):
         print(__doc__, file=sys.stderr)
         return 2
     try:
-        done = build(Path(args[0]), commit, gh=Path(gh) if gh else None)
+        done = build(Path(args[0]), commit, gh=Path(gh) if gh else None, count=Path(count) if count else None)
     except (dl.DocsError, OSError, UnicodeDecodeError) as e:
         print(f"docs_full: {e}", file=sys.stderr)
         return 1

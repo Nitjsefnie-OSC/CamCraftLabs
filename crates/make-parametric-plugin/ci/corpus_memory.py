@@ -57,15 +57,19 @@ def look(parent, proc="/proc", kill=os.kill):
 
 
 def guard():
-    """Watches this process's SolidCrafts until the process ends."""
+    """Watches this process's SolidCrafts until the process ends. Returns a function that says the most
+    memory that they had together so far."""
     if not os.path.isfile("/proc/meminfo"):
-        return
+        return lambda: "not measured: no /proc here"
+    most = [0]
 
     def watch():
         while not stop.wait(SECONDS):
+            most[0] = max(most[0], sum(size for size, _ in children(os.getpid())))
             said = look(os.getpid())
             if said:
                 print(said, flush=True)
 
     stop = threading.Event()
     threading.Thread(target=watch, daemon=True).start()
+    return lambda: f"at most {most[0] // 1024} MiB in all SolidCrafts together, seen each {SECONDS} s"

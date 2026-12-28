@@ -1,0 +1,388 @@
+{
+ "counted": "2026-12-27",
+ "format": 1,
+ "parts": {
+  "book": {
+   "commit": "83a48f531b9e515c175b48ddd32fbfe249d76716",
+   "date": "2026-12-27",
+   "shown": "main",
+   "sources": {
+    "f04d12018cb3fda02edeb7afb546b40ea0396e3f": {
+     "changed": {
+      "guide/getting-started.md": "text",
+      "guide/parameters.md": "text",
+      "introduction.md": "text"
+     },
+     "date": "2026-12-19"
+    }
+   }
+  },
+  "site": {
+   "commit": "5bf741740bd2a73c3e949688a0503cf2396b4a74",
+   "date": "2026-12-23",
+   "shown": "v0.33.0",
+   "sources": {
+    "2a9f5cb0f731be03da2670b3dbdc9f84cbf27062": {
+     "changed": {},
+     "date": "2026-12-23",
+     "main": {
+      "developers/crates.md": "text",
+      "guide/automate/cli.md": "text",
+      "guide/automate/mcp.md": "text",
+      "guide/check-and-post/machines.md": "safety",
+      "guide/check-and-post/posting.md": "safety",
+      "guide/fundamentals/post-and-machine.md": "text",
+      "guide/getting-started/first-4axis-part.md": "text",
+      "guide/getting-started/first-continuous-4axis-part.md": "text",
+      "guide/getting-started/first-run.md": "text",
+      "guide/getting-started/keyboard-and-mouse.md": "text",
+      "guide/getting-started/workflows.md": "text",
+      "guide/multi-axis/operations-multiaxis.md": "text",
+      "guide/operations/_index.md": "text",
+      "guide/operations/operations-2d.md": "text",
+      "guide/operations/operations-3d.md": "text",
+      "guide/operations/operations-probing.md": "text",
+      "guide/operations/operations-turning.md": "text",
+      "guide/reference/glossary.md": "text",
+      "guide/reference/units-and-coordinates.md": "text",
+      "guide/reference/windows-troubleshooting.md": "text",
+      "guide/set-up/setups.md": "text",
+      "guide/set-up/tools.md": "text",
+      "guide/set-up/workholding.md": "text"
+     }
+    },
+    "322142d5cf2901be4c9e3dea06ccb520d668ee07": {
+     "changed": {},
+     "date": "2026-12-23",
+     "main": {
+      "developers/crates.md": "text",
+      "guide/automate/cli.md": "text",
+      "guide/automate/mcp.md": "text",
+      "guide/check-and-post/machines.md": "safety",
+      "guide/check-and-post/posting.md": "safety",
+      "guide/fundamentals/post-and-machine.md": "text",
+      "guide/getting-started/first-4axis-part.md": "text",
+      "guide/getting-started/first-continuous-4axis-part.md": "text",
+      "guide/getting-started/first-run.md": "text",
+      "guide/getting-started/keyboard-and-mouse.md": "text",
+      "guide/getting-started/workflows.md": "text",
+      "guide/multi-axis/operations-multiaxis.md": "text",
+      "guide/operations/_index.md": "text",
+      "guide/operations/operations-2d.md": "text",
+      "guide/operations/operations-3d.md": "text",
+      "guide/operations/operations-probing.md": "text",
+      "guide/operations/operations-turning.md": "text",
+      "guide/reference/glossary.md": "text",
+      "guide/reference/units-and-coordinates.md": "text",
+      "guide/reference/windows-troubleshooting.md": "text",
+      "guide/set-up/setups.md": "text",
+      "guide/set-up/tools.md": "text",
+      "guide/set-up/workholding.md": "text"
+     }
+    },
+    "41717ed7a4a3faea54854d6e4b8d6e8b4a468dc1": {
+     "changed": {},
+     "date": "2026-12-24",
+     "main": {
+      "guide/automate/cli.md": "text",
+      "guide/automate/mcp.md": "text",
+      "guide/check-and-post/machines.md": "text",
+      "guide/getting-started/first-4axis-part.md": "text",
+      "guide/getting-started/first-continuous-4axis-part.md": "text",
+      "guide/getting-started/first-run.md": "text",
+      "guide/getting-started/keyboard-and-mouse.md": "text",
+      "guide/getting-started/workflows.md": "text",
+      "guide/operations/_index.md": "text",
+      "guide/operations/operations-2d.md": "text",
+      "guide/operations/operations-3d.md": "text",
+      "guide/operations/operations-probing.md": "text",
+      "guide/operations/operations-turning.md": "text",
+      "guide/reference/glossary.md": "text",
+      "guide/set-up/setups.md": "text",
+      "guide/set-up/tools.md": "text",
+      "guide/set-up/workholding.md": "text"
+     }
+    },
+    "43d50b41e467cb0c9847f048a2b3a0596c67e747": {
+     "changed": {},
+     "date": "2026-12-23",
+     "main": {
+      "developers/crates.md": "text",
+      "guide/automate/cli.md": "text",
+      "guide/automate/mcp.md": "text",
+      "guide/check-and-post/machines.md": "safety",
+      "guide/check-and-post/posting.md": "safety",
+      "guide/fundamentals/post-and-machine.md": "text",
+      "guide/getting-started/first-4axis-part.md": "text",
+      "guide/getting-started/first-continuous-4axis-part.md": "text",
+      "guide/getting-started/first-run.md": "text",
+      "guide/getting-started/keyboard-and-mouse.md": "text",
+      "guide/getting-started/workflows.md": "text",
+      "guide/multi-axis/operations-multiaxis.md": "text",
+      "guide/operations/_index.md": "text",
+      "guide/operations/operations-2d.md": "text",
+      "guide/operations/operations-3d.md": "text",
+      "guide/operations/operations-probing.md": "text",
+      "guide/operations/operations-turning.md": "text",
+      "guide/reference/glossary.md": "text",
+      "guide/reference/units-and-coordinates.md": "text",
+      "guide/reference/windows-troubleshooting.md": "text",
+      "guide/set-up/setups.md": "text",
+      "guide/set-up/tools.md": "text",
+      "guide/set-up/workholding.md": "text"
+     }
+    },
+    "44e08de6b5a8fde1826b2323b462d469fece30b6": {
+     "changed": {},
+     "date": "2026-12-24",
+     "main": {
+      "guide/automate/cli.md": "text",
+      "guide/automate/mcp.md": "text",
+      "guide/check-and-post/machines.md": "safety",
+      "guide/check-and-post/posting.md": "safety",
+      "guide/getting-started/first-4axis-part.md": "text",
+      "guide/getting-started/first-continuous-4axis-part.md": "text",
+      "guide/getting-started/first-run.md": "text",
+      "guide/getting-started/keyboard-and-mouse.md": "text",
+      "guide/getting-started/workflows.md": "text",
+      "guide/multi-axis/operations-multiaxis.md": "text",
+      "guide/operations/_index.md": "text",
+      "guide/operations/operations-2d.md": "text",
+      "guide/operations/operations-3d.md": "text",
+      "guide/operations/operations-probing.md": "text",
+      "guide/operations/operations-turning.md": "text",
+      "guide/reference/glossary.md": "text",
+      "guide/set-up/setups.md": "text",
+      "guide/set-up/tools.md": "text",
+      "guide/set-up/workholding.md": "text"
+     }
+    },
+    "7610d3063e03536d7ea8f03aa14d12302a5dab9f": {
+     "changed": {},
+     "date": "2026-12-24",
+     "main": {
+      "developers/crates.md": "text",
+      "guide/automate/cli.md": "text",
+      "guide/automate/mcp.md": "text",
+      "guide/check-and-post/machines.md": "safety",
+      "guide/check-and-post/posting.md": "safety",
+      "guide/fundamentals/post-and-machine.md": "text",
+      "guide/getting-started/first-4axis-part.md": "text",
+      "guide/getting-started/first-continuous-4axis-part.md": "text",
+      "guide/getting-started/first-run.md": "text",
+      "guide/getting-started/keyboard-and-mouse.md": "text",
+      "guide/getting-started/workflows.md": "text",
+      "guide/multi-axis/operations-multiaxis.md": "text",
+      "guide/operations/_index.md": "text",
+      "guide/operations/operations-2d.md": "text",
+      "guide/operations/operations-3d.md": "text",
+      "guide/operations/operations-probing.md": "text",
+      "guide/operations/operations-turning.md": "text",
+      "guide/reference/glossary.md": "text",
+      "guide/reference/units-and-coordinates.md": "text",
+      "guide/reference/windows-troubleshooting.md": "text",
+      "guide/set-up/setups.md": "text",
+      "guide/set-up/tools.md": "text",
+      "guide/set-up/workholding.md": "text"
+     }
+    },
+    "7b82217c0dd57fa55c6a53235b818b4343225218": {
+     "changed": {},
+     "date": "2026-12-23",
+     "main": {
+      "developers/crates.md": "text",
+      "guide/automate/cli.md": "text",
+      "guide/automate/mcp.md": "text",
+      "guide/check-and-post/machines.md": "safety",
+      "guide/check-and-post/posting.md": "safety",
+      "guide/fundamentals/post-and-machine.md": "text",
+      "guide/getting-started/first-4axis-part.md": "text",
+      "guide/getting-started/first-continuous-4axis-part.md": "text",
+      "guide/getting-started/first-run.md": "text",
+      "guide/getting-started/keyboard-and-mouse.md": "text",
+      "guide/getting-started/workflows.md": "text",
+      "guide/multi-axis/operations-multiaxis.md": "text",
+      "guide/operations/_index.md": "text",
+      "guide/operations/operations-2d.md": "text",
+      "guide/operations/operations-3d.md": "text",
+      "guide/operations/operations-probing.md": "text",
+      "guide/operations/operations-turning.md": "text",
+      "guide/reference/glossary.md": "text",
+      "guide/reference/units-and-coordinates.md": "text",
+      "guide/reference/windows-troubleshooting.md": "text",
+      "guide/set-up/setups.md": "text",
+      "guide/set-up/tools.md": "text",
+      "guide/set-up/workholding.md": "text"
+     }
+    },
+    "8384d13d6b021992e901fd94d44e89c5d7c2e122": {
+     "changed": {},
+     "date": "2026-12-23",
+     "main": {
+      "developers/crates.md": "text",
+      "guide/automate/cli.md": "text",
+      "guide/automate/mcp.md": "text",
+      "guide/check-and-post/machines.md": "safety",
+      "guide/check-and-post/posting.md": "safety",
+      "guide/fundamentals/post-and-machine.md": "text",
+      "guide/getting-started/first-4axis-part.md": "text",
+      "guide/getting-started/first-continuous-4axis-part.md": "text",
+      "guide/getting-started/first-run.md": "text",
+      "guide/getting-started/keyboard-and-mouse.md": "text",
+      "guide/getting-started/workflows.md": "text",
+      "guide/multi-axis/operations-multiaxis.md": "text",
+      "guide/operations/_index.md": "text",
+      "guide/operations/operations-2d.md": "text",
+      "guide/operations/operations-3d.md": "text",
+      "guide/operations/operations-probing.md": "text",
+      "guide/operations/operations-turning.md": "text",
+      "guide/reference/glossary.md": "text",
+      "guide/reference/units-and-coordinates.md": "text",
+      "guide/reference/windows-troubleshooting.md": "text",
+      "guide/set-up/setups.md": "text",
+      "guide/set-up/tools.md": "text",
+      "guide/set-up/workholding.md": "text"
+     }
+    },
+    "97e7fdadf53e4e8cf4f4b11aa8395f0f7533d93a": {
+     "changed": {},
+     "date": "2026-12-24",
+     "main": {
+      "guide/automate/cli.md": "text",
+      "guide/automate/mcp.md": "text",
+      "guide/check-and-post/machines.md": "text",
+      "guide/getting-started/first-4axis-part.md": "text",
+      "guide/getting-started/first-continuous-4axis-part.md": "text",
+      "guide/getting-started/first-run.md": "text",
+      "guide/getting-started/keyboard-and-mouse.md": "text",
+      "guide/getting-started/workflows.md": "text",
+      "guide/operations/_index.md": "text",
+      "guide/operations/operations-2d.md": "text",
+      "guide/operations/operations-3d.md": "text",
+      "guide/operations/operations-probing.md": "text",
+      "guide/operations/operations-turning.md": "text",
+      "guide/reference/glossary.md": "text",
+      "guide/set-up/setups.md": "text",
+      "guide/set-up/tools.md": "text",
+      "guide/set-up/workholding.md": "text"
+     }
+    },
+    "c39e07785e426121553c175251da5c02a643dd0c": {
+     "changed": {},
+     "date": "2026-12-25",
+     "main": {
+      "guide/automate/cli.md": "text",
+      "guide/automate/mcp.md": "text",
+      "guide/getting-started/first-4axis-part.md": "text",
+      "guide/getting-started/first-continuous-4axis-part.md": "text",
+      "guide/getting-started/first-run.md": "text",
+      "guide/getting-started/workflows.md": "text",
+      "guide/operations/_index.md": "text",
+      "guide/operations/operations-2d.md": "text",
+      "guide/operations/operations-3d.md": "text",
+      "guide/set-up/setups.md": "text",
+      "guide/set-up/tools.md": "text",
+      "guide/set-up/workholding.md": "text"
+     }
+    },
+    "e2ef5d822b9e0d76d27c03c2c00e5b5a09748d1f": {
+     "changed": {},
+     "date": "2026-12-25",
+     "main": {
+      "guide/automate/cli.md": "text",
+      "guide/automate/mcp.md": "text",
+      "guide/getting-started/first-4axis-part.md": "text",
+      "guide/getting-started/first-continuous-4axis-part.md": "text",
+      "guide/getting-started/first-run.md": "text",
+      "guide/getting-started/workflows.md": "text",
+      "guide/operations/_index.md": "text",
+      "guide/operations/operations-2d.md": "text",
+      "guide/operations/operations-3d.md": "text",
+      "guide/set-up/setups.md": "text",
+      "guide/set-up/tools.md": "text",
+      "guide/set-up/workholding.md": "text"
+     }
+    }
+   }
+  },
+  "user-guide": {
+   "commit": "a174771a2ba1adef7d378970e38b589f22f69539",
+   "date": "2026-12-27",
+   "shown": "main",
+   "sources": {
+    "2a9f5cb0f731be03da2670b3dbdc9f84cbf27062": {
+     "changed": {
+      "start-options.md": "text",
+      "vendor-fixtures.md": "text"
+     },
+     "date": "2026-12-23"
+    },
+    "322142d5cf2901be4c9e3dea06ccb520d668ee07": {
+     "changed": {
+      "start-options.md": "text",
+      "vendor-fixtures.md": "text"
+     },
+     "date": "2026-12-23"
+    },
+    "41717ed7a4a3faea54854d6e4b8d6e8b4a468dc1": {
+     "changed": {
+      "start-options.md": "text"
+     },
+     "date": "2026-12-24"
+    },
+    "43d50b41e467cb0c9847f048a2b3a0596c67e747": {
+     "changed": {
+      "start-options.md": "text",
+      "vendor-fixtures.md": "text"
+     },
+     "date": "2026-12-23"
+    },
+    "44e08de6b5a8fde1826b2323b462d469fece30b6": {
+     "changed": {
+      "start-options.md": "text"
+     },
+     "date": "2026-12-24"
+    },
+    "7610d3063e03536d7ea8f03aa14d12302a5dab9f": {
+     "changed": {
+      "start-options.md": "text",
+      "vendor-fixtures.md": "text"
+     },
+     "date": "2026-12-24"
+    },
+    "7b82217c0dd57fa55c6a53235b818b4343225218": {
+     "changed": {
+      "start-options.md": "text",
+      "vendor-fixtures.md": "text"
+     },
+     "date": "2026-12-23"
+    },
+    "8384d13d6b021992e901fd94d44e89c5d7c2e122": {
+     "changed": {
+      "start-options.md": "text",
+      "vendor-fixtures.md": "text"
+     },
+     "date": "2026-12-23"
+    },
+    "97e7fdadf53e4e8cf4f4b11aa8395f0f7533d93a": {
+     "changed": {
+      "start-options.md": "text"
+     },
+     "date": "2026-12-24"
+    },
+    "c39e07785e426121553c175251da5c02a643dd0c": {
+     "changed": {
+      "start-options.md": "text"
+     },
+     "date": "2026-12-25"
+    },
+    "e2ef5d822b9e0d76d27c03c2c00e5b5a09748d1f": {
+     "changed": {
+      "start-options.md": "text"
+     },
+     "date": "2026-12-25"
+    }
+   }
+  }
+ }
+}

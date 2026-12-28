@@ -115,7 +115,7 @@ class HeadersFileTests(unittest.TestCase):
     def test_the_docs_previews_are_noindex(self):
         # CamCraftLabs#768: search engines must not show the translations in place of the official docs.
         self.assertIn(("/docs/*", ["X-Robots-Tag: noindex"]), self.rules)
-        self.assertEqual([p for p, _ in self.rules if not p.startswith("/*.")], ["/*", "/docs/*"])
+        self.assertEqual([p for p, _ in self.rules if not p.startswith("/*.")], ["/*", "/labs-*.svg", "/docs/*"])
 
     def test_within_the_limits_of_pages(self):
         self.assertLessEqual(len(self.rules), 100)

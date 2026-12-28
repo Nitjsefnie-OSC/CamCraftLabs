@@ -12,7 +12,8 @@ nothing" until a hard reload). So every link to such a file gets the file's cont
 its long cache. The pages themselves are sent with "no-cache" (the `htaccess` file beside this script).
 
 What gets a version:
-- in a page (.html): `href` and `src` of a relative link to a file of ASSETS (.css, .js, .wasm ...);
+- in a page (.html): `href` and `src` of a relative link to a file of ASSETS (.css, .js, .wasm ...) or to a shared
+  picture at the site root (labs-*.svg, CamCraftLabs#1494);
 - in a script (.js, .mjs), and in a page's inline <script> without src: a relative import
   (`from "./x.js"`, `import("./x.js")`, `import "./x.js"`), and the file of `fetch("x")` and
   `new URL("x", ...)`, when the file is in the site.
@@ -41,6 +42,7 @@ import tool_registry  # noqa: E402
 # .bin: the parts of the design reader's engine (crates/machinability-sc/pack.mjs, CamCraftLabs#430).
 ASSETS = {".css", ".js", ".mjs", ".wasm", ".bin"}
 SCRIPTS = {".js", ".mjs"}
+PICTURE = re.compile(r"labs-[a-z-]+\.svg")  # a shared picture, at the site root only
 TOKEN = re.compile(r"[0-9a-f]{12}")
 # A link and its optional query: group 1 the text before the quote, 2 the quote, 3 the path, 4 the query.
 _REF = r"""(["'])([^"'?#:]+)(\?[^"'#]*)?\2"""
@@ -54,6 +56,11 @@ JS_TYPE = re.compile(r"""\stype\s*=\s*(?!["']?(?:module|text/javascript)\b)""", 
 
 class VersionError(Exception):
     pass
+
+
+def file_token(f: Path) -> str:
+    """The version of a file: the first 12 hex digits of the SHA-256 of its bytes."""
+    return hashlib.sha256(f.read_bytes()).hexdigest()[:12]
 
 
 def _local(base: Path, path: str, out: Path) -> Path | None:
@@ -145,7 +152,7 @@ class Versions:
             if new != text:
                 f.write_text(new, encoding="utf-8")
             self.busy.pop()
-        self.tokens[f] = hashlib.sha256(f.read_bytes()).hexdigest()[:12]
+        self.tokens[f] = file_token(f)
         return self.tokens[f]
 
     def _target(self, m: re.Match, base: Path, script: bool, owner: Path | None = None) -> Path | None:
@@ -159,7 +166,8 @@ class Versions:
             return None
         if script:
             return target if _is_import(prefix, path) else None
-        return target if target.suffix in ASSETS else None
+        shared = target.parent == self.out and PICTURE.fullmatch(target.name)
+        return target if target.suffix in ASSETS or shared else None
 
     def _sub(self, m: re.Match, base: Path, script: bool, owner: Path | None = None) -> str:
         target = self._target(m, base, script, owner)
@@ -215,7 +223,7 @@ class Versions:
                     continue
                 if target is None:
                     continue
-                want = f"?v={hashlib.sha256(target.read_bytes()).hexdigest()[:12]}"
+                want = f"?v={file_token(target)}"
                 own = next((f"?v={v}" for d, v in self.taken.items() if v and d in f.parents and d in target.parents), want)
                 if m.group(4) not in (want, own):
                     got = m.group(4) or "no version"

@@ -1,7 +1,7 @@
 """Runs Make Parametric against SolidCraft's own example designs (CamCraftLabs#742).
 
     python3 -I corpus_check.py --config corpus.json --solidcraft-repo DIR --package DIR
-        --solidcraft PROGRAM --scratch DIR --out DIR
+        --solidcraft PROGRAM --scratch DIR --out DIR [--shard K/N]
 
 DIR of --solidcraft-repo is a checkout of the config's repository at its pinned commit. It is only
 read: each design is saved as a copy in the scratch folder first, and only results are written to
@@ -20,11 +20,11 @@ read: each design is saved as a copy in the scratch folder first, and only resul
 Exits 1 when the plugin fails on a design, when a design is not opened or not run to its end, except
 the config's `expected` ones, or when the checkout does not have the designs that the config counts.
 The report is written again after each design, and the whole run ends within `seconds_total`.
+With --shard only part K of N runs (corpus_shards.py deals the designs out and proves the whole).
 Commands run as argument lists, never through a shell. Original code.
 """
 import concurrent.futures
 import contextlib
-import glob
 import json
 import os
 import signal
@@ -39,6 +39,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "..", "machinability-plugin", "ci"))
 import corpus_compare as cmp  # noqa: E402
 import corpus_memory  # noqa: E402
 import corpus_report  # noqa: E402
+import corpus_shards  # noqa: E402
 import plugin_ci  # noqa: E402
 import plugin_sequences  # noqa: E402
 import sequence_check  # noqa: E402
@@ -64,7 +65,7 @@ class Runner:
     def __init__(self, sc, installed, approval, folder, seconds_per_run, until):
         self.sc, self.installed, self.approval = sc, installed, approval
         self.folder, self.seconds, self.n = folder, seconds_per_run, 0
-        self.until = until
+        self.start, self.until = time.monotonic(), until
         self.stopped = False  # By the guard of corpus_memory.py, or by the system.
         os.makedirs(folder, exist_ok=True)
 
@@ -209,12 +210,12 @@ def apply_all(run, design, base, groups, save, control):
     return out
 
 
-def moves(run, design, base, groups, changes):
+def moves(run, design, base, groups, changes, at_once=AT_ONCE):
     """Moves each of `groups` up and back on `design`; {group id: {"up", "back", "error"}}.
     `changes(group, up)` are the parameters to set. After an error, or a part that did not come
     back, the groups that are left start from the design as saved. Groups that the time did not
     allow are absent."""
-    done, queue, size = {}, list(groups), AT_ONCE
+    done, queue, size = {}, list(groups), at_once
     while queue:
         chunk = queue[:size]
         steps, ends = [], []
@@ -273,7 +274,7 @@ def check(run, source, row):
     if not groups:
         return
     row["not_run"] = len(groups)
-    if row["ticked"]:
+    if row["ticked"] and corpus_shards.unit_of(row)[1] == 1:  # Of a design in pieces, the first piece.
         why, after = applied(run, design, base, None)
         row["button_ok"] = why is None
         ticked = [g for g in groups if g["ticked"]][:MAX_APPLY]
@@ -288,14 +289,18 @@ def check(run, source, row):
     row["failures"] += [{**where(g), "step": "apply", "why": w} for g, w in a["bad"]]
     row["limits"] += [{**where(g), "step": "apply", "why": w} for g, w in a["limits"]]
     row["not_run"] = len(groups[MAX_APPLY:]) + len(a["untried"])
+    todo = corpus_shards.share(a["good"], corpus_shards.unit_of(row), row.get("sizes"))
+    row["not_run"] += len(a["good"]) - len(todo)
+    row["seconds_before_changes"] = round(time.monotonic() - run.start, 1)
     mine, hand = {}, {}
-    for k in range(0, len(a["good"]), AT_ONCE):  # In turn: when the time runs out, both have the same.
-        some = a["good"][k:k + AT_ONCE]
-        mine.update(moves(run, parametric, base, some, cmp.by_parameter))
-        hand.update(moves(run, design, base, some, cmp.by_hand))
+    size = max(AT_ONCE, len(todo) if "piece" in row else 0)  # A design in pieces is slow to open.
+    for k in range(0, len(todo), size):  # In turn: when the time runs out, both have the same.
+        some = todo[k:k + size]
+        mine.update(moves(run, parametric, base, some, cmp.by_parameter, size))
+        hand.update(moves(run, design, base, some, cmp.by_hand, size))
     tally = {"ok": 0, "no effect": 0, "limit": 0, "moves": 0, "fail": 0}
     row["returns"] = row["refused"] = 0
-    for g in a["good"]:
+    for g in todo:
         if g["id"] not in mine or g["id"] not in hand:
             row["not_run"] += 1
             continue
@@ -308,11 +313,15 @@ def check(run, source, row):
         if key:
             row[key].append({**where(g), "step": "change", "why": "; ".join(why)})
     row["changed"] = tally
+    if "piece" in row:  # For the proof of corpus_shards.py that the pieces are the whole.
+        row["good"] = [g["id"] for g in a["good"]]
+        row["tried"] = [g["id"] for g in todo if g["id"] in mine and g["id"] in hand]
 
 
-def timed(run, name, source):
+def timed(run, name, source, piece=None):
     start = time.monotonic()
-    row = {"design": name, "failures": [], "limits": [], "moves": [], "not_run": 0}
+    row = {"design": name, "failures": [], "limits": [], "moves": [], "not_run": 0,
+           **(piece or {})}
     try:
         check(run, source, row)
     except OutOfTime:
@@ -325,20 +334,15 @@ def timed(run, name, source):
         row["failures"].append({**where(None), "step": "memory", "why": "SolidCraft was stopped"})
     row["result"] = cmp.design_result(row)
     row["seconds"] = round(time.monotonic() - start, 1)
-    print(f"{name}: {row['result']} in {row['seconds']} s", flush=True)
+    part = " piece {} of {}".format(*row["piece"]) if "piece" in row else ""
+    print(f"{name}{part}: {row['result']} in {row['seconds']} s", flush=True)
     return row
-
-
-def designs(config, repo):
-    """The config's designs in the checkout, as paths from its top."""
-    found = [os.path.relpath(p, repo) for g in config["designs"]
-             for p in sorted(glob.glob(os.path.join(repo, g)))]
-    return list(dict.fromkeys(found))
 
 
 def main(argv):
     f = plugin_ci.flags(argv[1:], ["--config", "--solidcraft-repo", "--package", "--solidcraft",
-                                   "--scratch", "--out"])
+                                   "--scratch", "--out", *(["--shard"] if "--shard" in argv else [])])
+    shard = corpus_shards.parse(f.get("--shard", "1/1"))
     with open(f["--config"], encoding="utf-8") as fh:
         config = json.load(fh)
     end = time.monotonic() + config["seconds_total"]
@@ -348,33 +352,40 @@ def main(argv):
     zip_path = sequence_check.make_zip(f["--package"], os.path.join(scratch, "dist"))
     sc, installed, approval, fails = sequence_check.install(zip_path, f["--solidcraft"], scratch)
     cli = plugin_ci.run([f["--solidcraft"], "--version"]).strip()
-    names = designs(config, repo)
+    names = corpus_shards.designs(config, repo)
     if len(names) != config["expected_count"]:
         fails.append(f"{len(names)} designs in the checkout, not {config['expected_count']}")
+    found = corpus_shards.units(config, names)
+    units = corpus_shards.mine(found, shard)
 
     def one(job):
-        k, name = job
+        k, (name, *piece) = job
+        whole = piece[1] == 1
         with large if name in config.get("one_at_a_time", []) else contextlib.nullcontext():
             until = min(end, time.monotonic() + config["seconds_per_design"])
             run = Runner(sc, installed, approval, os.path.join(scratch, f"design-{k}"),
                          config["seconds_per_run"], until)
-            return timed(run, name, os.path.join(repo, name))
+            return timed(run, name, os.path.join(repo, name), None if whole else {
+                "piece": piece, "sizes": config["in_pieces"][name]})
 
-    rows, large = {}, threading.Lock()
-    corpus_memory.guard()
+    rows, listed, large = [], [], threading.Lock()
+    used = corpus_memory.guard()
     with concurrent.futures.ThreadPoolExecutor(os.cpu_count() or 1) as pool:
-        for done in concurrent.futures.as_completed([pool.submit(one, j) for j in enumerate(names)]):
+        for done in concurrent.futures.as_completed([pool.submit(one, j) for j in enumerate(units)]):
             row = done.result()
-            rows[row["design"]] = row
-            listed = [rows[n] for n in names if n in rows]
+            rows.append(row)
+            listed = [r for u in units for r in rows if corpus_shards.unit_of(r) == u]
             corpus_report.write({"repository": config["repository"], "commit": config["commit"],
-                                 "solidcraft_cli": cli, "expected_count": config["expected_count"],
+                                 "solidcraft_cli": cli, "expected_count": len(units),
+                                 "shard": shard[0], "shards": shard[1], "count": len(names),
+                                 "found": found,
                                  "totals": corpus_report.totals(listed), "designs": listed}, f["--out"])
+    print(f"MEMORY {used()}")
     expected = config["expected"]
-    for name in names:
-        fails += cmp.unexpected(rows[name], expected)
+    for row in listed:
+        fails += cmp.unexpected(row, expected)
     for e in expected:
-        if e["design"] not in rows or rows[e["design"]]["result"] == "pass":
+        if e["design"] not in names or any(r["design"] == e["design"] and r["result"] == "pass" for r in rows):
             print(f"NOTE {e['design']} passes or is gone: take it out of `expected`")
     for e in fails:
         print("FAIL", e)

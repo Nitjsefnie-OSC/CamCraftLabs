@@ -2,5 +2,5 @@
 group = "drawing"
 order = 10
 name = "pdf2sc"
-line = "Open a shop drawing (PDF or picture), set its scale, then mark its dimensions and save them. It reads the numbers by itself; you check and correct them. The drawing stays in your browser."
+line = "Open a shop drawing (PDF or picture): the page reads its sizes, you check and correct each one, and save them for SolidCraft. An early version: it can misread a size, above all on a scan. The drawing stays in your browser."
 tool = "pdf2sc"

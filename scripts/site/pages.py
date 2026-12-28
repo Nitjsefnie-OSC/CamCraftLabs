@@ -33,6 +33,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+import topbar  # noqa: E402
 import versions  # noqa: E402
 
 MAX_FILE = 25 * 1024 * 1024
@@ -42,7 +43,7 @@ CONFIG = {"_headers", "_redirects", "_routes.json", "_worker.js", "functions"}
 DROP = {".htaccess"}
 NOT_FOUND = """<!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><title>Not found - CamCraft Labs</title></head>
+<head><meta charset="utf-8"><title>Not found - CamCraft Labs</title>$icon</head>
 <body><p>This page is not on the Labs site. <a href="/">The list of Labs tools</a>.</p></body>
 </html>
 """
@@ -79,7 +80,10 @@ def stage(site: Path, out: Path) -> list[str]:
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(f, dest)
     shutil.copyfile(HERE / "pages_headers", out / "_headers")
-    (out / "404.html").write_text(NOT_FOUND, encoding="utf-8")
+    # Pages answers a wrong address at any depth with this page, so its icon has an address from the root.
+    icon = site / topbar.ICON
+    link = f'<link rel="icon" href="/{topbar.ICON}?v={versions.file_token(icon)}" type="image/svg+xml">' if icon.is_file() else ""
+    (out / "404.html").write_text(NOT_FOUND.replace("$icon", link), encoding="utf-8")
     return sorted(p.relative_to(out).as_posix() for p in out.rglob("*") if p.is_file())
 
 

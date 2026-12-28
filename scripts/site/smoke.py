@@ -40,14 +40,15 @@ TYPES = {
     ".js": ("text/javascript", "application/javascript"),
     ".mjs": ("text/javascript", "application/javascript"),
     ".json": "application/json",
+    ".svg": "image/svg+xml",
 }
 
 
 def files_of(site: Path, item: str) -> list[str]:
     """The paths (relative to the labs folder) that deploying ITEM writes, plus the folder page."""
     if item == "index":
-        # The shared top bar's files (CamCraftLabs#427) go with the index when the build made them.
-        bar = [n for n in ("labs-bar.css", "labs-bar.js", "labs-tool.css") if (site / n).is_file()]
+        # The shared files (CamCraftLabs#427, #1494) go with the index when the build made them.
+        bar = sorted(p.name for p in site.glob("labs-*") if p.is_file())
         return ["", "index.html", *bar, "site.css"]
     root = site / item
     paths = sorted(p.relative_to(site).as_posix() for p in root.rglob("*") if p.is_file())

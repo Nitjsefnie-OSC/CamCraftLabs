@@ -1,0 +1,23 @@
+{
+  "control": "linuxcnc",
+  "rules": [
+    {"check": "block-words", "codes": ["G33"], "form": {"all_each_move": "K"}, "severity": "error",
+     "fact": {"subject": "G33", "qualifier": "", "predicate": "requires_word", "object": "K and at least one of X, Y, Z", "source": "LinuxCNC Documentation (PDF)", "page": 946}},
+    {"check": "axis-word-required", "codes": ["G33"], "severity": "error",
+     "fact": {"subject": "G33", "qualifier": "", "predicate": "alarm_if", "object": "all axis words are omitted", "source": "LinuxCNC Documentation (PDF)", "page": 947}},
+    {"check": "block-words", "codes": ["G33.1"], "form": {"all_each_move": "K"}, "severity": "error",
+     "fact": {"subject": "G33.1", "qualifier": "", "predicate": "requires_word", "object": "K and at least one of X, Y, Z", "source": "LinuxCNC Documentation (PDF)", "page": 948}},
+    {"check": "axis-word-required", "codes": ["G33.1"], "severity": "error",
+     "fact": {"subject": "G33.1", "qualifier": "", "predicate": "alarm_if", "object": "all axis words are omitted", "source": "LinuxCNC Documentation (PDF)", "page": 948}},
+    {"check": "word", "word": {"codes": ["M61"], "letters": "Q", "needed": true}, "severity": "error",
+     "fact": {"subject": "M61", "qualifier": "", "predicate": "requires_word", "object": "Q", "source": "LinuxCNC Documentation (PDF)", "page": 982}},
+    {"check": "word", "word": {"codes": ["M61"], "letters": "Q", "min": 0}, "severity": "error",
+     "fact": {"subject": "M61", "qualifier": "", "predicate": "alarm_if", "object": "Q is less than 0", "source": "LinuxCNC Documentation (PDF)", "page": 982}},
+    {"check": "axis-word-required", "codes": ["G52"], "severity": "error",
+     "fact": {"subject": "G52", "qualifier": "", "predicate": "requires_word", "object": "axis words", "source": "LinuxCNC Documentation (PDF)", "page": 954}},
+    {"check": "axis-word-required", "codes": ["G53"], "without": ["G0", "G1"], "severity": "error",
+     "fact": {"subject": "G53", "qualifier": "", "predicate": "requires_word", "object": "axis words", "source": "LinuxCNC Documentation (PDF)", "page": 954}},
+    {"check": "axis-word-required", "codes": ["G53"], "severity": "warning",
+     "fact": {"subject": "G53", "qualifier": "", "predicate": "requires_word", "object": "axis words", "source": "LinuxCNC Documentation (PDF)", "page": 954}}
+  ]
+}

@@ -14,12 +14,11 @@
   }
 }
 
-/* The page's rules for every button and picture do not reach into the bar. */
+/* The page's rules for every button do not reach into the bar. */
 html[data-labs-tool] .labs-bar { position: relative; margin: 0; }
 html[data-labs-tool] .labs-bar button { min-height: 0; }
 html[data-labs-tool] .labs-bar .labs-menu { padding: 0.2rem 0.7rem; }
 html[data-labs-tool] .labs-bar .labs-theme { padding: 0.2rem; }
-html[data-labs-tool] .labs-bar .labs-logo { stroke: none; }
 
 /* Where the links fold into the All tools button (topbar.js), the open list lies over the page and does not push the
    work area away. */

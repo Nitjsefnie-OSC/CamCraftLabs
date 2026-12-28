@@ -29,13 +29,15 @@ REST = "rest"
 # nears 15 minutes.
 SPLIT = {"mold": 2}
 
-# The other packages that do geometry.
+# The other packages that do geometry, in two shards of about the same time.
 SHARDS: dict[str, tuple[str, ...]] = {
     "machinability": (
         "machinability",
         "machinability-plugin",
-        "machinability-web",
         "make-parametric-plugin",
+    ),
+    "pages-and-moldability": (
+        "machinability-web",
         "moldability-plugin",
         "moldability-web",
     ),
