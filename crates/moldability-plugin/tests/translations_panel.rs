@@ -218,8 +218,12 @@ fn a_language_tag_finds_its_catalog() {
         ("zh-CN", "检查零件"),
         ("it", "Controlla pezzo"),
         ("hu", "Alkatrész ellenőrzése"),
+        ("pt", "Verificar peça"),
+        // Brazilian Portuguese serves both tags until Portugal has a catalog.
+        ("pt-BR", "Verificar peça"),
+        ("pt-PT", "Verificar peça"),
         // No catalog: English.
-        ("pt", "Check part"),
+        ("da", "Check part"),
         ("zh-TW", "Check part"),
         ("den", "Check part"),
         ("", "Check part"),
