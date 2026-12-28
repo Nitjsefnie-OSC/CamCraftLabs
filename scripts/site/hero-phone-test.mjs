@@ -1,7 +1,8 @@
-// The pictures at the top of the tool pages and the small pictures of the home page on a phone
-// (CamCraftLabs#1490): every page shows its picture, does not scroll sideways, and the button that
-// starts the tool stays in view without scrolling; in a dark setting the picture follows the dark
-// palette. CI runs it after the site build and uploads the pictures.
+// The pictures at the top of the tool pages and the small pictures of the home page in headless Chrome
+// (CamCraftLabs#1490), on two phones and a desktop, light and dark: nothing scrolls sideways, the picture and
+// the whole first control of the tool stand on the first screen, the picture is drawn in its colours on the
+// ground of its card, and the small pictures of the home page can be read. CI runs it after the site build
+// and uploads the pictures.
 // Original code over headless Chrome's DevTools protocol; no npm packages: Node 22+.
 //
 // Usage: node scripts/site/hero-phone-test.mjs <site-dir> <picture-dir> [--chrome <path>]
@@ -12,47 +13,77 @@ import { createServer } from "node:http";
 import { extname, join, normalize, resolve, sep } from "node:path";
 import { close, connect, findChrome, launch, sleep } from "../../crates/machinability-web/web/chrome.mjs";
 
-const WIDTH = 360;
-const HEIGHT = 740;
+const SIZES = [{ width: 360, height: 740 }, { width: 390, height: 844 }, { width: 1440, height: 900 }];
+const LEAST_TYPE = 10.5; // px: the smallest type of a small picture, as the browser draws it
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml" };
 // The page and the control that starts it: the first thing a visitor presses to use the tool.
 const PAGES = {
   "nclint-web/": "#control",
   "postcheck-web/": "#control",
   "formulas-web/": "#calc",
-  "machinability/": "#drop",
-  "moldability/": "#drop",
+  "machinability/": "#file",
+  "moldability/": "#file",
 };
 
-// Runs in the page: what a visitor sees at the top, and the colours of the picture.
-function look(start) {
+// Runs in the page: what a visitor sees on the first screen, and how the pictures are drawn.
+function look(start, width) {
   const box = (e) => {
     const r = e.getBoundingClientRect();
     return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height };
   };
-  // What reaches past the window: the elements whose right edge is beyond the viewport, so a
-  // failure names the cause instead of only the width.
   const wide = document.documentElement.scrollWidth;
-  const over = wide > window.innerWidth
-    ? [...document.querySelectorAll("body *")]
-        .filter((e) => e.getBoundingClientRect().right > window.innerWidth + 0.5)
-        .slice(0, 8)
-        .map((e) => `${e.tagName.toLowerCase()}${e.id ? "#" + e.id : ""}${e.className && typeof e.className === "string" ? "." + e.className.trim().split(/\s+/).join(".") : ""} right=${Math.round(e.getBoundingClientRect().right)}`)
-    : [];
+  // What reaches past the screen, so that a failure names its cause. A phone makes the window as wide as the page.
+  const over = [...document.querySelectorAll("body *")].filter((e) => wide > width && box(e).right > width + 0.5).slice(0, 8)
+    .map((e) => `${e.tagName.toLowerCase()}${e.id ? `#${e.id}` : ""} right=${Math.round(box(e).right)}`);
   const hero = document.querySelector(".labs-hero");
   const btn = document.querySelector(start);
+  const css = (e, name) => getComputedStyle(e)[name];
+  const shown = (e) => e.getClientRects().length > 0;
+  const pictures = [...document.querySelectorAll(".labs-hero svg, svg.labs-thumb")];
   return {
-    wide: document.documentElement.scrollWidth,
-    inner: window.innerWidth,
-    client: document.documentElement.clientWidth,
-    maxRight: Math.max(0, ...[...document.querySelectorAll("body *")].map(
-      (e) => e.getBoundingClientRect().right)),
-    over,
-    hero: hero ? box(hero) : null,
-    heroBg: hero ? getComputedStyle(hero).backgroundColor : "",
-    start: btn ? box(btn) : null,
+    wide, over,
+    hero: hero && box(hero),
+    start: btn && box(btn),
+    card: hero ? css(hero, "backgroundColor") : "",
+    commit: document.querySelector(".labs-banner code")?.textContent ?? "",
+    banner: [".labs-banner code", ".labs-banner"].map((q) => document.querySelector(q)).filter(Boolean)
+      .map((e) => box(e).right - parseFloat(css(e, "paddingRight")) - parseFloat(css(e, "borderRightWidth"))),
+    drawings: [...document.querySelectorAll(".labs-hero svg")].map(box),
     thumbs: [...document.querySelectorAll(".labs-thumb")].map(box),
+    grounds: pictures.flatMap((p) => [...p.querySelectorAll(".mv-bg")].map((e) => [css(e, "fill"), css(p.closest(".labs-hero") ?? p, "backgroundColor")])),
+    balls: pictures.flatMap((p) => [...p.querySelectorAll(".labs-hero-ball")].map((e) => [css(e, "fill"), css(e, "stroke")])),
+    marks: pictures.flatMap((p) => [...p.querySelectorAll(".labs-hero-dim")].map((e) => css(e, "stroke"))),
+    type: [...document.querySelectorAll(".labs-thumb text")].filter(shown)
+      .map((e) => ({ text: e.textContent, px: parseFloat(css(e, "fontSize")) * e.getScreenCTM().a, right: box(e).right, edge: box(e.closest("svg")).right })),
   };
+}
+
+// The rules for one page, light or dark.
+function check(s, { path, width, height, dark }) {
+  assert.ok(s.wide <= width, `it scrolls sideways: ${s.wide} px wide; past the screen: ${s.over.join("; ") || "nothing found"}`);
+  for (const [fill, card] of s.grounds) assert.equal(fill, card, "the ground of the part picture is not the card's");
+  for (const [fill, stroke] of s.balls) assert.ok(fill === "none" && stroke !== "none", `a ball of the sketch is not an outline: ${fill}, ${stroke}`);
+  for (const stroke of s.marks) assert.notEqual(stroke, "none", "the mark of the cusp height is not drawn");
+  if (!path) {
+    assert.equal(s.thumbs.length, 5, `${s.thumbs.length} small pictures, 5 wanted`);
+    for (const b of s.thumbs) assert.ok(b.width >= 120 && b.left >= 0 && b.right <= width, `a small picture is not in view: ${JSON.stringify(b)}`);
+    assert.ok(s.type.length >= 5, "the small pictures have no words");
+    for (const t of s.type) {
+      assert.ok(t.px >= LEAST_TYPE, `"${t.text}" is ${t.px.toFixed(1)} px high, too small to read`);
+      assert.ok(t.right <= t.edge, `"${t.text}" runs out of its picture`);
+    }
+    return;
+  }
+  assert.match(s.commit, /^[0-9a-f]{40}$/, "the banner has the whole commit: the longest word of the page");
+  assert.ok(s.banner[0] <= s.banner[1] + 0.5, `the commit runs out of the banner: ${s.banner.map(Math.round).join(" > ")} px`);
+  assert.ok(s.hero, "no picture at the top");
+  assert.ok(s.hero.width > 0 && s.hero.left >= 0 && s.hero.right <= width, `the picture is not in view: ${JSON.stringify(s.hero)}`);
+  for (const d of s.drawings) assert.ok(d.height >= 80 && d.width >= 120, `the drawing is too small to see: ${JSON.stringify(d)}`);
+  assert.ok(s.start, "no start control");
+  assert.ok(s.hero.bottom <= s.start.top, "the picture stands above the start control");
+  assert.ok(s.start.height > 0 && s.start.bottom <= height, `the start control needs a scroll: ${JSON.stringify(s.start)}`);
+  const [r, g, b] = s.card.match(/[\d.]+/g).map(Number);
+  assert.equal(0.299 * r + 0.587 * g + 0.114 * b < 128, dark, `the card does not follow the palette: ${s.card}`);
 }
 
 function serve(dir) {
@@ -72,14 +103,6 @@ function serve(dir) {
   return new Promise((ok) => server.listen(0, "127.0.0.1", () => ok(server)));
 }
 
-// The light and dark ground of --labs-card, as "r, g, b".
-function darker(a, b) {
-  const num = (s) => (s.match(/[\d.]+/g) ?? []).map(Number);
-  const la = num(a), lb = num(b);
-  const lum = (c) => 0.299 * (c[0] ?? 255) + 0.587 * (c[1] ?? 255) + 0.114 * (c[2] ?? 255);
-  return lum(la) < 128 && lum(lb) < lum(la);
-}
-
 async function main(argv) {
   const [dir, out] = argv.filter((a, i) => !a.startsWith("--") && argv[i - 1] !== "--chrome");
   assert.ok(dir && out, "usage: node scripts/site/hero-phone-test.mjs <site-dir> <picture-dir> [--chrome <path>]");
@@ -93,8 +116,6 @@ async function main(argv) {
     const loads = [];
     api.on((m) => m.method === "Page.loadEventFired" && loads.shift()?.());
     await api.send("Page.enable");
-    await api.send("Emulation.setDeviceMetricsOverride",
-      { width: WIDTH, height: HEIGHT, deviceScaleFactor: 2, mobile: true });
     const open = async (path) => {
       const loaded = new Promise((ok) => loads.push(ok));
       await api.send("Page.navigate", { url: `http://127.0.0.1:${server.address().port}/${path}` });
@@ -108,50 +129,25 @@ async function main(argv) {
       assert.ok(!exceptionDetails, exceptionDetails?.exception?.description);
       return result.value;
     };
-    const picture = async (name) => {
-      const shot = await api.send("Page.captureScreenshot",
-        { format: "png", captureBeyondViewport: false, clip: { x: 0, y: 0, width: WIDTH, height: HEIGHT, scale: 1 } });
-      await writeFile(join(out, `${name}.png`), Buffer.from(shot.data, "base64"));
-    };
-    const dark = await api.send("Emulation.setEmulatedMedia",
-      { features: [{ name: "prefers-color-scheme", value: "dark" }] });
-    assert.ok(dark, "media emulation");
-    for (const [path, start] of Object.entries(PAGES)) {
-      const name = path.replace(/\/$/, "");
-      try {
-        await open(path);
-        const seen = await run(look, start);
-        assert.ok(seen.wide <= WIDTH + 1,
-          `${path}: it scrolls sideways: ${seen.wide} px wide, window ${seen.inner} px, client ${seen.client} px, `
-          + `widest element right ${Math.round(seen.maxRight)} px; past the window: ${seen.over.join("; ") || "nothing found"}`);
-        assert.ok(seen.hero, `${path}: no picture at the top`);
-        assert.ok(seen.hero.width > 0 && seen.hero.left >= 0 && seen.hero.right <= WIDTH + 1,
-          `${path}: the picture is not in view: ${JSON.stringify(seen.hero)}`);
-        assert.ok(seen.hero.top < HEIGHT, `${path}: the picture starts below the fold: ${seen.hero.top}`);
-        assert.ok(seen.start, `${path}: no start control ${start}`);
-        assert.ok(seen.start.top < HEIGHT && seen.start.bottom > 0,
-          `${path}: the start control needs a scroll: ${JSON.stringify(seen.start)}`);
-        assert.ok(darker(seen.heroBg, "rgb(31, 31, 31)"),
-          `${path}: the picture is not dark in a dark setting: ${seen.heroBg}`);
-        await picture(`${name}-dark`);
-      } catch (e) {
-        failed.push(`${path}: ${e.message}`);
+    for (const { width, height } of SIZES) {
+      await api.send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: width < 600 });
+      for (const scheme of ["light", "dark"]) {
+        await api.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: scheme }] });
+        for (const [path, start] of [...Object.entries(PAGES), ["", "a.tool"]]) {
+          const name = `${path.replace(/\/$/, "") || "home"}-${width}-${scheme}`;
+          try {
+            await open(path);
+            const seen = await run(look, start, width);
+            const shot = await api.send("Page.captureScreenshot", { format: "png" });
+            await writeFile(join(out, `${name}.png`), Buffer.from(shot.data, "base64"));
+            check(seen, { path, width, height, dark: scheme === "dark" });
+          } catch (e) {
+            failed.push(`${name}: ${e.message}`);
+          }
+        }
       }
     }
-    // The home page: a small picture beside each tool, and nothing sideways.
-    try {
-      await open("");
-      const seen = await run(look, "x");
-      assert.ok(seen.wide <= WIDTH + 1, `index: it scrolls sideways: ${seen.wide} px wide`);
-      assert.equal(seen.thumbs.length, 5, `index: ${seen.thumbs.length} small pictures, 5 wanted`);
-      for (const b of seen.thumbs) {
-        assert.ok(b.width > 0 && b.left >= 0 && b.right <= WIDTH + 1, `index: a small picture is not in view: ${JSON.stringify(b)}`);
-      }
-      await picture("home-dark");
-    } catch (e) {
-      failed.push(`index: ${e.message}`);
-    }
-    await api.send("Target.closeTarget", { targetId: ws }).catch(() => {});
+    ws.close();
   } finally {
     await close(browser);
     server.close();

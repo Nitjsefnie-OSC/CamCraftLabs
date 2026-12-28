@@ -408,9 +408,9 @@ jobs:
           name: topbar-screenshots
           path: ${{ runner.temp }}/topbar
           if-no-files-found: ignore
-      # CamCraftLabs#1490: the picture at the top of each tool page and the small pictures of the
-      # home page on a phone: in view, nothing sideways, the start control without a scroll, dark too.
-      - name: The tool pictures and the home pictures on a phone in headless Chrome
+      # CamCraftLabs#1490: the picture at the top of each tool page and the small pictures of the home page, at
+      # 360, 390 and 1440 px, light and dark: nothing sideways, the start control without a scroll, words to read.
+      - name: The tool pictures and the home pictures in headless Chrome (two phones and a desktop)
         run: node scripts/site/hero-phone-test.mjs target/site "$RUNNER_TEMP/heroes"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()

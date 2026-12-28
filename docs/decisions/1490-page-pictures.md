@@ -17,9 +17,14 @@ the home page:
   reads) on the seeded example: a block the control refuses, with the page of its manual.
 - Formulas: the `site-hero-formulas` command (the rlib of `formulas-web`) computes cusp height for
   R = 5 mm and s = 6 mm; the sketch is drawn to those computed sizes.
-- Machinability and Moldability: the first SVG of `machinability render --page` and
-  `mold render --page` on the `undercut` example part, with the problem faces (draft and undercut)
-  marked; the same build step already runs those commands for the example reports.
+- Machinability: the first SVG of `machinability render --page` on the `sharp_corner` example part. Its
+  problem faces are open to the corner view; those of the `undercut` part are hidden in its slot.
+- Moldability: the first SVG of `mold render --page` on the `undercut` example part, with the faces
+  without draft and the undercut marked. Both part pictures are cut to the part, and beside them stand
+  the headings of the findings in the words of the tool.
+
+The cusp sketch (`hero_draw.py`) is plain circle geometry: the balls stand on the floor, and the build
+stops when they do not cross at the height that the formula gave.
 
 The two new crates `crates/site-hero-postcheck` and `crates/site-hero-formulas` are Labs-only
 (never folded in): each prints the JSON one web page reads, so the pictures come from the same code
@@ -27,11 +32,14 @@ the pages run. They are two crates, not one: the two web modules export the same
 (`input_buffer`, `output_ptr`), and one native binary cannot hold both rlibs (Linux's linker
 refuses the duplicate symbols). The pictures are inline HTML and SVG styled by one shared
 `labs-hero.css` on the shared `--labs-*` palette, so they follow the light and dark choice of every
-page; the tool pages' CSP forbids image files, so nothing is loaded from a file. On a phone the
-picture is capped in height and its caption is hidden (the aria-label says what it shows), so the
-control that starts the tool stays in view without scrolling; `scripts/site/hero-phone-test.mjs`
-checks that in headless Chrome in CI. The home page says pdf2sc reads the numbers by itself, as it
-does since 0.1.0.
+page; the tool pages' CSP forbids image files, so nothing is loaded from a file.
+
+The first control of each tool stands on the first screen, on a phone too. A cap on the picture is not
+enough for that: the text above it filled the screen. So the site build puts the picture and the form
+right after the lead, and the examples line and the privacy box below the first control (`start_first`).
+On a phone the picture is smaller and its caption is hidden (the aria-label says what it shows).
+`scripts/site/hero-phone-test.mjs` measures it in headless Chrome in CI, at 360, 390 and 1440 px, light
+and dark.
 
 **Why.** The issue: of 12 pages, only the plugins page showed what a tool does, and a visitor had to
 read to find out. Real output, made by a script, is the rule the issue set: a picture must never

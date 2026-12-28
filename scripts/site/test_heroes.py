@@ -7,16 +7,19 @@ commands and the site-hero command give. The pictures they make are checked for 
 real answer, for the sketch drawn to the computed sizes, and for what goes into the pages.
 """
 
-import json
+import re
 import sys
 import tempfile
 import unittest
+from math import sqrt
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+import hero_draw  # noqa: E402
 import heroes  # noqa: E402
+import sitelib  # noqa: E402
 
 # The shape of the nc-lint JSON answer for the seeded example, fanuc-0if-mc (one finding of two).
 NC = {
@@ -67,7 +70,12 @@ RENDER_PAGE = ('<html><head><title>machinability: p.brep.json</title></head><bod
                '<h2>Pictures</h2>\n'
                '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" width="640" height="440" '
                'role="img" aria-label="p.brep.json seen from the Iso view, 3 finding(s) marked">'
-               "<rect/></svg>\n<svg viewBox=\"0 0 10 10\"><rect/></svg></body></html>\n")
+               '<rect class="mv-bg" width="640" height="440" fill="#ffffff"/>'
+               '<polygon points="100.0,50.0 300.0,50.0 200.0,350.0" fill="#d55e00"/>'
+               '<g><title>1 MACH-A: Sharp inside corner: edge 3 &amp; 4</title><circle cx="310.0" cy="60.0" r="10"/></g>'
+               '<g><title>1 MACH-A: Sharp inside corner: edge 5</title><circle cx="200.0" cy="60.0" r="10"/></g>'
+               '<g><title>2 MACH-B: Thin wall: 1 mm</title><circle cx="200.0" cy="90.0" r="10"/></g>'
+               "</svg>\n<svg viewBox=\"0 0 10 10\"><rect/></svg></body></html>\n")
 
 
 class TextHeroes(unittest.TestCase):
@@ -103,18 +111,49 @@ class TextHeroes(unittest.TestCase):
         with self.assertRaises(heroes.HeroError):
             heroes.formulas_hero(FORM["info"], {"ok": False, "error": "R must be > 0"})
 
-    def test_sketch_is_drawn_to_the_computed_sizes(self):
+    def test_the_balls_stand_on_the_floor_and_cross_at_the_computed_height(self):
+        for small in (False, True):
+            for r, s in ((5, 6), (4, 3)):
+                h = r - sqrt(r * r - s * s / 4)
+                svg = heroes.sketch_svg(r, s, h, small)
+                k = hero_draw.SCALE
+                num = r"(-?[\d.]+)"
+                balls = re.findall(rf'labs-hero-ball" d="M {num} {num} A {num} {num} 0 0 0 {num} {num} Z"', svg)
+                self.assertEqual(2, len(balls))  # sweep 0 from left to right: the lower half of the circle
+                mark = re.search(rf'labs-hero-dim" x1="{num}" y1="{num}" x2="{num}" y2="{num}"', svg)
+                x, floor, x_top, top = map(float, mark.groups())
+                self.assertEqual(x, x_top)
+                centres = []
+                for ball in balls:
+                    xa, ya, rx, ry, xb, yb = map(float, ball)
+                    self.assertEqual((ya, rx, xb - xa), (yb, ry, 2 * rx))  # the centre is halfway
+                    self.assertAlmostEqual(r * k, rx, places=3)
+                    self.assertAlmostEqual(floor, ya + ry, places=2)  # the ball stands on the floor
+                    centres.append(((xa + xb) / 2, ya, rx))
+                (x1, y1, rk), (x2, _, _) = centres
+                self.assertAlmostEqual(s * k, x2 - x1, places=2)
+                self.assertAlmostEqual((x1 + x2) / 2, x, places=2)
+                crossing = y1 + sqrt(rk ** 2 - ((x2 - x1) / 2) ** 2)
+                self.assertAlmostEqual(crossing, top, places=2)  # the mark ends where the balls cross
+                self.assertAlmostEqual(h * k, floor - top, places=2)
+                self.assertIn(f"{x:g} {top:g}", re.search(r'labs-hero-stock" d="([^"]*)"', svg).group(1))
+
+    def test_a_height_that_the_balls_do_not_give_is_refused(self):
+        with self.assertRaises(heroes.HeroError):
+            heroes.sketch_svg(5, 6, 2)
+
+    def test_the_words_of_the_sketch_do_not_lie_over_each_other(self):
         svg = heroes.sketch_svg(5, 6, 1)
-        k = 12.0
-        self.assertIn('viewBox="0 0 252 156"', svg)  # everything inside the box
-        self.assertIn("h = 1 mm", svg)
-        self.assertIn("s = 6 mm", svg)
-        self.assertIn("R = 5 mm", svg)
-        # The cusp mark stands h*k above the floor, and the balls have radius r*k.
-        self.assertIn(f'y2="{140.0 - 1 * k:g}"', svg)
-        self.assertIn(f"A {5 * k:g} {5 * k:g}", svg)
-        for x in (44, 104, 116, 140, 176, 236):  # every coordinate inside the viewBox
-            self.assertLessEqual(x, 252)
+        words = re.findall(r'<text class="labs-hero-word" x="([\d.]+)" y="([\d.]+)">([^<]+)<', svg)
+        self.assertEqual({"R = 5 mm", "s = 6 mm", "h = 1 mm"}, {w for _, _, w in words})
+        spans = [(float(y), float(x) - len(w) * 4.7, float(x) + len(w) * 4.7) for x, y, w in words]  # 15 px type
+        for i, (y, left, right) in enumerate(spans):
+            self.assertGreaterEqual(left, 0)
+            for y2, left2, right2 in spans[i + 1:]:
+                self.assertTrue(abs(y - y2) > 18 or right < left2 or right2 < left, (y, left, right, left2, right2))
+
+    def test_the_formula_and_its_sketch_stand_in_one_row(self):
+        self.assertIn('<div class="labs-hero-formula">', heroes.formulas_hero(FORM["info"], FORM["compute"]))
 
 
 class PartHeroes(unittest.TestCase):
@@ -122,10 +161,24 @@ class PartHeroes(unittest.TestCase):
         hero = heroes.part_hero(RENDER_PAGE, "p.brep.json", "the part", "the part", "caption")
         self.assertIn('aria-label="the part seen from the Iso view, 3 finding(s) marked"', hero)
         self.assertNotIn("p.brep.json", hero)
-        self.assertNotIn('width="640"', hero)  # the CSS gives the size
+        self.assertNotIn('width=', re.search(r'<svg[^>]*>', hero).group(0))  # the CSS gives the size
         self.assertNotIn("w3.org", hero)  # an SVG in HTML needs no namespace; the page names no other host
-        self.assertIn("<rect/></svg>", hero)  # the first SVG only, not the second
+        self.assertEqual(1, hero.count("<svg"))  # the first SVG only, not the second
+        self.assertIn('<svg class="labs-hero-svg" viewBox="86 36 238 328"', hero)  # the class of the size, cut to the part
         self.assertIn("<figcaption>caption</figcaption>", hero)
+
+    def test_part_hero_says_what_the_check_found_in_its_words(self):
+        hero = heroes.part_hero(RENDER_PAGE, "p.brep.json", "the part", "A part.", "caption")
+        self.assertIn("<ul><li>Sharp inside corner</li><li>Thin wall</li></ul>", hero)
+        self.assertIn('aria-label="A part. The check found: Sharp inside corner; Thin wall."', hero)
+
+    def test_part_hero_needs_a_marked_finding(self):
+        with self.assertRaises(heroes.HeroError):
+            heroes.part_hero(re.sub(r"<g>.*</g>", "", RENDER_PAGE), "p.brep.json", "n", "l", "c")
+
+    def test_the_machinability_part_shows_its_problem_faces(self):
+        # The undercut part hides them in its slot; the pocket of this one is open to the corner view.
+        self.assertTrue(heroes.MACH_PART.endswith("/sharp_corner.brep.json"))
 
     def test_part_hero_needs_its_svg(self):
         with self.assertRaises(heroes.HeroError):
@@ -135,12 +188,21 @@ class PartHeroes(unittest.TestCase):
         with self.assertRaises(heroes.HeroError):
             heroes.part_hero(RENDER_PAGE, "other.brep.json", "n", "l", "c")
 
-    def test_thumbs_of_the_program_pages_are_short(self):
-        for thumb in (heroes.nclint_thumb(NC), heroes.postcheck_thumb(POST)):
-            self.assertIn('viewBox="0 0 240 52"', thumb)
-            for text in thumb.split("<text")[1:]:
-                words = text.split(">")[1].split("<")[0]
-                self.assertLessEqual(len(words) * 6.6 + 6, 240)  # monospace 11px fits the box
+    def test_the_words_of_the_small_pictures_are_whole_and_fit(self):
+        for thumb, said in ((heroes.nclint_thumb(NC), "G01 X55 Y10. F200. no decimal point: X55"),
+                            (heroes.postcheck_thumb(POST), POST["findings"][1]["block"] + " " + POST["findings"][1]["message"])):
+            self.assertIn(f'viewBox="0 0 {hero_draw.THUMB_W} ', thumb)
+            lines = re.findall(r"<text[^>]*>([^<]*)</text>", thumb)
+            for line in lines:
+                self.assertLessEqual(len(line) * 7.6 + 6, hero_draw.THUMB_W)
+                for word in line.split():
+                    self.assertIn(word, [*said.split(), "..."])  # never a part of a word
+        self.assertIn("given in this ...", heroes.postcheck_thumb(POST))
+
+    def test_wrap_marks_what_it_leaves_out(self):
+        self.assertEqual(["short"], hero_draw.wrap("short"))
+        self.assertEqual(["one two three four", "five six ..."], hero_draw.wrap("one two three four five six seveneight nine"))
+        self.assertEqual(["..."], hero_draw.wrap("x" * 40))
 
 
 class IntoPages(unittest.TestCase):
@@ -160,6 +222,31 @@ class IntoPages(unittest.TestCase):
     def test_inject_needs_a_section(self):
         with self.assertRaises(heroes.HeroError):
             heroes.inject("<html><body>no section</body></html>", "<figure/>", "tool")
+
+    def test_the_start_control_comes_right_after_the_lead(self):
+        between = '<p class="examples">e</p>\n<p class="privacy">p</p>\n'
+        page = PAGE.replace("<section>", between + '<section>\n<div id="drop"><input id="file"></div>\n<p>more</p>', 1)
+        out = heroes.inject(heroes.start_first(page, "tool"), "<figure>x</figure>", "tool")
+        order = [out.index(x) for x in ('class="lead"', "<figure>", "<section", 'id="file"', 'class="examples"',
+                                        'class="privacy"', "<p>more</p>", "</section>")]
+        self.assertEqual(sorted(order), order)
+        self.assertEqual(1, out.count('class="privacy"'))
+        self.assertEqual(heroes.start_first(page, "tool"), heroes.start_first(heroes.start_first(page, "tool"), "tool"))
+        no_file = heroes.start_first(PAGE.replace("<section>", between + "<section>", 1), "tool")
+        self.assertLess(no_file.index("<label>"), no_file.index('class="privacy"'))
+        self.assertLess(no_file.index('class="privacy"'), no_file.index("</section>"))
+
+    def test_start_first_needs_a_lead(self):
+        with self.assertRaises(heroes.HeroError):
+            heroes.start_first(PAGE.replace("lead", "x"), "tool")
+
+    def test_the_long_commit_of_the_banner_may_break(self):
+        self.assertRegex(sitelib.BANNER_CSS, r"\.labs-banner code\{[^}]*overflow-wrap:anywhere")
+
+    def test_the_chooser_of_a_file_fits_a_small_phone(self):
+        for crate in ("nclint-web", "postcheck-web"):
+            css = (heroes.ROOT / "crates" / crate / "web" / "style.css").read_text(encoding="utf-8")
+            self.assertIn(".drop input { max-width: 100%; }", css)
 
     def test_home_thumb_goes_at_the_start_of_the_line(self):
         out = heroes.home_thumb(HOME, "nclint-web/", "<svg class=\"labs-thumb\"></svg>")

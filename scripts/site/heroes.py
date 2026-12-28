@@ -12,6 +12,10 @@ the post checker and formulas pictures are the JSON that those pages read, from 
 (the site-hero-postcheck and site-hero-formulas commands run their rlibs); the two part pictures
 are the SVG that `machinability render --page` and `mold render --page` make, with the findings
 marked. build.sh runs this after topbar.py and before versions.py.
+
+The picture stands between the lead and the form that starts the tool. What the page says between them (the
+examples, the privacy box) goes below the first control, so that a phone shows that control on its first
+screen (hero-phone-test.mjs measures it).
 """
 
 import argparse
@@ -25,6 +29,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path.insert(0, str(HERE))  # `python3 -I` drops the script folder from the path
+from hero_draw import HeroError, headings, part_svg, sketch_svg, text_thumb  # noqa: E402
 
 CSS_NAME = "labs-hero.css"
 # The tool pages that get a picture, in the order of the top bar.
@@ -34,20 +39,15 @@ NCLINT_EXAMPLE = "crates/nclint-web/web/example.nc"
 NCLINT_CONTROL = "fanuc-0if-mc"
 POSTCHECK_EXAMPLE = "crates/postcheck-web/web/example.nc"
 POSTCHECK_CONTROL = "tormach-pathpilot"
-# The part pictures: the example part each shows (the undercut case marks draft and undercut).
-MACH_PART = "data/machinability/solidcraft/undercut.brep.json"
+# The part pictures: the example part each shows. Its marked faces must be in sight from the corner view.
+MACH_PART = "data/machinability/solidcraft/sharp_corner.brep.json"
+MACH_NAME = "sharp_corner"
 MOLD_PART = "data/mold/parts/undercut.brep.json"
-PART_NAME = "undercut"
+MOLD_NAME = "undercut"
 # The formulas picture: one formula, its sizes and the sketch drawn from them.
 FORMULA_ID = "scallop-height"
 FORMULA_VALUES = {"R": 5, "s": 6}
-# The one SVG of a hero that the home page copies as its small picture.
-SKETCH_RE = r'<svg class="labs-hero-sketch".*?</svg>'
-PART_RE = r"<svg\b.*?</svg>"
-
-
-class HeroError(Exception):
-    pass
+PART_RE = r"<svg\b.*?</svg>"  # the SVG of a hero that the home page copies as its small picture
 
 
 def run(cmd: list[str], ok: tuple[int, ...] = (0,)) -> str:
@@ -122,105 +122,62 @@ def formulas_hero(info: dict, compute: dict) -> str:
         "</div>"
     )
     return figure(
-        text + "\n" + sketch_svg(r, s, h),
+        f'<div class="labs-hero-formula">\n{text}\n{sketch_svg(r, s, h)}\n</div>',
         f"The cusp height formula, its result for R = {r:g} mm and s = {s:g} mm, and a sketch of "
         "the two passes drawn from those sizes.",
-        "Cusp height: the formula, the result the page computes for R = 5 mm and s = 6 mm, and "
+        f"Cusp height: the formula, the result the page computes for R = {r:g} mm and s = {s:g} mm, and "
         "a sketch drawn from those sizes. Made on every build of the site.")
 
 
-def sketch_svg(r: float, s: float, h: float) -> str:
-    """The two ball passes and the cusp they leave, drawn to the sizes the formula computed."""
-    k = 12.0  # pixels per mm
-    floor = 140.0
-    rk = r * k
-    cy = floor - rk  # the height of the ball centres
-    x1 = rk + 44.0
-    x2 = x1 + s * k
-    mid = (x1 + x2) / 2
-    yc = floor - h * k  # where the two arcs meet: the cusp
-    w = x2 + rk + 16.0
-    part = (
-        f'<path class="labs-hero-part" d="M {x1 - rk:g} {floor:g} '
-        f"A {rk:g} {rk:g} 0 0 1 {x1 + rk:g} {floor:g}\"/>"
-        f'<path class="labs-hero-part" d="M {x2 - rk:g} {floor:g} '
-        f"A {rk:g} {rk:g} 0 0 1 {x2 + rk:g} {floor:g}\"/>"
-    )
-    return (
-        f'<svg class="labs-hero-sketch" viewBox="0 0 {w:g} 156" role="img" '
-        f'aria-label="The cross-section of two ball passes {s:g} mm apart: the cusp they leave '
-        f'stands {h:g} mm above the floor.">\n'
-        f'<line class="labs-hero-floor" x1="12" y1="{floor:g}" x2="{w - 12:g}" y2="{floor:g}" '
-        f'stroke-width="1.5"/>\n'
-        f"{part}\n"
-        f'<line class="labs-hero-dim" x1="{mid:g}" y1="{floor:g}" x2="{mid:g}" y2="{yc:g}" '
-        f'stroke-width="1.5"/>\n'
-        f'<text x="{mid + 6:g}" y="{(floor + yc) / 2 + 4:g}">h = {h:g} mm</text>\n'
-        f'<line class="labs-hero-dim" x1="{x1:g}" y1="{cy:g}" x2="{x2:g}" y2="{cy:g}" '
-        f'stroke-width="1" stroke-dasharray="4 3"/>\n'
-        f'<text x="{mid - 24:g}" y="{cy - 6:g}">s = {s:g} mm</text>\n'
-        f'<text x="{x1 - 22:g}" y="{cy - 8:g}">R = {r:g} mm</text>\n'
-        f"</svg>"
-    )
+def formulas_thumb(compute: dict) -> str:
+    h = next(x["value"] for x in compute["results"] if x["sym"] == "h")
+    return sketch_svg(FORMULA_VALUES["R"], FORMULA_VALUES["s"], h, small=True)
 
 
 # --- the two part pictures: the SVG the tools make, with the findings marked ---------------------
 
 def part_hero(page: str, label_from: str, name: str, label: str, caption: str) -> str:
-    """The first SVG of a `render --page` output, with its input path named as a person names it."""
-    m = re.search(r"<svg\b.*?</svg>", page, re.S)
-    if not m:
-        raise HeroError("the render output has no SVG; the page form changed")
-    svg = m.group(0)
-    if label_from not in svg:
-        raise HeroError(f"the SVG does not name its input {label_from!r}; the page form changed")
-    tag = re.match(r"<svg\b[^>]*>", svg)  # only the opening tag: the picture's own rect keeps its size
-    head = re.sub(r"\s(width|height)=\"[0-9]+\"", "", tag.group(0))
-    # An SVG inside an HTML page needs no namespace attribute; without it the page names no other host.
-    svg = head.replace(' xmlns="http://www.w3.org/2000/svg"', "") + svg[tag.end():]
-    return figure(svg.replace(label_from, name), label, caption)
+    """The first SVG of a `render --page` output, and beside it what the tool found, in the tool's words."""
+    svg = part_svg(page, label_from, name)
+    found = headings(svg)
+    items = "".join(f"<li>{escape(x)}</li>" for x in found)
+    return figure(
+        f'<div class="labs-hero-row">\n{svg}\n<div class="labs-hero-say"><p class="labs-hero-title">The check '
+        f'found:</p>\n<ul>{items}</ul></div>\n</div>',
+        f"{label} The check found: {'; '.join(found)}.", caption)
 
 
 def machinability_hero(cli: str) -> str:
     page = run([cli, "render", MACH_PART, "--page", "--directions", "6"])
     return part_hero(
-        page, MACH_PART, f"the example part {PART_NAME}",
-        f"Machinability of the example part {PART_NAME}: the part seen from the iso view, with its "
-        "problem faces marked.",
-        f"Machinability of the example part {PART_NAME}, a closed T-slot: the part with its problem "
-        "faces marked. Made by the machinability command on every build of the site.")
+        page, MACH_PART, f"the example part {MACH_NAME}",
+        f"Machinability of the example part {MACH_NAME}, a block with a square pocket, with its problem "
+        "faces in colour.",
+        f"Machinability of the example part {MACH_NAME}, a block with a square pocket: the problem faces "
+        "are in colour. Made by the machinability command on every build of the site.")
 
 
 def moldability_hero(cli: str) -> str:
     page = run([cli, "render", MOLD_PART, "--page"])
     return part_hero(
-        page, "undercut.brep.json", f"the example part {PART_NAME}",
-        f"The mold check of the example part {PART_NAME}: the part seen from the iso view, with its "
-        "missing draft and its undercut marked.",
-        f"The mold check of the example part {PART_NAME}: the part with its missing draft and its "
-        "undercut marked. Made by the mold command on every build of the site.")
+        page, "undercut.brep.json", f"the example part {MOLD_NAME}",
+        f"The mold check of the example part {MOLD_NAME}, a box with a window in one wall, with its "
+        "missing draft and its undercut in colour.",
+        f"The mold check of the example part {MOLD_NAME}, a box with a window in one wall: the faces with "
+        "no draft and the undercut are in colour. Made by the mold command on every build of the site.")
 
 
 # --- the small pictures of the home page ----------------------------------------------------------
 
-def text_thumb(code: str, finding: str, label: str) -> str:
-    return (
-        f'<svg class="labs-thumb" viewBox="0 0 240 52" role="img" aria-label="{escape(label, quote=True)}">\n'
-        f'<text x="6" y="20">{escape(code)}</text>\n'
-        f'<text class="labs-thumb-bad" x="6" y="42">{escape(finding)}</text>\n'
-        f"</svg>"
-    )
-
-
 def nclint_thumb(report: dict) -> str:
     f = report["findings"][0]
-    return text_thumb(f["location"]["block"][:26], "Will fail: " + f["what"][:22],
+    return text_thumb(f["location"]["block"], f["what"],
                       "A line of a program with a mistake, and the finding of nc-lint under it.")
 
 
 def postcheck_thumb(report: dict) -> str:
     f = next(x for x in report["findings"] if x["severity"] == "error")
-    return text_thumb(f["block"][:26], "error: " + f["message"][:24],
+    return text_thumb(f["block"], f["message"],
                       "A block the control refuses, and the finding of the post checker under it.")
 
 
@@ -246,6 +203,26 @@ def inject(page: str, hero: str, what: str) -> str:
     if i < 0:
         raise HeroError(f"{what}: the page has no <section>; the page form changed")
     return page[:i] + hero + "\n" + page[i:]
+
+
+def start_first(page: str, what: str) -> str:
+    """The blocks between the lead and the first <section> go into that section: below the box for a
+    file, or to its end where the page takes no file. Run before inject; a second run finds none."""
+    page = HERO_FIG.sub("", page)
+    lead = re.search(r'<p class="lead">.*?</p>\n?', page, re.S)
+    i = page.find("<section")
+    if lead is None or i < lead.end():
+        raise HeroError(f"{what}: no lead before the first <section>; the page form changed")
+    blocks, form = page[lead.end():i].strip(), page[i:]
+    if not blocks:
+        return page
+    drop = re.search(r'<div id="drop".*?</div>\n?', form, re.S)
+    end = form.index("</section>")
+    if drop and drop.end() <= end:
+        if drop.group(0).count("<div") != 1:
+            raise HeroError(f"{what}: the box for a file has a box inside; the page form changed")
+        end = drop.end()
+    return page[:lead.end()] + "\n" + form[:end] + blocks + "\n" + form[end:]
 
 
 def home_thumb(html: str, href: str, thumb: str) -> str:
@@ -279,13 +256,12 @@ def build(out: Path, bins: dict) -> None:
     for tool in TOOLES:
         page_file = out / tool / "index.html"
         page = page_file.read_text(encoding="utf-8")
-        page_file.write_text(link_css(inject(page, heroes[tool], tool), "../"), encoding="utf-8")
+        page_file.write_text(link_css(inject(start_first(page, tool), heroes[tool], tool), "../"), encoding="utf-8")
     # The home page: the small picture beside each of these tools.
     thumbs = {
         "nclint-web": nclint_thumb(nc),
         "postcheck-web": postcheck_thumb(post),
-        "formulas-web": inner_svg(heroes["formulas-web"], SKETCH_RE).replace(
-            'class="labs-hero-sketch"', 'class="labs-thumb"', 1),
+        "formulas-web": formulas_thumb(form["compute"]),
         "machinability": part_thumb(heroes["machinability"]),
         "moldability": part_thumb(heroes["moldability"]),
     }
@@ -298,8 +274,8 @@ def build(out: Path, bins: dict) -> None:
 
 
 def part_thumb(hero: str) -> str:
-    """The part picture at home size: the same SVG (it keeps its white ground, like a picture)."""
-    return inner_svg(hero, PART_RE).replace("<svg", '<svg class="labs-thumb"', 1)
+    """The part picture at home size: the same SVG; hero.css leaves out its numbers."""
+    return inner_svg(hero, PART_RE).replace('class="labs-hero-svg"', 'class="labs-thumb"', 1)
 
 
 def check(out: Path) -> list[str]:
