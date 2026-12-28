@@ -233,6 +233,7 @@ def main(argv: list[str]) -> int:
     page = home.render(home.entries(), registry, statuses, data.get("releases", {}), home.docs(a.root),
                        data["repo"], commit, a.root)
     (a.out / "index.html").write_text(page, encoding="utf-8")
+    shutil.copyfile(home.DRAWING, a.out / home.PICTURE)
     print(f"built {a.out}: {len(entries)} web tools")
     return 0
 

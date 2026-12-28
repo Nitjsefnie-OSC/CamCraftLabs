@@ -8,5 +8,5 @@ group = "review"
 menu = "drawing"
 web = true
 repo = "mkinney/pdf2sc"
-description = "Open a shop drawing, set its scale, and mark and save its dimensions. A first version: it does not read the numbers by itself yet. Independent of Tangency Labs."
+description = "Open a shop drawing: the page reads its sizes, you check and correct them, and save them for SolidCraft. An early version: it can misread a size. Independent of Tangency Labs."
 issues = []

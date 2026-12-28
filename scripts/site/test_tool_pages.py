@@ -227,7 +227,7 @@ class Site(Case):
         self.assertIn("<html lang=\"en\" data-labs-tool>", html)
         self.assertRegex(html, r'href="\.\./labs-tool\.css\?v=[0-9a-f]{12}"')
         self.assertIn('href="../nc2sc/" aria-current="page"', html)
-        self.assertIn(f'content="{POLICY}"', html)  # the bar needs no wider policy
+        self.assertIn(f'''content="{POLICY}; img-src 'self'"''', html)  # wider for the bar's pictures only (CamCraftLabs#1494)
         self.assertEqual(json.loads((out / "nc2sc" / tp.SOURCE).read_text())["commit"], NEW)
         self.assertIn("nc2sc/app.js", pages.stage(out, self.tmp / "pages"))
         self.assertNotIn("data-labs-tool", (out / "nclint-web/index.html").read_text())

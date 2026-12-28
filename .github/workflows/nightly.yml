@@ -50,6 +50,7 @@ on:
       - "harness/never-crash/**"
       - "crates/offset-check/**"
       - "lane/offset-check.toml"
+      - "tools/docs-i18n/behind.py"
   push:
     branches: [main]
     paths:
@@ -71,6 +72,7 @@ jobs:
     permissions:
       contents: read
     outputs:
+      docs_behind: ${{ steps.lanes.outputs.docs_behind }}
       foldin: ${{ steps.lanes.outputs.foldin }}
       multiaxis: ${{ steps.lanes.outputs.multiaxis }}
       nc_sim: ${{ steps.lanes.outputs.nc_sim }}
@@ -92,6 +94,21 @@ jobs:
           HEAD_SHA: ${{ github.sha }}
           ONLY_LANE: ${{ inputs.lane }}
         run: python3 -I scripts/workflows/lanes.py decide --group nightly --out "$GITHUB_OUTPUT"
+  docs-behind:
+    needs: changes
+    if: needs.changes.outputs.docs_behind == 'true'
+    # CamCraftLabs#1491: how many translated docs pages are behind their English page. The numbers are a report: the job
+    # fails only when the count cannot be made.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Count the translated pages whose English page has changed
+        run: |
+          python3 -I tools/docs-i18n/behind.py count --limit 300 --out "$RUNNER_TEMP/docs-behind.json"
+          python3 -I tools/docs-i18n/behind.py report "$RUNNER_TEMP/docs-behind.json" | tee -a "$GITHUB_STEP_SUMMARY"
   windows:
     needs: changes
     if: needs.changes.outputs.windows == 'true'

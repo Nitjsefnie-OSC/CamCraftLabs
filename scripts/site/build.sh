@@ -48,11 +48,14 @@ python3 -I "$here/machinability_examples.py" --out "$out/machinability/examples"
 cargo build -p mold --release --locked
 python3 -I "$here/moldability_examples.py" --out "$out/moldability/examples" \
   --cli "$root/target/release/mold" --commit "$commit"
+# The translated pages whose English page has changed (CamCraftLabs#1491), counted against the English pages on GitHub in
+# at most a minute; when that cannot be done, the last known count with its date.
+python3 -I tools/docs-i18n/behind.py count --out "$root/target/docs-behind.json" --last tools/docs-i18n/behind.last.json
 # The translation previews of the CamCraft and SolidCraft docs (CamCraftLabs#768): <out>/docs/, from the
 # committed pages of pilot/docs-i18n and pilot/scbook. It stops when a page has no work-in-progress banner or footer.
-python3 -I "$here/docs_site.py" "$out" --commit "$commit" --gh "$gh_json"
+python3 -I "$here/docs_site.py" "$out" --commit "$commit" --gh "$gh_json" --behind "$root/target/docs-behind.json"
 # The full translated CamCraft guide (CamCraftLabs#1114): <out>/docs/guide/, from pilot/docs-full (nothing without it).
-python3 -I "$here/docs_full.py" "$out" --commit "$commit" --gh "$gh_json"
+python3 -I "$here/docs_full.py" "$out" --commit "$commit" --gh "$gh_json" --behind "$root/target/docs-behind.json"
 # The shop-term glossary (CamCraftLabs#1225): <out>/docs/glossary/, from data/glossary, and the links to it from the docs pages.
 python3 -I "$here/glossary_page.py" "$out" --commit "$commit"
 # The shared top bar (CamCraftLabs#427) on every page, from scripts/site/topbar.*: after the last page
@@ -72,6 +75,7 @@ python3 -I "$here/home.py" --check "$out"
 python3 -I "$here/plugins_page.py" --check "$out"
 python3 -I "$here/tool_pages.py" --check "$out"
 python3 -I "$here/docs_full_check.py" "$out"
+python3 -I "$here/docs_behind.py" "$out" "$root/target/docs-behind.json"
 python3 -I "$here/glossary_page.py" --check "$out"
 wait "$versions"
 wait "$check_site"

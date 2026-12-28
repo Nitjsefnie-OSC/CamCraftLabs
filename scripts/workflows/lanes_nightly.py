@@ -13,6 +13,18 @@ copied from this repository's own workflow files before the fold.
 from lane_types import Lane
 
 LANES: dict[str, Lane] = {
+    # CamCraftLabs#1491: the translated docs whose English page has changed. On a pull request only with a new count.
+    "docs_behind": Lane(
+        group="nightly",
+        source="",  # added after the fold
+        jobs=['docs-behind'],
+        events=['pull_request'],
+        pull_request=[
+            "tools/docs-i18n/behind.py",
+        ],
+        push=[
+        ],
+    ),
     "foldin": Lane(
         group="nightly",
         source="foldin.yml",

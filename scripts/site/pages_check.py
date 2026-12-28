@@ -6,7 +6,7 @@ Provenance: our own script, Python's urllib. The rules are those of scripts/site
 
 STAGE_DIR is the folder that was deployed (scripts/site/pages.py stage). Checked at BASE_URL:
 - each folder page (the index and every folder with an index.html): Cache-Control has no-cache;
-- each .css, .js, .mjs, .wasm and .bin file, asked for with its content version (?v=, as the pages name
+- each .css, .js, .mjs, .wasm and .bin file and each shared picture (labs-*.svg at the root), asked for with its content version (?v=, as the pages name
   it): Cache-Control has max-age=31536000 and immutable, and a .wasm is application/wasm;
 - the _headers file itself is not served, and a missing file answers 404 (the site's 404.html), not
   the index page.
@@ -90,7 +90,7 @@ def addresses(base: str, stage: Path) -> list[tuple[str, Judge]]:
     out: list[tuple[str, Judge]] = []
     for rel in sorted({p.parent.relative_to(stage).as_posix() for p in stage.rglob("index.html")}):
         out.append((base + ("" if rel == "." else quote(rel) + "/"), judge_page))
-    for f in sorted(p for p in stage.rglob("*") if p.is_file() and p.suffix in ASSETS):
+    for f in sorted([*(p for p in stage.rglob("*") if p.is_file() and p.suffix in ASSETS), *stage.glob("labs-*.svg")]):
         rel = f.relative_to(stage).as_posix()
         out.append((f"{base}{quote(rel)}?v={version(f)}", partial(judge_asset, rel)))
     out.append((base + "_headers", judge_missing("Pages must not serve it")))
