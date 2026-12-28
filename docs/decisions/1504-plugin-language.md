@@ -19,9 +19,9 @@ SolidCraft's plugin API does not tell a plugin the language of its window (its `
 
 ### The chosen tag is mirrored on its own user-storage key, because describe and the listener run on a fixed fuel
 
-**Decided.** Wherever a plugin saves the settings, it also writes the chosen tag alone (no JSON) under the user-storage key `language`. `describe` and the start of every entry read that key: one storage call and no parse.
+**Decided.** Wherever a plugin saves the settings, it also writes the chosen tag under the user-storage key `language`, as one small JSON string (SolidCraft's user storage keeps JSON values only). `describe` and the start of every entry read that key: one storage call and a six-byte parse.
 
-**Why.** SolidCraft calls `describe` before every entry, the listener's too, on the listener's fixed 1,000,000 fuel (CamCraftLabs#384); the JSON way cost about 700,000 of it once (#389). Parsing the whole settings object there would put the listener's cap at risk, and the issue says the cap has to hold. The tag alone is a few bytes.
+**Why.** SolidCraft calls `describe` before every entry, the listener's too, on the listener's fixed 1,000,000 fuel (CamCraftLabs#384); the JSON way cost about 700,000 of it once (#389). Parsing the whole settings object there would put the listener's cap at risk, and the issue says the cap has to hold. The tag is a few bytes of JSON.
 
 **Dropped.** Reading and parsing the stored settings in `describe`: the fuel risk above. A language in the design's data: the language is the user's, not the design's, and the design data is read by the listener too.
 

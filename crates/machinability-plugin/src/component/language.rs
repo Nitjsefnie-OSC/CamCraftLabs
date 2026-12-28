@@ -5,13 +5,15 @@
 use super::craft::plugin::{types::PluginError, user_storage};
 use super::{Value, options};
 
-/// The language the Settings chose: the tag on its own key and no JSON, so that `describe` and
-/// the listener read it on their fixed fuel; "en" when there is none or it is not one the
-/// Settings offer.
+/// The language the Settings chose: the tag as one small JSON string on its own key, so that
+/// `describe` and the listener read it on their fixed fuel; "en" when there is none or it is not
+/// one the Settings offer. SolidCraft's user storage keeps JSON values only, so the tag is saved
+/// as a JSON string and read back as one.
 pub fn chosen() -> String {
     let tag = user_storage::get(options::LANGUAGE_KEY)
         .ok()
         .flatten()
+        .and_then(|t| serde_json::from_str::<String>(&t).ok())
         .unwrap_or_default();
     if options::known_language(&tag) {
         tag
@@ -32,5 +34,6 @@ pub fn remember(values: &Value) -> Result<(), PluginError> {
     } else {
         "en"
     };
-    user_storage::set(options::LANGUAGE_KEY, tag)
+    let stored = serde_json::to_string(tag).map_err(|e| super::invalid("language", e))?;
+    user_storage::set(options::LANGUAGE_KEY, &stored)
 }
