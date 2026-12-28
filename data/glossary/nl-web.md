@@ -5,13 +5,13 @@
 place and checked the sense. Rules: [web-sources.md](web-sources.md) and
 [the decision](../../docs/decisions/1244-web-check.md). Questions for a native reader: [questions/nl.md](questions/nl.md).
 
-| Terms looked up | 119 |
+| Terms looked up | 221 |
 |---|---|
-| have a word from two publishers (`high`) | 14 |
-| from one publisher (`medium`) | 17 |
-| only a translated page, a near sense or a weak page (`low`) | 50 |
-| nothing found | 38 |
-| pages and documents cited | 52 |
+| have a word from two publishers (`high`) | 17 |
+| from one publisher (`medium`) | 47 |
+| only a translated page, a near sense or a weak page (`low`) | 72 |
+| nothing found | 85 |
+| pages and documents cited | 58 |
 
 ## What changed in the older rows
 
@@ -124,9 +124,22 @@ word. A list only, nothing in the guides was changed. The word can stand there i
 | holder | beitelhouder | freeshouder | 9 | guide/_index, guide/operations/operations-turning, guide/set-up/tools, guide/set-up/workholding |
 | vise | bankschroef | machineklem | 22 | guide/automate/mcp, guide/model-to-machine, guide/reference/troubleshooting, guide/set-up/setups, guide/set-up/workholding, vendor-fixtures |
 
+## More sources, 2026-12-27 (CamCraftLabs#756)
+
+A pass over the terms that had no good source, most of them the product terms and the ranks from 301. The two readers and the
+rules are those above. Words of the first reader that the second one refused are in the table of rejected words or left out.
+
+- *melt temperature* is `massatemperatuur`. `Smelttemperatuur` is the melting point on the foundry page.
+- `Plasmagas` is not the assist gas of a laser.
+- Left out because somebody else than the publisher put it online: *VM 113 Buigen* of FME-CWM, on the site of the Nederlands Instituut voor
+  Lastechniek. Its colophon names FME-CWM alone. The words that rested on it alone have no row now.
+- The Mikroniek articles are from 1979 to 1989: a native reader should say whether their words are still the usual ones.
+- Refused us, and nothing was read there: `maken.wikiwijs.nl`, `research.tudelft.nl`, `mtsprout.nl`, `resinex.com`.
+- Lowered in the review, because each would be the only word that the check accepts and make another right word an error: *through* `doorlopend` (`doorgaand` is right too), *5-axis* `vijfassig` (one spelling) and *punch* `pons` (the tool that makes holes only). The rows stay as `low`.
+
 ## Nothing found
 
-post, link, tab, chain, joint, round, reach, condition, tabs, square, mate, shell, air, fillet, land, frame member, envelope, skim, skin, balloon, feature, loft, gauge length, outline, containment, parallels, setup sheet, mesh, overlap, bounding box, flow leader, hinge land, tap drill, spot face, flood coolant, driven dimension, air cut, overburn.
+post, link, tab, chain, joint, round, reach, condition, tabs, square, mate, shell, air, fillet, land, frame member, envelope, skin, balloon, feature, loft, gauge length, outline, containment, parallels, setup sheet, mesh, overlap, bounding box, flow leader, hinge land, tap drill, spot face, flood coolant, driven dimension, air cut, overburn, edge gate, fan gate, tunnel gate, tab gate, core pin, parting line, parting plane, sink mark, flash, vent, short shot, living hinge, master, cure, chill, hot spot, crucible, taper tap, plug tap, bottoming tap, pierce height, pierce delay, torch height control, taper compensation, micro-joint, bend relief, wire offset, T-slot cutter, sine plate, angle plate, canned cycle, subprogram, incremental, polar coordinates, tool table, bend allowance, assist gas, bend, nesting, centerline, controller, stainless, slider, elastomer, Shore hardness, quench, hardening, press brake.
 
 This says that the readers found no usable page, not that no word exists.
 

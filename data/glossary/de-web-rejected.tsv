@@ -8,3 +8,7 @@ rank	term	language	rejected_word	source	actual_sense
 282	mill-turn	de	Komplettbearbeitung	DE-MM-HYPERTURN section Dreh-Fräszentrum für die Komplettbearbeitung großer Werkstücke	complete machining in one clamping, a process that the machine is made for
 299	countersink	de	Kegelsenker	DE-GUEHRING-SENKER section Senk- und Entgratwerkzeuge	the cutting tool, not the recess
 299	countersink	de	versenken	DE-RUKO-SENKER section Fazit und Zusammenfassung	the action of sinking a screw head, not the recess
+421	fan gate	de	Bandanguss	DE-HAW-SPRITZGIESSWERKZEUG p. 35	means the film gate, fed by a long distributor along the cavity; a neighbour of the fan gate
+430	vent	de	Entlüftung	DE-KIMW-WERKZEUG PDF p. 66	means letting air in through an ejector to break the vacuum at demolding, not the shallow gap that lets air out of the cavity
+466	pour spout	de	Eingusstrichter	DE-EUROPA-GIESSEREI p. 6	means the sprue below the pouring basin, not the opening one pours into
+476	tap drill	de	Kernlochbohrung	DE-KLETT-GEWINDE PDF p. 1	means the hole made before tapping, not the drill

@@ -11,6 +11,7 @@ reader doubted (`unsure`, `see-note`) has no word above 2: no lower source overr
 from __future__ import annotations
 
 import json
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -24,6 +25,7 @@ sys.path.append(str(HERE.parent / "glossary"))  # at the end: this folder's modu
 import termbase  # noqa: E402
 
 NATIVE, GOOD, WEAK, MODEL = 4, 3, 2, 1
+WEB_CITE = re.compile(r"(.*) \[read (\S+); address and licence: (\S+) in (\S+)-web-sources\.tsv\]")
 SETTLED = {"confirmed", "reviewer-term", "keep-english"}
 TERM_FILES = ("terms.tsv", "terms-more.tsv", "terms-products.tsv")
 SOURCE_FILES = ("book-sources.tsv", "book-sources-products.tsv", "vendor-sources.tsv")
@@ -121,6 +123,13 @@ def open_terms(data: dict) -> list[str]:
     return [t for t, _, by in data["terms"] if not any(w[0] for ws in by.values() for w in ws)]
 
 
+def short(source_id: str, cite: str) -> str | list[str]:
+    """The citation of a web source without the words that all of them have: [citation, date read, language].
+    glossary.js puts the words back (source()). Any other citation stays as it is."""
+    m = WEB_CITE.fullmatch(cite)
+    return [m[1], m[2], m[4]] if m and m[3] == source_id else cite
+
+
 def script(data: dict) -> str:
     """The data as a script file. No `<` in it, and no line separator that JavaScript reads as a line end."""
     # A note that several rows have is in the file once: a row then has its number.
@@ -128,7 +137,8 @@ def script(data: dict) -> str:
     number = {n: i for i, n in enumerate(n for n, times in seen.items() if times > 1)}
     terms = [[t, m, {lang: [[w, g, [[s, number.get(n, n)] if n else [s] for s, n in src]] for w, g, src in ws]
                      for lang, ws in by.items()}] for t, m, by in data["terms"]]
-    data = {**data, "terms": terms, "notes": list(number)}
+    cites = {i: short(i, c) for i, c in data.get("cites", {}).items()}
+    data = {**data, "terms": terms, "notes": list(number), "cites": cites}
     text = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     for char in "<\u2028\u2029":
         text = text.replace(char, f"\\u{ord(char):04x}")

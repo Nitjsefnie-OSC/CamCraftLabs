@@ -6,13 +6,13 @@ place and checked the sense. Rules: [web-sources.md](web-sources.md) and
 [the decision](../../docs/decisions/1244-web-check.md). Questions for a native reader: [questions/es.md](questions/es.md)
 (25 cards).
 
-| Terms looked up | 97 |
+| Terms looked up | 199 |
 |---|---|
-| have a word from two publishers (`high`) | 12 |
-| from one publisher (`medium`) | 25 |
-| only a translated page, a near sense or a weak page (`low`) | 53 |
-| nothing found | 7 |
-| pages and documents cited | 110 |
+| have a word from two publishers (`high`) | 19 |
+| from one publisher (`medium`) | 74 |
+| only a translated page, a near sense or a weak page (`low`) | 62 |
+| nothing found | 44 |
+| pages and documents cited | 125 |
 
 ## Added after the check
 
@@ -127,9 +127,20 @@ word. A list only, nothing in the guides was changed. The word can stand there i
 | flush | dieléctrico | lavado / limpieza | 1 | guide/check-and-post/machines |
 | cycle | ciclo de taladrado | ciclo fijo | 8 | guide/automate/mcp, guide/check-and-post/machines, guide/check-and-post/posting, guide/getting-started/first-4axis-part, guide/multi-axis/indexed, guide/operations/operations-2d |
 
+## More sources, 2026-12-27 (CamCraftLabs#756)
+
+A pass over the terms that had no good source, most of them the product terms and the ranks from 301. The two readers and the
+rules are those above. Words of the first reader that the second one refused are in the table of rejected words or left out.
+
+- *thread depth* is `longitud roscada`. `Profundidad de rosca` is the height of the thread profile on the page read.
+- `Entrada laminar` is the film gate, not the fan gate.
+- Refused us, and nothing was read there: `edu.xunta.gal`, `repositorio.upct.es`, `uvadoc.uva.es`, `zaguan.unizar.es`, `pt-mexico.com`, `mms-mexico.com`; pages that answered 403: `tesis.pucp.edu.pe`, `metalmecanica.com`, `plastico.com`.
+- Left out because a third party put it online: a casting chapter of a Bolivian university on a Colombian one, and a plasma brochure of a maker on a university site. Left out because it names no author or school: a text on threads. *gating system*, *crucible*, *pour rate*, *thread form*, *pitch diameter*, *tapped hole*, *lathe*, *plasma cutting* and *cut height* wait for another page.
+- Lowered in the review, because each would be the only word that the check accepts and make another right word an error: *waterjet* `corte por chorro de agua abrasivo` and *coordinate rotation* `giro del sistema de coordenadas` (the shorter form is right too), and *punch* `punzón` (the tool only). The rows stay as `low`.
+
 ## Nothing found
 
-chain, skin, feature, loft, pitch circle, hinge land, overburn.
+chain, skin, feature, loft, pitch circle, hinge land, overburn, shut-off, fan gate, tab gate, edge gate, flow leader, living hinge, texture, nozzle seat, transfer molding, silicone mold, hot spot, choke, pierce height, pierce delay, taper compensation, skeleton, micro-joint, wire offset, threading point, tap drill, taper tap, plug tap, bottoming tap, bend allowance, mist coolant, air blast, gating system, pouring basin, crucible, pour rate, parting plane, thread form, pitch diameter, tapped hole, lathe, plasma cutting, cut height.
 
 These terms have no row: no usable page, or only a word that the page uses in another sense. A word can still exist.
 

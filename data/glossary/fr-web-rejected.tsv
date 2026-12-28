@@ -9,4 +9,7 @@ rank	term	language	rejected_word	source	actual_sense
 289	cross hole	fr	trous sécants	FR-SANDVIK-PERCAGE section Stabilité, montage de l'outil	holes that cut into each other
 300	deburr	fr	bavures	FR-SANDVIK-PERCAGE section Perçage des alliages d'aluminium	the burrs themselves
 436	void	fr	retassure	FR-PROTOLABS-GLOSSAIRE entry Retassure	sink mark on the surface
+446	living hinge	fr	charnière polypropylène	FR-OQLF-2088193 entry charnière polypropylène	A separate plastic hinge sold as furniture hardware, not a web of the part itself; 1986
+476	tap drill	fr	avant-trou de taraudage	FR-OQLF-18971249 entry avant-trou de taraudage	The French word names the hole made before tapping, not the drill; the entry has no definition; 1984
 513	mist coolant	fr	brouillards d'huile	FR-INRS-FLUIDES section Mesures de protection collective	oil mist in the shop air that must be extracted
+558	taper compensation	fr	compensation de la dépouille	FR-EDUSCOL-TECHNOLOGIE-198 p. 53	The phrase is not printed; the page only has the noun for the slant and says that oscillating heads compensate for it
