@@ -48,9 +48,9 @@ fn the_manifest_panel_is_the_layout() {
     // The answer, and the tables a click on a row calls `show` from: the list of the tab All
     // (CamCraftLabs#1415), and the lines of the Make it page (CamCraftLabs#1295).
     assert_eq!(
-        nodes[2]["widget"]["table"]["bind"],
+        nodes[2]["widget"]["item-list"]["bind"],
         json!("/summary"),
-        "the summary table"
+        "the answer"
     );
     let selectable: Vec<&Value> = nodes
         .iter()

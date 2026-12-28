@@ -6,7 +6,7 @@ use machinability::Settings;
 use machinability_plugin::list::{Model, Saved};
 use machinability_plugin::panel::WIDTH;
 use machinability_plugin::report::{Cell, screen};
-use machinability_plugin::steps::{BACK, NEXT, OTHER, Steps, WHY, follow, lines, make};
+use machinability_plugin::steps::{self, BACK, NEXT, OTHER, Steps, WHY, follow, lines, make};
 use plugin_panel::steps::INDENTED;
 use std::collections::BTreeMap;
 
@@ -39,7 +39,7 @@ fn rows(s: &Saved, table: &str) -> Vec<String> {
     for (path, cell) in screen(s) {
         let row = path
             .strip_prefix(&format!("/{table}/"))
-            .and_then(|r| r.strip_suffix("/text"));
+            .and_then(|r| r.strip_suffix("/text").or(r.strip_suffix("/label")));
         if let (Some(k), Cell::Text(t)) = (row, cell) {
             out.insert(k.parse::<usize>().unwrap(), t);
         }
@@ -91,12 +91,15 @@ fn the_demo_part_has_two_to_fix_and_six_to_consider() {
         "Sharp inside corner, 12 places.",
         "Why: ",
         "Where: ",
-        "Fix this: ",
     ] {
         assert!(first.contains(part), "{part}: {first}");
     }
-    assert!(first.contains("rounds 8 corners with R3.9."), "{first}");
-    assert!(first.contains("4 corners stay"), "{first}");
+    let button = steps::say(&s.model);
+    assert!(
+        button.starts_with("Fix this: rounds 8 corners with R3.9."),
+        "{button}"
+    );
+    assert!(button.contains("4 corners stay"), "{button}");
 }
 
 /// The fix of one step must not make a step before it worse: the wall is set before the slot

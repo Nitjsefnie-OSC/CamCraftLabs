@@ -250,7 +250,7 @@ fn mold_step() -> Vec<(bool, String)> {
 }
 
 fn read<T: DeserializeOwned>(v: &Value) -> Option<T> {
-    serde_json::from_value(v.clone()).ok()
+    T::deserialize(v).ok()
 }
 
 /// The listener's reply and what it writes on the panel (`None`: leave the panel as it is).

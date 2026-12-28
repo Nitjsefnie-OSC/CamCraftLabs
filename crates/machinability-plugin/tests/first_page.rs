@@ -30,6 +30,9 @@ fn each_tab_says_what_to_do_first() {
     for table in ["status", "step", "findings"] {
         assert_eq!(text(&cells, table), first_line, "{table}");
     }
+    for list in ["say-fix", "say-all"] {
+        assert_eq!(text(&cells, list), "Press Check part first", "{list}");
+    }
     assert!(!text(&cells, "make").is_empty());
     let Widget::Tabs(tabs) = LAYOUT[3] else {
         panic!("no tabs");
@@ -38,9 +41,12 @@ fn each_tab_says_what_to_do_first() {
         let Widget::Group(children) = LAYOUT[*child as usize] else {
             panic!("{label} is no group");
         };
-        // The buttons, the status, and one table under it.
+        // The buttons, the status, what the buttons do (Fix and All), and one table under it.
         let widgets: Vec<&Widget> = children.iter().map(|c| &LAYOUT[*c as usize]).collect();
-        let status = widgets.len() - 2;
+        let list = Widget::List { bind: "/status" };
+        let status = widgets.iter().position(|w| **w == list).expect(label);
+        let says = matches!(*label, "panel.tab.fix" | "panel.tab.all");
+        assert_eq!(widgets.len() - status, if says { 3 } else { 2 }, "{label}");
         assert_eq!(
             *widgets[status],
             Widget::List { bind: "/status" },

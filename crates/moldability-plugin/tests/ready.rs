@@ -307,7 +307,8 @@ fn shape(volume: f64) -> Option<String> {
 /// What the panel shows after `cells` are written over it; an empty row counts as none.
 fn write(screen: &mut BTreeMap<String, String>, cells: Vec<(String, Cell)>) {
     for (path, cell) in cells {
-        if let (true, Cell::Text(t)) = (path.ends_with("/text"), cell) {
+        let shown = path.ends_with("/text") || path.starts_with("/summary/");
+        if let (true, Cell::Text(t)) = (shown, cell) {
             screen.insert(path, t);
         }
     }
@@ -325,7 +326,7 @@ fn the_listener_takes_the_answer_and_the_steps_away_and_gives_them_back() {
             let last = Last::from_json(&last.with_steps(&p.steps).to_json()).unwrap();
             let cells = p.cells();
             let of_step = |(path, _): &(String, Cell)| {
-                path.starts_with("/step") || path == "/summary/0/text" || path == "/summary/1/text"
+                path.starts_with("/step") || path.starts_with("/summary")
             };
             let mut screen = BTreeMap::new();
             write(&mut screen, cells.into_iter().filter(of_step).collect());

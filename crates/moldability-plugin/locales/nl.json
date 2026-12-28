@@ -198,7 +198,7 @@
   "mold.machine": {"from": "4758a216", "text": "Er is geen spuitgietmachine gekozen."},
   "mold.made": {"from": "b0bbc0e1", "text": "De matrijs is gemaakt"},
   "mold.made.about": {"from": "c6e42d4d", "text": "Dit is de matrijs die klaar is, niet uw onderdeel. Druk eerst op Ongedaan maken en dan op Onderdeel controleren."},
-  "mold.made.undo": {"from": "56fc38db", "text": "Ongedaan maken: terug"},
+  "mold.made.undo": {"from": "56fc38db", "text": "Ongedaan: terug naar uw stuk"},
   "mold.missing": {"from": "b823eabf", "text": "Dit ontbreekt nog om een matrijs te kunnen maken:"},
   "mold.no_mold.more": {"from": "53004809", "text": "Deze manier van maken vraagt een ander soort matrijs, die de plugin niet tekent. Kies in Instellingen een ander proces om een matrijs te maken."},
   "mold.one_body.more": {"from": "a114a835", "text": "Voeg de lichamen samen tot één, of haal de andere uit het ontwerp. Druk daarna op Onderdeel controleren."},

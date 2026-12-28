@@ -6,7 +6,7 @@
 
 use crate::fixmore;
 use crate::list::{FIXABLE, Model, Rule, Saved};
-use crate::panel::mm;
+use crate::panel::{WIDTH, mm, wrap};
 use crate::relieve;
 use crate::steps::Way;
 use crate::steps::make::{Rating, no_room};
@@ -15,6 +15,7 @@ use findings::Severity;
 use machinability::fix::{Pick, Target, targets};
 use machinability::holefix::Offer;
 use machinability::relief::{self, Options, Shape};
+use machinability::text::full_stop;
 use serde::{Deserialize, Serialize};
 
 /// The entry of the round, and those of the two corner reliefs.
@@ -30,6 +31,20 @@ pub struct RowWays {
     pub ways: Vec<Way>,
     /// Why no corner of the row is rounded, or why nothing here has a button, when that is known.
     pub why: Option<String>,
+}
+
+/// The most rows that a reason takes above a list: more would leave no room for the list at 1280 x 720.
+const REASON_ROWS: usize = 3;
+
+/// The reason `why` for the lines above a list (CamCraftLabs#1498), and whether it is cut short there: a
+/// long one about the room at a corner is only "No button rounds a corner here.", and the list has it all.
+pub fn brief(why: &str) -> (String, bool) {
+    let head = t("step.blocked").split("{why}").next().unwrap_or_default();
+    if wrap(why, WIDTH).len() <= REASON_ROWS || head.is_empty() || !why.starts_with(head) {
+        return (why.into(), false);
+    }
+    let head = head.trim_end_matches(|c: char| c.is_whitespace() || c == ':' || c == '：');
+    (format!("{head}{}", full_stop()), true)
 }
 
 /// The ways of every row that a click can choose, for a design with `bodies` bodies.

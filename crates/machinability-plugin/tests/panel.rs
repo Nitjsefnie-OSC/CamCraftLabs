@@ -270,7 +270,7 @@ fn the_fix_area_follows_the_chosen_row() {
         .find(|r| r.rule_id == "MACH-THIN-WALL")
         .expect("wall");
     let text = area(&m, Some(&wall.id));
-    assert_eq!(text[0], "No button can fix this one.");
+    assert_eq!(text[0], "Fix chosen: No button can fix this one.");
     assert!(text.iter().any(|t| t.starts_with("- ")), "{text:?}");
     // Why **Fix all like it** is grey.
     let last = text.last().expect("a line");
@@ -371,7 +371,9 @@ fn a_clean_part_says_so() {
     assert!(text_shown.starts_with(start), "{text_shown}");
     assert_eq!(none_found(), "No problems found.");
     assert_eq!(r.reply["list"]["rows"], shown.len());
-    assert!(area(&r.model, None).is_empty(), "the list says it");
+    // Why the button is grey.
+    let grey = "Fix all corners: There is no sharp inside corner.";
+    assert_eq!(area(&r.model, None), [grey]);
 
     // A click on the checks row opens it: one row per check, indented, each a sentence.
     let open = list::clicked(&r.model, &View::default(), list::CHECKS_ROW);
@@ -427,7 +429,14 @@ fn the_panel_is_drawn_again_from_its_saved_form() {
     assert_eq!(back, saved);
     let cells = screen(&saved);
     all_fit(&cells);
-    for bind in ["/summary/", "/step/", "/status/", "/findings/"] {
+    for bind in [
+        "/summary/",
+        "/step/",
+        "/status/",
+        "/say-fix/",
+        "/say-all/",
+        "/findings/",
+    ] {
         assert!(cells.iter().any(|(p, _)| p.starts_with(bind)), "{bind}");
     }
     let a = list::model_file("design-a");

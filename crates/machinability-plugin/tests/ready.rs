@@ -38,8 +38,9 @@ fn saved(r: &Rated) -> Saved {
 
 fn rows(s: &Saved, table: &str) -> Vec<String> {
     let cells = screen(s);
+    let key = if table == "summary" { "label" } else { "text" };
     let text = |k: usize| {
-        let path = format!("/{table}/{k}/text");
+        let path = format!("/{table}/{k}/{key}");
         cells.iter().rev().find_map(|(p, c)| match c {
             Cell::Text(t) if *p == path => Some(t.clone()),
             _ => None,

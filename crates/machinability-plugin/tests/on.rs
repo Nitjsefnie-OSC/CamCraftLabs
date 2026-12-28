@@ -40,13 +40,25 @@ fn is_on(s: &Saved, entry: &str) -> bool {
     flags(s)[entry]
 }
 
+/// What `table` says, after the lines about its buttons that stand above it.
 fn text(s: &Saved, table: &str) -> String {
+    let above = match table {
+        "step" => "/say-fix/",
+        "findings" => "/say-all/",
+        _ => "/none/",
+    };
     let start = format!("/{table}/");
+    let cells = screen(s);
     let of = |(path, cell): &(String, Cell)| match cell {
         Cell::Text(t) if path.starts_with(&start) && path.ends_with("/text") => Some(t.clone()),
         _ => None,
     };
-    let all: Vec<String> = screen(s).iter().filter_map(of).collect();
+    let say = |(path, cell): &(String, Cell)| match cell {
+        Cell::Text(t) if path.starts_with(above) => Some(t.clone()),
+        _ => None,
+    };
+    let mut all: Vec<String> = cells.iter().filter_map(say).collect();
+    all.extend(cells.iter().filter_map(of));
     all.join(" ")
 }
 
@@ -117,8 +129,8 @@ fn a_row_turns_on_the_fixes_that_can_take_it() {
         assert_eq!(is_on(&s, "fix-like"), rule == FIXABLE, "{rule}");
         // What the button does, or why it is grey.
         let said = text(&s, "findings");
-        assert_eq!(said.contains("Fix chosen: "), ways > 0, "{rule}: {said}");
-        let not = said.contains("No button ");
+        assert!(said.starts_with("Fix chosen: "), "{rule}: {said}");
+        let not = said.starts_with("Fix chosen: No button ");
         assert_eq!(not, ways == 0, "{rule}: {said}");
         let grey = said.contains("Fix all like it: ");
         assert_eq!(grey, rule != FIXABLE, "{rule}: {said}");

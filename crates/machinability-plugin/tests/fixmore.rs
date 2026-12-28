@@ -169,7 +169,8 @@ fn the_rating_lists_the_fixes_and_a_hint_for_each_row() {
         match f.rule_id.as_str() {
             FLAT_BOTTOM => {
                 // Its floor is too far from the other side, so no button is on.
-                assert!(area.starts_with(t("step.no_button")), "{area}");
+                let grey = format!("Fix chosen: {}", t("step.no_button"));
+                assert!(area.starts_with(&grey), "{area}");
                 assert!(area.contains("Make it a through hole: not here"), "{area}");
                 assert!(!area.contains("Drill-point"), "{area}");
             }
@@ -207,9 +208,11 @@ fn a_rule_without_a_fix_shows_its_suggestions_in_the_fix_area() {
     assert!(rated.model.fixes.iter().all(|f| f.finding != i + 1));
     let row = rated.reply["findings"][i]["row"].as_str().expect("row");
     let area = area(&rated.model, row);
-    let start = [t("step.no_button"), t("fix.area.suggested")];
-    assert_eq!(area[..2], start, "{area:?}");
-    assert!(area[2].starts_with("- "), "{area:?}");
+    let grey = format!("Fix chosen: {}", t("step.no_button"));
+    let all = format!("Fix all corners: {}", t("fix.area.no_corners"));
+    let start = [&grey, &all, t("fix.area.suggested")];
+    assert_eq!(area[..3], start, "{area:?}");
+    assert!(area[3].starts_with("- "), "{area:?}");
 }
 
 /// CamCraftLabs#573: the deep narrow slot of the design SolidCraft exports is widened by one

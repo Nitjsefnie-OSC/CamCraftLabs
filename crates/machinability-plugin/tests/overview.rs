@@ -6,7 +6,7 @@
 use machinability::Settings;
 use machinability_plugin::list::{self, Saved, View};
 use machinability_plugin::report::{Cell, screen};
-use machinability_plugin::{Rated, rate};
+use machinability_plugin::{Rated, fixarea, rate};
 use plugin_panel::room;
 use plugin_panel::width::of;
 
@@ -92,7 +92,8 @@ fn the_details_follow_the_chosen_line() {
         }
         let mut saved = Saved::new(m.clone(), "");
         saved.chosen = Some(line.id.clone());
-        for fix in list::chosen(&saved) {
+        // What the buttons do stands above the list (tests/say.rs).
+        for fix in fixarea::items(&saved).into_iter().map(|i| i.text) {
             assert!(rows.join(" ").contains(&fix), "{fix}: {rows:?}");
         }
     }

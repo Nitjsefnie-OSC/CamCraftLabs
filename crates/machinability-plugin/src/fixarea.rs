@@ -42,7 +42,7 @@ fn all_corners(m: &Model) -> Option<(bool, String)> {
     let round = corners.and_then(|x| on?.round(&x.id));
     match (corners, round) {
         (_, Some(way)) => Some((true, named(ALL, way))),
-        (Some(x), None) => Some((false, said(ALL, on?.why(&x.id)?))),
+        (Some(x), None) => Some((false, said(ALL, &ways::brief(on?.why(&x.id)?).0))),
         (None, None) => Some((false, said(ALL, t("fix.area.no_corners")))),
     }
 }
@@ -59,7 +59,10 @@ pub fn say(saved: &Saved) -> Vec<String> {
     if let Some(row) = row {
         out.push(match ways::chosen(saved) {
             Some(way) => named(CHOSEN, way),
-            None => said(CHOSEN, on.why(row).unwrap_or(t("step.no_button"))),
+            None => {
+                let why = on.why(row).unwrap_or(t("step.no_button"));
+                said(CHOSEN, &ways::brief(why).0)
+            }
         });
     }
     let all = all_corners(m).filter(|(works, _)| out.is_empty() || !works);
@@ -106,8 +109,9 @@ pub fn items(saved: &Saved) -> Vec<Item> {
     if corner && all.len() > 1 && all.iter().any(|w| w.entry == ROUND) {
         out.push(info(t("fix.area.which"), 1));
     }
-    // Above the list it stands only when it is why the button is grey.
-    out.extend(on.why(row).filter(|_| !all.is_empty()).map(|w| info(w, 1)));
+    // Above the list it stands only when it is why the button is grey, and a long one is cut short there.
+    let here = |w: &&str| !all.is_empty() || ways::brief(w).1;
+    out.extend(on.why(row).filter(here).map(|w| info(w, 1)));
     if all.is_empty() {
         out.extend(by_hand(m, row, &rule.rule_id));
     }

@@ -3,3 +3,6 @@
 - New workspace **Moldability** with ribbon buttons for **Settings** and **Export report**. **Export report** is no longer in the panel.
 - The panel reads whole in the narrow workspace: texts go on in the next row, no button stands outside, and the tabs stay where they are. What the last action did stands right under the buttons of each tab.
 - Before the first check each tab says what to press first. The tab **All** is one list: a click opens a line where it is. **Export report** names the whole file.
+- Each workspace has its own panel alone. With both plugins installed, the two panels no longer share one column after a restart.
+- What a button does, and why it is grey, stands above the list, so it stays in sight when the list is scrolled.
+- After **Make mold** the panel says that this is the finished mold and to press Undo first. **Check part** no longer checks the mold as if it were the part.

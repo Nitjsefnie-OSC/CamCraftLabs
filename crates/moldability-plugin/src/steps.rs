@@ -6,8 +6,8 @@
 //! Provenance: our own wording and layout, after the machinability plugin's tab Fix.
 
 use crate::text::{t, tf, tn};
-use plugin_panel::Cell;
 use plugin_panel::steps::{Answer, answer, answer_rows, step_rows};
+use plugin_panel::{Cell, room, wrap};
 use serde::{Deserialize, Serialize};
 
 pub mod make;
@@ -315,9 +315,14 @@ pub fn cells_over(
     lines: &[(bool, String)],
     before: &[(bool, String)],
 ) -> Vec<(String, Cell)> {
-    let rows = |lines: &[(bool, String)]| step_rows(BIND, lines).len() / 3;
     let mut out = cells(top, lines);
-    for k in rows(lines)..rows(before) {
+    // Counted, not drawn: the listener runs this on a small fixed fuel.
+    let new = out.iter().filter(|(_, c)| matches!(c, Cell::Integer(_)));
+    let new = new.count();
+    let old = before
+        .iter()
+        .map(|(i, text)| wrap(text, room(i64::from(*i))).len());
+    for k in new..old.sum() {
         out.extend(plugin_panel::cell_row(BIND, k, "", ""));
         out.push((format!("/{BIND}/{k}/indent"), Cell::Integer(0)));
     }

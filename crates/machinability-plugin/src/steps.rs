@@ -228,7 +228,7 @@ pub fn say(model: &Model) -> String {
     };
     match steps.way() {
         Some(way) => crate::fixarea::named("button.step-fix", way),
-        None => s.blocked.as_deref().unwrap_or(t("step.no_button")).into(),
+        None => crate::ways::brief(s.blocked.as_deref().unwrap_or(t("step.no_button"))).0,
     }
 }
 
@@ -250,6 +250,9 @@ pub fn lines(steps: &Steps, checks: usize) -> Vec<(bool, String)> {
         add(tf("step.why", &[("why", &s.why)]));
     }
     if steps.way().is_none() {
+        // The whole reason, when only its start stands above.
+        let whole = s.blocked.iter().filter(|w| crate::ways::brief(w).1);
+        whole.for_each(|w| add(w.clone()));
         if let Some(fix) = s.by_hand.first() {
             add(tf("step.by_hand", &[("fix", fix)]));
         }

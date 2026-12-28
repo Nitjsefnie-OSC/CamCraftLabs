@@ -51,7 +51,8 @@ parts, with the results: [moldability-moldcraft.md](moldability-moldcraft.md).
   (what the last action did, or why it did nothing, with all its rows), then its table. Before the
   first check each tab says "Press Check part first". SolidCraft 0.75.0 gives the panel of a
   plugin's workspace 250 points, so every text is broken into rows of at most 28 characters and no
-  row of buttons is wider than the panel in English (CamCraftLabs#1498):
+  row of buttons is wider than the panel in English. What a button does and why it is grey stand
+  above the list, so they stay in sight when the list is scrolled (CamCraftLabs#1498):
   - **Fix**: one step at a time, a step for each rule that stops the part or makes it costly: what,
     why, where in plain words (`src/steps/places.rs`), the measured value and the limit, and what
     the button does, taken from the fix's own plan. **Fix this** runs it; **Back** and **Next**
@@ -61,7 +62,7 @@ parts, with the results: [moldability-moldcraft.md](moldability-moldcraft.md).
     `src/steps/make.rs`: the wall, then the draft, then the corners). After a fix the status counts
     places: "Fixed. Places to consider: 3 → 1".
   - **All** (CamCraftLabs#1415, #1498): **Fix draft**, **Round corners** and **Show all**, then one
-    list. At its top it says what each fix button does or why it is grey. Then each kind of problem
+    list. Above the list it says what each fix button does or why it is grey. In the list each kind of problem
     or tip has its title, and under it how bad it is ("Must fix", "Costly", "Note" or "Tip"), how it
     is fixed ("One click", "By hand", "No fix needed", or "After step 1" when another step can
     change it) and where. The steps of the tab **Fix** come first, in their order; the score and the
@@ -69,21 +70,27 @@ parts, with the results: [moldability-moldcraft.md](moldability-moldcraft.md).
     and opens its findings under it, with their places and fixes. A click on one of them selects that
     finding's faces. **Show all** (entry `show-all`) opens every line.
   - **Mold** (CamCraftLabs#1498, `src/mold_tab.rs`): the button **Make mold**, and a table as in **Pour**.
-    What is missing before a mold can be made is first (the check, the machine, one body, a
-    process with a mold); while something is missing the button is grey. Under it stand the
+    What is missing before a mold can be made stands above the table (the check, the machine, one
+    body, a process with a mold); while something is missing the button is grey. The table has the
     steps of the mold: check that it fits, make the part a little larger, build the block, cut
     the channels and holes, split the mold. A click on a line opens its whole text, with the
     numbers of this part when the mold can be planned; a second click closes it.
   - **Pour** (CamCraftLabs#1406): the advice for a first pour, described below.
 
   After a change of the design the fixes and **Make mold** are grey until **Check part**; an undo
-  back to the checked design turns them on again (`src/stale.rs`).
+  back to the checked design turns them on again (`src/stale.rs`). After **Make mold** the design is
+  the finished mold, not the part: the panel says "Press Undo first, then press Check part", and
+  **Check part** does not check the mold as if it were the part (CamCraftLabs#1498). The dialog of
+  **Settings** and a script still check what is in the design.
 
   The panel of the last check is kept in the approved folder (`moldability-panel.json`,
   `src/kept.rs`), so the step buttons draw it again without a new check.
 - **The workspace Moldability** (CamCraftLabs#1498) is in SolidCraft's list of workspaces. Its ribbon
   has **Set up** with **Settings**, and **Save** with **Export report**. The panel stands beside it.
-  SolidCraft cannot turn a ribbon button grey.
+  SolidCraft hides it when you go to another workspace (entry `leave`), so with Machinability
+  installed too each workspace has its own panel alone. **Moldability** on the **Inspect** tab shows
+  it in any workspace. When both panels stand in one column, each is too small to use: close or fold
+  the other one once. SolidCraft cannot turn a ribbon button grey.
 - **Export report** (entry `export-report`, a job, in that ribbon and in the Plugins menu;
   CamCraftLabs#574) checks again with the saved
   settings and writes a report to send to a shop, `moldability-report.html`, in the approved folder;

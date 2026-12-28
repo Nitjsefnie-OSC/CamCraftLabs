@@ -128,7 +128,8 @@ fn the_panel_only_entries_say_so() {
         let text = e["input_schema"]["description"].as_str().expect("text");
         // A fix that **Fix this** or **Fix chosen** calls has no button of its own: `host_ui` keeps it
         // out of the menus (CamCraftLabs#1498).
-        let hidden = e["host_ui"] == false;
+        // `fix-finding` is hidden too, but scripts and agents call it.
+        let hidden = e["host_ui"] == false && name != "fix-finding";
         let only = (hidden || named_by_panel.iter().any(|n| n == name)) && slots == 0;
         assert_eq!(text.starts_with("Panel only: "), only, "{name}: {text}");
         if only {
@@ -236,7 +237,6 @@ fn the_ribbon_buttons_are_in_a_tab_solidcraft_knows() {
         [
             ("rate".to_string(), "Rate".to_string()),
             ("fix".to_string(), "Fix corners".to_string()),
-            ("fix-finding".to_string(), "Fix finding".to_string()),
             ("intent-edit".to_string(), "Intent".to_string())
         ]
     );
@@ -246,8 +246,8 @@ fn the_ribbon_buttons_are_in_a_tab_solidcraft_knows() {
 
 /// SolidCraft gives every entry a button in the Model tab's Plugins group, except the entries
 /// only the panel names and those with `model_group: false`; with no ribbon slot label the button
-/// shows the entry's id (`docs/plugins.md`, "Button and menu labels"). CamCraftLabs#384: the
-/// `fix-finding` button read "fix-finding".
+/// shows the entry's id (`docs/plugins.md`, "Button and menu labels"). `fix-finding` has no button
+/// (CamCraftLabs#1498): it asks for a finding's number, which the panel never shows.
 #[test]
 fn no_button_shows_an_entry_id() {
     let m = m();
@@ -272,8 +272,13 @@ fn no_button_shows_an_entry_id() {
     }
     // `set-intent` and `intent` have `model_group: false` (CamCraftLabs#395); **Intent** is
     // `intent-edit`, which opens `set-intent` filled with the design's intent (CamCraftLabs#396).
-    assert_eq!(buttons, ["Rate", "Fix corners", "Fix finding", "Intent"]);
-    // The Plugins menu row and the dialog keep the entry's full name.
+    assert_eq!(buttons, ["Rate", "Fix corners", "Intent"]);
+    let all = entries();
+    let finding = all.iter().find(|e| e["name"] == "fix-finding");
+    let finding = finding.expect("agents still call it");
+    assert_eq!(finding["host_ui"], false);
+    assert!(finding.get("slots").is_none(), "{finding}");
+    // The dialog of the install keeps the entry's full name.
     assert_eq!(
         entry_text("fix-finding").map(|(t, _)| t),
         Some("Fix a hole or a small radius")
@@ -344,7 +349,9 @@ fn the_guide_says_which_entries_are_in_the_plugins_menu() {
             panel_only,
             "{name}: {text}"
         );
-        assert_eq!(text.contains("Plugins menu"), !panel_only, "{name}: {text}");
+        // `fix-finding` is for agents and scripts: `host_ui: false` keeps it out (#1498).
+        let in_menu = !panel_only && e["host_ui"] != false;
+        assert_eq!(text.contains("Plugins menu"), in_menu, "{name}: {text}");
         assert!(!text.contains("no menu row"), "{name}: {text}");
     }
     let changed = entries()

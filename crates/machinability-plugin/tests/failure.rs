@@ -128,7 +128,7 @@ fn a_failed_rating_fills_the_summary_not_an_empty_panel() {
     };
     let cells = rate_cells(&p);
     // The answer is that it is not checked, and the status says so (CamCraftLabs#1386).
-    assert_eq!(text(&cells, "/summary/0/text"), "Not checked yet");
+    assert_eq!(text(&cells, "/summary/0/label"), "Not checked yet");
     assert!(text(&cells, "/status/0/label").starts_with("Not rated"));
     let step = text(&cells, "/step/0/text");
     assert!(p.problem.starts_with(&step), "the tab Fix says why: {step}");
@@ -151,7 +151,15 @@ fn a_failed_rating_fills_the_summary_not_an_empty_panel() {
             .all(|r| r.chars().count() <= machinability_plugin::panel::WIDTH)
     );
     // Nothing of the old rating's tables.
-    let tables = ["/summary/", "/status/", "/step/", "/findings/", "/make/"];
+    let tables = [
+        "/summary/",
+        "/status/",
+        "/say-fix/",
+        "/say-all/",
+        "/step/",
+        "/findings/",
+        "/make/",
+    ];
     assert!(
         cells
             .iter()
