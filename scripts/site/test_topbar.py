@@ -230,7 +230,7 @@ class TopBarUnitTests(unittest.TestCase):
         )
         self.assertEqual(
             tb.widen_csp("default-src 'none'; script-src 'wasm-unsafe-eval'; style-src 'unsafe-inline'"),
-            "default-src 'none'; script-src 'wasm-unsafe-eval' 'self'; style-src 'unsafe-inline' 'self'",
+            "default-src 'none'; script-src 'wasm-unsafe-eval' 'self'; style-src 'unsafe-inline' 'self'; img-src 'self'",
         )
 
     def test_the_bar_is_accessible_and_never_covers_the_page(self):

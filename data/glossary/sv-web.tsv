@@ -83,8 +83,10 @@ rank	term	meaning	language	native_term	source	confidence	note
 168	bend	curved fold in sheet metal	sv	bockning	SV-MFGGUIDE-KANTPRESS section Kantpressning	medium	
 168	bend	curved fold in sheet metal	sv	bockning	SV-SSAB-KANTBOCK section Metod	low	maker's text in the language, perhaps a translation; near sense: the bending operation, not one fold
 175	scale	ratio of drawing size to real size	sv	skala	SV-TRATEK-RITTEKNIK PDF p. 34	low	maker's text in the language, perhaps a translation
+186	nesting	arranging parts on a sheet to save material	sv	nesting	SV-MFGGUIDE-ORDLISTA entry Nesting	low	the English word as the title of an entry; nästling, the word of the guides, would be an error; it would be the only word that the check accepts
 195	probe	touch sensor that measures the work or tool	sv	mätprob	SV-MFGGUIDE-ORDLISTA entry Mätprob i verktygsmaskin	medium	
 195	probe	touch sensor that measures the work or tool	sv	prob	SV-ORU-NOLLPUNKT PDF p. 30	medium	
+211	blind	hole or pocket that does not go through	sv	icke genomgående	SV-MFGGUIDE-ORDLISTA entry Gängtappar	low	a phrase; ej genomgående, with another word for "not", and bottenhål would be errors; it would be the only word that the check accepts
 217	peck	drilling in steps, backing out to clear chips	sv	stegvis	SV-SANDVIK-STEGFRAS section Fräsning i steg	low	maker's text in the language, a translation; near sense: an adjective about slot milling in steps, not a drilling peck
 217	peck	drilling in steps, backing out to clear chips	sv	urspåning	SV-CERATIZIT-HSS PDF p. 54	low	maker's text in the language, a translation; sense: the chip clearing retract, counted per hole; not the depth of one peck; page 48 also has urspåning in a sentence
 222	spot drill	short stiff drill used to start a hole at an exact location before drilling	sv	centrerborr	SV-AHLSELL-CENTRUMBORR section Centrumborr IZAR 1301 HSSE-Co5 90°	medium	sense: the page title is Centrumborr IZAR 1301 HSSE-Co5 90°; the page uses both words for one tool
@@ -104,6 +106,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 260	surface speed	cutting speed at the tool edge, metres or feet per minute	sv	skärhastighet	SV-MFGGUIDE-ORDLISTA entry Skärdata vid fräsning	high	agrees with SV-CERATIZIT-HSS PDF p. 48; sense: label only: Vc : Skärhastighet; the symbol fixes the sense
 260	surface speed	cutting speed at the tool edge, metres or feet per minute	sv	skärhastighet	SV-SANDVIK-UTVSVARV section Tung svarvning	low	maker's text in the language, a translation; near sense: the sentence puts spindelvarvtal in brackets after it, so it mixes cutting speed and spindle speed
 260	surface speed	cutting speed at the tool edge, metres or feet per minute	sv	skärhastighet	SV-CERATIZIT-HSS PDF p. 48	low	maker's text in the language, a translation; sense: table legend, with unit m/min
+261	wire EDM	electrical discharge machining with a moving wire electrode	sv	trådgnistning	SV-MFGGUIDE-TRADGNIST section Trådgnistning	low	near sense: the process only; trådgnist and trådgnistmaskin would be errors; it would be the only word that the check accepts
 272	multi-axis	machining with more than three axes moving or indexed	sv	fleraxlig	SV-SANDVIK-PROFILFRAS section Profilfräsningsprocessen	low	maker's text in the language, a translation
 280	cut-off	parting the part from the bar	sv	avstickning	SV-MFGGUIDE-ORDLISTA entry Avstickning	high	agrees with SV-SANDVIK-AVSTICK section Avstickning
 280	cut-off	parting the part from the bar	sv	avstickning	SV-SANDVIK-AVSTICK section Avstickning	low	maker's text in the language, a translation
@@ -120,22 +123,125 @@ rank	term	meaning	language	native_term	source	confidence	note
 300	deburr	removing burrs and sharp edges	sv	avgradning	SV-HOFFMANN-FASFRAS PDF p. 1	low	maker's text in the language, a translation
 300	deburr	removing burrs and sharp edges	sv	grada	SV-SANDVIK-STEGBORR section Vad är ett fasat hål?	low	maker's text in the language, a translation; sense: verb, passive form gradas
 300	deburr	removing burrs and sharp edges	sv	gradning	SV-SANDVIK-FASFRAS section Kompletterande fräsar för fasning	low	maker's text in the language, a translation
+302	major diameter	largest diameter of a thread	sv	ytterdiameter	SV-MFGGUIDE-ORDLISTA entry Gängor	medium	
+306	sinker EDM	EDM that sinks a shaped electrode into the work	sv	sänkgnistning	SV-MFGGUIDE-SANKGNIST section Sänkgnistning	medium	
+307	surface finish	roughness requirement of a surface	sv	ytfinhet	SV-KTH-KORROSION PDF p. 43	medium	
+309	dielectric	insulating fluid in which EDM sparks	sv	dielektrikum	SV-MFGGUIDE-SANKGNIST section Hur fungerar metoden	medium	
+320	casting	part made by pouring metal into a mould	sv	gjutgods	SV-SWECAST-2013 PDF p. 7	medium	
+320	casting	part made by pouring metal into a mould	sv	gjutstycke	SV-LNU-PRESSGJUTNING PDF p. 24	medium	
+322	tip angle	angle of a drill or engraving point	sv	spetsvinkel	SV-MFGGUIDE-ORDLISTA entry Spiralborrens spetsvinkel	medium	sense: of a drill
+334	point angle	included angle of a drill point	sv	spetsvinkel	SV-MFGGUIDE-ORDLISTA entry Spiralborrens spetsvinkel	medium	
+336	reamer	tool that finishes a drilled hole to an exact size and finish	sv	brotsch	SV-MFGGUIDE-ORDLISTA entry Brotschning	medium	
+348	burr	sharp ridge of material left at an edge after cutting	sv	grad	SV-MFGGUIDE-ORDLISTA entry Avgradare	medium	
+351	cycle time	time to run one part	sv	cykeltid	SV-HB-VERKTYG PDF p. 14	low	near sense: means the time of one injection molding cycle, not a machining run; the thesis reads as non-native Swedish
+352	depth of cut	how deep the tool goes into the material in one pass	sv	skärdjup	SV-MFGGUIDE-ORDLISTA entry Skärdata vid fräsning	low	near sense: the first reader calls it a near sense
+354	draft angle	angle of taper given to walls for mould release	sv	släppvinkel	SV-MFGGUIDE-ORDLISTA entry Släppvinkel	high	agrees with SV-LNU-PRESSGJUTNING PDF p. 39
+354	draft angle	angle of taper given to walls for mould release	sv	släppvinkel	SV-LNU-PRESSGJUTNING PDF p. 39	high	agrees with SV-MFGGUIDE-ORDLISTA entry Släppvinkel
+354	draft angle	angle of taper given to walls for mould release	sv	släppningsvinkel	SV-HV-TABLETTBURK PDF p. 18	medium	
+366	pitch diameter	thread diameter where groove and ridge are equal width	sv	medeldiameter	SV-MFGGUIDE-ORDLISTA entry Gängor	low	near sense: the first reader calls it a near sense
+367	post-processor	program that converts neutral toolpaths into control-specific G-code	sv	postprocessor	SV-MFGGUIDE-ORDLISTA entry Postprocessor	low	near sense: means machine-specific software that turns a CAD model into a machine program; neutral toolpaths are not mentioned
 368	probing	measuring the work or tool with a touch probe	sv	inmätning	SV-ORU-NOLLPUNKT PDF p. 30	high	agrees with SV-HEIDENHAIN-KURS section Kursinnehåll
 368	probing	measuring the work or tool with a touch probe	sv	probning	SV-ORU-NOLLPUNKT PDF p. 29	medium	
 368	probing	measuring the work or tool with a touch probe	sv	inmätning	SV-HEIDENHAIN-KURS section Kursinnehåll	low	maker's text in the language, a translation; sense: list item, not a section heading; the text says verkstycken and Grafiskt 6D-inmätning, which reads as a translation from German
+370	stainless	corrosion-resistant steel	sv	rostfritt stål	SV-KTH-KORROSION PDF p. 31	low	near sense: with the noun; the bare rostfri would be an error; it would be the only word that the check accepts
 375	thickness	wall or sheet thickness	sv	godstjocklek	SV-GJUTERIHANDBOKEN-KONSTR section 2.2.8 Stelningskrympning och porositetsbildning	medium	sense: wall thickness of a casting
 375	thickness	wall or sheet thickness	sv	tjocklek	SV-SSAB-420ML section Dimensionsintervall	low	maker's text in the language, perhaps a translation
 385	inch	inch units (G20)	sv	tum	SV-KAU-CAM PDF p. 20	medium	
 385	inch	inch units (G20)	sv	tum	SV-AHLSELL-PLANFORS-TUM section Planförsänkarsats PELA 1/4	low	near sense: product title, inch sizes of a tool set, not a unit setting
+392	waterjet	cutting with high-pressure water and abrasive	sv	vattenskärning	SV-MFGGUIDE-VATTEN section Vattenskärning	medium	
+399	mold	hollow tool whose closed halves give a molded or cast part its shape	sv	form	SV-HV-TABLETTBURK PDF p. 18	medium	
+399	mold	hollow tool whose closed halves give a molded or cast part its shape	sv	formverktyg	SV-KTH-VENTILBLOCK PDF p. 40	medium	
+399	mold	hollow tool whose closed halves give a molded or cast part its shape	sv	gjutform	SV-HJ-SALUTKANON PDF p. 14	medium	
+400	injection molding	forming a part by forcing molten plastic into a closed mold	sv	formsprutning	SV-UU-CYKELKEDJA PDF p. 14	high	agrees with SV-KTH-KORROSION PDF p. 45
+400	injection molding	forming a part by forcing molten plastic into a closed mold	sv	formsprutning	SV-KTH-KORROSION PDF p. 45	high	agrees with SV-UU-CYKELKEDJA PDF p. 14
+403	rotational molding	making a hollow part by turning a heated mold that holds plastic powder or liquid	sv	rotationsgjutning	SV-MFGGUIDE-ROTATION section Rotationsgjutning	medium	
+405	two-plate mold	mold that opens at one parting plane, with runner and part released together	sv	tvådelad form	SV-LIU-FORMSPRUTNING PDF p. 22	low	near sense: means a mold in two parts, the most common kind; plates and runner release are not mentioned
+407	fixed half	side of the mold that stays still on the press, on the material inlet side	sv	fast halva	SV-MDH-VITLOKSPRESS PDF p. 28	medium	
+407	fixed half	side of the mold that stays still on the press, on the material inlet side	sv	fast del	SV-HB-VERKTYG PDF p. 29	low	near sense: the right mold half on the injection side, but only the general word for a part; the thesis reads as non-native Swedish
+408	moving half	side of the mold that travels with the press and usually carries the ejectors	sv	rörlig halva	SV-MDH-VITLOKSPRESS PDF p. 28	medium	
+408	moving half	side of the mold that travels with the press and usually carries the ejectors	sv	rörlig del	SV-HB-VERKTYG PDF p. 30	low	near sense: the right mold half on the clamping unit, but only the general word for a part; the thesis reads as non-native Swedish
+409	parting line	line on the part where the mold halves meet and leave a mark	sv	formdelningslinje	SV-HV-TABLETTBURK PDF p. 18	low	near sense: with its qualifier; the bare delningslinje would be an error; it would be the only word that the check accepts
+409	parting line	line on the part where the mold halves meet and leave a mark	sv	delningslinje	SV-HJ-METALLERSATTNING PDF p. 14	low	near sense: means the line in the mold that should stay in one plane; a mark on the part is not mentioned
+410	parting plane	flat surface along which the mold halves separate	sv	delningsplan	SV-HV-TABLETTBURK PDF p. 18	high	agrees with SV-LNU-PRESSGJUTNING PDF p. 25
+410	parting plane	flat surface along which the mold halves separate	sv	delningsplan	SV-LNU-PRESSGJUTNING PDF p. 25	high	agrees with SV-HV-TABLETTBURK PDF p. 18
+410	parting plane	flat surface along which the mold halves separate	sv	partyta	SV-MFGGUIDE-ORDLISTA entry Partyta	low	near sense: means the contact surface between two sand mold halves, flat or not
+411	pull direction	direction in which a mold half or slide moves away from the part	sv	öppningsriktning	SV-HV-TABLETTBURK PDF p. 18	low	near sense: means the direction in which the whole mold opens; does not cover a slide
+415	slider	block that slides across the pull direction to form and then release an undercut	sv	back	SV-MDH-VITLOKSPRESS PDF p. 28	medium	
+415	slider	block that slides across the pull direction to form and then release an undercut	sv	back	SV-LIU-FORMSPRUTNING PDF p. 87	low	near sense: only says special tooling for complicated shapes; no sideways movement is described
+417	ejector	mechanism that pushes the finished part out of the mold	sv	utstötare	SV-HB-VERKTYG PDF p. 14	high	agrees with SV-HJ-METALLERSATTNING PDF p. 14; the thesis reads as non-native Swedish
+417	ejector	mechanism that pushes the finished part out of the mold	sv	utstötare	SV-HJ-METALLERSATTNING PDF p. 14	high	agrees with SV-HB-VERKTYG PDF p. 14
+418	ejector pin	pin that pushes the part or runner out of the opened mold	sv	utstötarpinne	SV-LNU-PRESSGJUTNING PDF p. 24	medium	
+419	gate	narrow opening where the material passes from the runner into the cavity	sv	inlopp	SV-HJ-METALLERSATTNING PDF p. 14	medium	other Swedish sources use the word for a runner
+419	gate	narrow opening where the material passes from the runner into the cavity	sv	ingöt	SV-LIU-FORMSPRUTNING PDF p. 22	low	near sense: used for the place where plastic enters the part, but the word list on PDF p. 9 says any channel in a mold
+419	gate	narrow opening where the material passes from the runner into the cavity	sv	plastintag	SV-LIU-FORMSPRUTNING PDF p. 83	low	near sense: table rows about where plastic enters the part; not defined, and the main text uses another word
+425	runner	channel that carries material from the sprue to the gates	sv	fördelningskanal	SV-MDH-VITLOKSPRESS PDF p. 62	medium	
+425	runner	channel that carries material from the sprue to the gates	sv	gjutkanal	SV-LNU-PRESSGJUTNING PDF p. 36	medium	
+427	sprue	main channel from the nozzle or pouring point to the runners	sv	nedlopp	SV-RISE-GJUTERI PDF p. 44	low	near sense: metal casting only, not injection molding; it would be the only word that the check accepts
+431	flash	thin unwanted skin of material that leaks out between mold faces	sv	gjutskägg	SV-MFGGUIDE-ORDLISTA entry Gjutskägg	medium	
+431	flash	thin unwanted skin of material that leaks out between mold faces	sv	skägg	SV-LNU-PRESSGJUTNING PDF p. 33	medium	
+432	ejection	pushing the finished part out of the mold	sv	utstötning	SV-MDH-VITLOKSPRESS PDF p. 27	medium	
+432	ejection	pushing the finished part out of the mold	sv	utkast	SV-HB-VERKTYG PDF p. 15	low	the thesis reads as non-native Swedish
+433	sink mark	shallow dent on a surface, caused by a thick section shrinking as it cools	sv	sjunkmärke	SV-MDH-VITLOKSPRESS PDF p. 29	high	agrees with SV-LIU-FORMSPRUTNING PDF p. 24
+433	sink mark	shallow dent on a surface, caused by a thick section shrinking as it cools	sv	sjunkmärke	SV-LIU-FORMSPRUTNING PDF p. 24	high	agrees with SV-MDH-VITLOKSPRESS PDF p. 29
+434	weld line	visible and often weaker seam where two flow fronts meet	sv	vällrand	SV-LIU-FORMSPRUTNING PDF p. 23	medium	
+436	void	empty bubble trapped inside a wall or casting	sv	blåsa	SV-LNU-PRESSGJUTNING PDF p. 22	low	near sense: means bubbles in a die casting that prevent welding; the page does not separate a single void from general porosity
+437	warpage	distortion of a part out of its intended shape as it cools or cures	sv	skevning	SV-LIU-FORMSPRUTNING PDF p. 88	medium	
+438	shrinkage	reduction in size as material cools or cures, which the mold must allow for	sv	krympning	SV-SWECAST-2013 PDF p. 13	high	agrees with SV-UU-CYKELKEDJA PDF p. 15
+438	shrinkage	reduction in size as material cools or cures, which the mold must allow for	sv	krympning	SV-UU-CYKELKEDJA PDF p. 15	high	agrees with SV-SWECAST-2013 PDF p. 13
+439	wall thickness	distance through a wall of the part	sv	godstjocklek	SV-HJ-METALLERSATTNING PDF p. 14	high	agrees with SV-KTH-VENTILBLOCK PDF p. 41
+439	wall thickness	distance through a wall of the part	sv	godstjocklek	SV-KTH-VENTILBLOCK PDF p. 41	high	agrees with SV-HJ-METALLERSATTNING PDF p. 14
+439	wall thickness	distance through a wall of the part	sv	väggtjocklek	SV-SWECAST-2010 PDF p. 7	medium	
+440	nominal wall	the wall thickness a molded part is designed around	sv	nominell väggtjocklek	SV-HJ-TREVAGSKRAN PDF p. 51	medium	
+442	flow path	route the material travels from the gate to a place in the cavity	sv	flytsträcka	SV-KTH-VENTILBLOCK PDF p. 25	low	near sense: means the distance the melt flows, spoken of by its length, rather than the route; not defined
+443	snap fit	joint where a flexible hook deflects and then catches to hold two parts	sv	snäppfäste	SV-MDH-VITLOKSPRESS PDF p. 20	high	agrees with SV-HJ-METALLERSATTNING PDF p. 13
+443	snap fit	joint where a flexible hook deflects and then catches to hold two parts	sv	snäppfäste	SV-HJ-METALLERSATTNING PDF p. 13	high	agrees with SV-MDH-VITLOKSPRESS PDF p. 20
+445	hook	raised catch at the free end of a snap arm	sv	hulling	SV-HJ-TREVAGSKRAN PDF p. 49	low	near sense: means a barb on a peg that catches in a hole; no flexible snap arm is described
+445	hook	raised catch at the free end of a snap arm	sv	hake	SV-HV-TABLETTBURK PDF p. 11	low	near sense: means catches along the lower edge of a lid; no snap arm is described
+451	demold	take the cured or cooled part out of the mold	sv	avformning	SV-HV-TABLETTBURK PDF p. 18	low	near sense: means the removal of the part from the mold, as a noun; the verb is not printed
+453	cure	set into a solid by chemical reaction	sv	härda	SV-KTH-KORROSION PDF p. 42	medium	
+454	resin	liquid or raw polymer that is cured or molded into a part	sv	harts	SV-KTH-KORROSION PDF p. 42	medium	
+455	elastomer	rubber-like material that returns to shape after stretching	sv	elastomer	SV-HJ-TREVAGSKRAN PDF p. 12	low	near sense: only listed as a class of moldable polymer; the rubber-like behavior is not shown
+456	glass-filled	plastic reinforced with short glass fibres	sv	glasfiberarmerad	SV-KTH-VENTILBLOCK PDF p. 35	medium	
+457	melt temperature	temperature of the molten plastic as it enters the mold	sv	masstemperatur	SV-MDH-VITLOKSPRESS PDF p. 66	medium	
+459	service temperature	temperature the finished part must withstand in use	sv	användningstemperatur	SV-KTH-KORROSION PDF p. 37	low	near sense: means the temperature level at which a plastic can be used, for sorting materials into classes; not what a finished part must withstand
+461	clamp force	force that holds the mold shut against the filling pressure	sv	låskraft	SV-MDH-VITLOKSPRESS PDF p. 62	high	agrees with SV-HV-TABLETTBURK PDF p. 18
+461	clamp force	force that holds the mold shut against the filling pressure	sv	låskraft	SV-HV-TABLETTBURK PDF p. 18	high	agrees with SV-MDH-VITLOKSPRESS PDF p. 62
+462	gravity casting	pouring liquid metal into a mold so that it fills under its own weight	sv	gravitationsgjutning	SV-SWECAST-2010 PDF p. 18	medium	
+462	gravity casting	pouring liquid metal into a mold so that it fills under its own weight	sv	kokillgjutning	SV-HJ-SALUTKANON PDF p. 44	low	near sense: narrower: gravity casting in a reusable metal mold only
+463	gating system	the sprue, runners and ingates that lead metal into a casting mold	sv	ingjutssystem	SV-LNU-PRESSGJUTNING PDF p. 25	medium	
+463	gating system	the sprue, runners and ingates that lead metal into a casting mold	sv	ingjutsystem	SV-SWECAST-2013 PDF p. 24	medium	
+464	ingate	opening where metal passes from the runner into the casting	sv	inlopp	SV-LNU-PRESSGJUTNING PDF p. 34	medium	other Swedish sources use the word for a runner
+465	pouring basin	cup at the top of the sprue that receives the poured metal	sv	gjutkopp	SV-RISE-GJUTERI PDF p. 44	medium	
+465	pouring basin	cup at the top of the sprue that receives the poured metal	sv	gjutskål	SV-SWECAST-2013 PDF p. 25	medium	
 466	pour spout	funnel-like opening where liquid is poured into a mold	sv	hällkopp	SV-MFGGUIDE-ORDLISTA entry Sandgjutningsmodell	medium	sense: sand casting; list item Hällkopp
 466	pour spout	funnel-like opening where liquid is poured into a mold	sv	gjutskål	SV-GJUTERIHANDBOKEN-AVGJUT section 6.8.1 Grundäggande regler för ingjutsystemet och avgjutning	low	near sense: pouring basin of a sand mold; the word tratt is not on this page, so the remark about it is not confirmed
 466	pour spout	funnel-like opening where liquid is poured into a mold	sv	gjutskål	SV-SWECAST-2010 PDF p. 13	low	near sense: table line about a foundry pouring basin, no sentence
+467	crucible	vessel in which metal is melted and from which it is poured	sv	degel	SV-LNU-PRESSGJUTNING PDF p. 54	medium	
+468	choke	narrowest section of the gating system, which limits the pour rate	sv	strypning	SV-SWECAST-2010 PDF p. 18	medium	
+469	pour rate	amount of liquid entering the mold per second	sv	massflöde	SV-SWECAST-2010 PDF p. 16	low	near sense: general word for mass flow, here of melt into the pouring cup
+470	riser	reservoir of extra metal that feeds a thick section while it freezes (also feeder)	sv	matare	SV-HJ-SALUTKANON PDF p. 32	high	agrees with SV-SWECAST-2013 PDF p. 24
+470	riser	reservoir of extra metal that feeds a thick section while it freezes (also feeder)	sv	matare	SV-SWECAST-2013 PDF p. 24	high	agrees with SV-HJ-SALUTKANON PDF p. 32
 471	feeder	reservoir or channel that supplies metal to a shrinking section of a casting	sv	matare	SV-MFGGUIDE-ORDLISTA entry Sandgjutningsmodell	high	agrees with SV-GJUTERIHANDBOKEN-MATARE section 6.3.1 Matare och dess placering
 471	feeder	reservoir or channel that supplies metal to a shrinking section of a casting	sv	matare	SV-GJUTERIHANDBOKEN-MATARE section 6.3.1 Matare och dess placering	high	agrees with SV-MFGGUIDE-ORDLISTA entry Sandgjutningsmodell
 471	feeder	reservoir or channel that supplies metal to a shrinking section of a casting	sv	matare	SV-CHALMERS-LYFTORON PDF p. 23	high	agrees with SV-MFGGUIDE-ORDLISTA entry Sandgjutningsmodell; sense: this part of the thesis cites Metallkompetens, so it is not independent of the foundry handbook
 471	feeder	reservoir or channel that supplies metal to a shrinking section of a casting	sv	matare	SV-SWECAST-2013 PDF p. 24	high	agrees with SV-MFGGUIDE-ORDLISTA entry Sandgjutningsmodell
 471	feeder	reservoir or channel that supplies metal to a shrinking section of a casting	sv	sjunkhuvud	SV-KTH-METALLURGI PDF p. 7	medium	sense: bare dictionary line for feeder, feeder head and riser together; no sentence
+472	hot spot	thick place that freezes last and tends to form shrinkage defects	sv	värmecentrum	SV-SWECAST-2013 PDF p. 10	medium	
+475	porosity	many small holes left inside a casting by gas or shrinkage	sv	porositet	SV-HJ-SALUTKANON PDF p. 30	medium	
 476	tap drill	drill that makes the hole a tap then threads	sv	kärnhålstappborr	SV-HOFFMANN-KARNHAL PDF p. 1	low	maker's text in the language, a translation; sense: a two-step drill that also countersinks, not the plain drill
 484	clearance hole	hole slightly larger than the screw so it passes through freely	sv	frigående hål	SV-KTH-SKRUV-2021 PDF p. 18	medium	sense: 13 mm hole under a bolt head; the wording follows the Colly handbook that the thesis assesses; same publisher as the 2006 thesis
 484	clearance hole	hole slightly larger than the screw so it passes through freely	sv	frigående hål	SV-KTH-SKRUV-2006 PDF p. 11	medium	sense: symbol legend; the same page also has frigående hålets diameter in running text; KTH again, so not a second independent publisher
 484	clearance hole	hole slightly larger than the screw so it passes through freely	sv	genomgående hål	SV-CERATIZIT-HSS PDF p. 43	low	maker's text in the language, a translation; sense: the standard for clearance holes fixes the sense; alone the word means any through hole; translated catalogue
+485	through hole	hole that goes completely through the material	sv	genomgående hål	SV-AHLSELL-GANGTAPP section Gängtapp Ironside HSS	medium	
+486	blind hole	hole that ends inside the material	sv	bottenhål	SV-AHLSELL-GANGTAPP section Gängtapp Ironside HSS	medium	
+500	re-clamp	release the part and clamp it again in a new position	sv	omspänning	SV-MFGGUIDE-ORDLISTA entry Omspänning	low	near sense: the noun only; the verb spänna om would be an error; it would be the only word that the check accepts
+503	T-slot cutter	disc-shaped cutter on a narrow neck that widens the bottom of a slot	sv	T-spårsfräs	SV-MFGGUIDE-ORDLISTA entry T-spårsfräsning	low	spelling variant of T-spårfräs; the other spelling would be an error; it would be the only word that the check accepts
+516	quench	cool hot steel quickly to harden it	sv	släcka	SV-SWECAST-2013 PDF p. 23	medium	
+517	hardening	heat treatment that makes a metal harder	sv	härdning	SV-SWECAST-2013 PDF p. 23	medium	
+522	punch	tool that shears or forms sheet by pressing into a die; also to make a hole that way	sv	stans	SV-MFGGUIDE-KANTPRESS section Hur fungerar metoden	low	near sense: the bending tool only; it would be the only word that the check accepts
+547	laser cutting	cutting sheet with a focused laser beam	sv	laserskärning	SV-MFGGUIDE-LASER section Laserskärning	medium	
+548	plasma cutting	cutting conductive metal with a jet of ionised gas	sv	plasmaskärning	SV-MFGGUIDE-PLASMA section Plasmaskärning	medium	
+549	waterjet cutting	cutting with a very fast jet of water, usually carrying abrasive	sv	vattenskärning	SV-MFGGUIDE-VATTEN section Vattenskärning	medium	
+550	abrasive	hard grit added to a waterjet so that it can cut hard material	sv	abrasivt medel	SV-MFGGUIDE-ORDLISTA entry Abrasivt medel	low	near sense: with the noun; the bare abrasiv would be an error; it would be the only word that the check accepts
+555	assist gas	gas that blows molten material out of a laser cut and protects it	sv	skärgas	SV-MFGGUIDE-ORDLISTA entry Gaser för termisk skärning	low	near sense: gas that takes part in thermal cutting; for laser it also keeps the beam path clean, but blowing out the melt is not stated
+569	circular milling	removing material by moving a rotating cutter in a circular path, for example to mill a hole wider than the cutter	sv	spiralinterpolering	SV-MFGGUIDE-ORDLISTA entry Spiralinterpolering och hålrumsfräsning	low	near sense: means moving the cutter down a helix to open a hole; not a plain circular path

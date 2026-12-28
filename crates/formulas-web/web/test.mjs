@@ -68,8 +68,9 @@ test("the page makes no request except to its own files", async () => {
   const stripped = html.replace(/<!--[\s\S]*?-->/g, "");
   const metas = [...stripped.matchAll(/<meta\s+http-equiv="Content-Security-Policy"\s+content="([^"]*)"\s*>/gi)];
   assert.equal(metas.length, 1, "one CSP meta tag");
+  // On the Labs site the top bar adds one rule for its own pictures (scripts/site/topbar.py, CamCraftLabs#1494).
   assert.equal(
-    metas[0][1],
+    metas[0][1].replace(/; img-src 'self'$/, ""),
     "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'",
   );
   for (const t of stripped.matchAll(/<(script|link|img|iframe|form|source|embed|object)\b[^>]*>/gi)) {

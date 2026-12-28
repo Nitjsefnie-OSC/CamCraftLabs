@@ -5,13 +5,13 @@
 place and checked the sense. Rules: [web-sources.md](web-sources.md) and
 [the decision](../../docs/decisions/1244-web-check.md). Questions for a native reader: [questions/ro.md](questions/ro.md).
 
-| Terms looked up | 88 |
+| Terms looked up | 177 |
 |---|---|
-| have a word from two publishers (`high`) | 22 |
-| from one publisher (`medium`) | 19 |
-| only a translated page, a near sense or a weak page (`low`) | 22 |
-| nothing found | 25 |
-| pages and documents cited | 39 |
+| have a word from two publishers (`high`) | 28 |
+| from one publisher (`medium`) | 63 |
+| only a translated page, a near sense or a weak page (`low`) | 43 |
+| nothing found | 43 |
+| pages and documents cited | 45 |
 
 ## What changed in the older rows
 
@@ -88,9 +88,21 @@ word. A list only, nothing in the guides was changed. The word can stand there i
 | pattern | model | multiplicare | 28 | guide/automate/mcp, guide/fundamentals/proving-out, guide/fundamentals/surface-finish, guide/getting-started/first-continuous-4axis-part, guide/getting-started/workflows, guide/multi-axis/continuous-4-axis, and 5 more |
 | wire EDM | electroeroziune | electroeroziune cu fir | 12 | guide/check-and-post/machines, guide/check-and-post/posting, guide/model-to-machine, guide/operations/operations-2d, guide/operations/operations-edm, guide/set-up/setups |
 
+## More sources, 2026-12-27 (CamCraftLabs#756)
+
+A pass over the terms that had no good source, most of them the product terms and the ranks from 301. The two readers and the
+rules are those above. Words of the first reader that the second one refused are in the table of rejected words or left out.
+
+- Foundry and plastics have different words for one English term; both rows stay, and the note names the sense: *sprue* `picior de turnare` and `canal principal de injecție`.
+- The Cluj CNC course has no diacritics, and other pages have ş and ţ with a cedilla; the rows have the correct letters.
+- That course gives G70 and G71 for *inch* and *metric*, not G20 and G21.
+- `Lungimea filetului` is `low` for *thread depth*: the page means the length of a thread, on screws too. `Deplasare cu avans` is not offered for *feed move*: the course uses it for the rapid move as well.
+- Refused us: `dspace.upt.ro` (its robots.txt names our reader; one file was fetched before this was understood, it was not opened, and nothing comes from it) and `mec.gov.md`.
+- Lowered in the review, because each would be the only word that the check accepts and make another right word an error: *start point* `punct de start` (the guides write `punct de pornire`), *runner* `canal de curgere` (plastics only), *injection molding* `injectare în matriță`, *full thread* `filet cu spire complete` (the shorter form is right too), *junction* `îmbinare` (any joint) and *punch* `poanson` (the bending tool only). The rows stay as `low`.
+
 ## Nothing found
 
-chain, condition, tabs, roll, burn, skim, gouge, skin, spring pass, gauge length, containment, rest machining, setup sheet, mesh, core pin, edge gate, fan gate, tunnel gate, tab gate, pin gate, floor edge, overcut, overburn, jet lag, slug.
+chain, condition, tabs, roll, burn, skim, gouge, skin, spring pass, gauge length, containment, rest machining, setup sheet, mesh, edge gate, fan gate, tunnel gate, tab gate, pin gate, floor edge, overcut, overburn, jet lag, slug, slider, lifter, shut-off, living hinge, snap fit, rotational molding, silicone mold, sink mark, cut height, torch height control, wire guide, wire offset, taper tap, plug tap, bottoming tap, bend allowance, bend relief, canned cycle, feed move.
 
 This says that the readers found no usable page, not that no word exists.
 

@@ -62,6 +62,7 @@ layout, and run `docs_check.py` (every link inside the site) and `docs_full_chec
   and in English, also on the contents of the language (CamCraftLabs#1223). `scripts/site/docs_terms.py` has the rule and
   the number; the text is `scripts/site/terms.d/<lang>.txt`. The start page gives the count of each language. The
   language loses the note by itself when the glossary has enough; one that comes online with the note needs the file.
+- When its English page has changed since the translation: a line under the banner that says so ([how](docs-previews.md#what-each-page-has)).
 - The English original (the file in CamCraft's repository, also the canonical link) and the CamCraft commit that the
   page was translated from (`commit` of its footer links).
 - Previous and next in the order of the contents, and a link to the contents.

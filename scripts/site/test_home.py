@@ -114,9 +114,8 @@ class HomeTests(unittest.TestCase):
         self.assertNotIn('class="st', nc2sc)  # tracks no issue in this repository: no status to show
         pdf2sc = next(li for li in items(html) if "pdf2sc" in li)
         self.assertNotIn('class="st', pdf2sc)
-        for words in ("reads the numbers by itself", "stays in your browser"):
+        for words in ("early version", "reads its sizes", "can misread", "stays in your browser"):
             self.assertIn(words, pdf2sc)
-        self.assertNotIn("does not read the numbers by itself", pdf2sc)  # it does since pdf2sc 0.1.0
         self.assertNotRegex(html, r">#\d+<")
         self.assertNotIn("<table", html)
         self.assertIn('<a href="status/">', html)
@@ -141,6 +140,7 @@ class HomeTests(unittest.TestCase):
             (out / "status").mkdir()
             (out / "status" / "index.html").write_text(bs.status_html([], REPO, COMMIT))
             (out / "index.html").write_text(build(docs=home.docs(ROOT)))
+            (out / home.PICTURE).write_bytes(home.DRAWING.read_bytes())
             self.assertEqual([e for e in cs.check(out) if "commit" in e or "index.html" in e.split(":")[0]], [])
             self.assertEqual(home.problems(out), [])
             # A live tool, plugin or language that is missing from the home page fails the check.

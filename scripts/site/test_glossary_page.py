@@ -131,6 +131,16 @@ class SiteTests(unittest.TestCase):
         for part in ("TERMCAT, Centre de Terminologia", "read 2026-", "address and licence", "ca-web-sources.tsv"):
             self.assertIn(part, cite)
 
+    def test_the_short_citation_of_the_script_gives_the_same_text_again(self):
+        # The words that every web source has are in glossary.js only (CamCraftLabs#756: the page has a limit of 2 MB).
+        words = "`${what} [read ${day}; address and licence: ${id} in ${lang}-web-sources.tsv]`"
+        self.assertIn(words, (dl.ROOT / "scripts" / "site" / "glossary.js").read_text(encoding="utf-8"))
+        cites = parsed(gd.script(self.data))["cites"]
+        self.assertTrue(any(isinstance(c, list) for c in cites.values()))
+        full = {i: c if isinstance(c, str) else f"{c[0]} [read {c[1]}; address and licence: {i} in {c[2]}-web-sources.tsv]"
+                for i, c in cites.items()}
+        self.assertEqual(full, self.data["cites"])
+
 
 class DataTests(unittest.TestCase):
     def test_the_grades(self):

@@ -144,6 +144,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 208	tooth	cutting edge of a multi-edge tool; also gear tooth	ja	刃	JA-SAIKENMA section エンドミルは刃数の違いで何が違う？	high	agrees with JA-YAMAZEN section 送り（F／fr／fz）｜工具とワークの相対移動量
 208	tooth	cutting edge of a multi-edge tool; also gear tooth	ja	刃	JA-YAMAZEN section 送り（F／fr／fz）｜工具とワークの相対移動量	high	agrees with JA-SAIKENMA section エンドミルは刃数の違いで何が違う？
 208	tooth	cutting edge of a multi-edge tool; also gear tooth	ja	歯	JA-HEIDENHAIN-TNC7-MACHINING-CYCLES PDF p. 417	low	publisher's text in the language, a translation
+220	soft jaws	machinable jaws cut to fit the part	ja	生爪	JA-MONOTO-SOFTJAW entry 生爪	low	near sense: the jaws of a lathe chuck; ソフトジョー, which the guides use, would be an error; it would be the only word that the check accepts
 221	speeds and feeds	the spindle speed and feed rate chosen for a cut	ja	切削データ	JA-HEIDENHAIN-TNC7-MACHINING-CYCLES PDF p. 842	low	publisher's text in the language, a translation; near sense: cutting data worked out from material and tool
 221	speeds and feeds	the spindle speed and feed rate chosen for a cut	ja	切削条件	JA-NIPPON-KOSAKU section 切削条件について	low	near sense: cutting conditions: cutting speed, spindle speed, feed, depth of cut and so on
 221	speeds and feeds	the spindle speed and feed rate chosen for a cut	ja	切削条件	JA-YAMAZEN section 切削条件とは｜加工の良し悪しを決める4つの数値	low	near sense: cutting conditions: the whole set of four values, wider than speed and feed
@@ -158,8 +159,10 @@ rank	term	meaning	language	native_term	source	confidence	note
 244	start point	where a toolpath begins	ja	輪郭開始点	JA-HEIDENHAIN-TNC7-PROGRAMMING-AND-TESTING PDF p. 694	low	publisher's text in the language, a translation; near sense: contour starting point chosen in the graphic contour editor
 260	surface speed	cutting speed at the tool edge, metres or feet per minute	ja	切削速度	JA-HEIDENHAIN-TNC7-PROGRAMMING-AND-TESTING PDF p. 214	low	publisher's text in the language, a translation
 260	surface speed	cutting speed at the tool edge, metres or feet per minute	ja	周速	JA-APPBANK entry 周速（切削速度）	low	weak source: No company, school or publisher is named as operator on the pages opened
+261	wire EDM	electrical discharge machining with a moving wire electrode	ja	ワイヤ放電加工	JA-AIKATA-GLOSSARY entry ワイヤ放電加工	low	spelling variant of ワイヤー放電加工; the other spelling would be an error; it would be the only word that the check accepts
 266	insert grade	carbide grade of an insert	ja	インサート材種	JA-KYOCERA section 他のインサート材種を見る	medium	
 266	insert grade	carbide grade of an insert	ja	材種	JA-SHARINGFACTORY section 被削材別の材種選定	medium	
+282	mill-turn	machine that both mills and turns	ja	複合工作機械	JA-SHIBAURA-MT-092 entry 複合工作機械	low	near sense: Broader: any machine tool that joins two or more kinds of machine, with lathe and milling machine as the example.
 288	controller	the CNC control unit	ja	NC装置	JA-KIKAI-HANBAI section NC装置とは何か	medium	
 288	controller	the CNC control unit	ja	数値制御装置	JA-MITSUBISHIELECTRIC-4 section 数値制御装置（CNC）	medium	
 288	controller	the CNC control unit	ja	コントローラ	JA-HEIDENHAIN-TNC7-MACHINING-CYCLES PDF p. 50	low	publisher's text in the language, a translation
@@ -173,32 +176,110 @@ rank	term	meaning	language	native_term	source	confidence	note
 299	countersink	conical enlargement at a hole mouth for a flat-head screw	ja	皿ざぐり	JA-NEJI-TRIVIA section 皿もみ・座ぐりに雑学（第８８号）	medium	
 299	countersink	conical enlargement at a hole mouth for a flat-head screw	ja	皿もみ	JA-NEJI-TRIVIA section 皿もみ・座ぐりに雑学（第８８号）	medium	
 299	countersink	conical enlargement at a hole mouth for a flat-head screw	ja	皿穴	JA-AMADA-2 section 9-1. 皿もみ加工	medium	
+306	sinker EDM	EDM that sinks a shaped electrode into the work	ja	形彫り放電加工	JA-METROL-EDM section 1. 形彫り放電加工機	low	spelling variant of 形彫放電加工; the other spelling would be an error; it would be the only word that the check accepts
+309	dielectric	insulating fluid in which EDM sparks	ja	加工液	JA-METROL-EDM section (2) 加工液	low	near sense: The fluid of EDM, oil or deionised water, called highly insulating elsewhere on the page; the word itself means any working fluid.
+320	casting	part made by pouring metal into a mould	ja	鋳物	JA-SHINYEI-A entry 鋳物（いもの）	medium	
+335	program stop	stop in the program (M0)	ja	プログラムストップ	JA-SHIBAURA-MT-098 entry プログラムストップ	medium	
+348	burr	sharp ridge of material left at an edge after cutting	ja	かえり	JA-NAKAMURAMAGIC-GLOSSARY entry かえり	low	near sense: Small turned-up edge on a sheared face only; バリ is given as a synonym.
+351	cycle time	time to run one part	ja	サイクルタイム	JA-AIKATA-GLOSSARY entry サイクルタイム	medium	
+354	draft angle	angle of taper given to walls for mould release	ja	抜き勾配	JA-AIKATA-GLOSSARY entry 抜き勾配	low	spelling variant of 抜勾配; the other spelling would be an error; it would be the only word that the check accepts
+379	lathe	machine that spins the work against a fixed cutting tool	ja	旋盤	JA-SHIBAURA-MT-064 entry 旋盤	medium	
+386	clockwise	rotation direction CW (G2, M3)	ja	時計回り	JA-SHIBAURA-MT-136 entry CW	medium	
+387	machining	shaping by removing material with cutting tools	ja	機械加工	JA-SHIBAURA-KAKOU entry 機械加工	low	near sense: Broader: removal of material by mechanical, electrical or thermal energy, not only with cutting tools.
+397	counterclockwise	rotation direction CCW (G3, M4)	ja	反時計回り	JA-SHIBAURA-MT-134 entry CCW	medium	
+403	rotational molding	making a hollow part by turning a heated mold that holds plastic powder or liquid	ja	回転成形法	JA-KUBOTA-ROTATION section 回転成形法とは？	low	near sense: with the suffix 法; the bare 回転成形 would be an error; it would be the only word that the check accepts
+404	silicone mold	flexible mold cast in silicone rubber around a master	ja	シリコーン型	JA-HIKARI-ALPHAX-VACUUM section 真空注型の工程	low	spelling variant of シリコン型; the other spelling would be an error; it would be the only word that the check accepts
+405	two-plate mold	mold that opens at one parting plane, with runner and part released together	ja	ツープレート金型	JA-KAMIMOTO-WORDS entry ツープレート金型	low	spelling variant of 2プレート金型; the other spelling would be an error; it would be the only word that the check accepts
+406	three-plate mold	mold with an extra moving plate, so the runner and the part release at two separate openings	ja	スリープレート金型	JA-KAMIMOTO-WORDS entry スリープレート金型	low	the page says two openings and does not name the runner; spelling variant of 3プレート金型; the other spelling would be an error; it would be the only word that the check accepts
+407	fixed half	side of the mold that stays still on the press, on the material inlet side	ja	固定側	JA-AIKATA-GLOSSARY entry 固定側	medium	
+410	parting plane	flat surface along which the mold halves separate	ja	パーティング面	JA-AIKATA-GLOSSARY entry パーティング面	medium	
 412	shut-off	place where the two mold halves touch each other to seal off a hole or opening in the part	ja	押し切り	JA-2SYOKUSEIKEI section 2色成形の金型に「見切り」を付ける理由	low	near sense: flat shut-off in two-shot molding, sealing against leakage on a face perpendicular to clamping
 412	shut-off	place where the two mold halves touch each other to seal off a hole or opening in the part	ja	押し切り面	JA-MOLD-SUPPORT section 射出成形金型における「押し切り面」とはどのようなものですか？	low	near sense: flat shut-off face: core and cavity meet on a face perpendicular to the opening direction
 412	shut-off	place where the two mold halves touch each other to seal off a hole or opening in the part	ja	食い切り	JA-2SYOKUSEIKEI section 食い切りとは	low	near sense: standing-wall mold faces that mesh and meet; the page also calls it a sloped face that stops leakage
 412	shut-off	place where the two mold halves touch each other to seal off a hole or opening in the part	ja	食い切り	JA-MOLD-SUPPORT section 射出成形金型における「食い切り」とはどのようなものですか？	low	near sense: sliding shut-off: core and cavity meet on faces that run along the opening direction
+412	shut-off	place where the two mold halves touch each other to seal off a hole or opening in the part	ja	押し切り面	JA-MOLD-SUPPORT-OSHIKIRI section 派出成形金型における「押し切り面」とはどのようなものですか？	low	near sense: Only the contact face of core and cavity square to the opening direction; sealing against flash is named but no hole. The heading carries the site's own misprint in its first word.
+413	core pin	slender pin in the mold that forms a hole in the part	ja	中子ピン	JA-RYOBI-DIECAST entry 中子ピン	low	near sense: die casting only; コアピン would be an error; it would be the only word that the check accepts
 414	side action	mold piece that moves sideways before opening, to free an undercut	ja	スライドコア	JA-MIYUKI-MOLD section スライドコア（横スライド）	high	agrees with JA-TAIYOPARTS section アンダーカット処理の種類～外側スライドコア方式～
 414	side action	mold piece that moves sideways before opening, to free an undercut	ja	スライドコア	JA-TAIYOPARTS section アンダーカット処理の種類～外側スライドコア方式～	high	agrees with JA-MIYUKI-MOLD section スライドコア（横スライド）
 414	side action	mold piece that moves sideways before opening, to free an undercut	ja	スライド機構	JA-MIYUKI-MOLD section 機構の選び方	low	near sense: the slide mechanism as a whole, counted as a cost item
+415	slider	block that slides across the pull direction to form and then release an undercut	ja	スライドコア	JA-AIKATA-GLOSSARY entry スライドコア	medium	
+415	slider	block that slides across the pull direction to form and then release an undercut	ja	スライドコア	JA-KAMIMOTO-WORDS entry スライドコア	low	near sense: Says only that it is a core for molding an undercut; the sideways movement is not stated, so a lifter would fit too.
+416	lifter	angled piece that moves with the ejectors to release an inside undercut	ja	傾斜コア	JA-UCHIYAMA-LOOSECORE section ルーズコア	medium	
+418	ejector pin	pin that pushes the part or runner out of the opened mold	ja	エジェクタピン	JA-KAMIMOTO-WORDS entry エジェクタピン	low	agrees with JA-AIKATA-GLOSSARY entry エジェクタピン; spelling variant of エジェクターピン; the other spelling would be an error; it would be the only word that the check accepts
+418	ejector pin	pin that pushes the part or runner out of the opened mold	ja	エジェクタピン	JA-AIKATA-GLOSSARY entry エジェクタピン	low	agrees with JA-KAMIMOTO-WORDS entry エジェクタピン; spelling variant of エジェクターピン; the other spelling would be an error; it would be the only word that the check accepts
+420	edge gate	gate in the side of the part at the parting plane	ja	サイドゲート	JA-VESSEL-GATE section サイドゲート	high	agrees with JA-NIX-GATE section ピンゲート・サイドゲート・トンネルゲート
+420	edge gate	gate in the side of the part at the parting plane	ja	サイドゲート	JA-NIX-GATE section ピンゲート・サイドゲート・トンネルゲート	high	agrees with JA-VESSEL-GATE section サイドゲート
+421	fan gate	wide, thin gate that spreads out from the runner into the part	ja	ファンゲート	JA-VESSEL-GATE section ファンゲート	high	agrees with JA-NIX-GATE section ファンゲート・カルフォンゲート（バナナゲート）
+421	fan gate	wide, thin gate that spreads out from the runner into the part	ja	ファンゲート	JA-NIX-GATE section ファンゲート・カルフォンゲート（バナナゲート）	high	agrees with JA-VESSEL-GATE section ファンゲート
+422	tunnel gate	gate drilled below the parting plane that shears off as the mold opens (also submarine gate)	ja	トンネルゲート	JA-NIX-GATE section ピンゲート・サイドゲート・トンネルゲート	medium	
+424	pin gate	very small round gate that enters a face of the part straight from a drop, typical of three-plate molds	ja	ピンゲート	JA-NIX-GATE section ピンゲート・サイドゲート・トンネルゲート	medium	
+424	pin gate	very small round gate that enters a face of the part straight from a drop, typical of three-plate molds	ja	ピンポイントゲート	JA-MEIGI-GATE section ３．ピンゲート（ピンポイントゲート）	low	near sense: Same gate by context: it needs a three-plate mold, leaves almost no mark and parts at mold opening. The small round shape is not stated.
 426	sprue plate	plate of a three-plate mold on the nozzle side, with the nozzle seat and the sprue	ja	固定側取付板	JA-MITSU-RI section 2プレートの金型の構造	low	near sense: fixed-side clamping plate that mounts the cavity plate on the machine's fixed platen
 426	sprue plate	plate of a three-plate mold on the nozzle side, with the nozzle seat and the sprue	ja	固定側取付板	JA-PURA-KK section 金型の構造	low	near sense: first plate named in a list of the plates of a three-plate mold; weak source: The word stands only in a list of plates; the page does not explain what this plate does
+427	sprue	main channel from the nozzle or pouring point to the runners	ja	スプルー	JA-KAMIMOTO-WORDS entry スプルー	low	near sense: a word of plastics molds; 湯口, right for sand casting, would be an error; it would be the only word that the check accepts
+427	sprue	main channel from the nozzle or pouring point to the runners	ja	湯口	JA-SANWAKEIGOUKIN section 湯口	low	near sense: Here the vertical channel below the pouring basin, so right for sand casting only. Other casting glossaries use the word for the gate or for all the channels together.
 433	sink mark	shallow dent on a surface, caused by a thick section shrinking as it cools	ja	ヒケ	JA-KEYENCE section ヒケをすばやく正確に測定する方法	high	agrees with JA-PLABASE section 量産のための製品設計その2 肉厚
 433	sink mark	shallow dent on a surface, caused by a thick section shrinking as it cools	ja	ヒケ	JA-PLABASE section 量産のための製品設計その2 肉厚	high	agrees with JA-KEYENCE section ヒケをすばやく正確に測定する方法
+443	snap fit	joint where a flexible hook deflects and then catches to hold two parts	ja	スナップフィット	JA-INJECTION-FUCHU-SNAPFIT section 動作原理	medium	
+444	snap arm	flexible cantilever that carries the hook of a snap fit	ja	アーム	JA-INJECTION-FUCHU-SNAPFIT section カンチレバー型	low	near sense: the bare word means any arm and needs the snap fit context
+445	hook	raised catch at the free end of a snap arm	ja	フック	JA-INJECTION-FUCHU-SNAPFIT section カンチレバー型	medium	
+449	texture	fine pattern on a mold face that transfers to the part surface	ja	シボ	JA-UCHIYAMA-SHIBO section シボ	low	near sense: Fine relief or pattern on the surface of the molded part; the page says it is formed by the relief or etching of the mold. The footer also names 三恵金型工業株式会社 as producer.
+449	texture	fine pattern on a mold face that transfers to the part surface	ja	シボ加工	JA-AIKATA-GLOSSARY entry シボ加工	low	near sense: The process of putting a fine relief on the mold face, not the pattern itself.
+450	master	original model around which a flexible mold is made	ja	マスターモデル	JA-NISSILI-VACUUM section マスターモデル（原型）	high	agrees with JA-HIKARI-ALPHAX-VACUUM section 真空注型の基本原理
+450	master	original model around which a flexible mold is made	ja	マスターモデル	JA-HIKARI-ALPHAX-VACUUM section 真空注型の基本原理	high	agrees with JA-NISSILI-VACUUM section マスターモデル（原型）
+462	gravity casting	pouring liquid metal into a mold so that it fills under its own weight	ja	重力金型鋳造法	JA-RYOBI-DIECAST entry 重力金型鋳造法	low	near sense: Narrower: pouring by gravity into a metal mold only.
+463	gating system	the sprue, runners and ingates that lead metal into a casting mold	ja	湯口系	JA-SYOYO-HOUAN section 湯口・湯道について	low	near sense: the first reader calls it a near sense
+464	ingate	opening where metal passes from the runner into the casting	ja	堰	JA-SANWAKEIGOUKIN section 堰（せき）	high	agrees with JA-SYOYO-HOUAN section 湯口・湯道について
+464	ingate	opening where metal passes from the runner into the casting	ja	堰	JA-SYOYO-HOUAN section 湯口・湯道について	high	agrees with JA-SANWAKEIGOUKIN section 堰（せき）
+465	pouring basin	cup at the top of the sprue that receives the poured metal	ja	湯溜り	JA-SANWAKEIGOUKIN section 湯溜り（ゆだまり）	low	near sense: elsewhere the word can mean a feeding reservoir; spelling variant of 湯溜まり; the other spelling would be an error; it would be the only word that the check accepts
 466	pour spout	funnel-like opening where liquid is poured into a mold	ja	湯口	JA-MARUSANK entry 湯口	medium	
 466	pour spout	funnel-like opening where liquid is poured into a mold	ja	受け口	JA-SANWAKEIGOUKIN section 湯溜り（ゆだまり）	low	near sense: pouring basin set above the sprue, which holds the melt for a moment and floats off dross
 466	pour spout	funnel-like opening where liquid is poured into a mold	ja	注ぎ口	JA-FUUGADO section 注ぎ口の位置に注意！形によっては空気が抜けずに成形不良になることも	low	weak source: Private hobby blog with no company, school or publisher behind it
 466	pour spout	funnel-like opening where liquid is poured into a mold	ja	湯口	JA-YZPHOUSE section 湯口とパーツを繋げる	low	weak source: Hobby site; no company or publisher could be found behind it on the pages opened
+470	riser	reservoir of extra metal that feeds a thick section while it freezes (also feeder)	ja	押湯	JA-SHIBAURA-IMONO entry 押湯	low	agrees with JA-SANWAKEIGOUKIN section 押湯; spelling variant of 押し湯; the other spelling would be an error; it would be the only word that the check accepts
+470	riser	reservoir of extra metal that feeds a thick section while it freezes (also feeder)	ja	押湯	JA-SANWAKEIGOUKIN section 押湯	low	agrees with JA-SHIBAURA-IMONO entry 押湯; spelling variant of 押し湯; the other spelling would be an error; it would be the only word that the check accepts
+471	feeder	reservoir or channel that supplies metal to a shrinking section of a casting	ja	押湯	JA-SHIBAURA-IMONO entry 押湯	low	spelling variant of 押し湯; the other spelling would be an error; it would be the only word that the check accepts
+472	hot spot	thick place that freezes last and tends to form shrinkage defects	ja	ホットスポット	JA-YOSHIDACAST-TREE section A ワックスツリーの先端部約1cmには製品を取り付けない	low	near sense: The defining sentence cited by the first reader is not on the page now. The page uses the word for a hot zone at the tip of the casting tree that roughens the skin; it does not say thick or last to freeze.
 473	junction	place where walls or ribs meet	ja	交差する部分	JA-PLABASE section 量産のための製品設計その2 肉厚	medium	
 473	junction	place where walls or ribs meet	ja	付け根	JA-INJECTION-FUCHU-2 section 局所的な肉厚増加と冷却速度の不均衡	low	near sense: the root of a rib or boss on the wall
 473	junction	place where walls or ribs meet	ja	接合部	JA-INJECTION-FUCHU-2 section ボス設計の基本：「肉抜き」「底抜け」でヒケの根源を断つ	low	near sense: the bottom of a boss where it joins the base wall, in one molded piece
+474	chill	metal insert that draws heat to make a spot freeze sooner; also over-hard metal from fast cooling	ja	冷し金	JA-SHIBAURA-IMONO entry 冷し金	low	near sense: the metal insert only; the term also means over-hard metal
+474	chill	metal insert that draws heat to make a spot freeze sooner; also over-hard metal from fast cooling	ja	冷し金	JA-SHINYEI-RA entry 冷し金	low	near sense: the metal insert only; the term also means over-hard metal
+474	chill	metal insert that draws heat to make a spot freeze sooner; also over-hard metal from fast cooling	ja	チル化	JA-SHINYEI-TA entry チル化	low	near sense: Cast iron turning hard near the surface through fast cooling: the second sense only, and as a change of state rather than the metal itself.
+475	porosity	many small holes left inside a casting by gas or shrinkage	ja	鋳巣	JA-RYOBI-DIECAST entry 鋳巣（いす）	high	agrees with JA-SHINYEI-A entry 鋳巣（いす）
+475	porosity	many small holes left inside a casting by gas or shrinkage	ja	鋳巣	JA-SHINYEI-A entry 鋳巣（いす）	high	agrees with JA-RYOBI-DIECAST entry 鋳巣（いす）
+480	taper tap	hand tap with a long lead chamfer, used to start a thread	ja	先タップ	JA-MITSU-RI-HANDTAP section 先タップ(1番)	medium	
+481	plug tap	tap with a medium lead chamfer for general use	ja	中タップ	JA-MITSU-RI-HANDTAP section 中タップ(2番)	medium	
+482	bottoming tap	tap with a very short lead chamfer that threads close to the bottom of a blind hole	ja	上げタップ	JA-MITSU-RI-HANDTAP section 上タップ(3番)	medium	
+487	spot face	shallow flat machined around a hole so a screw head or washer seats squarely	ja	座ぐり	JA-SHIBAURA-KAKOU entry 座ぐり	low	near sense: The operation that gives a nut a good seat, not the flat itself; the word is also used for a counterbore.
+501	ball end mill	end mill whose tip is a half sphere	ja	ボールエンドミル	JA-MONOTO-MILLING section ボールエンドミル	medium	
+508	sine vise	vise on a sine plate, for clamping at an accurate angle	ja	サインバイス	JA-UNISOL-VISE section 精密サインバイス	medium	
+509	angle plate	right-angled block that holds work square to the table	ja	イケール	JA-SHIBAURA-MT-5-1 entry イケール	low	near sense: Described only as one of the fixtures that hold material on a machine tool; the right angle is not stated.
 512	flood coolant	generous stream of cutting fluid over the cut	ja	フラッディング	JA-HASEGAWA-KAKOSHO section ① フラッディング（Flooding）	medium	
 512	flood coolant	generous stream of cutting fluid over the cut	ja	フラッド供給	JA-ALUMI-MILLING section フラッド供給（大量供給）	medium	
+516	quench	cool hot steel quickly to harden it	ja	焼入れ	JA-AIKATA-GLOSSARY entry 焼入れ	low	near sense: Noun for the whole heat treatment, heating and cooling, not only the quick cooling step.
+517	hardening	heat treatment that makes a metal harder	ja	焼入れ	JA-AIKATA-GLOSSARY entry 焼入れ	low	spelling variant of 焼き入れ; the other spelling would be an error; it would be the only word that the check accepts
+521	bend relief	small notch at the end of a bend that stops the material tearing	ja	曲げ逃げ	JA-NORIZO-BEND section 曲げ逃げとは何か	medium	
+521	bend relief	small notch at the end of a bend that stops the material tearing	ja	逃がし	JA-MURATEC-BEND-26 section 切り欠きと曲げ（逃がし形状）	low	near sense: Same notch at a bend that prevents cracking, but the bare word means any relief. The printed heading has no number.
+522	punch	tool that shears or forms sheet by pressing into a die; also to make a hole that way	ja	パンチ	JA-AIKATA-GLOSSARY entry パンチ	low	near sense: the tool only, while the term also names the act of making a hole; it would be the only word that the check accepts
+522	punch	tool that shears or forms sheet by pressing into a die; also to make a hole that way	ja	ポンチ	JA-NAKAMURAMAGIC-GLOSSARY entry ポンチ	low	near sense: the tool only, while the term also names the act of making a hole; it would be the only word that the check accepts
+523	press brake	machine that bends sheet between a punch and a die	ja	プレスブレーキ	JA-MURATEC-BEND-29 section プレスブレーキ（ベンダー）	high	agrees with JA-NAKAMURAMAGIC-GLOSSARY entry プレスブレーキ
+523	press brake	machine that bends sheet between a punch and a die	ja	プレスブレーキ	JA-NAKAMURAMAGIC-GLOSSARY entry プレスブレーキ	high	agrees with JA-MURATEC-BEND-29 section プレスブレーキ（ベンダー）
 524	bend allowance	length of sheet that a bend takes up, counted when the flat pattern is laid out	ja	伸び代	JA-ROBOIN-FA section 伸び代法：直線部に曲げ部の長さを足す	medium	
 524	bend allowance	length of sheet that a bend takes up, counted when the flat pattern is laid out	ja	ベンドアローワンス	JA-MURATEC section 板厚・曲げによる伸びを考慮する理由	low	near sense: the change in length of the sheet through bending, treated as 伸び代 and said to correspond to bend allowance
+533	canned cycle	built-in control routine that runs a whole drilling or tapping sequence from one command	ja	固定サイクル	JA-SHIBAURA-MACHINE entry 固定サイクル	medium	
 536	control dialect	the particular variant of G-code that one maker's control accepts	ja	方言	JA-KEZURIBA section 機種差の早見表	low	near sense: 'ISO dialect', the name of the FANUC-compatible G-code mode on Siemens controls; weak source: The site names only an editorial team (ケズリバ編集部), with no company, school or publisher
+537	word	one letter and its number in an NC program	ja	ワード	JA-SHIBAURA-MT-124 entry ワード	medium	
+547	laser cutting	cutting sheet with a focused laser beam	ja	レーザ加工	JA-AMADA section 6-1. 加工の原理	low	near sense: The page describes melting and cutting sheet, but the word means laser processing in general. No narrower word for cutting is on the page.
+549	waterjet cutting	cutting with a very fast jet of water, usually carrying abrasive	ja	ウォータージェット切断	JA-AOIKOKI-WJ section ウォータージェット切断加工の特徴	low	spelling variant of ウォータジェット切断; the other spelling would be an error; it would be the only word that the check accepts
+550	abrasive	hard grit added to a waterjet so that it can cut hard material	ja	研磨材	JA-AOIKOKI-FAQ section よくあるご質問	medium	
+555	assist gas	gas that blows molten material out of a laser cut and protects it	ja	アシストガス	JA-AMADA section 6-2. アシストガスの種類	medium	
 559	micro-joint	tiny uncut link that keeps a cut part in the sheet	ja	ミクロジョイント	JA-MONOTO-3 entry ミクロジョイント	high	agrees with JA-TAKAHASI-K section 板金加工：レーザタレパン複合機について
 559	micro-joint	tiny uncut link that keeps a cut part in the sheet	ja	ミクロジョイント	JA-TAKAHASI-K section 板金加工：レーザタレパン複合機について	high	agrees with JA-MONOTO-3 entry ミクロジョイント
 559	micro-joint	tiny uncut link that keeps a cut part in the sheet	ja	マイクロジョイント	JA-LASER-MACHINE section ジョイントとは	medium	
+560	skeleton	leftover sheet after the parts are cut out	ja	スケルトン	JA-MOUNTEC-SKELETON section スケルトン	low	near sense: the writer reports the word as hearsay
 561	slug	piece that drops out when a closed contour is cut	ja	スクラップ	JA-NC-NET-2 section 説明	medium	
 561	slug	piece that drops out when a closed contour is cut	ja	スラグ	JA-CONIC section ２－３）抜き加工におけるカス上がり対策	low	near sense: slug punched out by a turret punch press, same thing as 抜きカス on this page
 561	slug	piece that drops out when a closed contour is cut	ja	抜きカス	JA-CONIC section ２－３）抜き加工におけるカス上がり対策	low	near sense: slug punched out by a turret punch press
+564	wire offset	sideways shift of the path by the wire radius plus spark gap	ja	オフセット	JA-SODICK-WIRE-1 section オフセット（工具径補正）	low	near sense: the bare word means any offset and needs the wire EDM context
+566	threading point	place where the wire is threaded to start a cut	ja	スタート穴	JA-SODICK-WIRE-1 section パンチ加工、ダイ加工	low	near sense: The hole made for starting the wire cut, not the point where the wire is threaded.

@@ -1,6 +1,7 @@
 // The translated docs on a phone, with scripts off (CamCraftLabs#1108): no sideways scrolling, the language switch and
 // "Report a wrong translation" can be seen and tapped, and a copied text has no flag in it. CI runs it after the site
-// build and uploads the pictures. The start pages and the old addresses of the pilot: docs-start-look.mjs (#1336).
+// build and uploads the pictures. The start pages and the old addresses of the pilot: docs-start-look.mjs (#1336). The
+// notice that the English page has changed: docs-behind-look.mjs (#1491).
 // Original code over headless Chrome's DevTools protocol; no npm packages: Node 22+.
 //
 // Usage: node scripts/site/docs-phone-test.mjs <site-dir> <picture-dir> [--chrome <path>]
@@ -10,6 +11,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { extname, join, normalize, resolve, sep } from "node:path";
 import { close, connect, findChrome, launch, sleep } from "../../crates/machinability-web/web/chrome.mjs";
+import { behindPages } from "./docs-behind-look.mjs";
 import { startPages } from "./docs-start-look.mjs";
 
 const WIDTH = 360;
@@ -127,6 +129,7 @@ async function main(argv) {
         failed.push(`${path}: ${e.message}`);
       }
     }
+    failed.push(...(await behindPages({ dir, api, open, run, picture, size })));
     failed.push(...(await startPages({ api, open, run, picture, size, scripts })));
     ws.close();
   } finally {

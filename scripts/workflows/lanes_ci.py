@@ -153,7 +153,7 @@ LANES: dict[str, Lane] = {
     "make_parametric_plugin": Lane(
         group="ci",
         source="make-parametric-plugin.yml",
-        jobs=['make_parametric_plugin', 'parameter-return', 'corpus'],
+        jobs=['make_parametric_plugin', 'parameter-return', 'corpus_parts', 'corpus'],
         events=['pull_request', 'push'],
         pull_request=[
             ".github/workflows/ci.yml",

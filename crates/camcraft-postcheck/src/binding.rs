@@ -293,6 +293,9 @@ pub enum Rule {
     /// A block with one of these codes has at least one axis word (G92 sets the offset from them).
     AxisWordRequired {
         codes: Vec<String>,
+        /// The rule holds only for a block with none of these codes.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        without: Option<crate::block_words::Codes>,
         severity: Severity,
         fact: FactRef,
     },

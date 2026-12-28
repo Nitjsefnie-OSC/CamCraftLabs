@@ -77,6 +77,7 @@ rank	term	meaning	language	native_term	source	confidence	note
 148	rest machining	cutting only the material that the previous larger tool could not reach	fr	réusinage	FR-ONSHAPE-CAM section Création d'une trajectoire d'outil	low	maker's text in the language, a translation; near sense: The sentence speaks only of settings that optimise the toolpath; it does not say that left material is cut.
 149	setup sheet	printed sheet telling the operator how to set the job	fr	contrat de phase	FR-ULILLE-APEF PDF p. 1	low	near sense: sheet that fixes how one phase is made; school and process-planning document
 149	setup sheet	printed sheet telling the operator how to set the job	fr	contrat de phase	FR-EDUSCOL-TU-REF PDF p. 16	low	near sense: sheet that fixes how one phase is made; list entry
+149	setup sheet	printed sheet telling the operator how to set the job	fr	contrat de phase	FR-EDUSCOL-OUTILLEUR-2017 PDF p. 31	low	near sense: sheet that fixes how one phase is made; school exam paper; fiche de réglage would be an error; it would be the only word that the check accepts
 153	mesh	surface made of triangles (STL)	fr	maillage	FR-ONSHAPE-MIXED section Modélisation mixte	low	maker's text in the language, a translation
 156	pattern	copies of a feature placed in a row or circle	fr	répétition	FR-TOPSOLID-WN2021 p. 7	high	agrees with FR-ONSHAPE-PATTERN section Répétition linéaire
 156	pattern	copies of a feature placed in a row or circle	fr	motif	FR-TOPSOLID-REPETITION section Répétition	low	near sense: layout that the repetition follows; the layout, not the command
@@ -125,15 +126,107 @@ rank	term	meaning	language	native_term	source	confidence	note
 296	bend radius	inside radius of a sheet metal bend	fr	rayon de courbure	FR-ONSHAPE-FLANGE section Bord tombé en tôle	low	maker's text in the language, a translation
 300	deburr	removing burrs and sharp edges	fr	ébavurer	FR-TOPSOLID-WN2022 p. 68	high	agrees with TERMIUM JN-7190
 300	deburr	removing burrs and sharp edges	fr	ébavurage	FR-PFERD-CARBURE p. 36	low	maker's text in the language, a translation
+306	sinker EDM	EDM that sinks a shaped electrode into the work	fr	électroérosion par enfonçage	FR-EPFL-EDM section L'enfonçage	low	printed with a hyphen after électro; the text is credited to Agie Charmilles; spelling variant of électro-érosion; the other spelling would be an error; it would be the only word that the check accepts
+309	dielectric	insulating fluid in which EDM sparks	fr	diélectrique	FR-EPFL-EDM section La base	medium	
 347	arc	part of a circle	fr	arc de cercle	FR-HEIDENHAIN-CYC-2015 p. 299	low	maker's text in the language, a translation
+354	draft angle	angle of taper given to walls for mould release	fr	angle de dépouille	FR-EDUSCOL-FONDERIE p. 3	medium	
+354	draft angle	angle of taper given to walls for mould release	fr	angle de dépouille	FR-EDUSCOL-LYON-INJECTION p. 10	medium	
 356	feature control frame	box holding a geometric tolerance	fr	cadre	FR-TOPSOLID-TOLERANCE section Tolérances éditées	high	agrees with FR-ONSHAPE-TOLERANCE section Tolérances géométriques
 356	feature control frame	box holding a geometric tolerance	fr	cadre	FR-ONSHAPE-TOLERANCE section Tolérances géométriques	low	maker's text in the language, a translation
+373	tapped hole	hole with an internal thread	fr	trou taraudé	FR-OQLF-8421704 entry trou taraudé	medium	
+392	waterjet	cutting with high-pressure water and abrasive	fr	découpe jet d'eau	FR-EDUSCOL-TECHNOLOGIE-198 p. 50	medium	
+399	mold	hollow tool whose closed halves give a molded or cast part its shape	fr	moule	FR-OQLF-2082226 entry moule	medium	
+400	injection molding	forming a part by forcing molten plastic into a closed mold	fr	moulage par injection	FR-OQLF-8354782 entry moulage par injection	medium	
+401	compression molding	forming a part by pressing a charge of material in a heated mold as it closes	fr	moulage par compression	FR-OQLF-8875969 entry moulage par compression	medium	
+402	transfer molding	forming a part by pushing material from a pot through channels into an already closed mold	fr	moulage par transfert	FR-OQLF-8884733 entry moulage par transfert	medium	
+403	rotational molding	making a hollow part by turning a heated mold that holds plastic powder or liquid	fr	rotomoulage	FR-OQLF-26539474 entry rotomoulage	medium	
+407	fixed half	side of the mold that stays still on the press, on the material inlet side	fr	partie fixe	FR-OQLF-2082214 entry partie fixe du moule	high	agrees with FR-EDUSCOL-LYON-INJECTION p. 3
+407	fixed half	side of the mold that stays still on the press, on the material inlet side	fr	partie fixe	FR-EDUSCOL-LYON-INJECTION p. 3	high	agrees with FR-OQLF-2082214 entry partie fixe du moule
+408	moving half	side of the mold that travels with the press and usually carries the ejectors	fr	partie mobile	FR-EDUSCOL-LYON-INJECTION p. 8	medium	
+409	parting line	line on the part where the mold halves meet and leave a mark	fr	ligne de joint	FR-EDUSCOL-LYON-INJECTION p. 8	medium	
+410	parting plane	flat surface along which the mold halves separate	fr	plan de joint	FR-OQLF-2082079 entry plan de joint du moule	medium	
+411	pull direction	direction in which a mold half or slide moves away from the part	fr	direction de démoulage	FR-EDUSCOL-LYON-INJECTION p. 10	medium	
 413	core pin	slender pin in the mold that forms a hole in the part	fr	broche	FR-PROTOLABS-GLOSSAIRE entry Broche	low	maker's text in the language, a translation
 413	core pin	slender pin in the mold that forms a hole in the part	fr	tige noyau	FR-MEUSBURGER-TIGES section Tiges noyau	low	maker's text in the language, a translation; near sense: Only the page title and menu label (under Éjecteurs) could be read; no sentence on the page shows the sense.
+413	core pin	slender pin in the mold that forms a hole in the part	fr	broche	FR-EDUSCOL-OUTILLEUR-2017 PDF p. 5	low	near sense: Here a flat forming core screwed to a slider, not a slender pin that makes a hole
+415	slider	block that slides across the pull direction to form and then release an undercut	fr	tiroir	FR-EDUSCOL-OUTILLEUR-2017 PDF p. 3	medium	
+415	slider	block that slides across the pull direction to form and then release an undercut	fr	tiroir	FR-EDUSCOL-ENS-GRAVITE p. 5	medium	
+417	ejector	mechanism that pushes the finished part out of the mold	fr	éjecteur	FR-OQLF-2082078 entry éjecteur	medium	
+418	ejector pin	pin that pushes the part or runner out of the opened mold	fr	éjecteur	FR-EDUSCOL-LYON-INJECTION p. 6	medium	
+419	gate	narrow opening where the material passes from the runner into the cavity	fr	seuil d'injection	FR-EDUSCOL-LYON-INJECTION p. 5	medium	
+422	tunnel gate	gate drilled below the parting plane that shears off as the mold opens (also submarine gate)	fr	moulage par injection sous-marine	FR-OQLF-26539485 entry moulage par injection sous-marine	low	near sense: Names the molding process and not the gate; officially recommended term from FranceTerme, 2011
+425	runner	channel that carries material from the sprue to the gates	fr	canal d'alimentation	FR-EDUSCOL-LYON-INJECTION p. 5	low	near sense: Broader: the whole way from the nozzle to the part, with the sprue
+425	runner	channel that carries material from the sprue to the gates	fr	canal secondaire	FR-EDUSCOL-LYON-INJECTION p. 5	low	near sense: injection molding only, not metal casting; it would be the only word that the check accepts
+425	runner	channel that carries material from the sprue to the gates	fr	canal de coulée	FR-OQLF-17084175 entry canal de coulée	low	near sense: The runner of metal casting only; preferred term, filed under furnaces, with launder as English; 1973
+427	sprue	main channel from the nozzle or pouring point to the runners	fr	carotte	FR-EDUSCOL-LYON-INJECTION p. 5	low	near sense: injection molding only, and another source means the plastic left in the channel; it would be the only word that the check accepts
+427	sprue	main channel from the nozzle or pouring point to the runners	fr	carotte	FR-OQLF-8354858 entry carotte	low	near sense: Defined as the plastic left in the main channel and not the channel; English there is sprue; no preferred mark; Bureau de normalisation du Québec, 2000
+427	sprue	main channel from the nozzle or pouring point to the runners	fr	trou de coulée	FR-EDUSCOL-ENS-GRAVITE p. 9	low	near sense: The pouring hole of a metal casting mold only
+428	cold-slug well	short pocket at the end of a flow channel that catches the chilled first material	fr	piège à goutte froide	FR-OQLF-26571783 entry piège à goutte froide	medium	
+429	nozzle seat	shaped recess in the mold that the press nozzle seals against	fr	reçu de buse	FR-EDUSCOL-LYON-INJECTION p. 4	medium	
+430	vent	very shallow gap that lets trapped air leave the cavity	fr	évent	FR-EDUSCOL-FONDERIE p. 10	medium	
+431	flash	thin unwanted skin of material that leaks out between mold faces	fr	bavure	FR-OQLF-8354862 entry bavure	medium	
+432	ejection	pushing the finished part out of the mold	fr	éjection	FR-EDUSCOL-LYON-INJECTION p. 11	medium	
+433	sink mark	shallow dent on a surface, caused by a thick section shrinking as it cools	fr	retassure	FR-OQLF-26572054 entry retassure	high	agrees with FR-EDUSCOL-LYON-INJECTION p. 11
+433	sink mark	shallow dent on a surface, caused by a thick section shrinking as it cools	fr	retassure	FR-EDUSCOL-LYON-INJECTION p. 11	high	agrees with FR-OQLF-26572054 entry retassure
+434	weld line	visible and often weaker seam where two flow fronts meet	fr	ligne de soudure	FR-OQLF-26572102 entry ligne de soudure	medium	
 436	void	empty bubble trapped inside a wall or casting	fr	retassure interne	FR-EDUSCOL-FONDERIE PDF p. 5	low	near sense: shrinkage cavity inside a casting; not a void in a plastic part
 436	void	empty bubble trapped inside a wall or casting	fr	vides	FR-PROTOLABS-EPAISSEUR section Modification nécessaire : zone épaisse	low	maker's text in the language, a translation
 436	void	empty bubble trapped inside a wall or casting	fr	vides internes	FR-PROTOLABS-EPAISSEUR section Modification nécessaire : zone épaisse	low	maker's text in the language, a translation
+436	void	empty bubble trapped inside a wall or casting	fr	vacuole	FR-EDUSCOL-ENS-PLASTIQUE p. 4	medium	sense: in a plastic part
+436	void	empty bubble trapped inside a wall or casting	fr	retassure interne	FR-EDUSCOL-FONDERIE p. 4	medium	sense: in a casting
+437	warpage	distortion of a part out of its intended shape as it cools or cures	fr	gauchissement	FR-EDUSCOL-LYON-INJECTION p. 11	medium	
+437	warpage	distortion of a part out of its intended shape as it cools or cures	fr	gauchissement	FR-EDUSCOL-ENS-PLASTIQUE p. 1	medium	
+437	warpage	distortion of a part out of its intended shape as it cools or cures	fr	gauchissement	FR-OQLF-26570858 entry gauchissement	low	near sense: Narrower: lower layers of a 3D-printed part; English there is warping; 2023
+438	shrinkage	reduction in size as material cools or cures, which the mold must allow for	fr	retrait	FR-EDUSCOL-ENS-PLASTIQUE p. 2	medium	
+438	shrinkage	reduction in size as material cools or cures, which the mold must allow for	fr	retrait	FR-EDUSCOL-LYON-INJECTION p. 9	medium	
+439	wall thickness	distance through a wall of the part	fr	épaisseur de paroi	FR-EDUSCOL-ENS-PLASTIQUE p. 5	medium	
+449	texture	fine pattern on a mold face that transfers to the part surface	fr	grainage	FR-OQLF-8896211 entry grainage	low	near sense: Embossing a relief on plastic sheet or coated fabric, not a pattern on a mold face; 1976
+455	elastomer	rubber-like material that returns to shape after stretching	fr	élastomère	FR-EDUSCOL-LYON-INJECTION p. 2	high	agrees with FR-OQLF-8402683 entry élastomère
+455	elastomer	rubber-like material that returns to shape after stretching	fr	élastomère	FR-OQLF-8402683 entry élastomère	high	agrees with FR-EDUSCOL-LYON-INJECTION p. 2
+460	Shore hardness	hardness scale for rubber and soft plastics, read by an indenter	fr	dureté Shore	FR-OQLF-26572052 entry dureté Shore	medium	
+461	clamp force	force that holds the mold shut against the filling pressure	fr	force de fermeture	FR-OQLF-2082140 entry force de fermeture	medium	
+462	gravity casting	pouring liquid metal into a mold so that it fills under its own weight	fr	moulage en coquille par gravité	FR-EDUSCOL-ENS-GRAVITE p. 1	low	near sense: Narrower: gravity casting in a permanent metal mold only
+463	gating system	the sprue, runners and ingates that lead metal into a casting mold	fr	système de remplissage	FR-EDUSCOL-ENS-GRAVITE p. 9	medium	
+463	gating system	the sprue, runners and ingates that lead metal into a casting mold	fr	dispositif de coulée	FR-OQLF-17084175 entry canal de coulée	medium	
+464	ingate	opening where metal passes from the runner into the casting	fr	attaque	FR-EDUSCOL-ENS-GRAVITE p. 10	high	agrees with FR-OQLF-17084175 entry canal de coulée
+464	ingate	opening where metal passes from the runner into the casting	fr	attaque	FR-OQLF-17084175 entry canal de coulée	high	agrees with FR-EDUSCOL-ENS-GRAVITE p. 10
+465	pouring basin	cup at the top of the sprue that receives the poured metal	fr	bassin de coulée	FR-OQLF-8461315 entry busette de coulée	medium	
+465	pouring basin	cup at the top of the sprue that receives the poured metal	fr	bassin de décantation	FR-EDUSCOL-ENS-GRAVITE p. 10	low	near sense: A settling basin that holds back slag, not the cup that receives the metal
+466	pour spout	funnel-like opening where liquid is poured into a mold	fr	entonnoir de coulée	FR-EDUSCOL-FONDERIE p. 10	medium	
+467	crucible	vessel in which metal is melted and from which it is poured	fr	creuset	FR-OQLF-17027745 entry creuset	medium	
+470	riser	reservoir of extra metal that feeds a thick section while it freezes (also feeder)	fr	masselotte	FR-EDUSCOL-FONDERIE p. 5	high	agrees with FR-OQLF-17020403 entry masselotte
+470	riser	reservoir of extra metal that feeds a thick section while it freezes (also feeder)	fr	masselotte	FR-OQLF-17020403 entry masselotte	high	agrees with FR-EDUSCOL-FONDERIE p. 5
+471	feeder	reservoir or channel that supplies metal to a shrinking section of a casting	fr	masselotte	FR-EDUSCOL-FONDERIE p. 5	medium	
+472	hot spot	thick place that freezes last and tends to form shrinkage defects	fr	point chaud	FR-EDUSCOL-ENS-GRAVITE p. 6	medium	
+472	hot spot	thick place that freezes last and tends to form shrinkage defects	fr	point chaud	FR-EDUSCOL-BTS-FONDERIE-2025 p. 6	medium	
+474	chill	metal insert that draws heat to make a spot freeze sooner; also over-hard metal from fast cooling	fr	refroidisseur	FR-EDUSCOL-BTS-FONDERIE-2025 p. 7	low	near sense: the insert only; the term also means over-hard metal
+474	chill	metal insert that draws heat to make a spot freeze sooner; also over-hard metal from fast cooling	fr	refroidisseur	FR-OQLF-17490723 entry refroidisseur de forme	low	near sense: the insert only; the term also means over-hard metal
+474	chill	metal insert that draws heat to make a spot freeze sooner; also over-hard metal from fast cooling	fr	clou refroidisseur	FR-OQLF-17029908 entry clou refroidisseur	low	near sense: Narrower: an internal chill in the shape of a nail; 1990
+475	porosity	many small holes left inside a casting by gas or shrinkage	fr	porosité	FR-EDUSCOL-BTS-FONDERIE-2025 p. 6	medium	
+480	taper tap	hand tap with a long lead chamfer, used to start a thread	fr	taraud ébaucheur	FR-OQLF-2071507 entry jeu de tarauds et filières	medium	
+481	plug tap	tap with a medium lead chamfer for general use	fr	taraud intermédiaire	FR-OQLF-2071507 entry jeu de tarauds et filières	medium	
+482	bottoming tap	tap with a very short lead chamfer that threads close to the bottom of a blind hole	fr	taraud finisseur	FR-OQLF-2071507 entry jeu de tarauds et filières	medium	
+484	clearance hole	hole slightly larger than the screw so it passes through freely	fr	trou de passage pour vis	FR-OQLF-8495312 entry trou de passage pour vis	low	near sense: with its qualifier; the bare trou de passage would be an error; it would be the only word that the check accepts
+485	through hole	hole that goes completely through the material	fr	trou débouchant	FR-OQLF-18987401 entry trou débouchant	medium	
+499	flip	turn the part over to machine the other side in another setup	fr	retournement	FR-EDUSCOL-FONDERIE p. 9	low	near sense: Turning over one half of a sand mold, not a workpiece for a second setup
+510	tilting table	table that can be set or driven to an angle	fr	table inclinable	FR-OQLF-8495033 entry table inclinable	medium	
 513	mist coolant	fine spray of cutting fluid carried by air	fr	arrosage par brouillard	FR-LINUXCNC-USER-23 p. 102	low	maker's text in the language, a translation
 513	mist coolant	fine spray of cutting fluid carried by air	fr	micro-lubrification	FR-KNOLL-WISPATECH PDF p. 1	low	maker's text in the language, a translation; near sense: minimum quantity lubrication; MQL, a narrower method than mist coolant
 513	mist coolant	fine spray of cutting fluid carried by air	fr	microlubrification	FR-INRS-FLUIDES section Mesures de protection collective	low	near sense: minimum quantity lubrication; MQL; spelled without a hyphen
+522	punch	tool that shears or forms sheet by pressing into a die; also to make a hole that way	fr	poinçon	FR-OQLF-2072723 entry poinçon	low	near sense: the tool only, while the term also names the act of making a hole; it would be the only word that the check accepts
+523	press brake	machine that bends sheet between a punch and a die	fr	presse plieuse	FR-OQLF-2072746 entry presse plieuse	medium	
 536	control dialect	the particular variant of G-code that one maker's control accepts	fr	dialecte	FR-LINUXCNC-USER-23 p. 4	low	maker's text in the language, a translation
+547	laser cutting	cutting sheet with a focused laser beam	fr	découpe laser	FR-FLASHMETAL-LASER section Comment fonctionne la découpe laser ?	medium	
+548	plasma cutting	cutting conductive metal with a jet of ionised gas	fr	coupage plasma	FR-OQLF-2091822 entry coupage plasma	medium	
+548	plasma cutting	cutting conductive metal with a jet of ionised gas	fr	découpage plasma	FR-GYS-PLASMA PDF p. 1	medium	
+549	waterjet cutting	cutting with a very fast jet of water, usually carrying abrasive	fr	découpe jet d'eau	FR-EDUSCOL-TECHNOLOGIE-198 p. 50	medium	
+549	waterjet cutting	cutting with a very fast jet of water, usually carrying abrasive	fr	découpe par jet d'eau haute pression	FR-OQLF-8375111 entry découpe par jet d'eau haute pression	low	near sense: Narrower: a jet of water with no mention of abrasive; preferred term in the robotics field; 1999
+550	abrasive	hard grit added to a waterjet so that it can cut hard material	fr	abrasif	FR-EDUSCOL-TECHNOLOGIE-198 p. 50	medium	
+551	pierce height	height of the torch above the sheet while it starts the hole	fr	hauteur de perçage	FR-GYS-PLASMA p. 4	medium	
+552	pierce delay	wait after starting the arc or jet until it has gone through	fr	temps de perçage	FR-GYS-PLASMA p. 4	medium	
+553	cut height	height of the cutting head above the sheet while cutting	fr	hauteur de coupe	FR-GYS-PLASMA p. 4	medium	
+554	torch height control	system that keeps the plasma torch at the set height by sensing the arc	fr	contrôle de hauteur de torche	FR-GYS-PLASMA p. 3	medium	
+557	jet lag	trailing of the lower part of a waterjet behind the upper part	fr	retard de coupe	FR-EDUSCOL-TECHNOLOGIE-198 p. 53	medium	the only voice for this word
+559	micro-joint	tiny uncut link that keeps a cut part in the sheet	fr	micro-jonction	FR-FLASHMETAL-LASER section Quelle est la qualité des pièces découpées par laser ?	medium	
+559	micro-joint	tiny uncut link that keeps a cut part in the sheet	fr	micro-joint	FR-EQUIPPROD-TOLES section Nano-joints : moins de gaspillage de matériaux	low	the article reads as a translation
+566	threading point	place where the wire is threaded to start a cut	fr	point d'enfilage	FR-EDUSCOL-OUTILLEUR-2017 PDF p. 28	medium	
