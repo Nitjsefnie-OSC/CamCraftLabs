@@ -5,13 +5,13 @@
 place and checked the sense. Rules: [web-sources.md](web-sources.md) and
 [the decision](../../docs/decisions/1244-web-check.md). Questions for a native reader: [questions/sv.md](questions/sv.md).
 
-| Terms looked up | 110 |
+| Terms looked up | 218 |
 |---|---|
-| have a word from two publishers (`high`) | 19 |
-| from one publisher (`medium`) | 17 |
-| only a translated page, a near sense or a weak page (`low`) | 34 |
-| nothing found | 40 |
-| pages and documents cited | 59 |
+| have a word from two publishers (`high`) | 29 |
+| from one publisher (`medium`) | 59 |
+| only a translated page, a near sense or a weak page (`low`) | 59 |
+| nothing found | 71 |
+| pages and documents cited | 76 |
 
 ## What changed in the older rows
 
@@ -134,9 +134,23 @@ word. A list only, nothing in the guides was changed. The word can stand there i
 | end mill | ändfräs | pinnfräs | 39 | guide/automate/ai, guide/check-and-post/order-of-operations, guide/fundamentals/feeds-and-speeds, guide/fundamentals/proving-out, guide/fundamentals/surface-finish, guide/getting-started/first-4axis-part, and 9 more |
 | inch | inch | tum | 19 | guide/automate/cli, guide/automate/mcp, guide/check-and-post/posting, guide/getting-started/first-4axis-part, guide/getting-started/first-continuous-4axis-part, guide/multi-axis/operations-multiaxis, and 7 more |
 
+## More sources, 2026-12-27 (CamCraftLabs#756)
+
+A pass over the terms that had no good source, most of them the product terms and the ranks from 301. The two readers and the
+rules are those above. Words of the first reader that the second one refused are in the table of rejected words or left out.
+
+- Most rows come from theses and reports on DiVA (the publisher is the university or institute) and from the word list of Manufacturing Guide.
+- `Ingöt` is not offered for *sprue*: the word list of one thesis means the plastic that hardened in the runners. It is `low` for *gate*.
+- `Inlopp` stands for *gate* and *ingate*, but SWECAST and Manufacturing Guide use it for a runner: a question for a native reader.
+- `Smälttemperatur` is the melting point on the page read; *melt temperature* is `masstemperatur`. `Kärndragning` is a step of the cycle, not the side action.
+- *depth of cut* `skärdjup` and *pitch diameter* `medeldiameter` rest on the labels of the symbols ap and d2.
+- One thesis (`SV-HB-VERKTYG`) reads as non-native Swedish and counts like a translated page.
+- Refused us, and nothing was read there: `core.ac.uk`.
+- Lowered in the review, because each would be the only word that the check accepts and make another right word an error: *blind* `icke genomgående` (`ej genomgående` and `bottenhål` are right too), *nesting* `nesting` (the guides write `nästling`), *wire EDM* `trådgnistning` (the process, not the machine), *sprue* `nedlopp` (casting only), *parting line* `formdelningslinje`, *stainless* `rostfritt stål`, *abrasive* `abrasivt medel` (the shorter form is right too), *re-clamp* `omspänning` (a noun), *T-slot cutter* `T-spårsfräs` (one spelling) and *punch* `stans` (the bending tool only). The rows stay as `low`.
+
 ## Nothing found
 
-body, link, chain, round, construction, condition, rest, travel, roll, mate, burn, shell, true, fillet, gauge, land, frame member, skim, gouge, skin, spring pass, feature, island, loft, trunnion, waterline, rack, containment, setup sheet, mesh, overlap, dovetail, fan gate, cold-slug well, hinge land, vent land, overcut, angle plate, overburn, floating plate.
+body, link, chain, round, construction, condition, rest, travel, roll, mate, burn, shell, true, fillet, gauge, land, frame member, skim, gouge, skin, spring pass, feature, island, loft, trunnion, waterline, rack, containment, setup sheet, mesh, overlap, dovetail, fan gate, cold-slug well, hinge land, vent land, overcut, angle plate, overburn, floating plate, shut-off, edge gate, tunnel gate, tab gate, pin gate, three-plate mold, short shot, flow leader, living hinge, master, silicone mold, Shore hardness, compression molding, transfer molding, chill, junction, taper tap, plug tap, bottoming tap, pipe thread, thread depth, pierce height, cut height, skeleton, micro-joint, mist coolant, press brake, vent, side action, texture, sprue plate.
 
 This says that the readers found no usable page, not that no word exists.
 

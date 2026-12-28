@@ -108,7 +108,12 @@
   function source(text, n) {
     const note = typeof n === "number" ? D.notes[n] : n; // a shared note has a number
     const id = text.split(" ")[0];
-    const cite = Object.hasOwn(D.cites, id) ? `${D.cites[id]},${text.slice(id.length)}` : text;
+    let cite = Object.hasOwn(D.cites, id) ? D.cites[id] : "";
+    if (Array.isArray(cite)) { // a web source: the words that all of them have are only here (short() in glossary_data.py)
+      const [what, day, lang] = cite;
+      cite = `${what} [read ${day}; address and licence: ${id} in ${lang}-web-sources.tsv]`;
+    }
+    cite = cite ? `${cite},${text.slice(id.length)}` : text;
     return el("p", "", note ? `${cite} - ${note}` : cite);
   }
 

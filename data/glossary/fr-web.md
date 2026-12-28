@@ -5,13 +5,13 @@
 place and checked the sense. Rules: [web-sources.md](web-sources.md) and
 [the decision](../../docs/decisions/1244-web-check.md). Questions for a native reader: [questions/fr.md](questions/fr.md).
 
-| Terms looked up | 72 |
+| Terms looked up | 169 |
 |---|---|
-| have a word from two publishers (`high`) | 23 |
-| from one publisher (`medium`) | 12 |
-| only a translated page, a near sense or a weak page (`low`) | 33 |
-| nothing found | 4 |
-| pages and documents cited | 60 |
+| have a word from two publishers (`high`) | 28 |
+| from one publisher (`medium`) | 65 |
+| only a translated page, a near sense or a weak page (`low`) | 42 |
+| nothing found | 34 |
+| pages and documents cited | 105 |
 
 ## What changed in the older rows
 
@@ -122,9 +122,21 @@ word. A list only, nothing in the guides was changed. The word can stand there i
 | trunnion | tourillon | berceau / table roto-basculante sur berceau | 15 | guide/automate/mcp, guide/check-and-post/machines, guide/check-and-post/posting, guide/multi-axis/_index, guide/multi-axis/indexed, guide/multi-axis/machines-and-tcp, and 2 more |
 | retract | rétracter | retrait | 11 | guide/check-and-post/posting, guide/fundamentals/chips-and-coolant, guide/multi-axis/checks, guide/multi-axis/operations-multiaxis, guide/operations/operations-2d, guide/operations/operations-3d, and 1 more |
 
+## More sources, 2026-12-27 (CamCraftLabs#756)
+
+A pass over the terms that had no good source, most of them the product terms and the ranks from 301. The two readers and the
+rules are those above. Words of the first reader that the second one refused are in the table of rejected words or left out.
+
+- The Quebec termbase (`FR-OQLF-...`, one id per entry) was read at its entry pages only: its robots.txt refuses its search. All its entries are one publisher.
+- All documents on the éduscol site count as one publisher, also those of ENS Paris-Saclay and of the Lyon academy, which repeat each other.
+- Refused us, and nothing was read there: `www.usinenouvelle.com`, `di.univ-blida.dz`; pages that answered 403: `www.education.gouv.fr`, `www.john-steel.com`, `travail-industrie.com`.
+- Left out: a mold course on Technologue Pro and its near copy at the Batna 2 university (other authors' text), `www.e-kart.fr` (no author or school), `www.mecanique-industrielle.com` (advertising, texts drafted with AI), the EPFL page on press brakes (its text is credited to Wikipedia).
+- `avant-trou de taraudage` is the hole, not the tap drill. `Seuil en éventail` is not offered: the one page that has it shows another gate.
+- Lowered in the review, because each would be the only word that the check accepts and make another right word an error: *setup sheet* `contrat de phase` (the sheet of one phase; the guides write `fiche de réglage`), *runner* `canal secondaire` and *sprue* `carotte` (plastics only), *clearance hole* `trou de passage pour vis`, *sinker EDM* `électroérosion par enfonçage` (one spelling) and *punch* `poinçon` (the tool only). The rows stay as `low`.
+
 ## Nothing found
 
-chain, skin, spring pass, sprue plate.
+chain, skin, spring pass, sprue plate, shut-off, edge gate, flow leader, choke, bend relief, skeleton, wire guide, wire offset, sine plate, sine vise, angle plate, thread engagement, snap fit, silicone mold, T-slot cutter, pipe thread, ruled surface, fan gate, tab gate, side action, two-plate mold, three-plate mold, glass-filled, mold temperature, tap drill, assist gas, cut order, taper compensation, short shot, flow path.
 
 This says that the readers found no usable page, not that no word exists.
 
