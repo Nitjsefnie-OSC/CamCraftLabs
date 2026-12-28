@@ -60,7 +60,8 @@ jobs:
       pull-requests: read
     env:
       GH_TOKEN: ${{ github.token }}
-      GH_REPO: ${{ github.repository }}
+      # a fork has no issues: the site build reads the public ones of the source repository
+      GH_REPO: mkinney/CamCraftLabs
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       with:
