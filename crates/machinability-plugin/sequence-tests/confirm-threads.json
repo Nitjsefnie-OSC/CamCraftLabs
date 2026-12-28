@@ -3,7 +3,7 @@
   "design": "machinability_demo.sc",
   "steps": [
     {"entry": "rate", "params": {}, "expect": {"rules": {"MACH-SHARP-CORNER": 12}}},
-    {"entry": "tap-confirm", "params": {}, "expect": {"changed": true, "status": "?"}},
+    {"entry": "tap-confirm", "params": {}, "expect": {"changed": true, "status": "Checked as threads now: M14 x 2. Undo to go back."}},
     {"entry": "tap-confirm", "params": {}, "expect": {"changed": false, "status": "No tap drill hole to confirm: the rating shown proposes no thread. Press Check part first."}}
   ]
 }
