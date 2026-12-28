@@ -1,6 +1,7 @@
 # Lane archive and isolation checks based on Python tarfile and Docker CLI contracts.
 import importlib.util
 import io
+import os
 from pathlib import Path
 import subprocess
 import tarfile
@@ -121,6 +122,34 @@ cleanup_interpreter
             self.assertIn('20250815T000000Z', result.stdout)
             self.assertIn('=1:2.9.4-2' if kind == 'rs274' else 'gcc=4:14.2.0-1',
                           (result.stdout + result.stderr))
+
+    def test_a_named_image_is_built_once_and_each_run_has_its_own_container(self):
+        script = '''
+set -eu
+here="$1"
+built=no
+on_host() {
+  case $1 in
+    'docker image inspect'*) [ $built = yes ]; return ;;
+    'docker commit'*) built=yes ;;
+  esac
+  printf '%s\\n' "$1"
+}
+. "$here/interpreter-container.sh"
+for name in one two; do setup_interpreter rs274; cleanup_interpreter; done
+'''
+        lines = subprocess.run(['sh', '-c', script, 'test', str(HERE)], capture_output=True, text=True, check=True,
+                               env={**os.environ, 'INTERPRETER_IMAGE': 'shared'}).stdout.splitlines()
+        self.assertEqual([line for line in lines if 'docker commit' in line],
+                         ['docker commit one-build shared-rs274 >/dev/null'])
+        runs = [line for line in lines if '--network none' in line]
+        self.assertEqual(len(runs), 2)
+        for name, line in zip(('one', 'two'), runs):
+            self.assertIn(f'--name {name} ', line)
+            self.assertIn('--cap-drop ALL --security-opt no-new-privileges --user 65534:65534', line)
+            self.assertIn(' shared-rs274 sleep', line)
+            self.assertTrue(any(f'docker rm -f {name} ' in x for x in lines))
+        self.assertFalse(any('image rm' in line for line in lines))
 
 
 if __name__ == '__main__':
