@@ -45,6 +45,9 @@ NOTE = "Labs evaluation build - not a released tool: results can be wrong, so ch
 # The page of all plugins (CamCraftLabs#1258, plugins_page.py), first in their group.
 PLUGINS_LINK = ('<p><a href="plugins/">All plugins on one page</a>: a picture of each, its version, what it asks for '
                 "and how to install it.</p>\n")
+# The big picture (CamCraftLabs#1494): the name on the site, and the drawing that build_site.py copies there.
+PICTURE = "labs-home.svg"
+DRAWING = HERE / "brand" / "fox-mill.svg"
 LABELS = {"works": "works", "partial": "pilot", "planned": "planned", "unknown": "unknown"}
 
 
@@ -155,9 +158,10 @@ def render(items: list[dict], registry: dict, statuses: dict, releases: dict, tr
             sections.append(f'<section><h2>{escape(title)}</h2>\n{intro}<ul class="tool-list">\n' + "\n".join(rows) + "\n</ul></section>")
     short = escape(commit[:12])
     body = (
-        f'<p class="labs-banner">{escape(NOTE)}</p>\n<h1>CamCraft Labs</h1>\n'
+        f'<p class="labs-banner">{escape(NOTE)}</p>\n<div class="home-top"><div><h1>CamCraft Labs</h1>\n'
         '<p class="lead">Free tools for people who use CamCraft, the open-source CAM program, and SolidCraft, '
-        "the CAD program. The web tools run in your browser; nothing is uploaded.</p>\n"
+        "the CAD program. The web tools run in your browser; nothing is uploaded.</p></div>\n"
+        f'<img src="{PICTURE}" width="280" height="257" alt="A fox with safety glasses beside a CNC mill"></div>\n'
         + "\n".join(sections)
         + '\n<footer class="muted"><p><a href="status/">Status of each tool, with the issues and pull requests</a>'
         f' · <a href="https://github.com/{escape(repo)}">Source code</a> · Build commit: <code>{short}</code></p></footer>'
@@ -194,6 +198,8 @@ def problems(out: Path, root: Path = ROOT, registry: dict | None = None) -> list
             bad.append(f"index.html: the line of the SolidCraft book does not name {code}")
     if (d.guide or d.book) and 'href="docs/glossary/"' not in html:
         bad.append("index.html: no link to the glossary")
+    if f'<img src="{PICTURE}' not in html or not (out / PICTURE).is_file():
+        bad.append("index.html: no big picture")
     if not (out / "status" / "index.html").is_file():
         bad.append("status/index.html: missing (the home page links it)")
     return bad

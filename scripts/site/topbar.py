@@ -7,11 +7,12 @@ One source for every page of the site (the index, each tool page, the machinabil
 support page): the partial `topbar.html`, the style `topbar.css` and the script `topbar.js`, all
 beside this file. The tool links come from the `web = true` entries of `tools.toml`, so a new web
 tool shows in the bar of every page, in the group that its `menu` names (MENU). build.sh runs this after every page is written and before
-versions.py, which then gives the two shared files their content hash.
+versions.py, which then gives the shared files their content hash.
 
 Each page gets: the bar right after <body>; in <head>, the shared style and the script (a plain
-blocking script, so the saved light or dark choice is set before the first paint); and in its
-Content-Security-Policy, 'self' for scripts and styles (the two shared files). A page with no
+blocking script, so the saved light or dark choice is set before the first paint) and the fox as the icon of
+the browser tab, in place of an icon that the page brings (CamCraftLabs#1494); and in its
+Content-Security-Policy, 'self' for scripts, styles and pictures (the shared files). A page with no
 theme of its own (all but the machinability page, which has its own Light/Dark/Auto group, #270)
 gets `data-labs-page` on <html>: the shared style then gives it the shared light and dark palette.
 A page taken from another repository (tool_pages.py, CamCraftLabs#1425) gets `data-labs-tool` and `labs-tool.css`
@@ -19,6 +20,7 @@ instead: its own look stays, in the colours of the choice, and its open menu lie
 """
 
 import re
+import shutil
 import sys
 from html import escape
 from pathlib import Path
@@ -32,6 +34,11 @@ REPO_URL = "https://github.com/mkinney/CamCraftLabs"
 CSS_NAME = "labs-bar.css"
 JS_NAME = "labs-bar.js"
 TOOL_CSS = "labs-tool.css"
+LOGO = "labs-fox.svg"
+ICON = "labs-icon.svg"
+# The shared pictures (CamCraftLabs#1494): the name on the site -> the drawing in brand/.
+PICTURES = {LOGO: "fox-logo.svg", ICON: "fox-icon.svg"}
+ICON_LINK = re.compile(r"""<link\b[^>]*\brel=["']?(?:shortcut )?icon\b[^>]*>\n?""", re.I)
 BAR_ID = 'id="labs-bar"'
 GLOSSARY = "docs/glossary"  # a page below docs/ with a link of its own (CamCraftLabs#1225)
 # A page with its own theme control (machinability web, CamCraftLabs#270) keeps its own colours.
@@ -117,6 +124,7 @@ def render(rel: Path, tools: list[Entry], template: Template | None = None) -> s
                          f'<ul aria-labelledby="labs-group-{key}">\n' + "\n".join(rows) + "\n</ul></li>")
     return (template or partial()).substitute(
         home=up or "./",
+        logo=up + LOGO,
         home_current=' aria-current="page"' if rel.as_posix() == "index.html" else "",
         here=here,
         tools="\n".join(items),
@@ -125,14 +133,14 @@ def render(rel: Path, tools: list[Entry], template: Template | None = None) -> s
 
 
 def widen_csp(policy: str) -> str:
-    """The policy with 'self' allowed for scripts and styles (added to the directive, or a new one)."""
+    """The policy with 'self' allowed for scripts, styles and pictures (added to the directive, or a new one)."""
     parts = [p.strip() for p in policy.split(";") if p.strip()]
-    for name in ("script-src", "style-src"):
+    for name in ("script-src", "style-src", "img-src"):
         for i, p in enumerate(parts):
             words = p.split()
             if words[0].lower() == name:
                 if "'self'" not in words:
-                    parts[i] = f"{p} 'self'"
+                    parts[i] = " ".join([w for w in words if w.lower() != "'none'"] + ["'self'"])
                 break
         else:
             parts.append(f"{name} 'self'")
@@ -140,7 +148,7 @@ def widen_csp(policy: str) -> str:
 
 
 def inject(html: str, rel: Path, tools: list[Entry], template: Template | None = None) -> str:
-    """The page with the bar, the shared style and script, and the wider CSP. Refuses a page that
+    """The page with the bar, the shared style, script and tab icon, and the wider CSP. Refuses a page that
     already has the bar or has no <head>/<body> to put it in."""
     if BAR_ID in html:
         raise TopbarError(f"{rel}: the page already has the top bar")
@@ -148,7 +156,9 @@ def inject(html: str, rel: Path, tools: list[Entry], template: Template | None =
         raise TopbarError(f"{rel}: no single </head> and <body> to put the top bar in")
     up = "../" * page_place(rel)[0]
     html = CSP.sub(lambda m: m.group(1) + widen_csp(m.group(2)) + m.group(3), html, count=1)
-    head = f'<link rel="stylesheet" href="{up}{CSS_NAME}">\n<script src="{up}{JS_NAME}"></script>\n'
+    html = ICON_LINK.sub("", html)
+    head = (f'<link rel="icon" href="{up}{ICON}" type="image/svg+xml">\n'
+            f'<link rel="stylesheet" href="{up}{CSS_NAME}">\n<script src="{up}{JS_NAME}"></script>\n')
     taken = rel.parts[0] in tool_registry.taken()
     if taken:
         head += f'<link rel="stylesheet" href="{up}{TOOL_CSS}">\n'
@@ -164,7 +174,7 @@ def inject(html: str, rel: Path, tools: list[Entry], template: Template | None =
 
 
 def inject_site(out: Path, tools: list[Entry] | None = None) -> int:
-    """Add the bar to every page of OUT and write the two shared files. Returns the number of pages."""
+    """Add the bar to every page of OUT and write the shared files. Returns the number of pages."""
     tools = web_tools() if tools is None else tools
     template = partial()
     pages = sorted(out.rglob("*.html"))
@@ -174,6 +184,8 @@ def inject_site(out: Path, tools: list[Entry] | None = None) -> int:
     (out / CSS_NAME).write_text((HERE / "topbar.css").read_text(encoding="utf-8"), encoding="utf-8")
     (out / JS_NAME).write_text((HERE / "topbar.js").read_text(encoding="utf-8"), encoding="utf-8")
     (out / TOOL_CSS).write_text((HERE / "tool_pages.css").read_text(encoding="utf-8"), encoding="utf-8")
+    for name, drawing in PICTURES.items():
+        shutil.copyfile(HERE / "brand" / drawing, out / name)
     return len(pages)
 
 
@@ -185,9 +197,10 @@ def bar_of(html: str) -> str:
 
 
 def problems(out: Path, tools: list[Entry] | None = None) -> list[str]:
-    """Each page without the bar exactly once, a link to every web tool, the shared style and script."""
+    """Each page without the bar exactly once, a link to every web tool, the shared style and script, the fox in the bar
+    and in the browser tab, and a policy that lets both pictures load."""
     tools = web_tools() if tools is None else tools
-    bad = [f"no {name}" for name in (CSS_NAME, JS_NAME) if not (out / name).is_file()]
+    bad = [f"no {name}" for name in (CSS_NAME, JS_NAME, *PICTURES) if not (out / name).is_file()]
     for page in sorted(out.rglob("*.html")):
         rel = page.relative_to(out)
         html = page.read_text(encoding="utf-8")
@@ -204,6 +217,14 @@ def problems(out: Path, tools: list[Entry] | None = None) -> list[str]:
         for what, rx in (("style", rf'href="{re.escape(up + CSS_NAME)}(\?v=[0-9a-f]+)?"'), ("script", rf'src="{re.escape(up + JS_NAME)}(\?v=[0-9a-f]+)?"')):
             if not re.search(rx, html):
                 bad.append(f"{rel}: no shared top bar {what}")
+        if len(re.findall(rf'<img class="labs-logo" src="{re.escape(up + LOGO)}(?:\?v=[0-9a-f]+)?"[^>]* alt="">', bar)) != 1:
+            bad.append(f"{rel}: the top bar has no fox")
+        icons = ICON_LINK.findall(html)
+        if len(icons) != 1 or not re.search(rf'href="{re.escape(up + ICON)}(\?v=[0-9a-f]+)?"', icons[0]):
+            bad.append(f"{rel}: want one tab icon, the shared one: {icons}")
+        policy = CSP.search(html)
+        if policy and not re.search(r"(?:^|;)\s*img-src\s[^;]*'self'", policy.group(2)):
+            bad.append(f"{rel}: its policy does not let the pictures load")
     return bad
 
 

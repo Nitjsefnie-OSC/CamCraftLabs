@@ -46,7 +46,7 @@ class SharedFiles(unittest.TestCase):
             self.assertEqual(r.returncode, 0, r.stderr)
         html = (self.labs / "nc2sc/index.html").read_text()
         named = re.findall(r'(?:href|src)="(\.\./labs-[^"?]+)', html)
-        self.assertEqual(len(named), 3)
+        self.assertEqual(len(named), 5)
         for link in named:
             self.assertTrue((self.labs / "nc2sc" / link).resolve().is_file(), link)
 

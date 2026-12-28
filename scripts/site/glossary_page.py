@@ -30,6 +30,7 @@ import docs_moved as dm  # noqa: E402
 import glossary_data as gd  # noqa: E402
 import sitelib as sl  # noqa: E402
 import suggest  # noqa: E402
+import topbar  # noqa: E402
 
 SITE = f"{dl.SITE}/glossary"
 FILES = ("glossary.css", "glossary.js")
@@ -180,7 +181,7 @@ def problems(out: Path) -> list[str]:
     for m in re.findall(r"<script\b([^>]*)>", html):
         if not re.search(r'src="(?:glossary(?:-data)?|(?:\.\./)+labs-bar)\.js', m):
             bad.append(f"{SITE}: a script that is not of this page or the top bar: <script{m}>")
-    if re.search(r"\sstyle=|\son[a-z]+\s*=|<(?:style|iframe|img|form)\b", html):
+    if re.search(r"\sstyle=|\son[a-z]+\s*=|<(?:style|iframe|img|form)\b", html.replace(topbar.bar_of(html), "")):
         bad.append(f"{SITE}: an inline style or handler, a frame, a picture or a form")
     size = sum(f.stat().st_size for f in (out / SITE).iterdir())
     if size >= MAX_BYTES:
