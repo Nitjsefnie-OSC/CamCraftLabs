@@ -4,7 +4,7 @@
 //! Provenance: our own list.
 
 /// Language, term, and the start of the word in lower case.
-const WORDS: [(&str, &str, &str); 28] = [
+const WORDS: [(&str, &str, &str); 30] = [
     // The molding sense of senses/<tag>.json.
     ("es", "gate", "entrada"),
     ("es", "undercut", "contrasalida"),
@@ -46,6 +46,10 @@ const WORDS: [(&str, &str, &str); 28] = [
     // the CAD command; its ejector is the whole system, and the plugin names the pin.
     ("hu", "draft", "oldalferdeség"),
     ("hu", "ejector", "kidob"),
+    // Portuguese: the glossary's face is the cut that flattens the top, and its undercut the word of
+    // the EU's termbase; both plugins say face and contrassaída.
+    ("pt", "face", "face"),
+    ("pt", "undercut", "contrassaíd"),
 ];
 
 /// The words of `lang` for `term` that the glossary does not have.
