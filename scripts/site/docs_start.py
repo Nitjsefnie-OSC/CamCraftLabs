@@ -17,6 +17,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))  # `python3 -I` drops the script folder from the path
 
+import docs_behind as db  # noqa: E402
 import docs_full_lib as fl  # noqa: E402
 import docs_full_parts as fp  # noqa: E402
 import docs_lib as dl  # noqa: E402
@@ -27,13 +28,14 @@ PROJECT = '<section class="docs-project">'  # one part of /docs/ (docs_site.docs
 EMPTY = re.compile(r'<h3 lang="[^"]*">(?:(?!</h3>).)*</h3>\n<ul class="docs-pages" lang="[^"]*"></ul>\n')
 
 
-def picks(pages: list[fl.FullPage], langs: list[str], total: int, base: str) -> str:
-    """The languages as large links, each in its own name; one that lacks pages says how many it has. BASE: the way
-    from the page to /docs/guide/."""
+def picks(pages: list[fl.FullPage], langs: list[str], total: int, base: str, behind: db.Behind) -> str:
+    """The languages as large links, each in its own name; one that lacks pages says how many it has, and each says
+    how many are behind their English page. BASE: the way from the page to /docs/guide/."""
     absent, out = fp.absent_parts(pages), []
     for lang in langs:
         n = sum(pg.lang == lang for pg in pages)
         note = f'<span class="docs-note" lang="en">{fp.amount(n, total, absent)}</span>' if n < total or absent else ""
+        note += db.note(behind.amount([(pg.project.root, pg.path, pg.commit) for pg in pages if pg.lang == lang]))
         out.append(f'<li><a href="{base}{lang}/" hreflang="{lang}" lang="{lang}">{escape(dl.LANGS[lang])}</a>{note}</li>')
     return f'<ul class="docs-pick">{"".join(out)}</ul>'
 
@@ -53,7 +55,7 @@ def amounts(pages: list[fl.FullPage], langs: list[str], total: int) -> str:
     return f'<ul class="docs-amounts">{"".join(items)}</ul>'
 
 
-def start_page(pages: list[fl.FullPage], langs: list[str], total: int, commit: str) -> str:
+def start_page(pages: list[fl.FullPage], langs: list[str], total: int, commit: str, behind: db.Behind) -> str:
     """/docs/guide/."""
     here, title = SITE, fl.guide_title(len(langs))
     commits = sorted({pg.commit for pg in pages})
@@ -61,7 +63,7 @@ def start_page(pages: list[fl.FullPage], langs: list[str], total: int, commit: s
     html = "\n".join([
         dl.banner_html([dl.BANNER_EN.format(url=fl.REPO)], [], here), f"<h1>{title}</h1>",
         f'<p class="docs-review">Unofficial and machine translated. {fp.review(pages)}</p>',
-        picks(pages, langs, total, ""), fp.unofficial(commit), fp.crumbs(here, fp.top()[:1], " docs-big"),
+        picks(pages, langs, total, "", behind), behind.about(*fl.PARTS), fp.unofficial(commit), fp.crumbs(here, fp.top()[:1], " docs-big"),
         "<h2>About this guide</h2>",
         f"<p>CamCraft's documentation (its website and its user guide), translated by a model for CamCraft Labs. "
         f'It is not a page of the <a href="{fl.REPO}">CamCraft project</a>. '
@@ -76,7 +78,8 @@ def start_page(pages: list[fl.FullPage], langs: list[str], total: int, commit: s
     return dl.with_lang_script(fp.shell("en", title, fl.REPO, here, html), here)
 
 
-def front(out: Path, pages: list[fl.FullPage], langs: list[str], total: int, moved: set[str]) -> None:
+def front(out: Path, pages: list[fl.FullPage], langs: list[str], total: int, moved: set[str],
+          behind: db.Behind) -> None:
     """The guide as the first part of /docs/, which docs_site.py wrote; nothing when it did not run. The pages of the
     pilot that the guide has too (MOVED: their folders, docs_moved.py) are no longer listed."""
     index = out / dl.SITE / "index.html"
@@ -93,7 +96,7 @@ def front(out: Path, pages: list[fl.FullPage], langs: list[str], total: int, mov
     box = dl.others_box([(lang, native[lang]) for lang in dl.LANGS if lang in native])
     part = (f'<section class="docs-guide">\n<h2 id="guide"><a href="guide/">{fl.guide_title(len(langs))}</a></h2>\n'
             f'<p class="docs-review">CamCraft\'s website and user guide. Unofficial and machine translated. {fp.review(pages)}</p>\n'
-            f'{picks(pages, langs, total, "guide/")}\n</section>\n')
+            f'{picks(pages, langs, total, "guide/", behind)}\n{behind.about(*fl.PARTS)}</section>\n')
     text = text[:at] + part + text[at:others.start()] + box + text[others.end():]
     index.write_text(text.replace("</head>", '\n<link rel="stylesheet" href="guide/guide.css"></head>', 1),
                      encoding="utf-8")

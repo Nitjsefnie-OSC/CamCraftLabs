@@ -46,6 +46,52 @@ refused some answers, `plan` into a new folder too: it has only the segments tha
 `apply` and `check` end with 1 when something is refused or wrong. A glossary violation is a report line, not a
 failure, unless `check` has `--strict-glossary`.
 
+## After a CamCraft release: refresh the pages
+
+A translated page whose English page has changed says so on the Labs site, and `/docs/` has the numbers of each language
+(CamCraftLabs#1491). [behind.py](behind.py) counts them, by text: line breaks, comments and settings of a page do not count.
+
+```sh
+python3 -I tools/docs-i18n/behind.py count --out target/docs-behind.json    # git and GitHub, under a minute
+python3 -I tools/docs-i18n/behind.py report target/docs-behind.json         # pages behind, for each language
+```
+
+It compares with what readers see: the last release `vN.N.0` for CamCraft's website (`site/content`), `main` for its user
+guide (`docs/user-guide`) and for the SolidCraft book. "Behind `main`" in the report is what the next release will bring.
+"Safety warning": a sentence that warns of harm (`DANGER`, `HARM` and `TOLD` in the script) is new, gone or has other words. These
+pages first.
+
+Then for each language, one language in one pull request:
+
+1. Bring the checkouts up to date: `git -C ../Camcraft fetch --tags origin`. Take the release tag as `--ref` for
+   `site/content` and `origin/main` for `docs/user-guide`. Never take a ref that is older than the commit in
+   `pilot/docs-full/<lang>/<part>-check.json`: the pages would go back.
+2. Run `status`, `plan`, `apply`, `build` and `check` as in [Run](#run), once for each of the two folders, with `--memory
+   pilot/docs-full/memory`, a new `--jobs` folder, `--out pilot/docs-full/<lang>/<part>` and `--report
+   pilot/docs-full/<lang>/<part>-check.json`. `plan` writes jobs only for the paragraphs whose text changed.
+   `build` writes every page again, so the footer of each page names the new commit, also of a page with no new paragraph.
+   For `pt-BR`, `pt-PT` and `nb` the tool has another name (`pt`, `no`): copy the folder of the memory to that name in a
+   folder outside the repository, give its parent as `--memory`, and copy the files back at the end.
+3. A page that the English docs no longer have: delete its translation. A new page is in the jobs by itself.
+4. Do the two steps of "After a run" above, and run `scripts/site` and `tools/docs-i18n` tests.
+
+The SolidCraft book is the same with `--project solidcraft --ref origin/main --path docs/book/src`, its four `--page`
+options and `pilot/scbook`.
+
+After the last language, make the last known count again, in its own pull request:
+
+```sh
+python3 -I tools/docs-i18n/behind.py count --out tools/docs-i18n/behind.last.json
+```
+
+The site build makes its own count and takes this file only when GitHub does not answer; the site then shows the date of the
+file. The site is built when something of it changes on `main`, not when CamCraft makes a release: until the first such change
+after a release, or a run of the workflow `labs-site` by hand, the numbers online are those of the build before. The nightly run
+(`docs-behind` in nightly.yml) has today's numbers in its summary, and it fails only when they cannot be counted.
+
+The two sentences of the notice are in `pilot/docs-full/memory/<lang>/behind.jsonl`, machine translated and `reviewed: no`
+like the rest. A new language needs them too; `scripts/site/test_docs_behind.py` asks for them.
+
 ## Compare two local pages
 
 ```sh
