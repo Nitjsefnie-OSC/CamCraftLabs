@@ -142,6 +142,23 @@ pub fn later_status_over(text: &str, shown: &[&str], rows: usize) -> Vec<(String
     status_rows(&lines)
 }
 
+/// `cells` for a panel that may still show `old` and cannot be cleared, as in a listener, which may only
+/// call `set-data` (CamCraftLabs#1498): each text of `old` that `cells` does not write is made empty.
+pub fn over(cells: Vec<(String, Cell)>, old: &[(String, Cell)]) -> Vec<(String, Cell)> {
+    let left = |(path, cell): &&(String, Cell)| {
+        let text = matches!(cell, Cell::Text(_)) && !path.ends_with("/id");
+        text && !cells.iter().any(|(p, _)| p == path)
+    };
+    let empty: Vec<(String, Cell)> = old
+        .iter()
+        .filter(left)
+        .map(|(path, _)| (path.clone(), Cell::Text(String::new())))
+        .collect();
+    let mut out = cells;
+    out.extend(empty);
+    out
+}
+
 /// A status drawn over a panel that was cleared and drawn just before (after a fix): the rows of
 /// [`status_lines`].
 pub fn status_after_draw(text: &str, rows: usize) -> Vec<(String, Cell)> {

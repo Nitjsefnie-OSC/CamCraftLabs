@@ -133,6 +133,7 @@ pub const ENTRIES: Entries = &[
     ("status.saved_unreadable", "The panel's saved list does not read ({reason}): press Check part."),
     ("status.selected", "Selected and framed the row's faces. Hidden behind others? Set SolidCraft's Visual Style to Wireframe."),
     ("status.stale", "The design has changed since this rating: press Check part."),
+    ("status.threads.checked", "Checked as threads now: {threads}. Undo to go back."),
     ("status.threads.nothing", "No tap drill hole to confirm: the rating shown proposes no thread. Press Check part first."),
     ("status.threads.unchanged", "The design's confirmed threads are as they were."),
     ("status.updated", "Plugin updated: restart SolidCraft to finish the update if \"could not refresh\" still shows above."),

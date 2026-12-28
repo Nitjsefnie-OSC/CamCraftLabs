@@ -3,11 +3,22 @@
 
 use super::craft::plugin::types::PluginError;
 use super::craft::plugin::{log, ui_v2 as ui, user_storage};
-use super::{data, fingerprint, first, say, stored, to_wit, token};
+use super::{data, fingerprint, say, stored, to_wit, token};
 use crate::options::{self, PANEL};
+use crate::report::Cell;
 use crate::text::t;
 use crate::{on, panel, steps};
 use serde_json::Value;
+
+/// Draws the panel of a design without a rating. SolidCraft lets the listener write cells but not clear
+/// the panel, so only the user's own step into the workspace (`entered`) clears it. The listener comes
+/// here only for a panel that is empty or shows these cells already.
+fn draw(entered: bool, cells: Vec<(String, Cell)>) -> Result<(), PluginError> {
+    if entered {
+        ui::clear_data(PANEL)?;
+    }
+    ui::set_data(PANEL, &to_wit(cells))
+}
 
 /// The `design.changed` listener (and the same check from the Plugins menu, and when the user opens
 /// the plugin's workspace): when the design's
@@ -32,12 +43,13 @@ pub(super) fn changed(params: &Value) -> Result<Value, PluginError> {
     let entered = params.get("workspace").is_some();
     match reply.get("state") {
         Some(state) if entered || state == "not_rated" => {
-            let said = crate::listen::said_on(stored(crate::listen::SAID)?.as_ref(), &now);
-            first(said.as_deref().unwrap_or(t("status.not_rated_yet")))?;
+            let said = stored(crate::listen::SAID)?;
+            let none = t("status.not_rated_yet");
+            draw(entered, crate::listen::unrated(said.as_ref(), &now, none))?;
             return Ok(reply);
         }
         None if entered && reply["rated"] != true => {
-            first(t("panel.first"))?;
+            draw(entered, crate::report::first(t("panel.first")))?;
             return Ok(reply);
         }
         _ => {}

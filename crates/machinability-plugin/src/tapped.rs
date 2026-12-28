@@ -34,6 +34,13 @@ pub fn unchanged(change: &Change) -> &'static str {
     })
 }
 
+/// The status after a call that changed the list: the threads that the design keeps `now`. None when
+/// the last one was taken out; the new rating stands for itself then.
+pub fn checked(now: &[String]) -> Option<String> {
+    let threads = now.join(", ");
+    (!now.is_empty()).then(|| tf("status.threads.checked", &[("threads", &threads)]))
+}
+
 /// The confirmed threads in the plugin's design document (none when it keeps none); an error
 /// with what to do when the stored value does not read.
 pub fn stored(document: &Value) -> Result<Vec<String>, String> {

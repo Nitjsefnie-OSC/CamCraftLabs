@@ -30,6 +30,7 @@
   "status.saved_unreadable": "Panelens sparade lista kan inte läsas ({reason}): tryck på Kontrollera del.",
   "status.selected": "Radens ytor har markerats och ramats in. Dolda bakom andra? Sätt SolidCrafts Visual Style till Wireframe.",
   "status.stale": "Konstruktionen har ändrats sedan denna bedömning: tryck på Kontrollera del.",
+  "status.threads.checked": "Kontrolleras nu som gängor: {threads}. Ångra för att gå tillbaka.",
   "status.threads.nothing": "Inget hål från borr för gängtapp att bekräfta: visad bedömning föreslår ingen gänga. Kontrollera del först.",
   "status.threads.unchanged": "Konstruktionens bekräftade gängor är som förut.",
   "status.updated": "Pluginet uppdaterat: starta om SolidCraft för att slutföra uppdateringen om \"could not refresh\" visas ovan.",

@@ -5,14 +5,16 @@
 //! plugin's component/step.rs.
 
 use super::craft::plugin::types::PluginError;
-use super::craft::plugin::{log, ui_v2 as ui, user_storage};
-use super::drawn::{current, draw, draw_kept, last_check, status};
+use super::craft::plugin::{log, ui_v2 as ui};
+use super::drawn::{
+    current, draw, draw_kept, first_tab, keep_failed, keep_open, last_check, status,
+};
 use super::{apply, fingerprint, run, say, selection, stored, token};
 use crate::fix::Kind;
+use crate::kept;
 use crate::options::PANEL;
 use crate::steps::{self, Steps};
 use crate::text::t;
-use crate::{kept, mold_tab};
 use plugin_panel::lines;
 use serde_json::{Value, json};
 
@@ -78,17 +80,13 @@ pub(super) fn pour(k: usize) -> Result<Value, PluginError> {
     Ok(json!({"selected": null, "pour": k + 1, "open": open}))
 }
 
-/// The user-storage key of the open line of the tab Make mold before the first check.
-const FIRST_OPEN: &str = "mold_open";
-
 /// A click on line `n` of the tab Make mold: its full text opens or closes. It can be read before
 /// the first check too, which keeps no panel in the work folder.
 pub(super) fn mold(n: usize) -> Result<Value, PluginError> {
     if last_check()?.is_none() {
-        let mut tab = mold_tab::first();
-        tab.open = stored(FIRST_OPEN)?.and_then(|v| usize::try_from(v.as_u64()?).ok());
-        let tab = lines::clicked(&tab, n);
-        user_storage::set(FIRST_OPEN, &json!(tab.open).to_string())?;
+        let tab = lines::clicked(&first_tab()?, n);
+        keep_open(&tab)?;
+        keep_failed(None)?;
         draw(kept::first_cells(&tab), "")?;
         return Ok(json!({"selected": null, "mold": n, "open": tab.open.is_some()}));
     }

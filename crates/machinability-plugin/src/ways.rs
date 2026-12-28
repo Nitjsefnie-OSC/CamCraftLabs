@@ -120,6 +120,10 @@ fn corners(r: &Rating, row: &str, set: &[Target], bodies: usize) -> RowWays {
         };
         let done = match set {
             [_] => 1,
+            // More corners than one press relieves: planning them all takes a part with hundreds over
+            // SolidCraft's limit for one run (the case memory-many_faces). A click on one corner still
+            // offers its relief.
+            _ if set.len() > relieve::MOST => 0,
             _ => together(r, set, shape),
         };
         if done == 0 {

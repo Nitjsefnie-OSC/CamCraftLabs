@@ -104,6 +104,7 @@ fn tell_panel(e: &PluginError) -> Result<Value, PluginError> {
     let cells = kept::failed_cells(&plain.problem, &plain.todo);
     draw(cells, t("status.not_checked"))?;
     keep(None)?;
+    drawn::keep_failed(Some((&plain.problem, &plain.todo)))?;
     Ok(json!({"checked": false, "error": plain.problem, "what_to_do": plain.todo}))
 }
 
@@ -325,7 +326,7 @@ fn changed(params: &Value) -> Result<Value, PluginError> {
     let entered = params.get("workspace").is_some();
     let other = |l: &stale::Last| !l.is_of_design(&now);
     if last.as_ref().is_none_or(|l| entered && other(l)) {
-        return drawn::first().map(|()| reply);
+        return drawn::first(&now, entered).map(|()| reply);
     }
     if let Some(shown) = shown {
         // No note: this entry is read-only. `shown_over` counts its texts instead.

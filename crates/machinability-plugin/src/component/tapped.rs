@@ -48,6 +48,11 @@ pub(super) fn confirm(params: &Value) -> Result<Value, PluginError> {
     run("storage.set", &json!({ "document": doc }))?;
     // The panel's rating used the old list: rate again with the saved settings.
     let (mut reply, _) = rate_run(&json!({ "panel": PANEL }), false)?;
+    // Without its own words the press looks as if it did nothing (CamCraftLabs#1498).
+    if let Some(text) = tapped::checked(&now) {
+        status(&text)?;
+        reply["status"] = json!(text);
+    }
     reply["changed"] = json!(true);
     reply["confirmed"] = json!(now);
     Ok(reply)

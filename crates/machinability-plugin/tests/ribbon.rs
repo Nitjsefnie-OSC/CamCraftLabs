@@ -36,6 +36,18 @@ fn the_dialog_of_show_jaws_tells_the_panel_why_it_refused() {
     assert_eq!(from_ribbon("rate", rate.clone()), rate);
 }
 
+/// The panel names the threads that a press confirmed: the holes themselves look as before.
+#[test]
+fn confirm_threads_says_what_it_did() {
+    let now = ["M5 x 0.8".to_string(), "M6 x 1".to_string()];
+    let said = tapped::checked(&now).expect("a status");
+    assert_eq!(
+        said,
+        "Checked as threads now: M5 x 0.8, M6 x 1. Undo to go back."
+    );
+    assert_eq!(tapped::checked(&[]), None);
+}
+
 /// SolidCraft leaves the dialog out only for an entry without fields.
 #[test]
 fn confirm_threads_runs_at_once() {

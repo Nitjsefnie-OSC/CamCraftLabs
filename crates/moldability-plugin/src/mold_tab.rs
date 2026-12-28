@@ -100,6 +100,16 @@ pub fn first() -> Tab {
     tab(&s.process, all, None)
 }
 
+/// The first lines of [`first`], which say what to do. The listener draws these alone: the whole tab
+/// takes too much of its fixed fuel.
+pub fn top() -> Tab {
+    let lines = ["mold.missing", "status.not_checked_yet"];
+    Tab {
+        lines: lines.map(|id| TabLine::heading(t(id))).to_vec(),
+        open: None,
+    }
+}
+
 /// Puts why the last press made no mold on top, open. A second press takes its place.
 pub fn told(tab: &mut Tab, why: &str) {
     let head = t("mold.told");

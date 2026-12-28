@@ -30,6 +30,7 @@
   "status.saved_unreadable": "L'elenco salvato del pannello non è leggibile ({reason}): premi Controlla pezzo.",
   "status.selected": "Facce della riga selezionate e inquadrate. Nascoste dietro altre? Imposta Visual Style di SolidCraft su Wireframe.",
   "status.stale": "Il progetto è cambiato dopo questa valutazione: premi Controlla pezzo.",
+  "status.threads.checked": "Ora controllati come filettature: {threads}. Annulla per tornare indietro.",
   "status.threads.nothing": "Nessun preforo per maschio da confermare: la valutazione mostrata non propone filettature. Premi prima Controlla pezzo.",
   "status.threads.unchanged": "Le filettature confermate del progetto sono rimaste com'erano.",
   "status.updated": "Plugin aggiornato: riavvia SolidCraft per completare l'aggiornamento se sopra compare ancora \"could not refresh\".",

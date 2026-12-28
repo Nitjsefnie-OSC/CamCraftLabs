@@ -174,3 +174,16 @@ fn small_text_helpers() {
     assert_eq!(mm(4.0), "4");
     assert_eq!(mm(25.46), "25.5");
 }
+
+/// A listener cannot clear the panel: what `old` wrote beyond the new cells is made empty.
+#[test]
+fn cells_go_over_all_of_the_old_ones() {
+    let old = plugin_panel::text_rows("step", &["one".into(), "two".into(), "three".into()]);
+    let new = plugin_panel::text_rows("step", &["new".into()]);
+    let out = plugin_panel::over(new.clone(), &old);
+    assert_eq!(out[..new.len()], new);
+    let rest: Vec<&plugin_panel::Cell> = out[new.len()..].iter().map(|(_, c)| c).collect();
+    let empty = plugin_panel::Cell::Text(String::new());
+    assert_eq!(rest, [&empty, &empty]);
+    assert_eq!(plugin_panel::over(new.clone(), &new), new);
+}

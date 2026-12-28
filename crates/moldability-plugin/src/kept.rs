@@ -114,6 +114,46 @@ pub fn failed_cells(problem: &str, todo: &str) -> Vec<(String, Cell)> {
     out
 }
 
+/// Why the last check did not finish, and on which design: the listener draws the same rows again.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct Failed {
+    pub design: Option<String>,
+    pub problem: String,
+    pub todo: String,
+}
+
+impl Failed {
+    pub fn new(token: &Value, problem: &str, todo: &str) -> Failed {
+        Failed {
+            design: machinability_plugin::rated::design_id(token),
+            problem: problem.into(),
+            todo: todo.into(),
+        }
+    }
+
+    fn cells(&self) -> Vec<(String, Cell)> {
+        failed_cells(&self.problem, &self.todo)
+    }
+}
+
+/// The panel of the design `now` names, which no check has filled: why its check failed, or what to do
+/// first. With `noted`, the status that an entry drew last, the cells also empty every row that such a
+/// panel can still show, for the listener, which cannot clear it (CamCraftLabs#1498).
+pub fn unchecked_cells(
+    failed: Option<&Failed>,
+    now: &Value,
+    mold: &Tab,
+    noted: Option<&str>,
+) -> Vec<(String, Cell)> {
+    let id = machinability_plugin::rated::design_id(now);
+    let own = failed.filter(|f| id.is_some() && f.design == id);
+    let cells = own.map_or_else(|| first_cells(mold), Failed::cells);
+    let Some(noted) = noted else { return cells };
+    let mut old = failed.map(Failed::cells).unwrap_or_default();
+    old.extend(report::status(&[noted]));
+    panel::over(cells, &old)
+}
+
 /// The panel before the first check: what to press, and what is checked then. `mold` is the tab
 /// Mold. No button but the two at the top is on.
 pub fn first_cells(mold: &Tab) -> Vec<(String, Cell)> {

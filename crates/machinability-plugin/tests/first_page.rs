@@ -2,6 +2,7 @@
 //! beside each grey button why it is grey (CamCraftLabs#1498).
 //! Provenance: our own tests.
 
+use machinability_plugin::failure::{Plain, rate_cells};
 use machinability_plugin::listen;
 use machinability_plugin::make_it::ASK_ENTRY;
 use machinability_plugin::report::{Cell, LAYOUT, Widget, first};
@@ -58,17 +59,41 @@ fn each_tab_says_what_to_do_first() {
 }
 
 /// After a check of an empty design the reason stands in the panel, and the listener that runs right
-/// after it does not take it away; another design does not get it.
+/// after it draws the same rows; another design does not get it.
 #[test]
 fn what_a_press_said_stays_on_its_own_design() {
     let why = "There is no part in this design.";
     let empty = json!({"document_id": "a", "revision": "r:1"});
-    let kept = listen::said(&empty, why);
     let later = json!({"document_id": "a", "revision": "r:9"});
-    assert_eq!(listen::said_on(Some(&kept), &later).as_deref(), Some(why));
     let other = json!({"document_id": "b", "revision": "r:1"});
-    assert_eq!(listen::said_on(Some(&kept), &other), None);
-    assert_eq!(listen::said_on(None, &empty), None);
-    assert_eq!(listen::said_on(Some(&kept), &json!({})), None);
-    assert_eq!(text(&first(why), "status"), why);
+    let kept = listen::said(&empty, why);
+    let none = json!({});
+    let panel = |kept, token| listen::unrated(kept, token, "none");
+    assert_eq!(panel(Some(&kept), &later), first(why));
+    for (kept, token) in [(Some(&kept), &other), (None, &empty), (Some(&kept), &none)] {
+        assert_eq!(panel(kept, token), first("none"));
+    }
+    let plain = Plain {
+        problem: why.into(),
+        todo: "Open a part.".into(),
+    };
+    let kept = listen::failed(&empty, &plain);
+    assert_eq!(panel(Some(&kept), &later), rate_cells(&plain));
+    assert_eq!(panel(Some(&kept), &other), first("none"));
+}
+
+/// SolidCraft v0.75.0 lets a listener write cells and refuses `clear-data`: the whole panel then says
+/// "could not refresh". So only the step into the workspace clears it.
+#[test]
+fn the_listener_does_not_clear_the_panel() {
+    let source = include_str!("../src/component/changed.rs");
+    assert_eq!(source.matches("clear_data(").count(), 1);
+    assert!(source.contains("if entered {\n        ui::clear_data(PANEL)?;\n    }"));
+    // The helpers of the presses clear it.
+    let helpers = source.lines().find(|l| l.starts_with("use super::{"));
+    let helpers = helpers.expect("the helpers");
+    for name in ["first", "status", "draw"] {
+        let used = helpers.split(|c: char| !c.is_alphanumeric() && c != '_');
+        assert!(!used.into_iter().any(|w| w == name), "{name}");
+    }
 }

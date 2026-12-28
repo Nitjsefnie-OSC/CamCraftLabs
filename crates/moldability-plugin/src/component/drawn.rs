@@ -5,11 +5,12 @@
 use super::craft::plugin::types::PluginError;
 use super::craft::plugin::{files, ui_v2 as ui, user_storage};
 use super::{fingerprint, invalid, stored, to_wit, token};
-use crate::kept::{self, Kept};
+use crate::kept::{self, Failed, Kept};
 use crate::options::PANEL;
 use crate::stale::{self, Last};
 use crate::text::t;
 use plugin_panel::Cell;
+use plugin_panel::lines::Tab;
 use serde_json::{Value, json};
 
 /// The user-storage key of the status text that the last edit entry drew (a check, a click, a
@@ -45,10 +46,52 @@ pub(super) fn draw_kept(
     keep(last.map(|l| l.with_steps(&panel.steps).with_buttons(&panel.on())))
 }
 
-/// Draws the panel that no check has filled. It keeps nothing, so a read entry may call it.
-pub(super) fn first() -> Result<(), PluginError> {
-    ui::clear_data(PANEL)?;
-    draw_over(kept::first_cells(&crate::mold_tab::first()))
+/// The user-storage key of why the last check did not finish.
+const FAILED: &str = "failed";
+/// The user-storage key of the open line of the tab Mold before the first check.
+const FIRST_OPEN: &str = "mold_open";
+
+/// Keeps why the check of the design as it is now did not finish; none forgets it.
+pub(super) fn keep_failed(why: Option<(&str, &str)>) -> Result<(), PluginError> {
+    match why {
+        Some((problem, todo)) => {
+            let failed = Failed::new(&token()?, problem, todo);
+            user_storage::set(FAILED, &json!(failed).to_string())
+        }
+        None => user_storage::remove(FAILED).map(|_| ()),
+    }
+}
+
+/// The tab Mold before the first check, with the line open that the user opened.
+pub(super) fn first_tab() -> Result<Tab, PluginError> {
+    let mut tab = crate::mold_tab::first();
+    tab.open = stored(FIRST_OPEN)?.and_then(|v| usize::try_from(v.as_u64()?).ok());
+    Ok(tab)
+}
+
+/// Keeps the open line of [`first_tab`].
+pub(super) fn keep_open(tab: &Tab) -> Result<(), PluginError> {
+    user_storage::set(FIRST_OPEN, &json!(tab.open).to_string())
+}
+
+/// Draws the panel of the design `now` names, which no check has filled. SolidCraft lets the listener
+/// write cells but not clear the panel, so only the user's own step into the workspace (`entered`)
+/// clears it; else the cells go over all that the panel can show. It keeps nothing.
+pub(super) fn first(now: &Value, entered: bool) -> Result<(), PluginError> {
+    let failed = stored(FAILED)?.and_then(|v| serde_json::from_value(v).ok());
+    if entered {
+        ui::clear_data(PANEL)?;
+        let tab = first_tab()?;
+        return draw_over(kept::unchecked_cells(failed.as_ref(), now, &tab, None));
+    }
+    let noted = noted()?.unwrap_or_default();
+    let tab = crate::mold_tab::top();
+    draw_over(kept::unchecked_cells(
+        failed.as_ref(),
+        now,
+        &tab,
+        Some(&noted),
+    ))
 }
 
 /// Draws `cells` over the panel's rows. It writes nothing, so the listener may call it.
