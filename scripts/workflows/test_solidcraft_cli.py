@@ -16,6 +16,12 @@ TOOLS = os.path.join(ROOT, "tools", "solidcraft-cli")
 sys.path.insert(0, TOOLS)
 import newest  # noqa: E402
 
+# The four systems the pin covers, with the asset name of each program on it (CamCraftLabs#1484).
+SYSTEMS = (("Linux", "x86_64", "linux-x86_64.tar.gz", "x86_64-linux.tar.gz"),
+           ("Linux", "aarch64", "linux-aarch64.tar.gz", "aarch64-linux.tar.gz"),
+           ("Darwin", "x86_64", "macos-x86_64.zip", "x86_64-macos.tar.gz"),
+           ("Darwin", "arm64", "macos-aarch64.zip", "aarch64-macos.tar.gz"))
+
 SHIMS = ["crates/machinability-plugin/ci/install-tools.sh", "tools/mold-make/install-solidcraft.sh",
          *(f"release/solidcraft-{p}/repo/ci/install-tools.sh"
            for p in ("machinability", "moldability", "make-parametric", "nc2sc", "shop-recipes"))]
@@ -144,6 +150,100 @@ class Scripts(unittest.TestCase):
         self.assertTrue(asked[0].startswith("https://github.com/tangency-labs/solidcraft/releases/download/v"), asked)
         self.assertFalse(os.path.exists(os.path.join(self.bin, "unpacked")))
 
+
+
+    # The few tools install.sh runs that are not stand-ins (CamCraftLabs#1484).
+    # touch is for the stand-ins: without it an unpacker that did run would leave no trace.
+    CORE = ("rm", "mkdir", "find", "head", "chmod", "basename", "dirname", "touch")
+
+    def isolated_env(self, bindir=None, extra=()):
+        """A PATH of one folder: the stand-ins of the test, plus links to the core tools. Nothing
+        else is on the PATH, so a test can leave a checksum tool out, as a Mac has no sha256sum."""
+        bindir = bindir or self.bin
+        for name in self.CORE + tuple(extra):
+            link = os.path.join(bindir, name)
+            if not os.path.lexists(link):
+                for directory in ("/bin", "/usr/bin", "/usr/sbin", "/sbin"):
+                    candidate = os.path.join(directory, name)
+                    if os.path.exists(candidate):
+                        os.symlink(candidate, link)
+                        break
+        return {"PATH": bindir}
+
+    def test_the_default_installs_both_programs_on_every_pinned_system(self):
+        install = os.path.join(TOOLS, "install.sh")
+        version = newest.pinned(text("tools/solidcraft-cli/pin.env"))
+        wasm = text("tools/solidcraft-cli/install.sh")
+        wasm_version = re.search(r"(?m)^WASM_TOOLS_VERSION=(\S+)$", wasm).group(1)
+        for osname, machine, sc_asset, wt_asset in SYSTEMS:
+            with self.subTest(system=f"{osname}-{machine}"):
+                tmp = tempfile.TemporaryDirectory()
+                self.addCleanup(tmp.cleanup)
+                bin = os.path.join(tmp.name, "bin")
+                os.mkdir(bin)
+
+                def program(name, body):
+                    path = os.path.join(bin, name)
+                    with open(path, "w", encoding="utf-8") as f:
+                        f.write(f"#!/bin/sh\n{body}\n")
+                    os.chmod(path, os.stat(path).st_mode | stat.S_IXUSR)
+
+                program("uname", f'case "$1" in -s) echo {osname} ;; *) echo {machine} ;; esac')
+                program("curl", 'echo "$6" >> "$(dirname "$0")/asked"; echo other > "$5"')
+                # The sums here always agree, so the test sees which files each system asks for.
+                # The macOS stand-in has shasum and no sha256sum, as a stock Mac does; the
+                # isolated PATH keeps the machine's own sha256sum out of the way.
+                if osname == "Linux":
+                    program("sha256sum", "read -r sum file; exit 0")
+                else:
+                    program("shasum", "read -r sum file; exit 0")
+                for unpacker in ("tar", "unzip"):
+                    program(unpacker, 'case "$2" in *solidcraft-cli*) : > "$4/solidcraft-cli";; '
+                                     '*) : > "$4/wasm-tools";; esac')
+                out = os.path.join(tmp.name, "out")
+                done = subprocess.run(["/bin/sh", install, out], capture_output=True, text=True,
+                                      env=self.isolated_env(bin), check=False)
+                self.assertEqual(done.returncode, 0, done.stderr)
+                with open(os.path.join(bin, "asked"), encoding="utf-8") as f:
+                    asked = f.read().split()
+                self.assertEqual(asked, [
+                    f"https://github.com/tangency-labs/solidcraft/releases/download/v{version}"
+                    f"/solidcraft-cli-{version}-{sc_asset}",
+                    f"https://github.com/bytecodealliance/wasm-tools/releases/download/v{wasm_version}"
+                    f"/wasm-tools-{wasm_version}-{wt_asset}"])
+                for prog in ("solidcraft-cli", "wasm-tools"):
+                    path = os.path.join(out, prog, prog)
+                    self.assertTrue(os.access(path, os.X_OK), path)
+
+    def test_a_system_without_sha256sum_refuses_another_sum_with_shasum(self):
+        # As test_a_download_with_another_sum_is_refused_and_not_unpacked, on a machine whose
+        # checksum tool is shasum -a 256 and which has no sha256sum at all (CamCraftLabs#1484).
+        self.program("uname", 'case "$1" in -s) echo Darwin ;; *) echo arm64 ;; esac')
+        self.program("curl", 'echo "$6" >> "$(dirname "$0")/asked"; echo other > "$5"')
+        self.program("shasum", 'echo "$*" > "$(dirname "$0")/summed"; read -r sum file; '
+                               '[ "$(python3 -I "$(dirname "$0")/sum.py" "$file")" = "$sum" ]')
+        self.program("unzip", 'touch "$(dirname "$0")/unpacked"')
+        with open(os.path.join(self.bin, "sum.py"), "w", encoding="utf-8") as f:
+            f.write("import hashlib, sys\nprint(hashlib.sha256(open(sys.argv[1], 'rb').read()).hexdigest())\n")
+        done = subprocess.run(
+            ["/bin/sh", os.path.join(TOOLS, "install.sh"), os.path.join(self.tmp.name, "out"), "solidcraft-cli"],
+            capture_output=True, text=True, env=self.isolated_env(extra=("python3",)), check=False)
+        self.assertNotEqual(done.returncode, 0)
+        with open(os.path.join(self.bin, "asked"), encoding="utf-8") as f:
+            asked = f.read().split()
+        self.assertEqual(len(asked), 1, asked)
+        self.assertTrue(asked[0].endswith("-macos-aarch64.zip"), asked)
+        # shasum itself ran, as SHA-256: a missing checksum tool also stops the script.
+        with open(os.path.join(self.bin, "summed"), encoding="utf-8") as f:
+            self.assertEqual(f.read().strip(), "-a 256 -c -")
+        self.assertFalse(os.path.exists(os.path.join(self.bin, "unpacked")))
+
+    def test_every_pinned_digest_is_a_sha256(self):
+        sums = re.findall(r"(?m)^(?:SOLIDCRAFT|WASM_TOOLS)_SHA256_\w+=([0-9a-f]+)$",
+                          text("tools/solidcraft-cli/pin.env") + text("tools/solidcraft-cli/install.sh"))
+        self.assertGreaterEqual(len(sums), 8)
+        for digest in sums:
+            self.assertEqual(len(digest), 64, digest)
 
 if __name__ == "__main__":
     unittest.main()
