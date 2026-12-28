@@ -3,14 +3,15 @@ page (CamCraftLabs#1490). Provenance: our own design; every picture is the real 
 tool itself, made by a script at each build of the site, never a drawing of a result the tool
 did not give.
 
-    python3 -I scripts/site/heroes.py OUT --machinability BIN --mold BIN --nc-lint BIN --site-hero BIN
+    python3 -I scripts/site/heroes.py OUT --machinability BIN --mold BIN --nc-lint BIN \
+        --postcheck-hero BIN --formulas-hero BIN
     python3 -I scripts/site/heroes.py --check OUT    exit 1 when a picture is missing
 
 The nc-lint picture is the output of the `nc-lint` command on the seeded example the page loads;
 the post checker and formulas pictures are the JSON that those pages read, from the same crates
-(the site-hero command runs their rlib); the two part pictures are the SVG that
-`machinability render --page` and `mold render --page` make, with the findings marked. build.sh
-runs this after topbar.py and before versions.py.
+(the site-hero-postcheck and site-hero-formulas commands run their rlibs); the two part pictures
+are the SVG that `machinability render --page` and `mold render --page` make, with the findings
+marked. build.sh runs this after topbar.py and before versions.py.
 """
 
 import argparse
@@ -264,9 +265,9 @@ def link_css(html: str, up: str = "") -> str:
 def build(out: Path, bins: dict) -> None:
     nc = json.loads(run([bins["nc_lint"], "lint", "--control", NCLINT_CONTROL, "--format", "json",
                          NCLINT_EXAMPLE], ok=(0, 1)))
-    post = json.loads(run([bins["site_hero"], "postcheck", "--control", POSTCHECK_CONTROL,
+    post = json.loads(run([bins["postcheck_hero"], "postcheck", "--control", POSTCHECK_CONTROL,
                            "--program", POSTCHECK_EXAMPLE]))
-    form = json.loads(run([bins["site_hero"], "formulas", "--id", FORMULA_ID,
+    form = json.loads(run([bins["formulas_hero"], "formulas", "--id", FORMULA_ID,
                            "--values", json.dumps(FORMULA_VALUES)]))
     heroes = {
         "nclint-web": nclint_hero(nc),
@@ -334,16 +335,18 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--machinability")
     ap.add_argument("--mold")
     ap.add_argument("--nc-lint", dest="nc_lint")
-    ap.add_argument("--site-hero", dest="site_hero")
+    ap.add_argument("--postcheck-hero", dest="postcheck_hero")
+    ap.add_argument("--formulas-hero", dest="formulas_hero")
     a = ap.parse_args(argv)
     try:
         if a.check:
             bad = check(a.out)
         else:
             bins = {"machinability": a.machinability, "mold": a.mold, "nc_lint": a.nc_lint,
-                    "site_hero": a.site_hero}
+                    "postcheck_hero": a.postcheck_hero, "formulas_hero": a.formulas_hero}
             if not all(bins.values()):
-                raise HeroError("build mode needs --machinability, --mold, --nc-lint and --site-hero")
+                raise HeroError("build mode needs --machinability, --mold, --nc-lint, "
+                                "--postcheck-hero and --formulas-hero")
             build(a.out, bins)
             bad = check(a.out)
     except (HeroError, OSError, ValueError, KeyError, json.JSONDecodeError) as e:

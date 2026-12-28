@@ -13,22 +13,25 @@ the home page:
 
 - nc-lint: the `nc-lint` command on the seeded example the page loads, the line with the mistake and
   the finding under it with the manual and page.
-- Post checker: the `site-hero` command (the rlib of `postcheck-web`, the JSON the page reads) on the
-  seeded example: a block the control refuses, with the page of its manual.
-- Formulas: the `site-hero` command (the rlib of `formulas-web`) computes cusp height for R = 5 mm
-  and s = 6 mm; the sketch is drawn to those computed sizes.
+- Post checker: the `site-hero-postcheck` command (the rlib of `postcheck-web`, the JSON the page
+  reads) on the seeded example: a block the control refuses, with the page of its manual.
+- Formulas: the `site-hero-formulas` command (the rlib of `formulas-web`) computes cusp height for
+  R = 5 mm and s = 6 mm; the sketch is drawn to those computed sizes.
 - Machinability and Moldability: the first SVG of `machinability render --page` and
   `mold render --page` on the `undercut` example part, with the problem faces (draft and undercut)
   marked; the same build step already runs those commands for the example reports.
 
-The new crate `crates/site-hero` is Labs-only (never folded in): it prints the JSON the two web
-pages read, so the pictures come from the same code the pages run. The pictures are inline HTML and
-SVG styled by one shared `labs-hero.css` on the shared `--labs-*` palette, so they follow the light
-and dark choice of every page; the tool pages' CSP forbids image files, so nothing is loaded from a
-file. On a phone the picture is capped in height and its caption is hidden (the aria-label says what
-it shows), so the control that starts the tool stays in view without scrolling;
-`scripts/site/hero-phone-test.mjs` checks that in headless Chrome in CI. The home page says pdf2sc
-reads the numbers by itself, as it does since 0.1.0.
+The two new crates `crates/site-hero-postcheck` and `crates/site-hero-formulas` are Labs-only
+(never folded in): each prints the JSON one web page reads, so the pictures come from the same code
+the pages run. They are two crates, not one: the two web modules export the same wasm symbol names
+(`input_buffer`, `output_ptr`), and one native binary cannot hold both rlibs (Linux's linker
+refuses the duplicate symbols). The pictures are inline HTML and SVG styled by one shared
+`labs-hero.css` on the shared `--labs-*` palette, so they follow the light and dark choice of every
+page; the tool pages' CSP forbids image files, so nothing is loaded from a file. On a phone the
+picture is capped in height and its caption is hidden (the aria-label says what it shows), so the
+control that starts the tool stays in view without scrolling; `scripts/site/hero-phone-test.mjs`
+checks that in headless Chrome in CI. The home page says pdf2sc reads the numbers by itself, as it
+does since 0.1.0.
 
 **Why.** The issue: of 12 pages, only the plugins page showed what a tool does, and a visitor had to
 read to find out. Real output, made by a script, is the rule the issue set: a picture must never
@@ -38,7 +41,8 @@ no stored binary, and is checked by the site job of CI.
 
 **Dropped.** Stored PNG/SVG pictures made once by hand: they go stale and can show what the tool did
 not give. A binary inside `camcraft-postcheck` or the two `*-web` crates: those crates keep their
-fold-in shape and their wasm-only purpose; a separate Labs crate carries the run instead. Image
+fold-in shape and their wasm-only purpose; separate Labs crates carry the run instead. One crate
+for both commands: the two web rlibs clash in one binary (above). Image
 files (`<img src=...>`): the tool pages' CSP allows no image but `data:`, and a file per tool is one
 more thing to deploy. A picture for the support page and for nc2sc and pdf2sc on the home page:
 those tools have no output this repository can make (the support page lists facts; the nc2sc and
@@ -47,5 +51,5 @@ and a drawing of what they do is exactly what the issue forbids.
 
 **Cost to change.** Another tool joins the site: one hero function and one entry in `TOOLES` of
 `heroes.py`, and its page gets the picture at the next build. A different picture: change the one
-function; nothing is stored. Fold-in: `site-hero` stays out; the two web crates and the CLIs are
-unchanged.
+function; nothing is stored. Fold-in: the two `site-hero-*` crates stay out; the two web crates and
+the CLIs are unchanged.
