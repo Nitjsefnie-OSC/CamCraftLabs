@@ -10,7 +10,7 @@ use crate::report::{self, NONE_ROW};
 use crate::steps::{self, Steps};
 use crate::text::t;
 use plugin_panel::lines::{self, Tab};
-use plugin_panel::{self as panel, Cell, WIDTH, switch};
+use plugin_panel::{self as panel, Cell, switch};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
@@ -30,17 +30,14 @@ pub struct Kept {
     /// The advice of the tab Pour (pour.rs).
     #[serde(default)]
     pub pour: crate::pour::Shown,
-    /// The lines of the tab All (CamCraftLabs#1415), which of them is chosen, and whether the
-    /// details list every one. A panel of an older version has no lines.
+    /// The lines of the tab All (CamCraftLabs#1415), which of them is chosen, and whether every one
+    /// is open. A panel of an older version has no lines.
     #[serde(default)]
     pub overview: Vec<crate::overview::Entry>,
     #[serde(default)]
     pub chosen: Option<usize>,
     #[serde(default)]
     pub all: bool,
-    /// The details are whole, not folded (`plugin_panel::overview::folded`).
-    #[serde(default)]
-    pub more: bool,
     /// The tab Make mold (mold_tab.rs).
     pub mold: Tab,
     /// Nothing is missing for a mold, and no press on **Make mold** was refused since the check.
@@ -102,26 +99,29 @@ fn no_advice() -> Vec<(String, Cell)> {
 }
 
 /// The panel after a check that did not finish: no rows of an old check; the top and the status
-/// say so, and the tab Fix and the list say what went wrong and what to do.
+/// say so, and each tab says what went wrong and what to do.
 pub fn failed_cells(problem: &str, todo: &str) -> Vec<(String, Cell)> {
     let said = [problem, todo].map(|x| (false, x.to_string()));
-    let mut out = steps::cells(&steps::unchecked(), &said);
+    // What to do stands in the tabs: pressing Check part again may not be it.
+    let top = [t("step.answer.none").into(), String::new()];
+    let mut out = steps::cells(&top, &said);
     out.extend(report::status(&[t("status.not_checked")]));
-    let lines: Vec<(String, String)> = [problem, todo]
-        .iter()
-        .flat_map(|t| panel::wrap(t, WIDTH))
-        .map(|t| (NONE_ROW.to_string(), t))
-        .collect();
-    out.extend(panel::list_rows(crate::overview::DETAILS, &lines));
+    for bind in [plugin_panel::overview::BIND, mold_tab::BIND] {
+        let text = |x: &str| panel::Item::new(NONE_ROW, x, 0);
+        out.extend(panel::item_rows(bind, &[text(problem), text(todo)]));
+    }
     out.extend(no_advice());
     out
 }
 
 /// The panel before the first check: what to press, and what is checked then. `mold` is the tab
-/// Make mold. No button but the two at the top is on.
+/// Mold. No button but the two at the top is on.
 pub fn first_cells(mold: &Tab) -> Vec<(String, Cell)> {
     let (top, lines) = steps::first();
     let mut out = steps::cells(&top, &lines);
+    out.extend(report::status(&[t("status.not_checked_yet")]));
+    let list = panel::Item::new(NONE_ROW, t("panel.first"), 0);
+    out.extend(panel::item_rows(plugin_panel::overview::BIND, &[list]));
     out.extend(lines::rows(mold_tab::BIND, mold));
     out.extend(no_advice());
     out

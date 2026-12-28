@@ -8,13 +8,13 @@ use plugin_panel::{Cell, Widget as W, Workspace, declarations, table};
 use serde_json::json;
 
 const BUTTONS: [(&str, &str); 2] = [("check", "Check again"), ("settings", "Settings")];
-const COLUMNS: [(&str, &str); 2] = [("problem", "Problem"), ("fix", "Fix")];
 const FIX: [(&str, &str); 1] = [("fix", "Fix it")];
 const SEW: [Workspace; 1] = [Workspace {
     id: "demo",
     name: "Demo",
     icon: "ws_design",
     groups: &[("Save", &["report", "log"]), ("Set up", &["settings"])],
+    on_enter: "changed",
 }];
 const LAYOUT: [W; 7] = [
     W::Group(&[1, 2, 3, 5, 6]),
@@ -26,12 +26,8 @@ const LAYOUT: [W; 7] = [
         label: "Findings: click one",
         on_select: Some("show"),
     },
-    W::Columns {
-        bind: "/overview",
-        columns: &COLUMNS,
-        on_select: Some("show"),
-    },
     W::Switched(&FIX),
+    W::List { bind: "/status" },
 ];
 
 #[test]
@@ -67,15 +63,12 @@ fn declarations_write_every_node() {
     assert_eq!(nodes[4]["widget"]["table"]["on_select"], "show");
     assert_eq!(
         nodes[5],
-        json!({"widget": {"table": {"bind": "/overview", "row_id": "id",
-            "columns": [{"key": "problem", "label": "Problem", "unit": null},
-                {"key": "fix", "label": "Fix", "unit": null}],
-            "select": "single", "on_select": "show", "on_edit": null}}})
+        json!({"widget": {"toolbar": [{"label": "Fix it", "icon": null, "entry": "fix",
+            "enabled": {"bind": "/on/fix"}}]}})
     );
     assert_eq!(
         nodes[6],
-        json!({"widget": {"toolbar": [{"label": "Fix it", "icon": null, "entry": "fix",
-            "enabled": {"bind": "/on/fix"}}]}})
+        json!({"widget": {"item-list": {"bind": "/status", "on_select": null}}})
     );
 }
 
@@ -89,7 +82,7 @@ fn a_workspace_has_its_ribbon_and_the_panel() {
             "ribbon": [{"name": "Demo", "groups": [
                 {"name": "Save", "entries": ["report", "log"]},
                 {"name": "Set up", "entries": ["settings"]}]}],
-            "panels": [["right", ["results"]]], "builtin_panels": ["browser"]}])
+            "panels": [["right", ["results"]]], "builtin_panels": ["browser"], "on_enter": "changed"}])
     );
     let w = &glue::describe(&LAYOUT, &SEW).workspaces[0];
     assert_eq!((w.id.as_str(), w.name.as_str()), ("demo", "Demo"));
@@ -105,7 +98,10 @@ fn a_workspace_has_its_ribbon_and_the_panel() {
     assert_eq!(groups, [("Save", 2), ("Set up", 1)]);
     assert_eq!(w.panels, [(wit::DockZone::Right, vec!["demo".to_string()])]);
     assert_eq!(w.builtin_panels, ["browser"]);
-    assert_eq!((&w.on_enter, &w.on_exit), (&None, &None));
+    assert_eq!(
+        (w.on_enter.as_deref(), &w.on_exit),
+        (Some("changed"), &None)
+    );
 }
 
 /// Stand-ins with the shapes wit-bindgen generates for SolidCraft's WIT (wit/plugin.wit of the
@@ -117,6 +113,7 @@ mod wit {
         Tabs(Vec<Tab>),
         Toolbar(Vec<ButtonSpec>),
         Table(TableSpec),
+        ItemList(ListSpec),
         #[allow(dead_code)]
         Text(String),
     }
@@ -188,6 +185,11 @@ mod wit {
         pub on_edit: Option<String>,
     }
     #[derive(Debug, PartialEq)]
+    pub struct ListSpec {
+        pub bind: String,
+        pub on_select: Option<String>,
+    }
+    #[derive(Debug, PartialEq)]
     pub struct Node {
         pub widget: Widget,
     }
@@ -232,9 +234,9 @@ mod wit {
 
 mod glue {
     use super::wit::{
-        BindableBool, ButtonSpec, Column, Datum, Declarations, DesignKind, DockZone, Layout, Node,
-        PanelSpec, RibbonGroup, RibbonTab, SelectionMode, Tab, TableSpec, Widget, WitValue,
-        WorkspaceSpec,
+        BindableBool, ButtonSpec, Column, Datum, Declarations, DesignKind, DockZone, Layout,
+        ListSpec, Node, PanelSpec, RibbonGroup, RibbonTab, SelectionMode, Tab, TableSpec, Widget,
+        WitValue, WorkspaceSpec,
     };
     plugin_panel::wit_ui!();
     plugin_panel::wit_data!();
@@ -259,7 +261,7 @@ mod glue {
 
 #[test]
 fn wit_ui_copies_the_layout_into_the_records() {
-    use wit::{ButtonSpec, Column, DockZone, SelectionMode, Tab, TableSpec, Widget};
+    use wit::{ButtonSpec, Column, DockZone, ListSpec, SelectionMode, Tab, TableSpec, Widget};
     let d = glue::describe(&LAYOUT, &[]);
     assert_eq!(d.ui_version, 1);
     assert!(d.workspaces.is_empty());
@@ -313,17 +315,8 @@ fn wit_ui_copies_the_layout_into_the_records() {
         }
         other => panic!("not a table: {other:?}"),
     }
-    match w[5] {
-        Widget::Table(t) => {
-            let columns = t.columns.iter().map(|c| (c.key.as_str(), c.label.as_str()));
-            assert_eq!(columns.collect::<Vec<_>>(), COLUMNS);
-            assert_eq!(t.select, SelectionMode::Single);
-            assert_eq!(t.on_select.as_deref(), Some("show"));
-        }
-        other => panic!("not a table: {other:?}"),
-    }
     assert_eq!(
-        *w[6],
+        *w[5],
         Widget::Toolbar(vec![ButtonSpec {
             label: "Fix it".into(),
             icon: None,
@@ -331,6 +324,11 @@ fn wit_ui_copies_the_layout_into_the_records() {
             enabled: Some(wit::BindableBool::Bind("/on/fix".into())),
         }])
     );
+    let status = ListSpec {
+        bind: "/status".into(),
+        on_select: None,
+    };
+    assert_eq!(*w[6], Widget::ItemList(status));
 }
 
 #[test]
@@ -352,6 +350,8 @@ fn wit_ui_and_json_agree_on_every_node() {
             wit::Widget::Tabs(_) => "tabs",
             wit::Widget::Toolbar(_) => "toolbar",
             wit::Widget::Table(_) => "table",
+            // SolidCraft v0.75.0 `craft-plugin` `ui.rs` names the widgets in kebab case.
+            wit::Widget::ItemList(_) => "item-list",
             wit::Widget::Text(_) => "text",
         };
         assert_eq!(kind.as_deref(), Some(want));

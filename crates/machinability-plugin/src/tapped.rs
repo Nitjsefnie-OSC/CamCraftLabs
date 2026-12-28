@@ -208,14 +208,8 @@ pub fn add(rated: &mut crate::Rated) {
     let Some(text) = sentence(&rated.analysis) else {
         return;
     };
-    let rows = crate::panel::wrap(&text, crate::panel::WIDTH);
-    rated.model.rating.extend(rows);
-    let saved = crate::list::Saved {
-        model: rated.model.clone(),
-        view: Default::default(),
-        chosen: None,
-        status: t("status.rated").into(),
-    };
+    rated.model.rating.push(text);
+    let saved = crate::list::Saved::new(rated.model.clone(), t("status.rated"));
     rated.cells = crate::report::screen(&saved);
 }
 
@@ -242,12 +236,16 @@ pub fn proposed_for(record: Option<&Value>, id: Option<&str>) -> Vec<String> {
         .unwrap_or_default()
 }
 
-/// The entry's input schema: no field confirms every proposal of the rating shown.
+/// The entry's input schema: no field confirms every proposal of the rating shown. SolidCraft opens
+/// a dialog for each entry with `properties`, so what a script may send stands beside them, and the
+/// button confirms at once (CamCraftLabs#1498).
 pub fn schema() -> Value {
-    json!({"type": "object", "additionalProperties": true, "properties": {
-        "thread": {"type": "string", "title": t("field.thread"), "default": "",
-            "description": t("field.thread.help")},
-        "remove": {"type": "string", "title": t("field.thread_remove"), "default": "",
-            "description": tf("field.thread_remove.help", &[("all", &REMOVE_ALL)])}
+    json!({"type": "object", "additionalProperties": true, "properties": {},
+        "x-solidcraft-dialog": false,
+        "patternProperties": {
+            "^thread$": {"type": "string", "title": t("field.thread"),
+                "description": t("field.thread.help")},
+            "^remove$": {"type": "string", "title": t("field.thread_remove"),
+                "description": tf("field.thread_remove.help", &[("all", &REMOVE_ALL)])}
     }})
 }

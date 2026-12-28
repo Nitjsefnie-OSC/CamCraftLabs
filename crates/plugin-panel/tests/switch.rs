@@ -58,11 +58,12 @@ fn a_click_opens_the_full_text_of_a_line_and_the_next_click_closes_it() {
     let shut = tab();
     assert_eq!(
         texts(&lines::rows("mold", &shut)),
-        ["The steps", "1. Split the block"]
+        ["The steps", "+ 1. Split the block"]
     );
     assert_eq!(lines::line_of("m1"), Some(1));
     let open = lines::clicked(&shut, 1);
     let cells = lines::rows("mold", &open);
+    assert_eq!(texts(&cells)[1], "- 1. Split the block");
     assert_eq!(texts(&cells).concat().matches("parting line").count(), 1);
     assert!(cells.contains(&("/mold/2/id".into(), Cell::Text("m1".into()))));
     assert_eq!(lines::clicked(&open, 1), shut);

@@ -20,12 +20,7 @@ fn saved(name: &str, bodies: usize) -> Saved {
     let text = std::fs::read_to_string(&p).unwrap_or_else(|e| panic!("{p}: {e}"));
     let names: Vec<String> = (1..=bodies).map(|n| format!("Part {n}")).collect();
     let rated = machinability_plugin::rate(&text, &Settings::default(), &names, &[]);
-    Saved {
-        model: rated.expect("rated").model,
-        view: Default::default(),
-        chosen: None,
-        status: String::new(),
-    }
+    Saved::new(rated.expect("rated").model, "")
 }
 
 fn demo() -> Saved {
@@ -59,7 +54,7 @@ fn text(s: &Saved, table: &str) -> String {
 fn every_button_that_can_be_grey_has_a_flag() {
     let mut all: Vec<&str> = switched(&LAYOUT).collect();
     all.sort_unstable();
-    assert_eq!(all.len(), 19);
+    assert_eq!(all.len(), 10);
     let got = flags(&demo());
     assert_eq!(got.keys().map(String::as_str).collect::<Vec<_>>(), all);
     // Check part and Settings work in every design, so they have none.
@@ -103,35 +98,34 @@ fn a_clean_part_has_only_the_make_it_page() {
 fn a_row_turns_on_the_fixes_that_can_take_it() {
     let mut s = demo();
     assert!(is_on(&s, "fix-all") && is_on(&s, "show-all"));
-    for entry in ["fix-row", "fix-like", "fix-relieve-side", "fix-shorten"] {
+    for entry in ["fix-row", "fix-like"] {
         assert!(!is_on(&s, entry), "{entry} without a chosen row");
     }
-    assert!(text(&s, "findings").contains("Click a finding to see its fix."));
+    let said = text(&s, "findings");
+    assert!(said.starts_with("Fix all corners: "), "{said}");
     let rows: Vec<(String, String)> = s
         .model
         .rules
         .iter()
         .map(|r| (r.rule_id.clone(), r.id.clone()))
         .collect();
+    let (mut with, mut without) = (0, 0);
     for (rule, row) in rows {
+        let ways = s.model.on.as_ref().expect("on").ways(&row).len();
         s.chosen = Some(row);
-        let corner = rule == FIXABLE;
-        assert_eq!(is_on(&s, "fix-row"), corner, "{rule}");
-        assert_eq!(is_on(&s, "fix-like"), corner, "{rule}");
+        assert_eq!(is_on(&s, "fix-row"), ways > 0, "{rule}");
+        assert_eq!(is_on(&s, "fix-like"), rule == FIXABLE, "{rule}");
+        // What the button does, or why it is grey.
         let said = text(&s, "findings");
-        let holes = switched(&LAYOUT)
-            .filter(|e| e.starts_with("fix-"))
-            .filter(|e| !["fix-row", "fix-like", "fix-all"].contains(e))
-            .filter(|e| is_on(&s, e))
-            .count();
-        // A row that no button can fix says so, or what to change by hand.
-        if !corner {
-            let press = said.contains("press one of its fix buttons");
-            assert_eq!(press, holes > 0, "{rule}: {said}");
-            let not = said.contains("No button ") || said.contains("has no automatic fix");
-            assert_eq!(not, holes == 0, "{rule}: {said}");
-        }
+        assert_eq!(said.contains("Fix chosen: "), ways > 0, "{rule}: {said}");
+        let not = said.contains("No button ");
+        assert_eq!(not, ways == 0, "{rule}: {said}");
+        let grey = said.contains("Fix all like it: ");
+        assert_eq!(grey, rule != FIXABLE, "{rule}: {said}");
+        with += usize::from(ways > 0);
+        without += usize::from(ways == 0);
     }
+    assert!(with > 0 && without > 0, "{with} {without}");
 }
 
 /// The round and the hole fixes take one body; a corner relief takes several.
@@ -142,25 +136,18 @@ fn several_bodies_turn_the_round_off_and_say_why() {
     let why = "need a design with one body; this one has 2.";
     assert!(text(&s, "findings").contains(why));
     let rule = s.model.rules.iter().find(|r| r.rule_id == FIXABLE);
-    s.chosen = Some(rule.expect("sharp corners").id.clone());
-    assert!(!is_on(&s, "fix-row") && !is_on(&s, "fix-like"));
-    let relief = is_on(&s, "fix-relieve-diagonal") || is_on(&s, "fix-relieve-side");
-    let one = {
-        let mut one = demo();
-        one.chosen = one
-            .model
-            .rules
-            .iter()
-            .find(|r| r.rule_id == FIXABLE)
-            .map(|r| r.id.clone());
-        is_on(&one, "fix-relieve-diagonal") || is_on(&one, "fix-relieve-side")
+    let row = rule.expect("sharp corners").id.clone();
+    s.chosen = Some(row.clone());
+    assert!(!is_on(&s, "fix-like"));
+    let reliefs = |s: &Saved| {
+        let ways = s.model.on.as_ref().expect("on").ways(&row).iter();
+        ways.filter(|w| w.entry.starts_with("fix-relieve-")).count()
     };
-    assert_eq!(relief, one);
+    assert_eq!(reliefs(&s), reliefs(&demo()));
+    assert_eq!(is_on(&s, "fix-row"), reliefs(&s) > 0);
     let said = text(&s, "findings");
-    assert!(
-        said.contains(why) && !said.contains("Fix chosen rounds"),
-        "{said}"
-    );
+    assert!(said.contains(why), "{said}");
+    assert!(!said.contains("Fix chosen: rounds"), "{said}");
 }
 
 /// A corner whose walls are too narrow: no button rounds it, and the text has the reason.
@@ -168,14 +155,13 @@ fn several_bodies_turn_the_round_off_and_say_why() {
 fn a_corner_that_is_too_narrow_is_not_offered() {
     let mut s = demo();
     let on = s.model.on.as_mut().expect("on");
-    on.round
-        .iter_mut()
-        .for_each(|r| r.why = Some("the wall is narrow".into()));
+    for r in &mut on.rows {
+        r.ways.clear();
+        r.why = Some("No button rounds a corner here: the wall is narrow.".into());
+    }
     let said = text(&s, "findings");
-    assert!(
-        said.contains("No button rounds a corner here: the wall is narrow."),
-        "{said}"
-    );
+    let why = "Fix all corners: No button rounds a corner here: the wall is narrow.";
+    assert!(said.contains(why), "{said}");
     assert!(!is_on(&s, "fix-all"));
 }
 
@@ -235,7 +221,7 @@ fn without_a_record_the_buttons_of_the_rated_design_stay_on() {
         cells.map(flag).collect()
     };
     let rated = all(Design::Rated);
-    assert!(rated.len() > 10 && rated.values().all(|on| *on));
+    assert!(rated.len() == 10 && rated.values().all(|on| *on));
     let changed = all(Design::Changed);
     assert_eq!(changed.len(), rated.len());
     assert!(!changed[&path("fix-all")] && changed[&path("show-all")]);
@@ -260,11 +246,14 @@ fn the_listeners_reply_says_what_the_design_is() {
     }
 }
 
-/// A panel that a version before the grey buttons kept: a press there says what it cannot do.
+/// A panel that a version before the grey buttons kept does not know what they can do: they are grey,
+/// and the chosen line says to check first.
 #[test]
-fn a_panel_of_an_older_version_keeps_its_buttons() {
+fn a_panel_of_an_older_version_asks_for_a_check() {
     let mut json = serde_json::to_value(demo()).expect("json");
     json["model"].as_object_mut().expect("model").remove("on");
-    let old: Saved = serde_json::from_value(json).expect("saved");
-    assert!(is_on(&old, "fix-row") && is_on(&old, "fix-all") && is_on(&old, "make-it-ask"));
+    let mut old: Saved = serde_json::from_value(json).expect("saved");
+    old.chosen = Some(old.model.rules[0].id.clone());
+    assert!(!is_on(&old, "fix-row") && !is_on(&old, "fix-all") && is_on(&old, "make-it-ask"));
+    assert!(text(&old, "findings").contains("Press Check part first"));
 }

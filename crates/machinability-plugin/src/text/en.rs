@@ -18,8 +18,9 @@ pub const ENTRIES: Entries = &ALL;
 
 #[rustfmt::skip]
 const A_TO_O: Entries = &[
-    // The buttons of the panel that do not have the name of their entry. Short: six share a toolbar.
-    ("button.fix-like", "Fix all like chosen"),
+    // The buttons of the panel that do not have the name of their entry. Short: a row has two or three.
+    ("button.fix-all", "Fix all corners"),
+    ("button.fix-like", "Fix all like it"),
     ("button.fix-row", "Fix chosen"),
     ("button.intent-edit", "Edit intent"),
     ("button.rate", "Check part"),
@@ -60,7 +61,6 @@ const A_TO_O: Entries = &[
     ("corner.together", "{reason} (together with the other corners)"),
     ("corner.wall", "its wall is {width} mm wide and a fillet of R{radius} needs {need} mm; R{max} or less fits"),
     ("corner.wall_two", "its wall is {width} mm wide and the 2 fillets of R{radius} at its ends need {need} mm; R{max} or less fits"),
-    ("details.more", "Click here to see all {n} rows."),
     // Each command: its name in the menu (`.title`) and what it does (`.text`, an agent reads it too).
     ("entry.changed.text", "Runs by itself after each design change and marks the panel's rating as out of date; it changes nothing."),
     ("entry.changed.title", "Is the machinability rating current?"),
@@ -110,7 +110,7 @@ const A_TO_O: Entries = &[
     ("entry.settings.title", "Settings"),
     ("entry.show-all.text", "Panel only: lists the findings of every rule again after a rule row was clicked."),
     ("entry.show-all.title", "Show all"),
-    ("entry.show-jaws.text", "Draws the vise jaws of the ways to hold round the part as `Fixture:` bodies, in one undo step; a second press replaces them."),
+    ("entry.show-jaws.text", "Draws the vise jaws of the ways to hold round the part as Fixture: bodies, in one undo step; a second press replaces them."),
     ("entry.show-jaws.title", "Show jaws"),
     ("entry.show.text", "Panel only: selects and frames the faces of the clicked row; a rule shows only its findings, a group opens its places."),
     ("entry.show.title", "Show a finding"),
@@ -276,18 +276,13 @@ const A_TO_O: Entries = &[
     ("fillet.unknown", "SolidCraft does not say which feature made this radius (a body imported from STEP has no features); change the radius where it was made"),
     // The fixes. `fix.area` stands above the findings; `{score}` is `fix.score` or `fix.score_new`.
     ("fix.after_marker", "the feature is after the timeline marker, so the change is not built; move the marker to the end and try again"),
-    ("fix.area.all", "all {n} sharp inside corners"),
     ("fix.area.bodies", "The grey fix buttons need a design with one body; this one has {n}."),
-    ("fix.area.buttons", "Finding {n}: press one of its fix buttons. Undo goes back."),
-    ("fix.area.chosen", "Fix chosen rounds {what} with R{radius}. Undo goes back."),
-    ("fix.area.click", "Click a finding to see its fix. Fix all sharp corners rounds all {n} with R{radius}."),
-    ("fix.area.like", "all {n} corners like this"),
-    ("fix.area.like_old", "every corner like this ({n} here; this list is older, so maybe more: press Check part for an exact count)"),
-    ("fix.area.no_automatic", "No automatic fix applies to this rating; click a finding to see the suggested changes."),
-    ("fix.area.nothing", "Nothing to fix."),
+    ("fix.area.corners_only", "Only for sharp inside corners."),
+    ("fix.area.named", "{button}: {what}"),
+    ("fix.area.no_corners", "There is no sharp inside corner."),
+    ("fix.area.other", "Or click here: {what}"),
     ("fix.area.square", "Something square goes in here, or may: relieve the corners first."),
-    ("fix.area.suggested", "{rule} has no automatic fix. Suggested changes:"),
-    ("fix.area.this", "this corner"),
+    ("fix.area.suggested", "Suggested changes:"),
     ("fix.area.which", "Round the corners when nothing square has to fit. Relieve them when a square part goes in."),
     ("fix.command_said", "SolidCraft's {command} said: {reason}"),
     ("fix.done", "Finding {n}: {what}: {gone} finding(s) gone, {left} left, {new} new. Undo takes it back."),
@@ -335,7 +330,7 @@ const A_TO_O: Entries = &[
     ("machine.six_tilted", "3+2: the six sides and the 45 degree directions"),
     ("machine.top", "3-axis mill, from the top only"),
     ("make_it.none", "No page yet. Press Make it: three questions, then one way to make the part."),
-    // The table of four columns in the tab All: at most about 17 characters each.
+    // The lines of the tab All: short, a row has 28 characters.
     ("overview.after", "After step {k}"),
     ("overview.by_hand", "By hand"),
     ("overview.click", "One click"),

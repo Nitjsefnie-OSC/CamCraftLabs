@@ -1,3 +1,5 @@
 - A button that cannot work now is grey, and the panel says why in one line. After a change of the design the fixes and **Make mold** are grey until **Check part**; an undo turns them on again.
-- The tab **Make mold** lists what is missing before a mold can be made, then the steps of the mold. A click on a line opens its whole text, with the numbers of your part.
+- The tab **Mold** lists what is missing before a mold can be made, then the steps of the mold. A click on a line opens its whole text, with the numbers of your part.
 - New workspace **Moldability** with ribbon buttons for **Settings** and **Export report**. **Export report** is no longer in the panel.
+- The panel reads whole in the narrow workspace: texts go on in the next row, no button stands outside, and the tabs stay where they are. What the last action did stands right under the buttons of each tab.
+- Before the first check each tab says what to press first. The tab **All** is one list: a click opens a line where it is. **Export report** names the whole file.

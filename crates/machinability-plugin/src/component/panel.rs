@@ -7,8 +7,9 @@
 use super::Plugin;
 use super::craft::plugin::types::PluginError;
 use super::craft::plugin::ui_v2::{
-    BindableBool, ButtonSpec, Column, Declarations, DesignKind, DockZone, Layout, Node, PanelSpec,
-    RibbonGroup, RibbonTab, SelectionMode, Tab, TableSpec, UiEvent, Widget, WorkspaceSpec,
+    BindableBool, ButtonSpec, Column, Declarations, DesignKind, DockZone, Layout, ListSpec, Node,
+    PanelSpec, RibbonGroup, RibbonTab, SelectionMode, Tab, TableSpec, UiEvent, Widget,
+    WorkspaceSpec,
 };
 use crate::report;
 

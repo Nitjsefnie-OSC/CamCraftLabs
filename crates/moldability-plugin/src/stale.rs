@@ -79,9 +79,14 @@ impl Last {
         })
     }
 
+    /// Whether the check is of the design that `token` names, whatever its shape is now.
+    pub fn is_of_design(&self, token: &Value) -> bool {
+        rated::design_id(token).is_some_and(|id| id == self.document_id)
+    }
+
     /// The line of a press on the panel when the design `token` names has another shape.
     pub fn why_old(&self, token: &Value) -> &'static str {
-        if rated::design_id(token).is_some_and(|id| id != self.document_id) {
+        if rated::design_id(token).is_some() && !self.is_of_design(token) {
             t("status.other_design")
         } else {
             t("status.stale")

@@ -25,13 +25,10 @@ pub enum Widget {
         label: &'static str,
         on_select: Option<&'static str>,
     },
-    /// A table of several columns of the same width, (key, label) each, with the row id `id`; a
-    /// click calls `on_select` (overview.rs breaks the texts to the width).
-    Columns {
-        bind: &'static str,
-        columns: &'static [(&'static str, &'static str)],
-        on_select: Option<&'static str>,
-    },
+    /// A list of plain rows without a header; a click does nothing. In plugin.json it is `item-list`:
+    /// SolidCraft v0.75.0 shows "needs a newer SolidCraft" for a name that it does not know, and its
+    /// `plugin check` accepts one.
+    List { bind: &'static str },
 }
 
 /// A workspace of the plugin: a tab beside SolidCraft's own, whose ribbon has the actions that are
@@ -46,6 +43,9 @@ pub struct Workspace {
     pub icon: &'static str,
     /// (text id of the name, entries) per group of the ribbon.
     pub groups: &'static [(&'static str, &'static [&'static str])],
+    /// The entry that runs when the user opens the workspace, before any plugin button: it may only
+    /// read, and fills the panel that no check has drawn yet.
+    pub on_enter: &'static str,
 }
 
 /// A workspace as plugin.json's JSON, with the panel `panel`.
@@ -54,7 +54,7 @@ fn workspace_node(w: &Workspace, panel: &str, text: Lookup) -> Value {
     let groups = groups.map(|(name, entries)| json!({"name": text(name), "entries": entries}));
     json!({"id": w.id, "name": w.name, "icon": w.icon, "applies_to": ["part", "assembly"],
         "ribbon": [{"name": w.name, "groups": groups.collect::<Vec<_>>()}],
-        "panels": [["right", [panel]]], "builtin_panels": ["browser"]})
+        "panels": [["right", [panel]]], "builtin_panels": ["browser"], "on_enter": w.on_enter})
 }
 
 /// A table that a click does not select.
@@ -67,17 +67,9 @@ pub const fn table(bind: &'static str, label: &'static str) -> Widget {
 }
 
 /// A table as plugin.json's JSON.
-fn table_node(
-    bind: &str,
-    columns: &[(&'static str, &'static str)],
-    on_select: Option<&str>,
-    text: Lookup,
-) -> Value {
+fn table_node(bind: &str, label: &'static str, on_select: Option<&str>, text: Lookup) -> Value {
     json!({"widget": {"table": {"bind": bind, "row_id": "id",
-        "columns": columns
-            .iter()
-            .map(|(key, label)| json!({"key": key, "label": text(label), "unit": null}))
-            .collect::<Vec<_>>(),
+        "columns": [{"key": "text", "label": text(label), "unit": null}],
         "select": if on_select.is_none() { "none" } else { "single" },
         "on_select": on_select, "on_edit": null}}})
 }
@@ -103,20 +95,18 @@ fn node(w: &Widget, text: Lookup) -> Value {
             bind,
             label,
             on_select,
-        } => table_node(bind, &[("text", *label)], *on_select, text),
-        Widget::Columns {
-            bind,
-            columns,
-            on_select,
-        } => table_node(bind, columns, *on_select, text),
+        } => table_node(bind, label, *on_select, text),
+        Widget::List { bind } => {
+            json!({"widget": {"item-list": {"bind": bind, "on_select": null}}})
+        }
     }
 }
 
 /// The declarations of one panel `id` titled `title`, docked right or bottom, first `height`
 /// points tall (a manifest hint the WIT records do not carry), with `layout`'s nodes (node 0 is
 /// the root), as `runtime.ui` in plugin.json holds them. SolidCraft 0.60.2 gives each column of a
-/// table the same width and cuts a cell's text at its edge (CamCraftLabs#309), so all tables but
-/// the overview (CamCraftLabs#1415) have one text column. `text` gives the text of the title and of each label ([`crate::text`]).
+/// table the same width and cuts a cell's text at its edge (CamCraftLabs#309), so all tables
+/// have one text column. `text` gives the text of the title and of each label ([`crate::text`]).
 /// `workspaces` are the plugin's own, each with this panel.
 pub fn declarations(
     id: &str,

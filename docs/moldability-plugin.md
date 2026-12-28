@@ -43,11 +43,15 @@ parts, with the results: [moldability-moldcraft.md](moldability-moldcraft.md).
 - **The panel** (CamCraftLabs#1386) has **Check part** (checks with the saved settings) and
   **Settings** (entry `settings`, opens the dialog again) at the top. Under them stand one answer
   ("Ready to make", "Can be made, but costly" or "Can't be made yet"), how many kinds of problems
-  there are to fix and to consider, and the status. When a part of the check could not run
+  there are to fix and to consider. When a part of the check could not run
   (`src/steps/open.rs`: no wall was measured, no wall limit for the material, no strain limit for
   snap-fit arms, or snap-fit arms, show faces or a texture that the process has no check for), the
-  answer is "Not ready: not everything is checked". Without a check of the
-  design as it is now it is "Not checked yet". Four tabs follow:
+  answer is "Not ready: check incomplete". Without a check of the
+  design as it is now it is "Not checked yet". Four tabs follow, each with its buttons, then the status
+  (what the last action did, or why it did nothing, with all its rows), then its table. Before the
+  first check each tab says "Press Check part first". SolidCraft 0.75.0 gives the panel of a
+  plugin's workspace 250 points, so every text is broken into rows of at most 28 characters and no
+  row of buttons is wider than the panel in English (CamCraftLabs#1498):
   - **Fix**: one step at a time, a step for each rule that stops the part or makes it costly: what,
     why, where in plain words (`src/steps/places.rs`), the measured value and the limit, and what
     the button does, taken from the fix's own plan. **Fix this** runs it; **Back** and **Next**
@@ -56,20 +60,15 @@ parts, with the results: [moldability-moldcraft.md](moldability-moldcraft.md).
     (CamCraftLabs#1498). The faces of the step are selected. A step whose fix can change another one comes before it (`PAIRS` in
     `src/steps/make.rs`: the wall, then the draft, then the corners). After a fix the status counts
     places: "Fixed. Places to consider: 3 → 1".
-  - **All** (CamCraftLabs#1415): **Fix draft**, **Round corners** and **Show all**, then a table of four columns with one line for each kind of problem or tip: **Problem**,
-    **Where**, **How bad** ("Must fix", "Costly", "Note" or "Tip") and **Fix** ("One click", "By
-    hand", "No fix needed", or "After step 1" when another step can change it). The steps of the tab
-    **Fix** come first, in their order. A click on a line (entry `show`) selects and frames its
-    faces, and the table under it, **Details of the chosen row**, lists its findings with their
-    places and fixes, then the score and the rest of the check. A click on a row there selects that
-    finding's faces. When the list has more than three rows and the details more than six, the
-    details show the first five and "Click here to see all 23 rows.": SolidCraft gives the list only
-    the room that the details leave, so long details would squeeze it to three rows. A click on that
-    row opens them; a click on another line makes them short again. **Show all** (entry `show-all`)
-    lists every finding and tip. A column has about 17 characters in a panel about 700 points wide
-    (a Chinese, Japanese or Korean character counts as two), and a longer text goes on in the next
-    row; in a narrower panel SolidCraft cuts the cells, and the details still have everything whole.
-  - **Make mold** (CamCraftLabs#1498, `src/mold_tab.rs`): the button, and a table as in **Pour**.
+  - **All** (CamCraftLabs#1415, #1498): **Fix draft**, **Round corners** and **Show all**, then one
+    list. At its top it says what each fix button does or why it is grey. Then each kind of problem
+    or tip has its title, and under it how bad it is ("Must fix", "Costly", "Note" or "Tip"), how it
+    is fixed ("One click", "By hand", "No fix needed", or "After step 1" when another step can
+    change it) and where. The steps of the tab **Fix** come first, in their order; the score and the
+    rest of the check stand at the end. A click on a line (entry `show`) selects and frames its faces
+    and opens its findings under it, with their places and fixes. A click on one of them selects that
+    finding's faces. **Show all** (entry `show-all`) opens every line.
+  - **Mold** (CamCraftLabs#1498, `src/mold_tab.rs`): the button **Make mold**, and a table as in **Pour**.
     What is missing before a mold can be made is first (the check, the machine, one body, a
     process with a mold); while something is missing the button is grey. Under it stand the
     steps of the mold: check that it fits, make the part a little larger, build the block, cut
@@ -87,7 +86,8 @@ parts, with the results: [moldability-moldcraft.md](moldability-moldcraft.md).
   SolidCraft cannot turn a ribbon button grey.
 - **Export report** (entry `export-report`, a job, in that ribbon and in the Plugins menu;
   CamCraftLabs#574) checks again with the saved
-  settings and writes a report to send to a shop, `moldability-report.html`, in the approved folder.
+  settings and writes a report to send to a shop, `moldability-report.html`, in the approved folder;
+  the status then has the full name of the file.
   It is one web page (CamCraftLabs#1415): the answer on top, a picture of the part with the place of
   step 1 in blue, the steps in order with why and where, then each finding with its faces and fix,
   the tips for the mold, the settings and the version. Any web browser opens it, on a phone too, in

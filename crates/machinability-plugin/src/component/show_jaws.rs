@@ -41,7 +41,12 @@ pub(super) fn show(params: &Value) -> Result<Value, FixFailed> {
     let old: Vec<String> = all.iter().filter(|b| is_drawn(b)).cloned().collect();
     let parts = parts(&all);
     if parts.is_empty() {
-        return Err(undrawn(invalid("bodies", t("error.jaws.noparts"))));
+        let why = if all.is_empty() {
+            "error.no_body"
+        } else {
+            "error.jaws.noparts"
+        };
+        return Err(undrawn(invalid("bodies", t(why))));
     }
     // The settings of the rating (CamCraftLabs#1273): the plugin's stored settings — which a
     // tool rating saves, and a panel press uses — with the design's intent on top, the merge

@@ -1,138 +1,62 @@
 //! Which of the panel's buttons work now; the others are grey (`plugin_panel::switch`) and the text
-//! beside them says why. A rating finds out once what each fix can do ([`of`]), and every drawing
-//! asks for the chosen row and the step that shows ([`entries`]). The listener turns the fixes off
-//! when the design changes ([`changed`]).
+//! beside them says why. A rating finds out once what each fix can do ([`of`], ways.rs), and every
+//! drawing asks for the chosen row and the step that shows ([`entries`]). The listener turns the
+//! fixes off when the design changes ([`changed`]).
 //! Provenance: our own rules; what a fix can do is the machinability crate's.
 
-use crate::fixmore;
 use crate::list::{FIXABLE, Kind, Model, Saved, find, kind};
 use crate::make_it::ASK_ENTRY;
 use crate::report::{Cell, LAYOUT};
-use crate::steps::make::{Rating, no_room};
-use crate::steps::{BACK, FIX, NEXT, OTHER, WHY};
-use machinability::fix::{Pick, Target, targets};
+use crate::steps::make::Rating;
+use crate::steps::{BACK, FIX, NEXT, OTHER, WHY, Way};
+use crate::ways::{self, ROUND, RowWays};
 use plugin_panel::switch::{cells, switched};
 use serde::{Deserialize, Serialize};
 
-/// The user storage key of the entries that are on in the panel, for the listener: a list with
-/// spaces, which costs little of its fixed fuel.
+/// The user storage key of the entries that are on in the panel, for the listener: the rows of the
+/// status, then a list with spaces, which costs little of its fixed fuel.
 pub const KEY: &str = "on";
-const RELIEFS: [&str; 2] = ["fix-relieve-diagonal", "fix-relieve-side"];
 
 /// What the fixes can do on a rated part.
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct On {
     /// The round and the hole fixes take a design with one body.
     pub bodies: usize,
-    /// The rows of sharp corners, each place, problem and the rule.
-    pub round: Vec<Round>,
-    /// The other fixes of a finding.
-    pub places: Vec<Place>,
+    /// What each row has.
+    #[serde(default)]
+    pub rows: Vec<RowWays>,
     /// Why the part gets no Make it page.
     pub no_page: Option<String>,
 }
 
-/// A row of sharp corners, and why **Fix chosen** can round none of them.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub struct Round {
-    pub row: String,
-    pub why: Option<String>,
-}
-
-/// The entries that can fix the finding (number from 1), and why a larger radius does not fit.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub struct Place {
-    pub finding: usize,
-    pub entries: Vec<String>,
-    pub why: Option<String>,
-}
-
 impl On {
-    /// Why no corner of `row` can be rounded.
-    pub fn no_round(&self, row: &str) -> Option<&str> {
-        let r = self.round.iter().find(|r| r.row == row)?;
-        r.why.as_deref()
+    fn row(&self, row: &str) -> Option<&RowWays> {
+        self.rows.iter().find(|r| r.row == row)
     }
 
-    fn rounds(&self, row: &str) -> bool {
-        self.round.iter().any(|r| r.row == row && r.why.is_none())
+    /// The ways to fix `row`, the one that **Fix chosen** takes first.
+    pub fn ways(&self, row: &str) -> &[Way] {
+        self.row(row).map_or(&[], |r| &r.ways)
     }
 
-    pub fn place(&self, finding: usize) -> Option<&Place> {
-        self.places.iter().find(|p| p.finding == finding)
+    /// Why no corner of `row` is rounded, or why it has no button.
+    pub fn why(&self, row: &str) -> Option<&str> {
+        self.row(row)?.why.as_deref()
     }
 
-    fn fixes(&self, finding: usize, entry: &str) -> bool {
-        let on = |p: &Place| p.entries.iter().any(|e| e == entry);
-        self.place(finding).is_some_and(on)
+    /// The way that rounds the corners of `row`.
+    pub fn round(&self, row: &str) -> Option<&Way> {
+        self.ways(row).iter().find(|w| w.entry == ROUND)
     }
 }
 
 /// What the fixes can do on the rating `r` of a design with `bodies` bodies, whose list is `m`.
 pub fn of(r: &Rating, m: &Model, bodies: usize) -> On {
-    let mut on = On {
+    On {
         bodies,
+        rows: ways::all(r, m, bodies),
         no_page: crate::make_it::few(r.brep.faces.len()).err(),
-        ..On::default()
-    };
-    if r.one_body {
-        on.round = round(r, m);
     }
-    for o in r.offers.iter().filter(|o| o.ok) {
-        let entry = fixmore::entry(o.action);
-        let relief = RELIEFS.contains(&entry.as_str());
-        if !relief && !r.one_body {
-            continue;
-        }
-        let found = o.finding.checked_sub(1);
-        let rule = found.and_then(|n| r.analysis.report.findings.get(n));
-        let why = found.zip(rule).and_then(|(n, f)| no_room(r, &f.rule_id, n));
-        let k = on.places.iter().position(|p| p.finding == o.finding);
-        let k = k.unwrap_or_else(|| {
-            on.places.push(Place {
-                finding: o.finding,
-                entries: Vec::new(),
-                why: why.clone(),
-            });
-            on.places.len() - 1
-        });
-        if why.is_none() {
-            on.places[k].entries.push(entry);
-        }
-    }
-    on
-}
-
-/// The rows of the sharp corners. A corner alone may use its whole wall, but corners that are
-/// rounded together share it (room.rs), so each row is asked with the corners that it takes.
-fn round(r: &Rating, m: &Model) -> Vec<Round> {
-    let Ok(all) = targets(r.brep, r.analysis, FIXABLE, &Pick::All) else {
-        return Vec::new();
-    };
-    let ask = |row: &str, set: &[Target]| {
-        let narrow = crate::room::room(r.brep, set, m.radius);
-        let none = !set.is_empty() && narrow.len() >= set.len();
-        let first = narrow.first().filter(|_| none);
-        Round {
-            row: row.to_string(),
-            why: first.map(|b| b.why.clone()),
-        }
-    };
-    let mut out = Vec::new();
-    for rule in m.rules.iter().filter(|x| x.rule_id == FIXABLE) {
-        out.push(ask(&rule.id, &all));
-        for p in &rule.problems {
-            let of = |numbers: &[usize]| -> Vec<Target> {
-                let own = all.iter().filter(|t| numbers.contains(&t.number));
-                own.cloned().collect()
-            };
-            out.push(ask(&p.id, &of(&p.findings)));
-            for (place, n) in p.places.iter().zip(&p.findings) {
-                out.push(ask(&place.id, &of(&[*n])));
-            }
-        }
-    }
-    out
 }
 
 /// The entries of the buttons that work in the panel `saved`, while the design is as it was rated.
@@ -153,45 +77,29 @@ fn works(saved: &Saved, entry: &str) -> bool {
             .is_some_and(|s| s.ways.len() > 1),
         "show-all" => !m.rules.is_empty(),
         _ => match &m.on {
-            Some(on) => fix_works(m, on, saved.chosen.as_deref(), entry),
-            // A panel of a version before the grey buttons: a press says what it cannot do.
-            None => entry == ASK_ENTRY || !m.rules.is_empty(),
+            Some(on) => fix_works(saved, on, entry),
+            // A list of a version before the grey buttons: Check part finds out what works.
+            None => entry == ASK_ENTRY,
         },
     }
 }
 
-fn fix_works(m: &Model, on: &On, chosen: Option<&str>, entry: &str) -> bool {
+fn fix_works(saved: &Saved, on: &On, entry: &str) -> bool {
+    let m = &saved.model;
     match entry {
-        ASK_ENTRY => return on.no_page.is_none(),
+        ASK_ENTRY => on.no_page.is_none(),
         "fix-all" => {
             let rule = m.rules.iter().find(|r| r.rule_id == FIXABLE);
-            return rule.is_some_and(|r| on.rounds(&r.id));
+            rule.is_some_and(|r| on.round(&r.id).is_some())
         }
-        _ => {}
-    }
-    let Some((row, (rule, problem))) = chosen.and_then(|row| Some((row, find(m, row)?))) else {
-        return false;
-    };
-    let Some((is, first)) = kind(row) else {
-        return false;
-    };
-    match entry {
-        "fix-row" => on.rounds(row),
         // One place stands for its whole problem.
-        "fix-like" => on.rounds(
-            problem
-                .filter(|_| is == Kind::Finding)
-                .map_or(row, |p| &p.id),
-        ),
-        _ if RELIEFS.contains(&entry) => {
-            let of = |p: &crate::list::Problem| p.findings.iter().any(|n| on.fixes(*n, entry));
-            match (is, problem) {
-                (Kind::Finding, _) => on.fixes(first, entry),
-                (_, Some(p)) => of(p),
-                _ => rule.problems.iter().any(of),
-            }
-        }
-        _ => on.fixes(first, entry),
+        "fix-like" => saved.chosen.as_deref().is_some_and(|row| {
+            let problem = find(m, row).and_then(|(_, p)| p);
+            let one = matches!(kind(row), Some((Kind::Finding, _)));
+            let row = problem.filter(|_| one).map_or(row, |p| &p.id);
+            on.round(row).is_some()
+        }),
+        _ => ways::chosen(saved).is_some(),
     }
 }
 
@@ -224,7 +132,15 @@ pub enum Design {
 
 /// [`KEY`]'s text for the panel `saved`.
 pub fn record(saved: &Saved) -> String {
-    entries(saved).join(" ")
+    let rows = crate::panel::status_len(&saved.status);
+    format!("{rows} {}", entries(saved).join(" "))
+}
+
+/// The rows of the status that the panel shows, from [`KEY`]'s text: a status over it fills them all.
+pub fn status_rows(record: Option<&str>) -> usize {
+    let first = record.and_then(|r| r.split(' ').next());
+    let rows = first.and_then(|n| n.parse().ok()).unwrap_or(0);
+    rows.max(crate::panel::STATUS_ROWS)
 }
 
 /// The flags that the listener writes; `record` is [`KEY`]'s text. A button that was off stays so.
@@ -236,7 +152,10 @@ pub fn changed(record: Option<&str>, design: Design) -> Vec<(String, Cell)> {
         Design::Other => false,
     };
     let known: Vec<&str> = match record {
-        Some(r) => r.split(' ').filter(|e| !e.is_empty()).collect(),
+        Some(r) => r
+            .split(' ')
+            .filter(|e| e.starts_with(char::is_alphabetic))
+            .collect(),
         None => switched(&LAYOUT).collect(),
     };
     // **Make it** checks the design first, so it works for each one that is not known to be large.

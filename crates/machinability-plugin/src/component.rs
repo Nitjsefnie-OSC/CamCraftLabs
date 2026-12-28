@@ -163,13 +163,28 @@ fn draw_kept(now: &Value, saved: &Saved) -> Result<(), PluginError> {
     draw(&old)
 }
 
-/// The two rows on top.
-fn top(rows: &[String; 2]) -> Result<(), PluginError> {
-    ui::set_data(PANEL, &to_wit(crate::steps::top_rows(rows)))
+/// Says `text` in the status: the kept panel is drawn again with it, so no row of a longer status before
+/// it stays. A panel that no check has drawn says what to do first.
+fn status(text: &str) -> Result<(), PluginError> {
+    let now = token()?;
+    match load(&now) {
+        Ok(Some(mut saved)) => {
+            saved.status = text.into();
+            draw_kept(&now, &saved)
+        }
+        _ => {
+            first(text)?;
+            let said = crate::listen::said(&now, text);
+            user_storage::set(crate::listen::SAID, &said.to_string())?;
+            shown(&now)
+        }
+    }
 }
 
-fn status(text: &str) -> Result<(), PluginError> {
-    ui::set_data(PANEL, &to_wit(crate::panel::status(text)))
+/// Draws the panel of a design that has no rating.
+fn first(text: &str) -> Result<(), PluginError> {
+    ui::clear_data(PANEL)?;
+    ui::set_data(PANEL, &to_wit(crate::report::first(text)))
 }
 
 fn log_lines() -> Result<Vec<String>, PluginError> {
@@ -228,12 +243,7 @@ fn rate_run(params: &Value, updated: bool) -> Result<(Value, crate::Rated), Plug
     tapped::keep(&now, &rated.analysis)?; // what Confirm threads confirms (#616)
     let resting = rated.model.steps.as_ref().map(|s| s.resting());
     let resting = resting.unwrap_or(t("status.rated"));
-    let mut saved = Saved {
-        model: rated.model.clone(),
-        view: Default::default(),
-        chosen: None,
-        status: resting.into(),
-    };
+    let mut saved = Saved::new(rated.model.clone(), resting);
     step::select(&saved.model, false);
     keep(&now, &saved)?;
     let mut reply = rated.reply.take();

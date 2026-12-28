@@ -92,8 +92,9 @@ fn the_place_in_a_video_stands_whole_in_the_open_step() {
         panel.pour.open = Some(k);
         let rows = table(&panel.cells(), "pour");
         for url in s.sources.iter().filter_map(|x| x.url.as_ref()) {
-            if url.starts_with("https://youtu.be/") {
-                assert!(rows.values().any(|(_, t)| t == url), "{url}");
+            let bare = url.trim_start_matches("https://");
+            if bare.starts_with("youtu.be/") {
+                assert!(rows.values().any(|(_, t)| t == bare), "{url}");
                 seen += 1;
             }
         }

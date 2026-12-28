@@ -26,9 +26,6 @@ pub const CLEAR: &str = "none";
 pub const MAX_LEN: usize = 200;
 /// What a requirement line looks like, for the error messages and the dialog.
 pub const EXAMPLE: &str = "score>=70 setups<=2 no \"cannot be made\"";
-/// The most panel rows of the requirement's sentence.
-pub const ROWS: usize = 3;
-
 /// What the `requirement` field of a call asks for.
 #[derive(Debug, Clone, PartialEq)]
 pub enum Change {
@@ -302,7 +299,7 @@ pub fn add(rated: &mut Rated, text: Option<&str>) {
         .collect();
     let verdict = format!("{lower}{}", words.as_str());
     let sentence = tf("requirement.row", &[("verdict", &verdict)]);
-    rating.splice(at..at, crate::panel::rows_of(&sentence, ROWS));
+    rating.insert(at, sentence.clone());
     if j.verdict != Verdict::Passed {
         open(rated, sentence, j.verdict == Verdict::Failed);
     }
@@ -330,11 +327,6 @@ pub fn add_read<E>(rated: &mut Rated, text: Result<Option<String>, E>) {
 }
 
 fn draw(rated: &mut Rated) {
-    let saved = crate::list::Saved {
-        model: rated.model.clone(),
-        view: Default::default(),
-        chosen: None,
-        status: t("status.rated").into(),
-    };
+    let saved = crate::list::Saved::new(rated.model.clone(), t("status.rated"));
     rated.cells = crate::report::screen(&saved);
 }

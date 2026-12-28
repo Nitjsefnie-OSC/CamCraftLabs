@@ -20,7 +20,7 @@ pub const ENTRIES: [(&str, &str, &str); 32] = [
     ("fix-row", "entry.fix-row.title", "entry.fix-row.text"),
     ("fix-like", "entry.fix-like.title", "entry.fix-like.text"),
     ("fix-all", "entry.fix-all.title", "entry.fix-all.text"),
-    // The panel's corner relief buttons (CamCraftLabs#1285).
+    // The corner reliefs (CamCraftLabs#1285).
     (
         "fix-relieve-diagonal",
         "entry.fix-relieve-diagonal.title",
@@ -130,19 +130,21 @@ pub const TOP_BUTTONS: [(&str, &str); 2] = [
     ("rate", "button.rate"),
     ("settings", "entry.settings.title"),
 ];
-/// **Fix this**, alone in its row of the tab Fix: the fix that the step names.
-pub const STEP_FIX: [(&str, &str); 1] = [(crate::steps::FIX, "button.step-fix")];
-/// The buttons under it.
-pub const STEP_BUTTONS: [(&str, &str); 4] = [
+/// **Fix this**, the fix that the step names, and the button that picks another one.
+pub const STEP_FIX: [(&str, &str); 2] = [
+    (crate::steps::FIX, "button.step-fix"),
+    (crate::steps::OTHER, "entry.step-other.title"),
+];
+/// The buttons under them.
+pub const STEP_BUTTONS: [(&str, &str); 3] = [
     (crate::steps::BACK, "entry.step-back.title"),
     (crate::steps::NEXT, "entry.step-next.title"),
     (crate::steps::WHY, "entry.step-why.title"),
-    (crate::steps::OTHER, "entry.step-other.title"),
 ];
-/// The buttons for the whole part, first in the tab All: every corner, and every rule again. What a
+/// The buttons for the whole part, in the tab All: every corner, and every rule again. What a
 /// shop asks for now and then is in the ribbon ([`WORKSPACES`]).
 pub const PART_BUTTONS: [(&str, &str); 2] = [
-    ("fix-all", "entry.fix-all.title"),
+    ("fix-all", "button.fix-all"),
     ("show-all", "entry.show-all.title"),
 ];
 /// The plugin's workspace: the ribbon has the actions that are seldom used, and the panel stands
@@ -168,11 +170,13 @@ pub const WORKSPACES: [Workspace; 1] = [Workspace {
         // The shop report (CamCraftLabs#574) and the run log.
         ("ribbon.group.save", &["report-save", "log-save"]),
     ],
+    // It says "Press Check part first" in a panel that no check has drawn yet (CamCraftLabs#1498).
+    on_enter: "changed",
 }];
-/// The panel's buttons of the hole and radius fixes (CamCraftLabs#312), one per
-/// `machinability::holefix::Action` but the two corner reliefs, which are beside **Fix chosen**
-/// ([`FIX_BUTTONS`]), each acting on the row clicked last and only on rows of
-/// its own rule: `fix-<action id>`, named as the action's title.
+/// The entries of the hole and radius fixes (CamCraftLabs#312), one per
+/// `machinability::holefix::Action` but the two corner reliefs: `fix-<action id>`, named as the
+/// action's title. **Fix this** and **Fix chosen** call the one that the row has (ways.rs); nine
+/// buttons of their own did not fit in the panel (CamCraftLabs#1498).
 pub const HOLE_BUTTONS: [(&str, &str); 7] = [
     ("fix-through", "entry.fix-through.title"),
     ("fix-shorten", "entry.fix-shorten.title"),
@@ -185,12 +189,9 @@ pub const HOLE_BUTTONS: [(&str, &str); 7] = [
 /// The buttons above the findings: they act on the row clicked last or its group. `fix-row` and
 /// `fix-like` have their own words here, not their names in [`ENTRIES`]: the button stands above
 /// the list whose chosen row it acts on (CamCraftLabs#309).
-pub const FIX_BUTTONS: [(&str, &str); 4] = [
+pub const FIX_BUTTONS: [(&str, &str); 2] = [
     ("fix-row", "button.fix-row"),
     ("fix-like", "button.fix-like"),
-    // A corner relief of the chosen row's corners in place of the round (CamCraftLabs#1285).
-    ("fix-relieve-diagonal", "entry.fix-relieve-diagonal.title"),
-    ("fix-relieve-side", "entry.fix-relieve-side.title"),
 ];
 /// The button of the Make it tab.
 pub const MAKE_BUTTONS: [(&str, &str); 1] = [(crate::make_it::ASK_ENTRY, "entry.make-it.title")];

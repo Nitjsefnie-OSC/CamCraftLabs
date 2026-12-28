@@ -93,8 +93,9 @@ fn to_failure(e: &PluginError) -> Failure {
 /// fails (the machinability plugin's rule, CamCraftLabs#315). No rows of an old check stay.
 fn tell_panel(e: &PluginError) -> Result<Value, PluginError> {
     let plain = failure::plain(&to_failure(e));
+    // Not a warning: SolidCraft would put it beside its own "finished" in one message.
     say(
-        log::Level::Warn,
+        log::Level::Info,
         &format!(
             "moldability: check failed: {} {}",
             plain.problem, plain.todo
@@ -198,7 +199,8 @@ fn export_report(params: &Value) -> Result<Value, PluginError> {
     let checked = run_check(params)?;
     let page = crate::page::html(&checked);
     files::write_file(crate::WORK_GRANT, crate::REPORT_FILE, page.as_bytes())?;
-    status(t("status.exported"))?;
+    let name = design::full_name(crate::REPORT_FILE)?;
+    status(&tf("status.exported", &[("file", &name)]))?;
     let mut reply = checked.reply;
     reply["saved"] = json!(crate::REPORT_FILE);
     Ok(reply)
@@ -270,10 +272,6 @@ fn show(params: &Value) -> Result<Value, PluginError> {
         status(t("status.stale"))?;
         return Ok(json!({ "selected": null, "stale": true }));
     }
-    // The row that opens folded details names no faces (CamCraftLabs#1415).
-    if row == plugin_panel::overview::MORE_ROW {
-        return step::more();
-    }
     let args = selection(row)?;
     // The details of the chosen line (CamCraftLabs#1415), when the work folder has the panel.
     let kept = match last {
@@ -297,7 +295,6 @@ fn show(params: &Value) -> Result<Value, PluginError> {
     let mut reply = json!({ "selected": selected });
     if let Some(mut panel) = kept {
         if let Some(line) = line {
-            panel.more &= panel.chosen == Some(line);
             (panel.chosen, panel.all) = (Some(line), false);
             reply["line"] = json!(line + 1);
         }
@@ -324,13 +321,17 @@ fn changed(params: &Value) -> Result<Value, PluginError> {
     };
     let last = last_check()?;
     let (reply, shown) = stale::changed(last.as_ref(), &now, fingerprint);
+    // No check yet, or the workspace opens on a design without one (CamCraftLabs#1498).
+    let entered = params.get("workspace").is_some();
+    let other = |l: &stale::Last| !l.is_of_design(&now);
+    if last.as_ref().is_none_or(|l| entered && other(l)) {
+        return drawn::first().map(|()| reply);
+    }
     if let Some(shown) = shown {
         // No note: this entry is read-only. `shown_over` counts its texts instead.
         let mut cells = status_over(&shown.status, last.as_ref())?;
         cells.extend(shown.cells);
         draw_over(cells)?;
-    } else if last.is_none() && drawn::noted()?.is_none() {
-        draw_over(kept::first_cells(&mold_tab::first()))?;
     }
     Ok(reply)
 }

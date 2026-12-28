@@ -5,7 +5,6 @@
 use moldability_plugin::steps::{BACK, NEXT, OTHER, Steps, WHY, make};
 use moldability_plugin::text::CATALOGS;
 use moldability_plugin::{Checked, check, options};
-use plugin_panel::rows::{RATING_ROW, STATUS_ROW};
 use plugin_panel::steps::INDENTED;
 use plugin_panel::{WIDTH, wrap};
 use serde_json::{Value, json};
@@ -63,7 +62,7 @@ fn the_wall_comes_before_the_draft_and_the_corners_come_last() {
     let first = text(&s);
     for line in [
         "Step 1 of 3",
-        "What: Wall too thin or too thick, 1 place.",
+        "Wall too thin or too thick, 1 place.",
         "Where: 4 outside walls, 4 inside walls, 2 flat faces.",
         "By hand: ",
         "Then press Check part.",
@@ -176,7 +175,7 @@ fn a_fix_keeps_the_step_and_counts_places() {
     let before = steps("wall");
     let mut after = steps("draft");
     // The wall is gone: the step that took its place is shown.
-    assert_eq!(after.follow(&before), "Fixed. Must-fix places: 1 → 0");
+    assert_eq!(after.follow(&before), "Fixed. Places to fix: 1 → 0");
     assert_eq!(after.at, 0);
     let mut old = steps("draft");
     old.press(NEXT).unwrap();
@@ -224,12 +223,11 @@ fn every_row_of_every_step_is_whole() {
                     }
                     let shown: Vec<&str> = rows.values().map(|(_, t)| t.as_str()).collect();
                     let all = text(&c.panel.steps);
+                    // A word wider than a row goes on in the next one.
                     let words: Vec<&str> = all.split_whitespace().collect();
-                    assert_eq!(shown.join(" "), words.join(" "), "{at}");
-                    // The answer, the counts and the status have rows of their own.
-                    let top = table(&cells, "summary");
-                    assert!(top.keys().all(|k| *k < RATING_ROW), "{top:?}");
-                    assert!(top[&STATUS_ROW].1.len() <= WIDTH);
+                    assert_eq!(shown.concat().replace(' ', ""), words.concat(), "{at}");
+                    // The answer and the counts, always two rows (CamCraftLabs#1498).
+                    assert_eq!(table(&cells, "summary").len(), 2);
                     let _ = c.panel.steps.press(WHY);
                 }
                 if c.panel.steps.press(NEXT).is_err() {
@@ -240,7 +238,7 @@ fn every_row_of_every_step_is_whole() {
     }
 }
 
-/// The short texts of a step, in every language: a reason fits two rows, a button its place.
+/// The short texts of a step, in every language: a reason fits four rows, an answer one.
 #[test]
 fn the_short_texts_are_short_in_every_language() {
     let tags = CATALOGS.others.iter().map(|(tag, _)| *tag).chain(["en"]);
@@ -251,7 +249,7 @@ fn the_short_texts_are_short_in_every_language() {
                 assert!(text.chars().count() <= WIDTH, "{tag}: {id}: {text}");
             }
             if id.starts_with("step.why.") {
-                assert!(wrap(text, INDENTED - 5).len() <= 2, "{tag}: {id}: {text}");
+                assert!(wrap(text, INDENTED - 5).len() <= 4, "{tag}: {id}: {text}");
             }
         }
     }

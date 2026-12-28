@@ -3,12 +3,14 @@
 
 use super::craft::plugin::types::PluginError;
 use super::craft::plugin::{log, ui_v2 as ui, user_storage};
-use super::{data, fingerprint, say, to_wit, token};
+use super::{data, fingerprint, first, say, stored, to_wit, token};
 use crate::options::{self, PANEL};
+use crate::text::t;
 use crate::{on, panel, steps};
 use serde_json::Value;
 
-/// The `design.changed` listener (and the same check from the Plugins menu): when the design's
+/// The `design.changed` listener (and the same check from the Plugins menu, and when the user opens
+/// the plugin's workspace): when the design's
 /// shape is not the rated one, the panel says so; a new token with the same shape (a row click,
 /// a rating, an undo and redo) does not (rated.rs). Another open design shows its own rating,
 /// or says it has none (CamCraftLabs#309). A listener may not export or analyze (it is
@@ -25,17 +27,32 @@ pub(super) fn changed(params: &Value) -> Result<Value, PluginError> {
     let state = crate::listen::read_or_log(text.as_deref(), |why| say(log::Level::Warn, why));
     let checked = crate::listen::check(&state, &now, fingerprint);
     let (reply, shown) = crate::listen::shown(&state, checked, data);
+    // A design without a rating (CamCraftLabs#1498): the panel says what to do first in each tab. It
+    // keeps the panel of another design until the user opens the workspace.
+    let entered = params.get("workspace").is_some();
+    match reply.get("state") {
+        Some(state) if entered || state == "not_rated" => {
+            let said = crate::listen::said_on(stored(crate::listen::SAID)?.as_ref(), &now);
+            first(said.as_deref().unwrap_or(t("status.not_rated_yet")))?;
+            return Ok(reply);
+        }
+        None if entered && reply["rated"] != true => {
+            first(t("panel.first"))?;
+            return Ok(reply);
+        }
+        _ => {}
+    }
+    let record = user_storage::get(on::KEY)?;
+    let record = record.as_deref().map(|r| r.trim_matches('"'));
     let mut cells = Vec::new();
     if let Some(shown) = shown {
-        cells = panel::status(&shown.status);
+        cells = panel::status_over(&shown.status, on::status_rows(record));
         if let Some(rows) = &shown.top {
             cells.extend(steps::top_rows(rows));
         }
     }
     // The buttons that cannot work on this design go grey, and come back with the rated one.
     if let Some(design) = crate::listen::design(&reply) {
-        let record = user_storage::get(on::KEY)?;
-        let record = record.as_deref().map(|r| r.trim_matches('"'));
         cells.extend(on::changed(record, design));
     }
     if !cells.is_empty() {

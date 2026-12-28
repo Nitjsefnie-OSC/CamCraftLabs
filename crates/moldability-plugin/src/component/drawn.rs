@@ -19,7 +19,7 @@ use serde_json::{Value, json};
 const SHOWN_KEY: &str = "status_shown";
 
 /// The noted status; none when no edit entry ever drew the panel.
-pub(super) fn noted() -> Result<Option<String>, PluginError> {
+fn noted() -> Result<Option<String>, PluginError> {
     Ok(stored(SHOWN_KEY)?.and_then(|v| v.as_str().map(String::from)))
 }
 
@@ -43,6 +43,12 @@ pub(super) fn draw_kept(
     files::write_file(crate::WORK_GRANT, kept::FILE, &bytes)?;
     let last = Last::new(token, shape, &panel.status);
     keep(last.map(|l| l.with_steps(&panel.steps).with_buttons(&panel.on())))
+}
+
+/// Draws the panel that no check has filled. It keeps nothing, so a read entry may call it.
+pub(super) fn first() -> Result<(), PluginError> {
+    ui::clear_data(PANEL)?;
+    draw_over(kept::first_cells(&crate::mold_tab::first()))
 }
 
 /// Draws `cells` over the panel's rows. It writes nothing, so the listener may call it.

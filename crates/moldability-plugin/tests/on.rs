@@ -58,10 +58,10 @@ fn every_button_but_the_two_at_the_top_can_be_grey() {
     let all: Vec<&str> = switch::switched(&LAYOUT).collect();
     let want = [
         "step-fix",
+        "step-other",
         "step-back",
         "step-next",
         "step-why",
-        "step-other",
         "fix-draft",
         "fix-corners",
         "show-all",

@@ -1,10 +1,11 @@
 //! A tab of lines whose full text a click opens, for both plugins: the page of **Make it**
-//! (CamCraftLabs#1295) and the steps of **Make mold**. A heading has no more to open. The row ids
+//! (CamCraftLabs#1295) and the steps of **Make mold**. A line with more to open starts with "+", an
+//! open one with "-"; a heading has no sign, because a click on it does nothing. The row ids
 //! are `m<n>`, which no other table of the panels uses.
 //! Provenance: our own layout.
 
 use crate::Cell;
-use crate::rows::{WIDTH, cell_row, wrap};
+use crate::rows::{Item, item_rows};
 use serde::{Deserialize, Serialize};
 
 /// The tab as the panel keeps it: its lines, and the one that is open.
@@ -56,9 +57,7 @@ pub fn clicked(tab: &Tab, n: usize) -> Tab {
 
 /// The cells of the table `bind` for one sentence, whose rows have the id `id`.
 pub fn note(bind: &str, id: &str, text: &str) -> Vec<(String, Cell)> {
-    let mut out = Vec::new();
-    add(&mut out, bind, id, text, 0);
-    out
+    item_rows(bind, &[Item::new(id, text, 0)])
 }
 
 /// The cells of the tab in the table `bind`.
@@ -66,18 +65,16 @@ pub fn rows(bind: &str, tab: &Tab) -> Vec<(String, Cell)> {
     let mut out = Vec::new();
     for (n, l) in tab.lines.iter().enumerate() {
         let id = format!("m{n}");
-        add(&mut out, bind, &id, &l.text, i64::from(l.why.is_some()));
+        let sign = match (&l.why, tab.open == Some(n)) {
+            (None, _) => "",
+            (_, true) => "- ",
+            _ => "+ ",
+        };
+        let text = format!("{sign}{}", l.text);
+        out.push(Item::new(&id, text, i64::from(l.why.is_some())));
         if let Some(why) = l.why.as_ref().filter(|_| tab.open == Some(n)) {
-            add(&mut out, bind, &id, why, 2);
+            out.push(Item::new(id, why, 2));
         }
     }
-    out
-}
-
-fn add(out: &mut Vec<(String, Cell)>, bind: &str, id: &str, text: &str, indent: i64) {
-    for line in wrap(text, WIDTH) {
-        let k = out.len() / 3;
-        out.extend(cell_row(bind, k, id, &line));
-        out.push((format!("/{bind}/{k}/indent"), Cell::Integer(indent)));
-    }
+    item_rows(bind, &out)
 }

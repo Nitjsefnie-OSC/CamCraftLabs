@@ -1,3 +1,7 @@
 - A button that cannot work now is grey, and the panel says why in one line. After a change of the design the fixes are grey until **Check part**; an undo turns them on again.
 - New workspace **Machinability** with ribbon buttons for what is seldom used: **Settings**, **Edit intent**, **Confirm threads**, **Show jaws**, **Export report** and **Save the log to a file**. They are no longer in the panel (**Settings** stays there too), so the panel has only the buttons for fixing the part.
-- **Show jaws** asks for the side and the kind of jaws; an empty field takes the suggested one.
+- **Show jaws** asks for the side and the kind of jaws; an empty field takes the suggested one. When it cannot hold the part so, the panel says why and what to do. **Confirm threads** runs at once.
+- The panel reads whole in the narrow workspace: texts go on in the next row, no button stands outside, and the tabs stay where they are. What the last action did stands right under the buttons of each tab.
+- Before the first check, and on an empty design, each tab says what to press first.
+- The tab **All** is one list: a click opens a line where it is, with what **Fix chosen** does there and the other ways to fix it. The number of places in a text is the number that the button takes, also with several bodies, and it is the same in the tab **Fix**.
+- **Export report**, **Make it** and **Save the log to a file** name the whole file, and the report no longer clears the **Make it** page.

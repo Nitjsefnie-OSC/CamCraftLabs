@@ -98,7 +98,7 @@ pub fn plain(f: &Failure) -> Plain {
 pub fn rate_cells(p: &Plain) -> Vec<(String, Cell)> {
     let mut out = crate::panel::status(t("status.not_rated"));
     out.extend(plugin_panel::steps::answer_rows(t("step.answer.none"), ""));
-    for table in ["step", "findings"] {
+    for table in ["step", "findings", "make"] {
         let texts = [p.problem.clone(), p.todo.clone()];
         out.extend(plugin_panel::text_rows(table, &texts));
     }

@@ -8,7 +8,7 @@ use machinability::settings::Settings;
 use machinability::text::with_language;
 use machinability_plugin::intent::{self, Intent};
 use machinability_plugin::jaws::{draw, drawn, kind_word, pick, reply, status};
-use machinability_plugin::panel::{STATUS_ROWS, rows_of};
+use machinability_plugin::panel::{STATUS_ROWS, WIDTH, wrap};
 use machinability_plugin::text::{CATALOGS, t, tf};
 use serde_json::json;
 
@@ -153,13 +153,13 @@ fn the_button_draws_soft_jaws_when_the_ways_name_them() {
     // The panel shows the whole line, in every language.
     for tag in CATALOGS.others.iter().map(|(tag, _)| *tag).chain(["en"]) {
         let line = with_language(tag, || status(&jaws));
-        let rows = rows_of(&line, STATUS_ROWS + 1).len();
+        let rows = wrap(&line, WIDTH).len();
         assert!(rows <= STATUS_ROWS, "{tag}: {rows} rows: {line}");
     }
     assert_eq!(kind_word(JawType::Soft), "soft");
 }
 
-/// The soft jaws status fits the three rows of the panel even with a side that has no name (the
+/// The soft jaws status fits the six rows of it that are in sight even with a side that has no name (the
 /// coordinate form of `directions::label`) and numbers to a micron, in every language
 /// (CamCraftLabs#1294, the NIT of the review of #1366 that #1421 left open).
 #[test]
@@ -177,8 +177,8 @@ fn the_soft_jaws_status_fits_the_panel_with_a_long_side_and_numbers() {
                     &[("side", &side), ("height", &height), ("length", &length)],
                 )
             });
-            let rows = rows_of(&line, STATUS_ROWS + 1).len();
-            assert!(rows <= STATUS_ROWS, "{tag} {side}: {rows} rows: {line}");
+            let rows = wrap(&line, WIDTH).len();
+            assert!(rows <= 6, "{tag} {side}: {rows} rows: {line}");
         }
     }
 }

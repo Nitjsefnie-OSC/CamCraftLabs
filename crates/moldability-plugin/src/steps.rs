@@ -30,7 +30,7 @@ pub const BIND: &str = "step";
 pub struct Way {
     /// The entry that **Fix this** runs; none for a way by hand.
     pub entry: Option<String>,
-    /// What the button does, or what to do, in whole sentences.
+    /// What the button does (without its name), or what to do, in whole sentences.
     pub text: Vec<String>,
 }
 
@@ -167,7 +167,9 @@ impl Steps {
         [word.into(), counts]
     }
 
-    /// The sentences of the tab Fix, each with whether it is indented.
+    /// The sentences of the tab Fix, each with whether it is indented. SolidCraft keeps the scroll of
+    /// the table from step to step, so what the button does stands near the top, and what **Why?**
+    /// opens stands above it.
     pub fn lines(&self) -> Vec<(bool, String)> {
         let Some(s) = self.now() else {
             return self.clean();
@@ -180,10 +182,9 @@ impl Steps {
         let mut out = vec![(false, head)];
         let mut add = |text: String| out.push((true, text));
         add(tf("step.what", &[("title", &s.title), ("places", &places)]));
-        let why = if self.why { &s.why } else { &s.short };
-        add(tf("step.why", &[("why", why)]));
-        add(tf("step.where", &[("place", &s.place)]));
-        s.measured.iter().for_each(|m| add(m.clone()));
+        if self.why {
+            add(tf("step.why", &[("why", &s.why)]));
+        }
         // A step whose fix can change another one stands before it; the text says so on both.
         let mut earlier = self.list.get(..self.at).unwrap_or_default().iter();
         let mut later = self.list.iter().skip(self.at + 1);
@@ -194,16 +195,27 @@ impl Steps {
         }
         s.blocked.iter().for_each(|b| add(b.clone()));
         match self.way() {
-            Some(way) => {
-                way.text.iter().for_each(|x| add(x.clone()));
-                // Why **Other way** is grey.
-                if s.ways.len() == 1 {
-                    add(t("step.one_way").into());
-                }
+            Some(way) if way.entry.is_some() => {
+                let button = t("button.step-fix");
+                let named = [
+                    ("button", &button as &dyn std::fmt::Display),
+                    ("what", &way.text.join(" ")),
+                ];
+                add(tf("fix.area.named", &named));
             }
+            Some(way) => way.text.iter().for_each(|x| add(x.clone())),
             None => add(t("step.no_button").into()),
         }
         self.told.iter().for_each(|x| add(x.clone()));
+        add(tf("step.where", &[("place", &s.place)]));
+        if !self.why {
+            add(tf("step.why", &[("why", &s.short)]));
+        }
+        s.measured.iter().for_each(|m| add(m.clone()));
+        // Why **Other way** is grey.
+        if s.ways.len() == 1 {
+            add(t("step.one_way").into());
+        }
         if self.why {
             // The books follow each other with "; " (the rule's own form).
             let books = s.source.split("; ").count();
@@ -266,9 +278,9 @@ pub fn has_faces(row: &str) -> bool {
     row.split_once('|').is_some_and(|(_, f)| !f.is_empty())
 }
 
-/// The two rows on top while the panel has no answer for the design as it is now.
+/// The two rows on top while the panel has no answer for the design as it is now: what to press.
 pub fn unchecked() -> [String; 2] {
-    [t("step.answer.none").into(), String::new()]
+    [t("step.answer.none").into(), t("step.press").into()]
 }
 
 /// The tab Fix while the panel has no answer for the design as it is now.
@@ -302,7 +314,6 @@ pub fn cells_over(
 /// The answer and the tab Fix of a panel that never had a check: the settings that **Check part**
 /// takes then are the defaults (options.rs), so they are named.
 pub fn first() -> ([String; 2], Vec<(bool, String)>) {
-    let top = [t("step.answer.none").into(), t("step.start.safe").into()];
     let lines = [
         (false, "step.start"),
         (true, "step.start.material"),
@@ -310,5 +321,8 @@ pub fn first() -> ([String; 2], Vec<(bool, String)>) {
         (true, "step.start.pull"),
         (false, "step.start.settings"),
     ];
-    (top, lines.map(|(i, id)| (i, t(id).to_string())).to_vec())
+    (
+        unchecked(),
+        lines.map(|(i, id)| (i, t(id).to_string())).to_vec(),
+    )
 }

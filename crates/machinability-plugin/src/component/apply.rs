@@ -79,7 +79,7 @@ pub(super) fn model_faces(bodies: &[String]) -> Vec<Value> {
 pub(super) fn refuse(reply: Value, text: &str) -> Result<Value, PluginError> {
     status(text)?;
     ui::show_panel(PANEL, true)?;
-    say(log::Level::Warn, &format!("machinability: {text}"));
+    say(log::Level::Info, &format!("machinability: {text}"));
     Ok(reply)
 }
 
@@ -315,12 +315,7 @@ pub(super) fn show_fixed(
     let now = token()?;
     super::tapped::keep_after_fix(&now, &rated.analysis); // what Confirm threads confirms (#616)
     let line = super::step::after_fix(&now, &mut rated.model, text, more);
-    let saved = crate::list::Saved {
-        model: rated.model,
-        view: Default::default(),
-        chosen: None,
-        status: line.clone(),
-    };
+    let saved = crate::list::Saved::new(rated.model, line.clone());
     super::step::select(&saved.model, false);
     keep(&now, &saved)?;
     draw(&saved)?;

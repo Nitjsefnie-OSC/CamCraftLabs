@@ -3,7 +3,7 @@
 //! SolidCraft's manifest as its `docs/plugins.md` and plugin guide describe it (v0.60.2).
 
 use crate::text::t;
-use crate::{WORK_GRANT, options, report};
+use crate::{WORK_GRANT, options, report, ways};
 use serde_json::{Value, json};
 
 mod entries;
@@ -208,12 +208,20 @@ pub fn manifest(version: &str) -> Result<Value, String> {
         json!({"name": crate::make_it::ASK_ENTRY, "effect": "read", "model_group": false,
      "input_schema": named(crate::make_it::ASK_ENTRY, event_schema())?}),
     );
+    // The fixes that **Fix this** and **Fix chosen** call have no button of their own, so SolidCraft would
+    // list them in its menus, where a press has no row to fix (CamCraftLabs#1498).
+    let called = HOLE_BUTTONS.iter().map(|(e, _)| *e);
+    let called: Vec<&str> = called.chain([ways::DIAGONAL, ways::SIDE]).collect();
     // What the workspace's ribbon has needs no second button in the Model tab, where it would show
     // its id; one with a label of its own keeps it.
     let ribbon = WORKSPACES.iter().flat_map(|w| w.groups);
     let ribbon: Vec<&str> = ribbon.flat_map(|(_, e)| e.iter().copied()).collect();
     for e in &mut entries {
-        let ours = e["name"].as_str().is_some_and(|n| ribbon.contains(&n));
+        let is_in = |all: &[&str]| e["name"].as_str().is_some_and(|n| all.contains(&n));
+        let (ours, inner) = (is_in(&ribbon), is_in(&called));
+        if inner {
+            e["host_ui"] = json!(false);
+        }
         if ours && e.get("slots").is_none() {
             e["model_group"] = json!(false);
         }

@@ -33,8 +33,9 @@ pub(super) fn to_failure(e: &PluginError) -> Failure {
 /// the old one; a failed fix leaves the rating, which still holds, with the reason as status.
 pub(super) fn tell_panel(entry: &str, e: &PluginError) -> Result<Value, PluginError> {
     let plain = failure::plain(&to_failure(e));
+    // Not a warning: SolidCraft would put it beside its own "finished" in one message.
     say(
-        log::Level::Warn,
+        log::Level::Info,
         &format!(
             "machinability: {entry} failed: {} {}",
             plain.problem, plain.todo

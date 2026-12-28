@@ -14,7 +14,7 @@ use super::{
 use crate::fix::{self, Kind};
 use crate::mold_tab;
 use crate::options::PANEL;
-use crate::report::LATER_STATUS_ROWS;
+use crate::report::LONG_STATUS_ROWS;
 use crate::text::{t, tf};
 use plugin_panel::{WIDTH, wrap};
 use serde_json::{Value, json};
@@ -34,7 +34,7 @@ fn refuse(why: &str) -> Result<Value, PluginError> {
 /// [`refuse`] for the buttons of `tab`.
 pub(super) fn refuse_in(tab: Tab, why: &str) -> Result<Value, PluginError> {
     let text = tf("fix.nothing", &[("why", &why)]);
-    let long = wrap(&text, WIDTH).len() > LATER_STATUS_ROWS;
+    let long = wrap(&text, WIDTH).len() > LONG_STATUS_ROWS;
     // The tab Make mold always keeps the reason: its button goes grey with it.
     let panel = if long || matches!(tab, Tab::Mold) {
         current()?.ok()
@@ -64,7 +64,7 @@ pub(super) fn refuse_in(tab: Tab, why: &str) -> Result<Value, PluginError> {
         None => status(&text)?,
     }
     ui::show_panel(PANEL, true)?;
-    say(log::Level::Warn, &format!("moldability: {text}"));
+    say(log::Level::Info, &format!("moldability: {text}"));
     Ok(crate::reply::refused(&text))
 }
 

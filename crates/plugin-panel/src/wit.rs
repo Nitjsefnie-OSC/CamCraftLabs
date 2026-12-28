@@ -11,30 +11,27 @@
 /// The `Lookup` gives the text of the title and of each label (`plugin_panel::text`).
 ///
 /// Expand it where the WIT types `Declarations`, `PanelSpec`, `DockZone`, `Layout`, `Node`,
-/// `Widget`, `Tab`, `ButtonSpec`, `BindableBool`, `TableSpec`, `Column`, `SelectionMode`,
-/// `WorkspaceSpec`, `RibbonTab`, `RibbonGroup` and `DesignKind` are in scope (the
+/// `Widget`, `Tab`, `ButtonSpec`, `BindableBool`, `TableSpec`, `Column`, `ListSpec`,
+/// `SelectionMode`, `WorkspaceSpec`, `RibbonTab`, `RibbonGroup` and `DesignKind` are in scope (the
 /// `craft:plugin/ui-v2` interface, whose buttons can be off).
 #[macro_export]
 macro_rules! wit_ui {
     () => {
-        /// A table as the WIT record, with its (key, label) columns.
+        /// A table of one text column as the WIT record.
         fn table(
             bind: &str,
-            columns: &[(&'static str, &'static str)],
+            label: &'static str,
             on_select: Option<&str>,
             text: $crate::text::Lookup,
         ) -> Widget {
             Widget::Table(TableSpec {
                 bind: bind.into(),
                 row_id: "id".into(),
-                columns: columns
-                    .iter()
-                    .map(|&(key, label)| Column {
-                        key: key.into(),
-                        label: text(label).into(),
-                        unit: None,
-                    })
-                    .collect(),
+                columns: vec![Column {
+                    key: "text".into(),
+                    label: text(label).into(),
+                    unit: None,
+                }],
                 select: match on_select {
                     Some(_) => SelectionMode::Single,
                     None => SelectionMode::None,
@@ -84,7 +81,7 @@ macro_rules! wit_ui {
                 }],
                 panels: vec![(DockZone::Right, vec![panel.into()])],
                 builtin_panels: vec!["browser".into()],
-                on_enter: None,
+                on_enter: Some(w.on_enter.into()),
                 on_exit: None,
             }
         }
@@ -109,12 +106,11 @@ macro_rules! wit_ui {
                     bind,
                     label,
                     on_select,
-                } => table(bind, &[("text", label)], on_select, text),
-                $crate::Widget::Columns {
-                    bind,
-                    columns,
-                    on_select,
-                } => table(bind, columns, on_select, text),
+                } => table(bind, label, on_select, text),
+                $crate::Widget::List { bind } => Widget::ItemList(ListSpec {
+                    bind: bind.into(),
+                    on_select: None,
+                }),
             }
         }
 

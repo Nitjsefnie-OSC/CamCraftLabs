@@ -32,6 +32,22 @@ use serde_json::{Value, json};
 /// The user storage key of the record.
 pub const KEY: &str = "listener";
 
+/// The user storage key of what the last press said on a design without a rating.
+pub const SAID: &str = "said";
+
+/// [`SAID`]'s value: `text` for the design `token` names.
+pub fn said(token: &Value, text: &str) -> Value {
+    json!({"design": rated::design_id(token), "text": text})
+}
+
+/// What a press said on the design `token` names, from [`SAID`]'s value: Show jaws changes the design
+/// itself, and its result must stay in sight (CamCraftLabs#1498).
+pub fn said_on(stored: Option<&Value>, token: &Value) -> Option<String> {
+    let id = rated::design_id(token)?;
+    let kept = stored.filter(|v| v["design"] == *id)?;
+    kept["text"].as_str().map(String::from)
+}
+
 /// What the listener needs, and nothing else: the design the panel shows, the designs that have
 /// a rating, and the rating of the shown design.
 #[derive(Debug, Default, Clone, PartialEq, Serialize, Deserialize)]
