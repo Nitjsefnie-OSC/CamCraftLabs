@@ -59,9 +59,20 @@ fn the_listener_does_not_clear_the_panel() {
     let first = first.split("\n}\n").next().expect("its end");
     assert_eq!(first.matches("clear_data(").count(), 1);
     assert!(first.contains("if entered {\n        ui::clear_data(PANEL)?;"));
-    let source = include_str!("../src/component.rs");
-    let changed = source.split("\nfn changed(").nth(1).expect("changed");
+    let source = include_str!("../src/component/changed.rs");
+    let changed = source.split("fn changed(").nth(1).expect("changed");
     let changed = changed.split("\n}\n").next().expect("its end");
+    // Nor may it show a panel that the user closed.
+    assert_eq!(changed.matches("show_panel(").count(), 1);
+    assert!(changed.contains("if entered {\n"));
+    let shows = changed.split("if entered {\n").nth(1).expect("the step in");
+    assert!(
+        shows
+            .split('}')
+            .next()
+            .expect("its end")
+            .contains("show_panel(PANEL, true)")
+    );
     for press in ["clear_data(", " draw(", " status(", " draw_kept("] {
         assert!(!changed.contains(press), "{press}");
     }

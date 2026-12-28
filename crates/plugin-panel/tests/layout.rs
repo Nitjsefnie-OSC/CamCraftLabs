@@ -15,6 +15,7 @@ const SEW: [Workspace; 1] = [Workspace {
     icon: "ws_design",
     groups: &[("Save", &["report", "log"]), ("Set up", &["settings"])],
     on_enter: "changed",
+    on_exit: "leave",
 }];
 const LAYOUT: [W; 7] = [
     W::Group(&[1, 2, 3, 5, 6]),
@@ -40,6 +41,9 @@ fn declarations_write_every_node() {
     assert_eq!(p["title"], "Demo results");
     assert_eq!(p["zones"], json!(["right", "bottom"]));
     assert_eq!(p["default_height"], 720.0);
+    // Else SolidCraft opens it in the workspace of another plugin after a restart, and in Design before
+    // anything was pressed (CamCraftLabs#1498).
+    assert_eq!(p["initially_visible"], false);
     assert_eq!(p["layout"]["root"], 0);
     let nodes = &p["layout"]["nodes"];
     assert_eq!(nodes[0], json!({"widget": {"group": [1, 2, 3, 5, 6]}}));
@@ -82,7 +86,8 @@ fn a_workspace_has_its_ribbon_and_the_panel() {
             "ribbon": [{"name": "Demo", "groups": [
                 {"name": "Save", "entries": ["report", "log"]},
                 {"name": "Set up", "entries": ["settings"]}]}],
-            "panels": [["right", ["results"]]], "builtin_panels": ["browser"], "on_enter": "changed"}])
+            "panels": [["right", ["results"]]], "builtin_panels": ["browser"], "on_enter": "changed",
+            "on_exit": "leave"}])
     );
     let w = &glue::describe(&LAYOUT, &SEW).workspaces[0];
     assert_eq!((w.id.as_str(), w.name.as_str()), ("demo", "Demo"));
@@ -99,8 +104,8 @@ fn a_workspace_has_its_ribbon_and_the_panel() {
     assert_eq!(w.panels, [(wit::DockZone::Right, vec!["demo".to_string()])]);
     assert_eq!(w.builtin_panels, ["browser"]);
     assert_eq!(
-        (w.on_enter.as_deref(), &w.on_exit),
-        (Some("changed"), &None)
+        (w.on_enter.as_deref(), w.on_exit.as_deref()),
+        (Some("changed"), Some("leave"))
     );
 }
 

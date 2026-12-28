@@ -252,7 +252,7 @@
   "fix.area.corners_only": "Bara för skarpa innerhörn.",
   "fix.area.named": "{button}: {what}",
   "fix.area.no_corners": "Det finns inget skarpt innerhörn.",
-  "fix.area.other": "Eller klicka här: {what}",
+  "fix.area.other": "Eller klicka här och tryck sedan på Åtgärda vald: {what}",
   "fix.area.square": "Något fyrkantigt ska in här, eller kan komma att göra det: ge hörnen en släppning först.",
   "fix.area.suggested": "Föreslagna ändringar:",
   "fix.area.which": "Avrunda hörnen när inget fyrkantigt måste få plats. Ge dem en släppning när en fyrkantig detalj ska in.",

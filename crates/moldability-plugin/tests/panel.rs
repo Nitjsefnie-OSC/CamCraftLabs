@@ -201,7 +201,7 @@ fn the_declarations_bind_the_tables_the_cells_fill() {
         .iter()
         .filter_map(|n| n["widget"]["table"]["bind"].as_str())
         .collect();
-    assert_eq!(binds, ["/summary", "/step", "/findings", "/mold", "/pour"]);
+    assert_eq!(binds, ["/step", "/findings", "/mold", "/pour"]);
     // What the last press did stands under the buttons of every tab, above the long table
     // (CamCraftLabs#1498): SolidCraft squeezes the last one to two rows.
     for tab in nodes[3]["widget"]["tabs"].as_array().expect("tabs") {

@@ -252,7 +252,7 @@
   "fix.area.corners_only": "Nur für scharfe Innenecken.",
   "fix.area.named": "{button}: {what}",
   "fix.area.no_corners": "Es gibt keine scharfe Innenecke.",
-  "fix.area.other": "Oder hier klicken: {what}",
+  "fix.area.other": "Oder hier klicken, dann „Gewählte beheben“ drücken: {what}",
   "fix.area.square": "Hier kommt etwas Eckiges hinein, oder es könnte: stellen Sie zuerst die Ecken frei.",
   "fix.area.suggested": "Vorgeschlagene Änderungen:",
   "fix.area.which": "Verrunden Sie die Ecken, wenn nichts Eckiges passen muss. Stellen Sie sie frei, wenn ein eckiges Teil hineinkommt.",

@@ -252,7 +252,7 @@
   "fix.area.corners_only": "Só para cantos internos vivos.",
   "fix.area.named": "{button}: {what}",
   "fix.area.no_corners": "Não há canto interno vivo.",
-  "fix.area.other": "Ou clique aqui: {what}",
+  "fix.area.other": "Ou clique aqui e depois em Corrigir escolhido: {what}",
   "fix.area.square": "Algo de cantos vivos entra aqui, ou pode entrar: alivie os cantos primeiro.",
   "fix.area.suggested": "Alterações sugeridas:",
   "fix.area.which": "Arredonde os cantos quando nada de cantos vivos precisa encaixar. Alivie-os quando entra uma peça de cantos vivos.",

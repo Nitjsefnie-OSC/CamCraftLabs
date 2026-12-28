@@ -62,7 +62,7 @@ pub const RIBBON_LABEL: &str = "Moldability";
 /// is the schema `title` (the Plugins-menu row and the dialog title); the text is the schema
 /// `description`, which agents read in `plugin.tools`. "Panel only" entries are the ones only the
 /// panel calls.
-pub const ENTRIES: [(&str, &str, &str); 15] = [
+pub const ENTRIES: [(&str, &str, &str); 16] = [
     ("check", "entry.check.title", "entry.check.text"),
     (
         "check-part",
@@ -95,6 +95,7 @@ pub const ENTRIES: [(&str, &str, &str); 15] = [
         "entry.step-other.text",
     ),
     ("changed", "entry.changed.title", "entry.changed.text"),
+    ("leave", "entry.leave.title", "entry.leave.text"),
 ];
 /// Budgets of one run, the machinability plugin's: fuel at SolidCraft's default ceiling, and
 /// memory above SolidCraft's default 128 MiB for the STEP reader on larger designs
@@ -183,6 +184,10 @@ pub fn manifest(version: &str) -> Result<Value, String> {
          "input_schema": named("step-other", event_schema())?}),
         json!({"name": "changed", "effect": "read", "model_group": false,
          "input_schema": named("changed", event_schema())?}),
+        // SolidCraft runs it as the user leaves the workspace; a press in a menu would only hide the
+        // panel (CamCraftLabs#1498).
+        json!({"name": "leave", "effect": "read", "host_ui": false,
+         "input_schema": named("leave", event_schema())?}),
     ];
     Ok(json!({
         "id": ID,

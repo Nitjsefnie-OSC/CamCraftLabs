@@ -44,11 +44,9 @@ fn a_later_status_replaces_every_row_of_the_one_before() {
             assert_eq!(text.join(" "), after, "{before} then {after}");
         }
     }
-    // A check's own status, drawn after a clear, has no more empty rows than the least.
-    assert_eq!(
-        table(&report::status(&[CHECKED]), "status").len(),
-        STATUS_LEAST
-    );
+    // A check's own status, drawn after a clear, has no empty row.
+    let own = table(&report::status(&[CHECKED]), "status");
+    assert!(own.values().all(|(_, t)| !t.is_empty()), "{own:?}");
 }
 
 /// CamCraftLabs#564: the status after a fix keeps "Undo to go back." and, drawn over a cleared
@@ -151,7 +149,6 @@ impl Sim {
 #[test]
 fn a_listener_status_that_is_not_noted_leaves_no_row_behind() {
     let mut sim = Sim::check();
-    assert_eq!(sim.panel.len(), STATUS_LEAST);
     sim.listen(STALE);
     assert_eq!(sim.text(), STALE);
     // The same shape again: the listener draws the record's status.

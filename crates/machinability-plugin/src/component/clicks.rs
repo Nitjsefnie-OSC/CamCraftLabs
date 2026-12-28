@@ -98,19 +98,22 @@ pub(super) fn show(params: &Value) -> Result<Value, PluginError> {
     Ok(reply)
 }
 
-/// A click on another way to fix the chosen row: **Fix chosen** takes it now.
+/// A click on another way to fix the chosen row: **Fix chosen** takes it now, and the status says that it
+/// is still to be pressed (CamCraftLabs#1498).
 fn way(k: usize) -> Result<Value, PluginError> {
     let now = token()?;
     let Ok(Some(mut saved)) = load(&now) else {
         return Ok(json!({ "selected": null }));
     };
     saved.way = k;
+    saved.status = t("status.way").into();
     keep(&now, &saved)?;
     draw_kept(&now, &saved)?;
     shown(&now)?;
     Ok(json!({
         "selected": null,
         "way": crate::ways::chosen(&saved).map(|w| w.entry.clone()),
+        "status": saved.status,
         "fix_area": crate::fixarea::chosen(&saved),
     }))
 }

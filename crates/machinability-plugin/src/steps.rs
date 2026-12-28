@@ -217,9 +217,23 @@ pub fn cells(saved: &Saved) -> Vec<(String, Cell)> {
     out
 }
 
-/// The sentences of the tab Fix, each with whether it is indented. SolidCraft keeps the scroll of the
-/// table from step to step, so what the button does stands near the top, and what **Why?** opens
-/// stands above it.
+/// What **Fix this** does on the step that shows, or why it is grey, in the list above the step: there
+/// **Why?** and the scroll of the step cannot put it out of sight (CamCraftLabs#1498).
+pub fn say(model: &Model) -> String {
+    let Some(steps) = model.steps.as_ref() else {
+        return t("step.press").into();
+    };
+    let Some(s) = steps.now() else {
+        return steps.nothing().into();
+    };
+    match steps.way() {
+        Some(way) => crate::fixarea::named("button.step-fix", way),
+        None => s.blocked.as_deref().unwrap_or(t("step.no_button")).into(),
+    }
+}
+
+/// The sentences of the tab Fix, each with whether it is indented; what the button does stands above
+/// them ([`say`]).
 pub fn lines(steps: &Steps, checks: usize) -> Vec<(bool, String)> {
     let Some(s) = steps.now() else {
         return clean(steps, checks);
@@ -235,16 +249,11 @@ pub fn lines(steps: &Steps, checks: usize) -> Vec<(bool, String)> {
     if steps.why {
         add(tf("step.why", &[("why", &s.why)]));
     }
-    match steps.way() {
-        Some(way) => add(crate::fixarea::named("button.step-fix", way)),
-        None => {
-            let why = s.blocked.as_deref().unwrap_or(t("step.no_button"));
-            add(why.into());
-            if let Some(fix) = s.by_hand.first() {
-                add(tf("step.by_hand", &[("fix", fix)]));
-            }
-            add(t("step.then").into());
+    if steps.way().is_none() {
+        if let Some(fix) = s.by_hand.first() {
+            add(tf("step.by_hand", &[("fix", fix)]));
         }
+        add(t("step.then").into());
     }
     after(steps).into_iter().for_each(&mut add);
     add(tf("step.where", &[("place", &s.place)]));

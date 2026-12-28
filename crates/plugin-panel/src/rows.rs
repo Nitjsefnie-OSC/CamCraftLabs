@@ -19,8 +19,9 @@ const INDENT: usize = 3;
 /// nothing. SolidCraft v0.75.0 squeezes the last table of a panel to two rows when the one above it is
 /// long, and gives each one above the last at least four table rows, so the status stands above.
 pub const STATUS: &str = "status";
-/// The rows that the status always has, so the table under it does not jump with every press.
-pub const STATUS_LEAST: usize = 3;
+/// The rows that the status always has: SolidCraft writes "No rows yet." in a list without one. An
+/// empty row more would push the step under it out of sight at 1280 x 720 (CamCraftLabs#1498).
+pub const STATUS_LEAST: usize = 1;
 /// The rows that a status is written for; a longer one takes the rows it needs, and none is cut.
 pub const STATUS_ROWS: usize = 5;
 
@@ -81,16 +82,35 @@ pub fn cell_row(bind: &str, k: usize, id: &str, text: &str) -> [(String, Cell); 
     ]
 }
 
-/// The cells of the status `lines`, one row each, and empty rows up to [`STATUS_LEAST`]. A list row is
-/// one cell: its `label`.
+/// The cells of the list `bind`: a list row is one cell, its `label`.
+pub fn label_rows<'a>(bind: &str, lines: impl IntoIterator<Item = &'a str>) -> Vec<(String, Cell)> {
+    let lines = lines.into_iter().enumerate();
+    lines
+        .map(|(i, t)| (format!("/{bind}/{i}/label"), Cell::Text(t.into())))
+        .collect()
+}
+
+/// The cells of the status `lines`, one row each, and empty rows up to [`STATUS_LEAST`].
 pub fn status_rows(lines: &[String]) -> Vec<(String, Cell)> {
     let empty = STATUS_LEAST.saturating_sub(lines.len());
     let lines = lines.iter().map(String::as_str);
-    lines
-        .chain(std::iter::repeat_n("", empty))
-        .enumerate()
-        .map(|(i, t)| (format!("/{STATUS}/{i}/label"), Cell::Text(t.into())))
-        .collect()
+    label_rows(STATUS, lines.chain(std::iter::repeat_n("", empty)))
+}
+
+/// The lists under the status that say what the buttons of a tab do now, or why one is grey
+/// (CamCraftLabs#1498): in the tabs Fix, All and Mold. SolidCraft keeps the scroll of a table when its
+/// rows change, so such a line in the table can be out of sight; a list has no scroll of its own.
+pub const SAY_FIX: &str = "say-fix";
+pub const SAY_ALL: &str = "say-all";
+pub const SAY_MOLD: &str = "say-mold";
+
+/// The cells of the list `bind` with `texts`, each from the start of a row, then empty rows up to `rows`
+/// (at least one): over a list of at most `rows` rows that was not cleared.
+pub fn say_rows<S: AsRef<str>>(bind: &str, texts: &[S], rows: usize) -> Vec<(String, Cell)> {
+    let lines = texts.iter().flat_map(|t| wrap(t.as_ref(), WIDTH));
+    let mut lines: Vec<String> = lines.collect();
+    lines.resize(lines.len().max(rows).max(1), String::new());
+    label_rows(bind, lines.iter().map(String::as_str))
 }
 
 /// The status `text` in all the rows it needs, then empty rows up to `rows`: it replaces every row of

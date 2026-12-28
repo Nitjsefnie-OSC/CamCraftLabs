@@ -252,7 +252,7 @@
   "fix.area.corners_only": "Alleen voor scherpe binnenhoeken.",
   "fix.area.named": "{button}: {what}",
   "fix.area.no_corners": "Er is geen scherpe binnenhoek.",
-  "fix.area.other": "Of klik hier: {what}",
+  "fix.area.other": "Of klik hier en druk dan op Gekozen corrigeren: {what}",
   "fix.area.square": "Hier gaat iets vierkants in, of dat kan: spaar eerst de hoeken uit.",
   "fix.area.suggested": "Voorgestelde wijzigingen:",
   "fix.area.which": "Rond de hoeken af als er niets vierkants hoeft te passen. Spaar ze uit als er een vierkant onderdeel in gaat.",

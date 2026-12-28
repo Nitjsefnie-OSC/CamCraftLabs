@@ -252,7 +252,7 @@
   "fix.area.corners_only": "Solo per gli angoli interni vivi.",
   "fix.area.named": "{button}: {what}",
   "fix.area.no_corners": "Non c'è nessun angolo interno vivo.",
-  "fix.area.other": "Oppure fai clic qui: {what}",
+  "fix.area.other": "Oppure fai clic qui, poi premi Correggi scelto: {what}",
   "fix.area.square": "Qui entra, o può entrare, qualcosa ad angoli vivi: scarica prima gli angoli.",
   "fix.area.suggested": "Modifiche suggerite:",
   "fix.area.which": "Arrotonda gli angoli quando non deve entrare niente ad angoli vivi. Scaricali quando entra un pezzo ad angoli vivi.",

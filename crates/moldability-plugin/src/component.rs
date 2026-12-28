@@ -11,7 +11,6 @@ wit_bindgen::generate!({ path: "../machinability-plugin/wit", world: "panel-plug
 use crate::failure::{self, Failure};
 use crate::kept::{self, Kept};
 use crate::options;
-use crate::stale;
 use crate::text::{t, tf};
 use crate::{hinge, mold_tab, pick, steps};
 use craft::plugin::types::{Datum, FieldFailure, PluginError, Value as WitValue};
@@ -269,8 +268,8 @@ fn show(params: &Value) -> Result<Value, PluginError> {
     let last = last_check()?;
     let (now, shape) = (token()?, fingerprint());
     if let Some(l) = last.as_ref().filter(|l| !l.is_of_shape(shape.as_deref())) {
-        draw_over(l.take_away())?;
-        status(t("status.stale"))?;
+        draw_over(l.away(&now, shape.as_deref()))?;
+        status(l.why_old(&now, shape.as_deref()))?;
         return Ok(json!({ "selected": null, "stale": true }));
     }
     let args = selection(row)?;
@@ -312,31 +311,6 @@ fn show(params: &Value) -> Result<Value, PluginError> {
     Ok(reply)
 }
 
-/// The `design.changed` listener: the panel says when its check is out of date (stale.rs), and its
-/// answer and steps go away until the checked shape is back. It is read-only with a small budget,
-/// so it does not check again by itself. A panel that no entry ever drew says how to start.
-fn changed(params: &Value) -> Result<Value, PluginError> {
-    let now = match machinability_plugin::options::event_design(params) {
-        Some(d) => d,
-        None => token()?,
-    };
-    let last = last_check()?;
-    let (reply, shown) = stale::changed(last.as_ref(), &now, fingerprint);
-    // No check yet, or the workspace opens on a design without one (CamCraftLabs#1498).
-    let entered = params.get("workspace").is_some();
-    let other = |l: &stale::Last| !l.is_of_design(&now);
-    if last.as_ref().is_none_or(|l| entered && other(l)) {
-        return drawn::first(&now, entered).map(|()| reply);
-    }
-    if let Some(shown) = shown {
-        // No note: this entry is read-only. `shown_over` counts its texts instead.
-        let mut cells = status_over(&shown.status, last.as_ref())?;
-        cells.extend(shown.cells);
-        draw_over(cells)?;
-    }
-    Ok(reply)
-}
-
 fn settings() -> Result<Value, PluginError> {
     let values = stored("settings")?.unwrap_or_else(|| json!({}));
     forms::open("check", &values.to_string())?;
@@ -348,6 +322,7 @@ impl exports::craft::plugin::entry::Guest for Plugin {
         let p: Value = serde_json::from_str(&params).map_err(|e| invalid("params", e))?;
         let p = options::from_ribbon(&entry, p);
         let result = match entry.as_str() {
+            "check" | "export-report" if make::stands(&p)? => make::undo_first(),
             "check" => check(&p),
             "check-part" => part::entry(&p),
             "export-report" => export_report(&p),
@@ -359,7 +334,8 @@ impl exports::craft::plugin::entry::Guest for Plugin {
             "make-mold" => make::entry(&p),
             steps::FIX => step::fix(),
             steps::BACK | steps::NEXT | steps::WHY | steps::OTHER => step::press(&entry),
-            "changed" => changed(&p),
+            "changed" => changed::changed(&p),
+            "leave" => changed::leave(),
             _ => return Err(invalid("entry", tf("error.no_entry", &[("entry", &entry)]))),
         };
         let reply = match result {
@@ -380,6 +356,7 @@ impl exports::craft::plugin::entry::Guest for Plugin {
 }
 
 mod apply;
+mod changed;
 mod design;
 mod drawn;
 mod limits;
@@ -388,6 +365,6 @@ mod panel;
 mod part;
 mod step;
 use design::{components, export, no_place, parts, selection, to_check};
-use drawn::{draw, draw_kept, draw_over, keep, last_check, status, status_over};
+use drawn::{draw, draw_kept, draw_over, keep, last_check, status};
 
 export!(Plugin);

@@ -252,7 +252,7 @@
   "fix.area.corners_only": "鋭利な内側コーナー専用です。",
   "fix.area.named": "{button}：{what}",
   "fix.area.no_corners": "鋭利な内側コーナーはありません。",
-  "fix.area.other": "またはここをクリック：{what}",
+  "fix.area.other": "またはここをクリックしてから「選択を修正」を押します：{what}",
   "fix.area.square": "ここには角形のものが入るか、入る可能性があります。先にコーナーリリーフを検討してください。",
   "fix.area.suggested": "変更案:",
   "fix.area.which": "角形のものを収める必要がなければコーナーを丸めてください。角形の部品を入れる場合はリリーフを付けてください。",

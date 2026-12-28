@@ -144,9 +144,6 @@ pub fn items(saved: &Saved) -> Vec<Item> {
     let fix = fixarea::items(saved);
     let chosen = saved.chosen.as_deref();
     let chosen = chosen.and_then(|row| find(m, row).map(|(rule, _)| (rule, row)));
-    if chosen.is_none() {
-        out.extend(fix.iter().cloned());
-    }
     let old = from_list(m);
     let lines = if m.overview.is_empty() {
         &old

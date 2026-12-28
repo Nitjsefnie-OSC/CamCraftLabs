@@ -43,9 +43,15 @@ fn steps(name: &str) -> Steps {
     checked(name, json!({}), &["Body1"]).panel.steps
 }
 
-fn text(s: &Steps) -> String {
+/// The sentences of the table.
+fn table_text(s: &Steps) -> String {
     let all: Vec<String> = s.lines().into_iter().map(|(_, t)| t).collect();
     all.join("\n")
+}
+
+/// What the button does, and the table under it.
+fn text(s: &Steps) -> String {
+    format!("{}\n{}", s.say().join("\n"), table_text(s))
 }
 
 fn rules(s: &Steps) -> Vec<&str> {
@@ -222,7 +228,7 @@ fn every_row_of_every_step_is_whole() {
                         assert!(!row.contains("OPEN-"), "{row}: {at}");
                     }
                     let shown: Vec<&str> = rows.values().map(|(_, t)| t.as_str()).collect();
-                    let all = text(&c.panel.steps);
+                    let all = table_text(&c.panel.steps);
                     // A word wider than a row goes on in the next one.
                     let words: Vec<&str> = all.split_whitespace().collect();
                     assert_eq!(shown.concat().replace(' ', ""), words.concat(), "{at}");

@@ -256,7 +256,7 @@
   "fix.area.corners_only": "Tylko dla ostrych naroży wewnętrznych.",
   "fix.area.named": "{button}: {what}",
   "fix.area.no_corners": "Nie ma ostrego naroża wewnętrznego.",
-  "fix.area.other": "Albo kliknij tutaj: {what}",
+  "fix.area.other": "Albo kliknij tutaj, a potem naciśnij „Popraw wybraną”: {what}",
   "fix.area.square": "Wchodzi tu coś kanciastego lub może wchodzić: najpierw odciąż naroża.",
   "fix.area.suggested": "Proponowane zmiany:",
   "fix.area.which": "Zaokrąglij naroża, gdy nie musi się zmieścić nic kanciastego. Odciąż je, gdy wchodzi tam kanciasta część.",

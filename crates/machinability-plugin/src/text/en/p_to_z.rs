@@ -30,7 +30,6 @@ pub const ENTRIES: Entries = &[
     ("panel.log", "Last runs, newest first"),
     ("panel.make_it", "Click a + line for its why"),
     ("panel.step", "Next step"),
-    ("panel.summary", "Can it be made?"),
     ("panel.tab.all", "All"),
     ("panel.tab.fix", "Fix"),
     ("panel.tab.log", "Log"),
@@ -90,7 +89,6 @@ pub const ENTRIES: Entries = &[
     ("requirement.unreadable", "Needs review: the requirement does not read ({reason})."),
     // The short labels of the ribbon buttons.
     ("ribbon.fix", "Fix corners"),
-    ("ribbon.fix-finding", "Fix finding"),
     ("ribbon.group.save", "Save"),
     ("ribbon.group.setup", "Set up"),
     ("ribbon.intent-edit", "Intent"),
@@ -134,7 +132,9 @@ pub const ENTRIES: Entries = &[
     ("status.selected", "Selected and framed the row's faces. Hidden behind others? Set SolidCraft's Visual Style to Wireframe."),
     ("status.stale", "The design has changed since this rating: press Check part."),
     ("status.threads.checked", "Checked as threads now: {threads}. Undo to go back."),
+    ("status.threads.none", "No tap drill hole to confirm: the rating shown proposes no thread."),
     ("status.threads.nothing", "No tap drill hole to confirm: the rating shown proposes no thread. Press Check part first."),
     ("status.threads.unchanged", "The design's confirmed threads are as they were."),
     ("status.updated", "Plugin updated: restart SolidCraft to finish the update if \"could not refresh\" still shows above."),
+    ("status.way", "Nothing is changed yet. Press Fix chosen to do it this way."),
 ];

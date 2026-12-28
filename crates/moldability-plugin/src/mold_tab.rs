@@ -100,6 +100,21 @@ pub fn first() -> Tab {
     tab(&s.process, all, None)
 }
 
+/// The line above the tab (CamCraftLabs#1498): what is missing, or why the last press made no mold, or
+/// that the button of the `ready` mold works. It is in sight whatever the list below shows.
+pub fn say(tab: &Tab, ready: bool) -> String {
+    if ready {
+        let named = [
+            ("button", &t("button.make-mold") as &dyn std::fmt::Display),
+            ("what", &t("mold.ready")),
+        ];
+        return tf("fix.area.named", &named);
+    }
+    let lines = tab.lines.iter().map(|l| l.text.as_str());
+    let above: Vec<&str> = lines.take_while(|l| *l != t("make.about")).collect();
+    above.join(" ")
+}
+
 /// The first lines of [`first`], which say what to do. The listener draws these alone: the whole tab
 /// takes too much of its fixed fuel.
 pub fn top() -> Tab {

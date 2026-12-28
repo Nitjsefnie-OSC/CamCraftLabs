@@ -252,7 +252,7 @@
   "fix.area.corners_only": "Seulement pour les coins intérieurs vifs.",
   "fix.area.named": "{button} : {what}",
   "fix.area.no_corners": "Il n'y a aucun coin intérieur vif.",
-  "fix.area.other": "Ou cliquez ici : {what}",
+  "fix.area.other": "Ou cliquez ici, puis appuyez sur Corriger le choix : {what}",
   "fix.area.square": "Une pièce carrée entre ici, ou pourrait y entrer : dégagez d'abord les coins.",
   "fix.area.suggested": "Changements proposés :",
   "fix.area.which": "Arrondissez les coins si rien de carré ne doit s'ajuster. Dégagez-les si une pièce carrée y entre.",

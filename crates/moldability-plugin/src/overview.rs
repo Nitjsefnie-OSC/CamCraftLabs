@@ -146,8 +146,8 @@ pub fn chosen(entries: &[Entry], row: &str) -> Option<usize> {
     entries.iter().position(|e| e.numbers.contains(&n))
 }
 
-/// What the button `label` of the tab All does on every place of `kind`, or why it is grey.
-fn button(s: &Steps, kind: Kind) -> String {
+/// Whether the button of `kind` in the tab All works, and what it does on every place, or why it is grey.
+fn button(s: &Steps, kind: Kind) -> (bool, String) {
     let (label, entry, none, no_step) = match kind {
         Kind::Draft => (
             "button.fix-draft",
@@ -163,7 +163,9 @@ fn button(s: &Steps, kind: Kind) -> String {
         ),
     };
     let mut ways = s.list.iter().flat_map(|x| &x.ways);
-    let what = match ways.find(|w| w.entry.as_deref() == Some(entry)) {
+    let way = ways.find(|w| w.entry.as_deref() == Some(entry));
+    let works = way.is_some();
+    let what = match way {
         Some(way) => way.text.join(" "),
         None => {
             let of_kind = |x: &&crate::steps::Step| kind.rules().contains(&x.rule_id.as_str());
@@ -173,7 +175,32 @@ fn button(s: &Steps, kind: Kind) -> String {
             }
         }
     };
-    tf("fix.area.named", &[("button", &t(label)), ("what", &what)])
+    let text = tf("fix.area.named", &[("button", &t(label)), ("what", &what)]);
+    (works, text)
+}
+
+/// The lines about the two fix buttons: those above the list, and those on top of it. Above it stands why
+/// a button is grey, else what the first one does (CamCraftLabs#1498).
+fn buttons(s: &Steps) -> (Vec<String>, Vec<String>) {
+    let all = [Kind::Draft, Kind::Corners].map(|kind| button(s, kind));
+    let some_grey = all.iter().any(|(works, _)| !works);
+    let (mut above, mut on_top) = (Vec::new(), Vec::new());
+    for (works, text) in all {
+        if !works || !some_grey && above.is_empty() {
+            above.push(text);
+        } else {
+            on_top.push(text);
+        }
+    }
+    (above, on_top)
+}
+
+/// The lines above the list of the kept panel `k`.
+pub fn say(k: &Kept) -> Vec<String> {
+    if k.overview.is_empty() {
+        return vec![t("step.press").into()];
+    }
+    buttons(&k.steps).0
 }
 
 /// The rows of the list of the kept panel `k`.
@@ -183,7 +210,7 @@ pub fn items(k: &Kept) -> Vec<Item> {
     // A panel that a version before the lines kept has none: it shows everything.
     let old = k.overview.is_empty();
     if !old {
-        out.extend([Kind::Draft, Kind::Corners].map(|kind| info(&button(&k.steps, kind))));
+        out.extend(buttons(&k.steps).1.iter().map(|text| info(text)));
     }
     let all = || k.findings.iter().chain(&k.hints);
     // The sentences that name no finding: that there is none.

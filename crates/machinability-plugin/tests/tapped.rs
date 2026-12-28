@@ -58,9 +58,13 @@ fn a_click_keeps_every_proposal_in_the_design_beside_its_other_data() {
     let (empty, none) = apply(&doc, &Change::Proposed, &[]).expect("apply");
     assert!(empty.is_empty() && none.is_none());
     assert_eq!(
-        unchanged(&Change::Proposed),
+        unchanged(&Change::Proposed, false),
         "No tap drill hole to confirm: the rating shown proposes no thread. Press Check part first."
     );
+    // Right after a check there is nothing to press first (CamCraftLabs#1498).
+    let checked = unchanged(&Change::Proposed, true);
+    assert!(!checked.contains("Check part"), "{checked}");
+    assert!(!checked.is_empty());
 }
 
 #[test]

@@ -252,7 +252,7 @@
   "fix.area.corners_only": "Numai pentru colțuri interioare ascuțite.",
   "fix.area.named": "{button}: {what}",
   "fix.area.no_corners": "Nu există niciun colț interior ascuțit.",
-  "fix.area.other": "Sau faceți clic aici: {what}",
+  "fix.area.other": "Sau faceți clic aici, apoi apăsați Remediază rândul ales: {what}",
   "fix.area.square": "Aici intră ceva pătrat sau ar putea intra: degajați mai întâi colțurile.",
   "fix.area.suggested": "Modificări sugerate:",
   "fix.area.which": "Racordați colțurile când nu trebuie să încapă nimic pătrat. Degajați-le când intră o piesă pătrată.",

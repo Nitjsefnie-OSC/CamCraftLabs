@@ -44,8 +44,11 @@ pub struct Workspace {
     /// (text id of the name, entries) per group of the ribbon.
     pub groups: &'static [(&'static str, &'static [&'static str])],
     /// The entry that runs when the user opens the workspace, before any plugin button: it may only
-    /// read, and fills the panel that no check has drawn yet.
+    /// read, and it shows the panel, and fills the one that no check has drawn yet.
     pub on_enter: &'static str,
+    /// The entry that runs when the user leaves the workspace; it may only read. It hides the panel,
+    /// so that it does not stand in the column of another plugin's workspace ([`declarations`]).
+    pub on_exit: &'static str,
 }
 
 /// A workspace as plugin.json's JSON, with the panel `panel`.
@@ -54,7 +57,8 @@ fn workspace_node(w: &Workspace, panel: &str, text: Lookup) -> Value {
     let groups = groups.map(|(name, entries)| json!({"name": text(name), "entries": entries}));
     json!({"id": w.id, "name": w.name, "icon": w.icon, "applies_to": ["part", "assembly"],
         "ribbon": [{"name": w.name, "groups": groups.collect::<Vec<_>>()}],
-        "panels": [["right", [panel]]], "builtin_panels": ["browser"], "on_enter": w.on_enter})
+        "panels": [["right", [panel]]], "builtin_panels": ["browser"], "on_enter": w.on_enter,
+        "on_exit": w.on_exit})
 }
 
 /// A table that a click does not select.
@@ -108,6 +112,11 @@ fn node(w: &Widget, text: Lookup) -> Value {
 /// table the same width and cuts a cell's text at its edge (CamCraftLabs#309), so all tables
 /// have one text column. `text` gives the text of the title and of each label ([`crate::text`]).
 /// `workspaces` are the plugin's own, each with this panel.
+///
+/// The panel is not shown until an entry shows it (CamCraftLabs#1498). SolidCraft v0.75.0 opens a panel
+/// that is visible at first beside whatever stands in the column: after a restart that is the panel of the
+/// plugin workspace used last, and the two shared its height until neither could be read. It also showed
+/// an empty panel in the workspace Design before anything was pressed.
 pub fn declarations(
     id: &str,
     title: &'static str,
@@ -122,6 +131,7 @@ pub fn declarations(
     panel.insert("title".into(), json!(text(title)));
     panel.insert("zones".into(), json!(["right", "bottom"]));
     panel.insert("default_height".into(), json!(height));
+    panel.insert("initially_visible".into(), json!(false));
     panel.insert("layout".into(), json!({"root": 0, "nodes": nodes}));
     let workspaces: Vec<Value> = workspaces
         .iter()

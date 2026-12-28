@@ -256,7 +256,7 @@
   "fix.area.corners_only": "Jen pro ostré vnitřní rohy.",
   "fix.area.named": "{button}: {what}",
   "fix.area.no_corners": "Není tu žádný ostrý vnitřní roh.",
-  "fix.area.other": "Nebo klikněte sem: {what}",
+  "fix.area.other": "Nebo klikněte sem a potom stiskněte Opravit vybrané: {what}",
   "fix.area.square": "Přijde sem něco hranatého, nebo může přijít: nejprve odlehčete rohy.",
   "fix.area.suggested": "Navržené změny:",
   "fix.area.which": "Rohy zaoblete, když se nemusí vejít nic hranatého. Odlehčete je, když dovnitř přijde hranatá součást.",

@@ -252,7 +252,7 @@
   "fix.area.corners_only": "Csak éles belső sarkokhoz.",
   "fix.area.named": "{button}: {what}",
   "fix.area.no_corners": "Nincs éles belső sarok.",
-  "fix.area.other": "Vagy kattintson ide: {what}",
+  "fix.area.other": "Vagy kattintson ide, majd nyomja meg: Kijelölt javítása. {what}",
   "fix.area.square": "Szögletes tárgy kerül ide, vagy kerülhet: először engedje ki a sarkokat.",
   "fix.area.suggested": "Javasolt módosítások:",
   "fix.area.which": "Kerekítse le a sarkokat, ha semmi szögletesnek nem kell beleférnie. Engedje ki őket, ha szögletes alkatrész kerül bele.",

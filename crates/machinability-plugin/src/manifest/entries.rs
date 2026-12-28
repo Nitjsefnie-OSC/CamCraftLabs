@@ -172,6 +172,9 @@ pub const WORKSPACES: [Workspace; 1] = [Workspace {
     ],
     // It says "Press Check part first" in a panel that no check has drawn yet (CamCraftLabs#1498).
     on_enter: "changed",
+    // It hides the panel there (component/changed.rs). An entry of its own would be the 33rd, and
+    // SolidCraft v0.75.0 takes 32 (`craft-plugin`); `intent` only reads, as a hook must.
+    on_exit: "intent",
 }];
 /// The entries of the hole and radius fixes (CamCraftLabs#312), one per
 /// `machinability::holefix::Action` but the two corner reliefs: `fix-<action id>`, named as the

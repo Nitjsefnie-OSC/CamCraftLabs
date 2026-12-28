@@ -26,9 +26,11 @@ pub const REMOVE_ALL: &str = "all";
 /// The user-storage key of the last rating's proposals: the design they are of and the threads.
 pub const PROPOSED: &str = "tapped-proposed";
 
-/// The status of a call that changed nothing.
-pub fn unchanged(change: &Change) -> &'static str {
+/// The status of a call that changed nothing; `checked`: the check that the panel shows is of the design
+/// as it is, so another one would find no tap drill hole either (CamCraftLabs#1498).
+pub fn unchanged(change: &Change, checked: bool) -> &'static str {
     t(match change {
+        Change::Proposed if checked => "status.threads.none",
         Change::Proposed => "status.threads.nothing",
         _ => "status.threads.unchanged",
     })

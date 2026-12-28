@@ -84,10 +84,12 @@ pub const RIBBON_TAB: &str = "Inspect";
 /// button in the Model tab's Plugins group has one here: without a ribbon slot label the button
 /// shows the entry's id (CamCraftLabs#384: "fix-finding"), and SolidCraft 0.60.2 refuses an
 /// entry `label` on a command entry (`docs/plugins.md`, "Button and menu labels").
-pub const RIBBON_LABELS: [(&str, &str); 4] = [
+///
+/// `fix-finding` has none: it needs a finding's number, which the panel never shows, so its press in the
+/// ribbon could only fail (CamCraftLabs#1498). It is for scripts and agents.
+pub const RIBBON_LABELS: [(&str, &str); 3] = [
     ("rate", "ribbon.rate"),
     ("fix", "ribbon.fix"),
-    (crate::fixmore::TOOL_ENTRY, "ribbon.fix-finding"),
     (crate::intent::EDIT_ENTRY, "ribbon.intent-edit"),
 ];
 /// The name and text of entry `name` in [`ENTRIES`].
@@ -160,12 +162,11 @@ pub fn manifest(version: &str) -> Result<Value, String> {
         entries.push(json!({"name": name, "effect": "edit", "job": job,
          "input_schema": named(name, event_schema())?}));
     }
-    // The hole and radius fixes (CamCraftLabs#312): one tool entry, with its button next to
-    // Rate and Fix corners (CamCraftLabs#384), and a panel button each.
+    // The hole and radius fixes (CamCraftLabs#312): one tool entry for scripts and agents, and one
+    // that **Fix this** and **Fix chosen** call for each.
     entries.push(
         json!({"name": crate::fixmore::TOOL_ENTRY, "effect": "edit", "job": true,
-     "input_schema": named(crate::fixmore::TOOL_ENTRY, crate::fixmore::schema())?,
-     "slots": ribbon(crate::fixmore::TOOL_ENTRY)?}),
+     "input_schema": named(crate::fixmore::TOOL_ENTRY, crate::fixmore::schema())?}),
     );
     for (name, _) in HOLE_BUTTONS {
         entries.push(json!({"name": name, "effect": "edit", "job": true,
@@ -209,9 +210,10 @@ pub fn manifest(version: &str) -> Result<Value, String> {
      "input_schema": named(crate::make_it::ASK_ENTRY, event_schema())?}),
     );
     // The fixes that **Fix this** and **Fix chosen** call have no button of their own, so SolidCraft would
-    // list them in its menus, where a press has no row to fix (CamCraftLabs#1498).
+    // list them in its menus, where a press has no row to fix (CamCraftLabs#1498). Nor has `fix-finding`.
     let called = HOLE_BUTTONS.iter().map(|(e, _)| *e);
-    let called: Vec<&str> = called.chain([ways::DIAGONAL, ways::SIDE]).collect();
+    let inner = [crate::fixmore::TOOL_ENTRY, ways::DIAGONAL, ways::SIDE];
+    let called: Vec<&str> = called.chain(inner).collect();
     // What the workspace's ribbon has needs no second button in the Model tab, where it would show
     // its id; one with a label of its own keeps it.
     let ribbon = WORKSPACES.iter().flat_map(|w| w.groups);

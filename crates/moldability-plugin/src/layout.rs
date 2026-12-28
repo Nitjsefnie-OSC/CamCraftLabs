@@ -43,6 +43,7 @@ pub const WORKSPACES: [Workspace; 1] = [Workspace {
     ],
     // It says "Press Check part first" in a panel that no check has drawn yet (CamCraftLabs#1498).
     on_enter: "changed",
+    on_exit: "leave",
 }];
 /// The button of the tab Make mold.
 pub const MOLD_BUTTONS: [(&str, &str); 1] = [("make-mold", "button.make-mold")];
@@ -51,42 +52,46 @@ pub const MOLD_BUTTONS: [(&str, &str); 1] = [("make-mold", "button.make-mold")];
 /// SolidCraft calls `describe` before the `design.changed` listener too, and building it
 /// through JSON costs too much of the listener's fixed fuel (CamCraftLabs#384). Each label is a
 /// text id; the declarations look it up (text.rs). The panel of the workspace is about 250 points
-/// wide, so no row has more buttons than fit in it, and the table above the tabs always has two rows,
-/// so the tabs never move under the mouse. The status stands right under the buttons of each tab: what
-/// a press did is in sight there, however long the table below is (CamCraftLabs#1498).
-pub const LAYOUT: [Widget; 21] = [
+/// wide, so no row has more buttons than fit in it, and the list above the tabs always has two rows,
+/// so the tabs never move under the mouse. The status stands right under the buttons of each tab, and
+/// then what they do now or why they are grey: that is in sight there, however far the table below is
+/// scrolled (CamCraftLabs#1498).
+pub const LAYOUT: [Widget; 24] = [
     Widget::Group(&[1, 2, 3]),
     Widget::Toolbar(&TOP_BUTTONS),
-    panel::table("/summary", "panel.summary"),
+    Widget::List { bind: "/summary" },
     Widget::Tabs(&[
         ("panel.tab.fix", 4),
-        ("panel.tab.all", 9),
-        ("panel.tab.mold", 14),
-        ("panel.tab.pour", 18),
+        ("panel.tab.all", 10),
+        ("panel.tab.mold", 16),
+        ("panel.tab.pour", 21),
     ]),
-    Widget::Group(&[5, 6, 7, 8]),
+    Widget::Group(&[5, 6, 7, 8, 9]),
     Widget::Switched(&STEP_FIX),
     Widget::Switched(&STEP_BUTTONS),
     STATUS,
+    Widget::List { bind: "/say-fix" },
     panel::table("/step", "panel.step"),
-    Widget::Group(&[10, 11, 12, 13]),
+    Widget::Group(&[11, 12, 13, 14, 15]),
     Widget::Switched(&PART_BUTTONS),
     Widget::Switched(&LIST_BUTTONS),
     STATUS,
+    Widget::List { bind: "/say-all" },
     Widget::Table {
         bind: "/findings",
         label: "panel.list",
         on_select: Some("show"),
     },
-    Widget::Group(&[15, 16, 17]),
+    Widget::Group(&[17, 18, 19, 20]),
     Widget::Switched(&MOLD_BUTTONS),
     STATUS,
+    Widget::List { bind: "/say-mold" },
     Widget::Table {
         bind: "/mold",
         label: "panel.mold",
         on_select: Some("show"),
     },
-    Widget::Group(&[19, 20]),
+    Widget::Group(&[22, 23]),
     STATUS,
     Widget::Table {
         bind: "/pour",

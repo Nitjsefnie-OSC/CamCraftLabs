@@ -280,7 +280,7 @@ const A_TO_O: Entries = &[
     ("fix.area.corners_only", "Only for sharp inside corners."),
     ("fix.area.named", "{button}: {what}"),
     ("fix.area.no_corners", "There is no sharp inside corner."),
-    ("fix.area.other", "Or click here: {what}"),
+    ("fix.area.other", "Or click here, then press Fix chosen: {what}"),
     ("fix.area.square", "Something square goes in here, or may: relieve the corners first."),
     ("fix.area.suggested", "Suggested changes:"),
     ("fix.area.which", "Round the corners when nothing square has to fit. Relieve them when a square part goes in."),

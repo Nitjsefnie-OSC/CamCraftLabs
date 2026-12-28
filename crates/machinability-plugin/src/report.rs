@@ -6,7 +6,7 @@ use crate::faces::{ScFace, label};
 use crate::text::{t, tf};
 use machinability::Analysis;
 use machinability::brep::Brep;
-use plugin_panel::table;
+use plugin_panel::{SAY_ALL, SAY_FIX, say_rows, table};
 use serde_json::{Value, json};
 use std::collections::BTreeMap;
 
@@ -156,6 +156,8 @@ pub fn screen(saved: &crate::list::Saved) -> Vec<(String, Cell)> {
     let mut out = crate::panel::status(&saved.status);
     out.extend(crate::steps::cells(saved));
     out.extend(crate::overview::rows(saved));
+    out.extend(say_rows(SAY_FIX, &[crate::steps::say(m)], 0));
+    out.extend(say_rows(SAY_ALL, &crate::fixarea::say(saved), 0));
     out.extend(crate::make_it::page(m));
     // Each button that can work now is on, the others are grey.
     out.extend(crate::on::rows(saved));
@@ -180,6 +182,7 @@ pub fn first(status: &str) -> Vec<(String, Cell)> {
     for table in ["step", "findings"] {
         out.extend(plugin_panel::text_rows(table, &[t("panel.first").into()]));
     }
+    out.extend(say_first());
     out.extend(crate::make_it::rows(None));
     out.extend(plugin_panel::switch::cells(
         [crate::make_it::ASK_ENTRY],
@@ -188,41 +191,50 @@ pub fn first(status: &str) -> Vec<(String, Cell)> {
     out
 }
 
+/// The lines about the buttons while the panel has no check: that is why they are grey.
+pub fn say_first() -> Vec<(String, Cell)> {
+    let say = |bind| say_rows(bind, &[t("step.press")], 0);
+    [SAY_FIX, SAY_ALL].into_iter().flat_map(say).collect()
+}
+
 /// The panel's layout as plain constants ([`Widget`], shared with the moldability panel):
 /// `panel_declarations` writes them as JSON for plugin.json, and the component's `describe`
 /// copies them into the WIT records without any JSON (CamCraftLabs#384). Node 0 is the root.
 /// Each label is a text id; the declarations look it up (text.rs). The panel of the workspace is about
-/// 250 points wide, so no row has more buttons than fit in it, and the table above the tabs always has
+/// 250 points wide, so no row has more buttons than fit in it, and the list above the tabs always has
 /// two rows, so the tabs never move under the mouse. The status stands right under the buttons of each
-/// tab: what a press did is in sight there, however long the table below is (CamCraftLabs#1498).
-pub const LAYOUT: [Widget; 21] = [
+/// tab, and then what they do now or why they are grey: that is in sight there, however far the table
+/// below is scrolled (CamCraftLabs#1498).
+pub const LAYOUT: [Widget; 23] = [
     Widget::Group(&[1, 2, 3]),
     Widget::Toolbar(&crate::manifest::TOP_BUTTONS),
-    table("/summary", "panel.summary"),
+    Widget::List { bind: "/summary" },
     Widget::Tabs(&[
         ("panel.tab.fix", 4),
-        ("panel.tab.all", 9),
-        ("panel.tab.make_it", 14),
-        ("panel.tab.log", 18),
+        ("panel.tab.all", 10),
+        ("panel.tab.make_it", 16),
+        ("panel.tab.log", 20),
     ]),
     // One step at a time (CamCraftLabs#1386).
-    Widget::Group(&[5, 6, 7, 8]),
+    Widget::Group(&[5, 6, 7, 8, 9]),
     Widget::Switched(&crate::manifest::STEP_FIX),
     Widget::Switched(&crate::manifest::STEP_BUTTONS),
     STATUS,
+    Widget::List { bind: "/say-fix" },
     table("/step", "panel.step"),
     // Everything the rating found, with the fixes of the chosen line and of the part.
-    Widget::Group(&[10, 11, 12, 13]),
+    Widget::Group(&[11, 12, 13, 14, 15]),
     Widget::Switched(&crate::manifest::FIX_BUTTONS),
     Widget::Switched(&crate::manifest::PART_BUTTONS),
     STATUS,
+    Widget::List { bind: "/say-all" },
     Widget::Table {
         bind: "/findings",
         label: "panel.list",
         on_select: Some("show"),
     },
     // The Make it page (CamCraftLabs#1295): a click on a line opens its why.
-    Widget::Group(&[15, 16, 17]),
+    Widget::Group(&[17, 18, 19]),
     Widget::Switched(&crate::manifest::MAKE_BUTTONS),
     STATUS,
     Widget::Table {
@@ -231,7 +243,7 @@ pub const LAYOUT: [Widget; 21] = [
         on_select: Some("show"),
     },
     // Its file is in the ribbon.
-    Widget::Group(&[19, 20]),
+    Widget::Group(&[21, 22]),
     STATUS,
     table("/log", "panel.log"),
 ];

@@ -252,7 +252,7 @@
   "fix.area.corners_only": "Solo para esquinas interiores vivas.",
   "fix.area.named": "{button}: {what}",
   "fix.area.no_corners": "No hay ninguna esquina interior viva.",
-  "fix.area.other": "O haga clic aquí: {what}",
+  "fix.area.other": "O haga clic aquí y después pulse Corregir elegido: {what}",
   "fix.area.square": "Aquí entra, o puede entrar, algo cuadrado: alivie primero las esquinas.",
   "fix.area.suggested": "Cambios sugeridos:",
   "fix.area.which": "Redondee las esquinas si no tiene que encajar nada cuadrado. Alívielas si entra una pieza cuadrada.",

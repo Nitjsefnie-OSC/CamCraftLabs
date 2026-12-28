@@ -313,6 +313,8 @@ impl exports::craft::plugin::entry::Guest for Plugin {
                 step::press(&entry).map_err(FixFailed::from)
             }
             "set-intent" => intent::set(&p).map_err(FixFailed::from),
+            // SolidCraft runs it as the user leaves the workspace too (manifest/entries.rs).
+            "intent" if p.get("workspace").is_some() => changed::leave().map_err(FixFailed::from),
             "intent" => intent::get().map_err(FixFailed::from),
             crate::intent::EDIT_ENTRY => intent::edit().map_err(FixFailed::from),
             crate::tapped::ENTRY => tapped::confirm(&p).map_err(FixFailed::from),

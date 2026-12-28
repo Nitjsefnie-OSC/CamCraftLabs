@@ -3,9 +3,9 @@
 //! Provenance: our own tests.
 
 use plugin_panel::{
-    Cell, Item, STATUS_LEAST, WIDTH, cell_row, item_rows, later_status, later_status_over,
-    list_rows, mm, room, row, severity_id, severity_word, status_after_draw, status_over,
-    status_rows, status_sentences, text_rows, wrap,
+    Cell, Item, SAY_ALL, SAY_FIX, STATUS_LEAST, WIDTH, cell_row, item_rows, later_status,
+    later_status_over, list_rows, mm, room, row, say_rows, severity_id, severity_word,
+    status_after_draw, status_over, status_rows, status_sentences, text_rows, wrap,
 };
 
 /// (path, text) of each text cell.
@@ -63,9 +63,25 @@ fn row_and_cell_row_name_their_cells() {
 }
 
 #[test]
-fn a_status_starts_each_sentence_on_its_row_and_has_three_rows_at_least() {
+fn a_status_starts_each_sentence_on_its_row_and_is_never_without_a_row() {
     let l = lines(&status_sentences(&["Checked.", "Click a finding."]));
-    assert_eq!(l, ["Checked.", "Click a finding.", ""]);
+    assert_eq!(l, ["Checked.", "Click a finding."]);
+    // SolidCraft writes "No rows yet." in a list without a row.
+    assert_eq!(lines(&status_sentences(&[])), [""]);
+    assert_eq!(lines(&say_rows(SAY_FIX, &[""; 0], 0)), [""]);
+}
+
+/// What the buttons do goes over a longer one that the listener cannot clear.
+#[test]
+fn what_the_buttons_do_goes_over_the_rows_before_it() {
+    let cells = say_rows(SAY_ALL, &["Fix chosen: grey.", LONG], 0);
+    let long = lines(&cells);
+    assert_eq!(cells[0].0, "/say-all/0/label");
+    assert_eq!(long[0], "Fix chosen: grey.");
+    assert_eq!(long[1..].join(" "), LONG);
+    let after = lines(&say_rows(SAY_ALL, &["Press Check part first"], long.len()));
+    assert_eq!(after.len(), long.len());
+    assert!(after[1..].iter().all(String::is_empty), "{after:?}");
 }
 
 const THREE: &str = "Added draft for 3 findings. 1 left: no automatic fix. Undo to go back.";

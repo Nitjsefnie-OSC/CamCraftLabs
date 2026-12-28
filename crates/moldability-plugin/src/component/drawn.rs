@@ -43,7 +43,10 @@ pub(super) fn draw_kept(
     let bytes = serde_json::to_vec(panel).map_err(|e| invalid("panel", e))?;
     files::write_file(crate::WORK_GRANT, kept::FILE, &bytes)?;
     let last = Last::new(token, shape, &panel.status);
-    keep(last.map(|l| l.with_steps(&panel.steps).with_buttons(&panel.on())))
+    keep(last.map(|l| {
+        let l = l.with_steps(&panel.steps).with_buttons(&panel.on());
+        l.with_say(panel.say())
+    }))
 }
 
 /// The user-storage key of why the last check did not finish.
@@ -108,7 +111,11 @@ pub(super) fn status_over(
     last: Option<&Last>,
 ) -> Result<Vec<(String, Cell)>, PluginError> {
     let noted = noted()?;
-    let shown = crate::report::shown_over(noted.as_deref(), last.map(|l| l.status.as_str()));
+    let mut shown = crate::report::shown_over(noted.as_deref(), last.map(|l| l.status.as_str()));
+    if !shown.is_empty() {
+        let made = last.and_then(|l| l.made.as_ref());
+        shown.extend(made.map(|m| m.status.as_str()));
+    }
     Ok(crate::report::later_status_over(text, &shown))
 }
 
@@ -141,9 +148,11 @@ pub(super) fn current() -> Result<Result<Kept, &'static str>, PluginError> {
     let Some(last) = last_check()? else {
         return Ok(Err(t("status.not_checked_yet")));
     };
-    if !last.is_of_shape(fingerprint().as_deref()) {
-        draw_over(last.take_away())?;
-        return Ok(Err(last.why_old(&token()?)));
+    let shape = fingerprint();
+    if !last.is_of_shape(shape.as_deref()) {
+        let now = token()?;
+        draw_over(last.away(&now, shape.as_deref()))?;
+        return Ok(Err(last.why_old(&now, shape.as_deref())));
     }
     let bytes = files::read_file(crate::WORK_GRANT, kept::FILE);
     let panel = bytes.ok().and_then(|b| kept::parse(&b));

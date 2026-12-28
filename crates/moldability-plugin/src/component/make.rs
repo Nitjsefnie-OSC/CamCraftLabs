@@ -7,8 +7,8 @@
 
 use super::apply::{Tab, refuse_in, take_back};
 use super::craft::plugin::types::PluginError;
-use super::craft::plugin::{control, log};
-use super::drawn::{draw_kept, status};
+use super::craft::plugin::{control, log, ui_v2 as ui};
+use super::drawn::{draw_kept, draw_over, keep, last_check, status};
 use super::{
     complete, export, fingerprint, hinge_marks, limits, model_faces, no_place, parts, run, say,
     settings_for, token, values_for, with_pick,
@@ -19,6 +19,22 @@ use serde_json::{Value, json};
 
 fn refuse(why: &str) -> Result<Value, PluginError> {
     refuse_in(Tab::Mold, why)
+}
+
+/// Whether a press in the panel would check the mold that **Make mold** just made, not the part
+/// (CamCraftLabs#1498). A script, and the dialog of the settings, may check any design.
+pub(super) fn stands(params: &Value) -> Result<bool, PluginError> {
+    let last = last_check()?.filter(|l| options::is_panel_event(params) && l.made.is_some());
+    let Some(last) = last else { return Ok(false) };
+    Ok(last.is_mold(&token()?, fingerprint().as_deref()))
+}
+
+/// What such a press does: it says that Undo comes first.
+pub(super) fn undo_first() -> Result<Value, PluginError> {
+    let line = t("mold.made.about");
+    status(line)?;
+    ui::show_panel(options::PANEL, true)?;
+    Ok(json!({"checked": false, "mold": true, "status": line}))
 }
 
 pub(super) fn entry(params: &Value) -> Result<Value, PluginError> {
@@ -80,6 +96,12 @@ pub(super) fn entry(params: &Value) -> Result<Value, PluginError> {
         }
     }
     let text = make_mold::status(&planned.made.plan);
+    // The design is the mold now: the panel says so, and does not send the user to check it.
+    if let Some(last) = last_check()? {
+        let last = last.with_made(fingerprint(), &text);
+        draw_over(last.away(&token()?, fingerprint().as_deref()))?;
+        keep(Some(last))?;
+    }
     status(&text)?;
     say(log::Level::Info, &format!("moldability: {text}"));
     reply["made"] = json!(true);

@@ -7,6 +7,7 @@
 use crate::layout::LAYOUT;
 use crate::mold_tab;
 use crate::report::{self, NONE_ROW};
+use crate::stale::SAY;
 use crate::steps::{self, Steps};
 use crate::text::t;
 use plugin_panel::lines::{self, Tab};
@@ -57,6 +58,9 @@ impl Kept {
         out.extend(crate::overview::cells(self));
         out.extend(panel::list_rows(crate::pour::BIND, &self.pour.rows()));
         out.extend(lines::rows(mold_tab::BIND, &self.mold));
+        for (bind, texts) in SAY.iter().zip(self.say()) {
+            out.extend(panel::say_rows(bind, &texts, 0));
+        }
         let on = self.on();
         out.extend(switch::cells(&on, true));
         out.extend(switch::cells(
@@ -64,6 +68,15 @@ impl Kept {
             false,
         ));
         out
+    }
+
+    /// What the tabs Fix, All and Mold say of their buttons, above their tables (CamCraftLabs#1498).
+    pub fn say(&self) -> [Vec<String>; 3] {
+        [
+            self.steps.say(),
+            crate::overview::say(self),
+            vec![mold_tab::say(&self.mold, self.mold_ready)],
+        ]
     }
 
     /// The buttons that work now; the others are grey, and the tab of each says why.
@@ -98,6 +111,12 @@ fn no_advice() -> Vec<(String, Cell)> {
     panel::list_rows(crate::pour::BIND, &crate::pour::Shown::default().rows())
 }
 
+/// The lines about the buttons while the panel has no check: that is why they are grey.
+fn say_first() -> Vec<(String, Cell)> {
+    let say = |bind| panel::say_rows(bind, &[t("step.press")], 0);
+    SAY.into_iter().flat_map(say).collect()
+}
+
 /// The panel after a check that did not finish: no rows of an old check; the top and the status
 /// say so, and each tab says what went wrong and what to do.
 pub fn failed_cells(problem: &str, todo: &str) -> Vec<(String, Cell)> {
@@ -110,6 +129,7 @@ pub fn failed_cells(problem: &str, todo: &str) -> Vec<(String, Cell)> {
         let text = |x: &str| panel::Item::new(NONE_ROW, x, 0);
         out.extend(panel::item_rows(bind, &[text(problem), text(todo)]));
     }
+    out.extend(say_first());
     out.extend(no_advice());
     out
 }
@@ -163,6 +183,7 @@ pub fn first_cells(mold: &Tab) -> Vec<(String, Cell)> {
     let list = panel::Item::new(NONE_ROW, t("panel.first"), 0);
     out.extend(panel::item_rows(plugin_panel::overview::BIND, &[list]));
     out.extend(lines::rows(mold_tab::BIND, mold));
+    out.extend(say_first());
     out.extend(no_advice());
     out
 }

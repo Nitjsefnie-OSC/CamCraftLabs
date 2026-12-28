@@ -252,7 +252,7 @@
   "fix.area.corners_only": "仅用于内侧尖角。",
   "fix.area.named": "{button}：{what}",
   "fix.area.no_corners": "没有内侧尖角。",
-  "fix.area.other": "或点击此处：{what}",
+  "fix.area.other": "或点击此处，然后按“修正所选项”：{what}",
   "fix.area.square": "有方角零件要装入此处，或可能装入：请先对拐角做避让。",
   "fix.area.suggested": "建议的更改：",
   "fix.area.which": "没有方角零件要装入时将拐角倒圆角。有方角零件要装入时做避让。",

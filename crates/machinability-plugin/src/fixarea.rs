@@ -17,6 +17,8 @@ pub const FIRST_INFO: usize = 1000;
 
 /// The button that rounds every sharp corner.
 const ALL: &str = "button.fix-all";
+/// The button that acts on the chosen row.
+const CHOSEN: &str = "button.fix-row";
 
 /// The row id of a sentence that a click does nothing on.
 pub fn info(text: impl Into<String>, indent: i64) -> Item {
@@ -33,23 +35,43 @@ fn said(button: &'static str, what: &str) -> String {
     tf("fix.area.named", &[("button", &t(button)), ("what", &what)])
 }
 
-/// The line while no row is chosen: what **Fix all corners** does or why it is grey.
-fn nothing_chosen(m: &Model) -> Vec<Item> {
-    if m.rules.is_empty() {
-        return Vec::new();
-    }
+/// The line of **Fix all corners**: whether it works, and what it does or why it is grey.
+fn all_corners(m: &Model) -> Option<(bool, String)> {
     let corners = m.rules.iter().find(|x| x.rule_id == FIXABLE);
     let on = m.on.as_ref();
     let round = corners.and_then(|x| on?.round(&x.id));
-    let why = match (corners, round) {
-        (_, Some(way)) => Some(named(ALL, way)),
-        (Some(x), None) => on.and_then(|on| on.why(&x.id)).map(|w| said(ALL, w)),
-        (None, None) => Some(said(ALL, t("fix.area.no_corners"))),
-    };
-    why.map(|text| info(text, 0)).into_iter().collect()
+    match (corners, round) {
+        (_, Some(way)) => Some((true, named(ALL, way))),
+        (Some(x), None) => Some((false, said(ALL, on?.why(&x.id)?))),
+        (None, None) => Some((false, said(ALL, t("fix.area.no_corners")))),
+    }
 }
 
-/// What the buttons do on the chosen row of the panel `saved`, or on the part when there is none.
+/// The lines above the list (CamCraftLabs#1498): what **Fix chosen** does on the chosen row or why it is
+/// grey, and why **Fix all corners** is grey; without a chosen row what that one does.
+pub fn say(saved: &Saved) -> Vec<String> {
+    let m = &saved.model;
+    let row = saved.chosen.as_deref().filter(|row| find(m, row).is_some());
+    let Some(on) = &m.on else {
+        return vec![t("step.press").into()];
+    };
+    let mut out = Vec::new();
+    if let Some(row) = row {
+        out.push(match ways::chosen(saved) {
+            Some(way) => named(CHOSEN, way),
+            None => said(CHOSEN, on.why(row).unwrap_or(t("step.no_button"))),
+        });
+    }
+    let all = all_corners(m).filter(|(works, _)| out.is_empty() || !works);
+    out.extend(all.map(|(_, text)| text));
+    if out.is_empty() {
+        out.push(t("step.no_button").into());
+    }
+    out
+}
+
+/// What stands under the chosen row of the panel `saved`: the other ways to fix it, what to know of them,
+/// and the changes to make by hand. What **Fix chosen** does stands above the list ([`say`]).
 pub fn items(saved: &Saved) -> Vec<Item> {
     let m = &saved.model;
     let found = saved
@@ -57,11 +79,11 @@ pub fn items(saved: &Saved) -> Vec<Item> {
         .as_deref()
         .and_then(|row| find(m, row).map(|(rule, _)| (rule, row)));
     let Some((rule, row)) = found else {
-        return nothing_chosen(m);
+        return Vec::new();
     };
     // A list of a version before the ways: nothing here knows what a button would do.
     let Some(on) = &m.on else {
-        return vec![info(t("step.press"), 1)];
+        return Vec::new();
     };
     let corner = rule.rule_id == FIXABLE;
     let all = on.ways(row);
@@ -71,7 +93,6 @@ pub fn items(saved: &Saved) -> Vec<Item> {
         out.push(info(t("fix.area.square"), 1));
     }
     let taken = ways::chosen(saved);
-    out.extend(taken.map(|w| info(named("button.fix-row", w), 1)));
     for (k, way) in all.iter().enumerate() {
         if Some(way) != taken {
             let text = tf("fix.area.other", &[("what", &way.text.join(" "))]);
@@ -85,12 +106,9 @@ pub fn items(saved: &Saved) -> Vec<Item> {
     if corner && all.len() > 1 && all.iter().any(|w| w.entry == ROUND) {
         out.push(info(t("fix.area.which"), 1));
     }
-    let why = on.why(row);
-    out.extend(why.map(|why| info(why, 1)));
+    // Above the list it stands only when it is why the button is grey.
+    out.extend(on.why(row).filter(|_| !all.is_empty()).map(|w| info(w, 1)));
     if all.is_empty() {
-        if why.is_none() {
-            out.push(info(t("step.no_button"), 1));
-        }
         out.extend(by_hand(m, row, &rule.rule_id));
     }
     if !corner {
@@ -126,7 +144,9 @@ fn by_hand(m: &Model, row: &str, rule: &str) -> Vec<Item> {
     out
 }
 
-/// The texts of [`items`], for the reply of a click.
+/// The texts of [`say`] and [`items`], for the reply of a click.
 pub fn chosen(saved: &Saved) -> Vec<String> {
-    items(saved).into_iter().map(|i| i.text).collect()
+    let mut out = say(saved);
+    out.extend(items(saved).into_iter().map(|i| i.text));
+    out
 }

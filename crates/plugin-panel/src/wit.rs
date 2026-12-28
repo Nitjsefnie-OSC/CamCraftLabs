@@ -82,7 +82,7 @@ macro_rules! wit_ui {
                 panels: vec![(DockZone::Right, vec![panel.into()])],
                 builtin_panels: vec!["browser".into()],
                 on_enter: Some(w.on_enter.into()),
-                on_exit: None,
+                on_exit: Some(w.on_exit.into()),
             }
         }
 
@@ -115,7 +115,8 @@ macro_rules! wit_ui {
         }
 
         /// The panel `id` titled `title` with `layout`'s nodes, as plugin.json's `runtime.ui`
-        /// has it (without the opening height, which the WIT records do not carry).
+        /// has it (without the opening height and whether it is shown at first, which the WIT
+        /// records do not carry).
         fn declarations(
             id: &str,
             title: &'static str,

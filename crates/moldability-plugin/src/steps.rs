@@ -167,9 +167,31 @@ impl Steps {
         [word.into(), counts]
     }
 
-    /// The sentences of the tab Fix, each with whether it is indented. SolidCraft keeps the scroll of
-    /// the table from step to step, so what the button does stands near the top, and what **Why?**
-    /// opens stands above it.
+    /// What **Fix this** does on the step that shows, or why it is grey and what to do by hand, in the
+    /// list above the step: there **Why?** and the scroll of the step cannot put it out of sight
+    /// (CamCraftLabs#1498).
+    pub fn say(&self) -> Vec<String> {
+        let Some(s) = self.now() else {
+            return vec![self.nothing().into()];
+        };
+        let blocked = s.blocked.iter().cloned();
+        match self.way() {
+            Some(way) if way.entry.is_some() => {
+                let button = t("button.step-fix");
+                let named = [
+                    ("button", &button as &dyn std::fmt::Display),
+                    ("what", &way.text.join(" ")),
+                ];
+                vec![tf("fix.area.named", &named)]
+            }
+            Some(way) => blocked.chain(way.text.first().cloned()).collect(),
+            None if s.blocked.is_some() => blocked.collect(),
+            None => vec![t("step.no_button").into()],
+        }
+    }
+
+    /// The sentences of the tab Fix, each with whether it is indented; what the button does stands
+    /// above them ([`Steps::say`]).
     pub fn lines(&self) -> Vec<(bool, String)> {
         let Some(s) = self.now() else {
             return self.clean();
@@ -193,18 +215,9 @@ impl Steps {
         } else if self.why && later.any(|x| make::changes(s, x)) {
             add(t("step.first").into());
         }
-        s.blocked.iter().for_each(|b| add(b.clone()));
-        match self.way() {
-            Some(way) if way.entry.is_some() => {
-                let button = t("button.step-fix");
-                let named = [
-                    ("button", &button as &dyn std::fmt::Display),
-                    ("what", &way.text.join(" ")),
-                ];
-                add(tf("fix.area.named", &named));
-            }
-            Some(way) => way.text.iter().for_each(|x| add(x.clone())),
-            None => add(t("step.no_button").into()),
+        // What comes after the change by hand that stands above.
+        if let Some(way) = self.way().filter(|w| w.entry.is_none()) {
+            way.text.iter().skip(1).for_each(|x| add(x.clone()));
         }
         self.told.iter().for_each(|x| add(x.clone()));
         add(tf("step.where", &[("place", &s.place)]));
