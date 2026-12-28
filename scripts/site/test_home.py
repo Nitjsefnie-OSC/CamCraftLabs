@@ -114,8 +114,9 @@ class HomeTests(unittest.TestCase):
         self.assertNotIn('class="st', nc2sc)  # tracks no issue in this repository: no status to show
         pdf2sc = next(li for li in items(html) if "pdf2sc" in li)
         self.assertNotIn('class="st', pdf2sc)
-        for words in ("first version", "does not read the numbers by itself yet", "stays in your browser"):
+        for words in ("reads the numbers by itself", "stays in your browser"):
             self.assertIn(words, pdf2sc)
+        self.assertNotIn("does not read the numbers by itself", pdf2sc)  # it does since pdf2sc 0.1.0
         self.assertNotRegex(html, r">#\d+<")
         self.assertNotIn("<table", html)
         self.assertIn('<a href="status/">', html)

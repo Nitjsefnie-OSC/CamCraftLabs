@@ -8,5 +8,5 @@ group = "review"
 menu = "drawing"
 web = true
 repo = "mkinney/pdf2sc"
-description = "Open a shop drawing, set its scale, and mark and save its dimensions. A first version: it does not read the numbers by itself yet. Independent of Tangency Labs."
+description = "Open a shop drawing, set its scale, and mark and save its dimensions. It reads the numbers by itself; you check and correct them. Independent of Tangency Labs."
 issues = []

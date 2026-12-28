@@ -1,0 +1,130 @@
+/* The picture at the top of each tool page and the small pictures of the home page
+   (CamCraftLabs#1490): our own style, on the shared --labs-* palette of labs-bar.css,
+   so it follows the light and dark choice of every page. */
+.labs-hero {
+  margin: 0 0 1.2em;
+  padding: 0.7em 0.9em;
+  border: 1px solid var(--labs-border);
+  border-radius: 8px;
+  background: var(--labs-card);
+  color: var(--labs-text);
+}
+.labs-hero figcaption {
+  margin-top: 0.5em;
+  color: var(--labs-muted);
+  font-size: 0.9em;
+}
+.labs-hero-line {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.labs-hero-no {
+  display: inline-block;
+  min-width: 2.5em;
+  color: var(--labs-muted);
+}
+.labs-hero-find {
+  margin-top: 0.35em;
+}
+.labs-hero-sev {
+  font-weight: 700;
+  color: var(--labs-hero-error);
+}
+.labs-hero-cite {
+  color: var(--labs-muted);
+}
+.labs-hero-formula {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em 1.2em;
+  align-items: center;
+}
+.labs-hero-formula-text {
+  flex: 1 1 16em;
+}
+.labs-hero-title {
+  margin: 0 0 0.2em;
+  font-weight: 700;
+}
+.labs-hero-relation,
+.labs-hero-calc {
+  margin: 0.2em 0;
+}
+.labs-hero-sketch {
+  flex: 0 1 20em;
+  width: 100%;
+  height: auto;
+}
+.labs-hero-sketch text {
+  font-size: 11px;
+  fill: var(--labs-text);
+}
+.labs-hero-sketch .labs-hero-dim {
+  stroke: var(--labs-hero-error);
+}
+.labs-hero-sketch .labs-hero-part {
+  fill: none;
+  stroke: var(--labs-muted);
+}
+.labs-hero-sketch .labs-hero-floor {
+  stroke: var(--labs-text);
+}
+.labs-hero-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 46vh;
+}
+@media (max-width: 640px) {
+  .labs-hero {
+    padding: 0.5em 0.7em;
+    margin-bottom: 0.9em;
+  }
+  /* The picture speaks for itself on a phone; its words are in the aria-label. */
+  .labs-hero figcaption {
+    display: none;
+  }
+  .labs-hero-svg {
+    max-height: 130px;
+  }
+  .labs-hero-sketch {
+    max-height: 110px;
+  }
+  .labs-hero-formula-text {
+    flex: 1 1 100%;
+  }
+  .labs-hero-formula-text p {
+    margin: 0.15em 0;
+  }
+}
+:root {
+  --labs-hero-error: #b3261e;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --labs-hero-error: #f2b8b5;
+  }
+}
+:root[data-theme="dark"] {
+  --labs-hero-error: #f2b8b5;
+}
+/* The small picture beside each tool of the home page (CamCraftLabs#1490). */
+.labs-thumb {
+  width: 7em;
+  max-width: 30vw;
+  height: auto;
+  vertical-align: middle;
+  margin-right: 0.6em;
+  border: 1px solid var(--labs-border);
+  border-radius: 6px;
+  background: var(--labs-card);
+}
+.labs-thumb text {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  fill: var(--labs-text);
+}
+.labs-thumb .labs-thumb-bad {
+  fill: var(--labs-hero-error);
+}

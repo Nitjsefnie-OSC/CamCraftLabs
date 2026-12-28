@@ -2,5 +2,5 @@
 group = "drawing"
 order = 10
 name = "pdf2sc"
-line = "Open a shop drawing (PDF or picture), set its scale, then mark its dimensions and save them. A first version: it does not read the numbers by itself yet. The drawing stays in your browser."
+line = "Open a shop drawing (PDF or picture), set its scale, then mark its dimensions and save them. It reads the numbers by itself; you check and correct them. The drawing stays in your browser."
 tool = "pdf2sc"

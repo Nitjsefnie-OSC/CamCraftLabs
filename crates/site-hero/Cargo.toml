@@ -1,0 +1,15 @@
+[package]
+name = "site-hero"
+description = "the real tool output behind the picture at the top of the Labs tool pages (CamCraftLabs#1490)"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+# A Labs-only crate: it is run by scripts/site/heroes.py at each site build, and is not folded in.
+# No new dependency: the two web crates expose the same code the browser pages run, as an rlib.
+[dependencies]
+formulas-web = { path = "../formulas-web" }
+postcheck-web = { path = "../postcheck-web" }
+serde_json = { workspace = true }
