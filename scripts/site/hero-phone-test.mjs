@@ -30,29 +30,90 @@ function look(start) {
     const r = e.getBoundingClientRect();
     return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height };
   };
+  const name = (e) => `${e.tagName.toLowerCase()}${e.id ? "#" + e.id : ""}${e.className && typeof e.className === "string" ? "." + e.className.trim().split(/\s+/).join(".") : ""}`;
+  const inner = window.innerWidth;
+  const de = document.documentElement;
+  const wide = de.scrollWidth;
+  const all = [...document.querySelectorAll("body *")];
   // What reaches past the window: the elements whose right edge is beyond the viewport, so a
   // failure names the cause instead of only the width.
-  const wide = document.documentElement.scrollWidth;
-  const over = wide > window.innerWidth
-    ? [...document.querySelectorAll("body *")]
-        .filter((e) => e.getBoundingClientRect().right > window.innerWidth + 0.5)
-        .slice(0, 8)
-        .map((e) => `${e.tagName.toLowerCase()}${e.id ? "#" + e.id : ""}${e.className && typeof e.className === "string" ? "." + e.className.trim().split(/\s+/).join(".") : ""} right=${Math.round(e.getBoundingClientRect().right)}`)
+  const over = wide > inner
+    ? all.filter((e) => e.getBoundingClientRect().right > inner + 0.5).slice(0, 8).map((e) => `${name(e)} right=${Math.round(e.getBoundingClientRect().right)}`)
     : [];
+  // What overflows its own box: the element whose content (text, a pseudo element) is wider than
+  // the element, whether or not the element itself fits the window.
+  const inside = wide > inner
+    ? all.filter((e) => e.clientWidth > 0 && e.scrollWidth > e.clientWidth + 1).slice(0, 8)
+        .map((e) => `${name(e)} content ${Math.round(e.scrollWidth)} in ${Math.round(e.clientWidth)}`)
+    : [];
+  // The text that reaches past the window, word for word.
+  const badText = [];
+  if (wide > inner) {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const range = document.createRange();
+    let node;
+    while ((node = walker.nextNode()) && badText.length < 6) {
+      const text = node.textContent;
+      if (!text.trim()) continue;
+      range.selectNodeContents(node);
+      for (const r of range.getClientRects()) {
+        if (r.right > inner + 0.5) {
+          badText.push(`${node.parentElement ? name(node.parentElement) : "?"} "${text.trim().slice(0, 40)}" right=${Math.round(r.right)}`);
+          break;
+        }
+      }
+    }
+  }
+  // The build commit of the banner: one long word in a monospace font, the usual place a page
+  // grows past a phone.
+  const code = document.querySelector(".labs-banner code");
+  const banner = code
+    ? {
+        text: code.textContent.trim().slice(0, 46),
+        font: getComputedStyle(code).fontFamily + " " + getComputedStyle(code).fontSize,
+        rects: [...code.getClientRects()].map((r) => `${Math.round(r.left)}..${Math.round(r.right)}`),
+        inBox: `${code.parentElement.scrollWidth} in ${code.parentElement.clientWidth}`,
+      }
+    : null;
   const hero = document.querySelector(".labs-hero");
   const btn = document.querySelector(start);
   return {
-    wide: document.documentElement.scrollWidth,
-    inner: window.innerWidth,
-    client: document.documentElement.clientWidth,
-    maxRight: Math.max(0, ...[...document.querySelectorAll("body *")].map(
-      (e) => e.getBoundingClientRect().right)),
+    wide,
+    inner,
+    client: de.clientWidth,
+    bodyWide: document.body.scrollWidth,
+    bodyRight: Math.round(box(document.body).right),
+    elements: all.length,
     over,
+    inside,
+    badText,
+    banner,
     hero: hero ? box(hero) : null,
     heroBg: hero ? getComputedStyle(hero).backgroundColor : "",
     start: btn ? box(btn) : null,
     thumbs: [...document.querySelectorAll(".labs-thumb")].map(box),
   };
+}
+
+// Runs in the page when the width is wrong: the width with the picture hidden, then with the top
+// bar hidden, so the failure says which of the two made the page wide.
+function probe() {
+  const de = document.documentElement;
+  const out = {};
+  const hero = document.querySelector(".labs-hero");
+  if (hero) {
+    hero.style.display = "none";
+    out.noHero = de.scrollWidth;
+    hero.style.display = "";
+  }
+  const bar = document.getElementById("labs-bar");
+  if (bar) {
+    bar.style.display = "none";
+    out.noBar = de.scrollWidth;
+    bar.style.display = "";
+  }
+  out.again = de.scrollWidth;
+  return out;
 }
 
 function serve(dir) {
@@ -78,6 +139,15 @@ function darker(a, b) {
   const la = num(a), lb = num(b);
   const lum = (c) => 0.299 * (c[0] ?? 255) + 0.587 * (c[1] ?? 255) + 0.114 * (c[2] ?? 255);
   return lum(la) < 128 && lum(lb) < lum(la);
+}
+
+// The whole story of a page that scrolls sideways, in one message.
+function diagnose(seen, probeResult) {
+  return `${seen.wide} px wide, window ${seen.inner} px, client ${seen.client} px, body ${seen.bodyWide} px `
+    + `(${seen.elements} elements, body right ${seen.bodyRight}); past the window: ${seen.over.join("; ") || "nothing"}; `
+    + `overflowing their own box: ${seen.inside.join("; ") || "nothing"}; text past the window: ${seen.badText.join("; ") || "nothing"}; `
+    + `banner code ${seen.banner ? `"${seen.banner.text}" ${seen.banner.font} rects ${seen.banner.rects.join(",")} in ${seen.banner.inBox}` : "none"}; `
+    + `hidden: ${JSON.stringify(probeResult)}`;
 }
 
 async function main(argv) {
@@ -121,9 +191,12 @@ async function main(argv) {
       try {
         await open(path);
         const seen = await run(look, start);
-        assert.ok(seen.wide <= WIDTH + 1,
-          `${path}: it scrolls sideways: ${seen.wide} px wide, window ${seen.inner} px, client ${seen.client} px, `
-          + `widest element right ${Math.round(seen.maxRight)} px; past the window: ${seen.over.join("; ") || "nothing found"}`);
+        assert.ok(Math.abs(seen.inner - WIDTH) <= 2,
+          `${path}: the window is ${seen.inner} px wide, not the ${WIDTH} px asked for (client ${seen.client} px)`);
+        if (seen.wide > seen.inner + 1) {
+          const probeResult = await run(probe);
+          assert.fail(`${path}: it scrolls sideways: ${diagnose(seen, probeResult)}`);
+        }
         assert.ok(seen.hero, `${path}: no picture at the top`);
         assert.ok(seen.hero.width > 0 && seen.hero.left >= 0 && seen.hero.right <= WIDTH + 1,
           `${path}: the picture is not in view: ${JSON.stringify(seen.hero)}`);
@@ -142,7 +215,7 @@ async function main(argv) {
     try {
       await open("");
       const seen = await run(look, "x");
-      assert.ok(seen.wide <= WIDTH + 1, `index: it scrolls sideways: ${seen.wide} px wide`);
+      assert.ok(seen.wide <= seen.inner + 1, `index: it scrolls sideways: ${diagnose(seen, {})}`);
       assert.equal(seen.thumbs.length, 5, `index: ${seen.thumbs.length} small pictures, 5 wanted`);
       for (const b of seen.thumbs) {
         assert.ok(b.width > 0 && b.left >= 0 && b.right <= WIDTH + 1, `index: a small picture is not in view: ${JSON.stringify(b)}`);
