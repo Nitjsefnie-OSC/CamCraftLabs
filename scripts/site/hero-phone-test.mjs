@@ -43,6 +43,10 @@ function look(start) {
   const btn = document.querySelector(start);
   return {
     wide: document.documentElement.scrollWidth,
+    inner: window.innerWidth,
+    client: document.documentElement.clientWidth,
+    maxRight: Math.max(0, ...[...document.querySelectorAll("body *")].map(
+      (e) => e.getBoundingClientRect().right)),
     over,
     hero: hero ? box(hero) : null,
     heroBg: hero ? getComputedStyle(hero).backgroundColor : "",
@@ -118,7 +122,8 @@ async function main(argv) {
         await open(path);
         const seen = await run(look, start);
         assert.ok(seen.wide <= WIDTH + 1,
-          `${path}: it scrolls sideways: ${seen.wide} px wide; past the window: ${seen.over.join("; ") || "nothing found"}`);
+          `${path}: it scrolls sideways: ${seen.wide} px wide, window ${seen.inner} px, client ${seen.client} px, `
+          + `widest element right ${Math.round(seen.maxRight)} px; past the window: ${seen.over.join("; ") || "nothing found"}`);
         assert.ok(seen.hero, `${path}: no picture at the top`);
         assert.ok(seen.hero.width > 0 && seen.hero.left >= 0 && seen.hero.right <= WIDTH + 1,
           `${path}: the picture is not in view: ${JSON.stringify(seen.hero)}`);
